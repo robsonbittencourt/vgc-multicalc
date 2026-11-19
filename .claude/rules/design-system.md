@@ -49,6 +49,15 @@ exactly like writing the literal value there.
 - Layout clearances that are not "spacing" (e.g. `padding-bottom: 6em` to clear the bottom nav) stay literal.
 - Combining is fine: `padding: var(--space-sm) var(--space-md)`.
 
+## Control height — `height`
+
+| Token              | Value | Use                                                                                                                   |
+| ------------------ | ----- | --------------------------------------------------------------------------------------------------------------------- |
+| `--control-height` | 30px  | Height of `app-input-select`, and of anything that must line up with it (mobile type badges, the Fire Boost icon box) |
+
+In `px` on purpose: the select height comes from Material's fixed line-height, not from the responsive body font.
+Size neighbours with this token instead of tuning padding or margins until they match.
+
 ## Radius — `border-radius`
 
 | Token            | Value | Use                                                     |
@@ -242,6 +251,7 @@ readonly pointsModeOptions: SegmentedOption<boolean>[] = [
 - Text-outline shadows on type badges (`type-combo-box`) and Material override maps in `styles.scss`.
 - Fixed `white` text on type badges (`type-combo-box`): the badge colors are fixed type hues, not theme surfaces.
 - `form-toggle-button`: the black outline around the form icon (same role as the type-badge text outline) and the translucent white disc behind it, which sits on the Pokémon sprite, not on a theme surface.
+- Mobile type badges in `pokemon-build-mobile`: `calc(var(--control-height) - 2px)`, 2px shorter than the select beside them so the white badge border does not look taller than the gray input border.
 - `hp-badge` `filter: drop-shadow(...)`: a `filter` cannot take the `box-shadow` tokens.
 - Glow of the selected `pokemon-card`: `color-mix()` of `--primary` with `white` / `black` derives shades of the theme color, not a new hue.
 - `donut-graphic`: the unfilled track keeps the fixed light gray `#e6e6e6` in both themes on purpose (product decision, like the selected `mat-button-toggle`). `font-size` inside the SVG is in viewBox units, and `var(--donut-size, 120px)` is the default of the component's size API, not a missing token.

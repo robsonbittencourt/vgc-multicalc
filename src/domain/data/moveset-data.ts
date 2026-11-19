@@ -7166,7 +7166,7 @@ export const MOVESETS = {
       spe: 3
     },
     moves: ["Calm Mind", "Agility", "Stored Power", "Aura Sphere"],
-    items: ["Weakness Policy"]
+    items: ["Latiasite", "Weakness Policy"]
   },
   "Latias-Mega": {
     ability: "Levitate",
@@ -7196,7 +7196,7 @@ export const MOVESETS = {
       spe: 32
     },
     moves: ["Draco Meteor", "Luster Purge", "Protect", "Tailwind"],
-    items: ["Life Orb", "Soul Dew"]
+    items: ["Latiosite", "Life Orb", "Soul Dew"]
   },
   "Latios-Mega": {
     ability: "Levitate",
@@ -9146,10 +9146,10 @@ export const MOVESETS = {
       spe: 1
     },
     moves: ["Magma Storm", "Earth Power", "Protect", "Will-O-Wisp"],
-    items: ["Zoom Lens"]
+    items: ["Heatranite", "Zoom Lens"]
   },
   "Heatran-Mega": {
-    ability: "Flash Fire",
+    ability: "Water Compaction",
     nature: "Modest",
     teraType: "Bug",
     sps: {
@@ -12567,6 +12567,21 @@ export const MOVESETS = {
     },
     moves: ["Dark Pulse", "Blizzard", "Flip Turn", "Protect"],
     items: ["Greninjite"]
+  },
+  "Greninja-Bond": {
+    ability: "Battle Bond",
+    nature: "Timid",
+    teraType: "Water",
+    sps: {
+      hp: 0,
+      atk: 0,
+      def: 2,
+      spa: 32,
+      spd: 0,
+      spe: 32
+    },
+    moves: ["Dark Pulse", "Blizzard", "Flip Turn", "Protect"],
+    items: ["Focus Sash"]
   },
   "Greninja-Ash": {
     ability: "Battle Bond",
@@ -18746,7 +18761,7 @@ export const MOVESETS = {
       spe: 25
     },
     moves: ["Draco Meteor", "Muddy Water", "Protect", "Helping Hand"],
-    items: ["Safety Goggles", "Focus Sash", "Choice Scarf", "Assault Vest"]
+    items: ["Tatsugirinite", "Safety Goggles", "Focus Sash", "Choice Scarf", "Assault Vest"]
   },
   "Tatsugiri-Droopy": {
     ability: "Commander",
@@ -18761,10 +18776,10 @@ export const MOVESETS = {
       spe: 25
     },
     moves: ["Draco Meteor", "Muddy Water", "Protect", "Helping Hand"],
-    items: ["Safety Goggles", "Focus Sash", "Choice Scarf", "Assault Vest"]
+    items: ["Tatsugirinite", "Safety Goggles", "Focus Sash", "Choice Scarf", "Assault Vest"]
   },
   "Tatsugiri-Droopy-Mega": {
-    ability: "Commander",
+    ability: "Special Order",
     nature: "Modest",
     teraType: "Dragon",
     sps: {
@@ -18791,10 +18806,10 @@ export const MOVESETS = {
       spe: 25
     },
     moves: ["Draco Meteor", "Muddy Water", "Protect", "Helping Hand"],
-    items: ["Safety Goggles", "Focus Sash", "Choice Scarf", "Assault Vest"]
+    items: ["Tatsugirinite", "Safety Goggles", "Focus Sash", "Choice Scarf", "Assault Vest"]
   },
   "Tatsugiri-Stretchy-Mega": {
-    ability: "Commander",
+    ability: "Special Order",
     nature: "Modest",
     teraType: "Dragon",
     sps: {
@@ -19649,7 +19664,7 @@ export const MOVESETS = {
     items: ["Leftovers", "Rocky Helmet", "Black Sludge", "Sitrus Berry", "Wide Lens"]
   },
   "Tatsugiri-Mega": {
-    ability: "Commander",
+    ability: "Special Order",
     nature: "Modest",
     teraType: "Dragon",
     sps: {

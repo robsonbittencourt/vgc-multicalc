@@ -135,6 +135,10 @@ describe("isMegaStoneCompatible", () => {
     expect(isMegaStoneCompatible("Charizard", "charizarditey")).toBe(true)
   })
 
+  it("returns false for a form whose mega evolution does not exist", () => {
+    expect(isMegaStoneCompatible("Greninja-Bond", "Greninjite")).toBe(false)
+  })
+
   it("accepts a mega stone written in upper case", () => {
     expect(isMegaStoneCompatible("Garchomp", "GARCHOMPITE")).toBe(true)
   })

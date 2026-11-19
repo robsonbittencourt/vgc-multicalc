@@ -11,13 +11,13 @@ describe("pokemonTableData", () => {
   it("should only include the available Pokémon when all Pokémon are not allowed", () => {
     const result = pokemonTableData(false)
 
-    expect(result.map(group => group.data.length)).toEqual([50, 75, 249])
+    expect(result.map(group => group.data.length)).toEqual([50, 75, 280])
   })
 
   it("should include every Pokémon in the regular group when all Pokémon are allowed", () => {
     const result = pokemonTableData(true)
 
-    expect(result.find(group => group.group === "Regular")!.data.length).toBe(1200)
+    expect(result.find(group => group.group === "Regular")!.data.length).toBe(1201)
   })
 
   it("should not change the curated groups when all Pokémon are allowed", () => {
