@@ -1,4 +1,5 @@
 import { getItemData } from "@data/item-data"
+import { getPokemonData } from "@data/pokemon-data"
 import { getBasePokemonNameFromItem, MEGA_FORM_MAPPING, MEGA_FORM_REVERSE_MAPPING } from "@data/mega-stone-data"
 
 export function isMegaStone(item: string): boolean {
@@ -36,8 +37,10 @@ export function isMegaStoneCompatible(pokemonName: string, item: string): boolea
 
   if (!baseNameMatches) return false
 
-  const megaStoneLetter = extractMegaStoneLetter(item)
+  const megaStoneLetter = extractMegaStoneLetter(getItemData(item)!.name)
   const expectedMegaForm = MEGA_FORM_MAPPING[baseFormName] ?? MEGA_FORM_MAPPING[itemBaseName] ?? (megaStoneLetter ? `${baseFormName}-Mega-${megaStoneLetter}` : `${baseFormName}-Mega`)
 
-  return pokemonName === baseFormName || pokemonName === expectedMegaForm
+  if (pokemonName === expectedMegaForm) return true
+
+  return pokemonName === baseFormName && getPokemonData(expectedMegaForm) !== undefined
 }

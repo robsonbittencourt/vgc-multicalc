@@ -322,7 +322,7 @@ export const ABILITY_DETAILS = {
   },
   flashfire: {
     name: "Flash Fire",
-    description: "This Pokemon's Fire attacks do 1.5x damage if hit by one Fire move; Fire immunity."
+    description: "This Pokemon's Fire attacks do 1.5x damage if hit by one Fire move; Fire immunity. The Fire Boost persists through Mega Evolution."
   },
   flowergift: {
     name: "Flower Gift",
@@ -922,7 +922,7 @@ export const ABILITY_DETAILS = {
   },
   shadowtag: {
     name: "Shadow Tag",
-    description: "Prevents foes from choosing to switch unless they also have this Ability."
+    description: "Prevents foes from choosing to switch unless they also have this Ability. Ghost types are unaffected."
   },
   sharpness: {
     name: "Sharpness",
@@ -992,6 +992,10 @@ export const ABILITY_DETAILS = {
     name: "Soundproof",
     description: "This Pokemon is immune to sound-based moves, unless it used the move."
   },
+  specialorder: {
+    name: "Special Order",
+    description: "On switch-in, this Pokemon's Sp. Atk is raised by 1 stage."
+  },
   speedboost: {
     name: "Speed Boost",
     description: "This Pokemon's Speed is raised 1 stage at the end of each full turn on the field."
@@ -1010,7 +1014,7 @@ export const ABILITY_DETAILS = {
   },
   stalwart: {
     name: "Stalwart",
-    description: "This Pokemon's moves cannot be redirected to a different target by any effect."
+    description: "This Pokemon's moves cannot be redirected to a different target by any effect and ignore the target's substitute."
   },
   stamina: {
     name: "Stamina",
@@ -1162,7 +1166,7 @@ export const ABILITY_DETAILS = {
   },
   toxicboost: {
     name: "Toxic Boost",
-    description: "While this Pokemon is poisoned, its physical attacks have 1.5x power."
+    description: "While this Pokemon is poisoned, its physical attacks have 2x power."
   },
   toxicchain: {
     name: "Toxic Chain",

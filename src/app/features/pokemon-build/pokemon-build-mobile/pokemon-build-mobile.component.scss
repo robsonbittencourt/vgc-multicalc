@@ -207,8 +207,15 @@ app-save-set-button {
 }
 
 .combo-types-inline {
+  display: flex;
+  align-items: center;
   align-self: flex-end;
-  margin-bottom: var(--space-xs);
+  height: var(--control-height);
+  margin-bottom: 0;
+
+  app-type-combo-box {
+    width: 100%;
+  }
 }
 
 .combo-types-trailing {
@@ -218,7 +225,10 @@ app-save-set-button {
 }
 
 ::ng-deep .combo-types app-type-combo-box .pokemon-type {
-  padding: var(--space-md) var(--space-sm);
+  align-items: center;
+  height: calc(var(--control-height) - 2px);
+  box-sizing: border-box;
+  padding: 0 var(--space-sm);
   font-size: var(--font-size-xs);
 }
 
@@ -309,11 +319,6 @@ app-save-set-button {
 .combo-ability {
   flex: 1 1 0;
   min-width: 0;
-}
-
-.combo-nature-compact {
-  flex: 1 1 30%;
-  max-width: 30%;
 }
 
 ::ng-deep .mat-mdc-standard-chip .mdc-evolution-chip__graphic {

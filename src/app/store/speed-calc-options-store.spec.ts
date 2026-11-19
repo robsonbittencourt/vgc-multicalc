@@ -70,7 +70,7 @@ describe("Speed Calc Options Store", () => {
 
       const pokemonList = store.pokemonNamesByReg()
 
-      expect(pokemonList.length).toBe(374)
+      expect(pokemonList.length).toBe(406)
     })
 
     it("should not list Pokémon outside the available list on Top Usage All", () => {

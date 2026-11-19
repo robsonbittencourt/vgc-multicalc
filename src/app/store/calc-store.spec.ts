@@ -300,6 +300,22 @@ describe("Calc Store", () => {
         expect(store.team().activePokemon()!.abilityActive).toBe(true)
       })
 
+      it("should turn the Fire Boost on", () => {
+        store.name(defaultId, "Houndoom-Mega")
+        store.fireBoost(defaultId, true)
+
+        expect(store.team().activePokemon()!.fireBoost).toBe(true)
+      })
+
+      it("should clear the Fire Boost when the Pokémon changes", () => {
+        store.name(defaultId, "Houndoom-Mega")
+        store.fireBoost(defaultId, true)
+
+        store.name(defaultId, "Charizard")
+
+        expect(store.team().activePokemon()!.fireBoost).toBe(false)
+      })
+
       it("should update Commander Active to true", () => {
         store.commander(defaultId, false)
         store.commander(defaultId, true)
@@ -1702,6 +1718,16 @@ describe("Calc Store", () => {
         expect(result.activeMoveName).toBe(moveset.moves[0])
       })
 
+      it("should reset the base form ability of the previous Pokémon", () => {
+        store.loadPokemonInfo(defaultId, "Houndoom-Mega")
+        store.baseFormAbility(defaultId, "Flash Fire")
+
+        store.loadPokemonInfo(defaultId, "Heracross-Mega")
+        const result = store.findPokemonById(defaultId)
+
+        expect(result.baseFormAbility).toBeUndefined()
+      })
+
       it("should reset previous commander state", () => {
         store.commander(defaultId, true)
 
@@ -1746,6 +1772,14 @@ describe("Calc Store", () => {
         const result = store.findPokemonById(defaultId)
 
         expect(result.boosts).toEqual({ atk: 0, def: 1, spa: 0, spd: 0, spe: 0 })
+      })
+
+      it("should set +1 spa when Pokémon has Special Order", () => {
+        store.loadPokemonInfo(defaultId, "Tatsugiri-Droopy-Mega")
+        const result = store.findPokemonById(defaultId)
+
+        expect(result.ability.name).toBe("Special Order")
+        expect(result.boosts).toEqual({ atk: 0, def: 0, spa: 1, spd: 0, spe: 0 })
       })
 
       it("should reset previous stats boosts state", () => {

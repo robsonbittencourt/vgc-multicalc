@@ -99,10 +99,14 @@ const defenderTerrainWeakenRule: ModifierRule = ({ defender, move, field, descri
 }
 
 const attackerBpAbilityRule: ModifierRule = ({ attacker, move, description, basePower }) => {
+  if (attacker.hasAbility("Toxic Boost") && attacker.hasStatus("psn", "tox") && move.category === "Physical") {
+    description.attackerAbility = attacker.ability
+    return 8192
+  }
+
   if (
     (attacker.hasAbility("Technician") && basePower <= 60) ||
     (attacker.hasAbility("Flare Boost") && attacker.hasStatus("brn") && move.category === "Special") ||
-    (attacker.hasAbility("Toxic Boost") && attacker.hasStatus("psn", "tox") && move.category === "Physical") ||
     (attacker.hasAbility("Mega Launcher") && move.flags.pulse) ||
     (attacker.hasAbility("Strong Jaw") && move.flags.bite) ||
     (attacker.hasAbility("Steely Spirit") && move.hasType("Steel")) ||
@@ -470,7 +474,27 @@ const quarkDriveAtkRule: ModifierRule = ({ attacker, move, field, description })
   return undefined
 }
 
-const AT_RULES: ModifierRule[] = [attackerAbilityAndFieldAtkRule, flowerGiftAllyAtkRule, steelySpiritAllyAtkRule, defenderThickFatAtkRule, defenderHeatproofAtkRule, paradoxEngineAtkRule, attackerAtkItemRule, ruinAtkRule, quarkDriveAtkRule]
+const fireBoostAtkRule: ModifierRule = ({ attacker, move, description }) => {
+  if (attacker.fireBoost && move.hasType("Fire")) {
+    description.fireBoost = true
+    return 6144
+  }
+
+  return undefined
+}
+
+const AT_RULES: ModifierRule[] = [
+  attackerAbilityAndFieldAtkRule,
+  fireBoostAtkRule,
+  flowerGiftAllyAtkRule,
+  steelySpiritAllyAtkRule,
+  defenderThickFatAtkRule,
+  defenderHeatproofAtkRule,
+  paradoxEngineAtkRule,
+  attackerAtkItemRule,
+  ruinAtkRule,
+  quarkDriveAtkRule
+]
 
 const defenderDefAbilityRule: ModifierRule = ({ defender, field, description, hitsPhysical }) => {
   if (defender.hasAbility("Marvel Scale") && defender.status && hitsPhysical) {

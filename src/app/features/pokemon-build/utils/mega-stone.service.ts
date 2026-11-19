@@ -3,10 +3,11 @@ import { getMoveset } from "@data/moveset-data"
 import { CalcStore } from "@store/calc-store"
 import { getBaseName, getMegaFormName, isMega, isMegaStone, isMegaStoneCompatible } from "@multicalc/model"
 
+const SPECIAL_ORDER = "Special Order"
+
 @Injectable({ providedIn: "root" })
 export class MegaStoneService {
   private store = inject(CalcStore)
-  private previousAbilityByPokemonId = new Map<string, string>()
 
   isMegaStone(item: string): boolean {
     return isMegaStone(item)
@@ -17,7 +18,7 @@ export class MegaStoneService {
   }
 
   getBaseFormAbility(pokemonId: string): string | null {
-    return this.store.findPokemonById(pokemonId)?.baseFormAbility ?? this.previousAbilityByPokemonId.get(pokemonId) ?? null
+    return this.store.findPokemonById(pokemonId)?.baseFormAbility ?? null
   }
 
   getBaseName(megaName: string): string {
@@ -41,23 +42,38 @@ export class MegaStoneService {
 
     if (isMega(currentName)) {
       const baseName = getBaseName(currentName)
-      const previousAbility = pokemon.baseFormAbility ?? this.previousAbilityByPokemonId.get(pokemonId)
-      this.previousAbilityByPokemonId.delete(pokemonId)
+      const previousAbility = pokemon.baseFormAbility
       this.store.name(pokemonId, baseName)
       this.store.baseFormAbility(pokemonId, undefined)
 
+      if (currentAbility === SPECIAL_ORDER) {
+        this.store.boosts(pokemonId, { atk: 0, def: 0, spa: 0, spd: 0, spe: 0 })
+      }
+
       if (previousAbility) {
         this.store.ability(pokemonId, previousAbility)
+
+        if (previousAbility === "Flash Fire") {
+          this.store.abilityOn(pokemonId, pokemon.fireBoost)
+        }
       } else {
         this.store.ability(pokemonId, this.getAbilityFromMoveset(baseName))
       }
     } else {
-      this.previousAbilityByPokemonId.set(pokemonId, currentAbility)
       const newName = getMegaFormName(currentName, currentItem)
 
       this.store.name(pokemonId, newName)
       this.store.baseFormAbility(pokemonId, currentAbility)
-      this.store.ability(pokemonId, this.getAbilityFromMoveset(newName))
+      const megaAbility = this.getAbilityFromMoveset(newName)
+      this.store.ability(pokemonId, megaAbility)
+
+      if (megaAbility === SPECIAL_ORDER) {
+        this.store.boosts(pokemonId, { atk: 0, def: 0, spa: 1, spd: 0, spe: 0 })
+      }
+
+      if (currentAbility === "Flash Fire") {
+        this.store.fireBoost(pokemonId, pokemon.ability.on)
+      }
     }
   }
 

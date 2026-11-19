@@ -13,14 +13,14 @@ describe("Damage — attacker ability BP/damage boosts", () => {
     expect(result.description()).toEqual("32+ SpA Flare Boost Drifblim Shadow Ball vs. 32 HP / 1 SpD Tyranitar: 44-52 (21.2 - 25.1%) -- 0.1% chance to 4HKO")
   })
 
-  it("Toxic Boost: boosts physical moves by 1.5x when poisoned", () => {
+  it("Toxic Boost: boosts physical moves by 2x when poisoned", () => {
     const attacker = new Pokemon("Zangoose", { sps: { atk: 32 }, nature: "Adamant", ability: "Toxic Boost", status: "psn" })
     const defender = new Pokemon("Tyranitar", { sps: { hp: 32, def: 1 } })
     const move = new Move("Facade")
 
     const result = calculate(attacker, defender, move, field())
 
-    expect(result.description()).toEqual("32+ Atk Toxic Boost Zangoose Facade (140 BP) vs. 32 HP / 1 Def Tyranitar: 83-98 (40 - 47.3%) -- guaranteed 3HKO")
+    expect(result.description()).toEqual("32+ Atk Toxic Boost Zangoose Facade (140 BP) vs. 32 HP / 1 Def Tyranitar: 110-130 (53.1 - 62.8%) -- guaranteed 2HKO")
   })
 
   it("Steely Spirit: boosts Steel moves by 1.5x", () => {

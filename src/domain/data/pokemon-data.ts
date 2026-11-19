@@ -9501,9 +9501,8 @@ export const POKEMON_DATA = {
       spe: 67
     },
     weightKg: 570,
-    abilities: ["Flash Fire"],
-    group: "Regular",
-    unreleased: true
+    abilities: ["Water Compaction"],
+    group: "Regular"
   },
   regigigas: {
     name: "Regigigas",
@@ -13063,6 +13062,22 @@ export const POKEMON_DATA = {
     },
     weightKg: 40,
     abilities: ["Torrent", "Protean"],
+    group: "Regular"
+  },
+  greninjabond: {
+    name: "Greninja-Bond",
+    types: ["Water", "Dark"],
+    baseStats: {
+      hp: 72,
+      atk: 145,
+      def: 67,
+      spa: 153,
+      spd: 71,
+      spe: 132
+    },
+    weightKg: 40,
+    gender: "M",
+    abilities: ["Battle Bond"],
     group: "Regular"
   },
   greninjaash: {
@@ -19765,9 +19780,8 @@ export const POKEMON_DATA = {
       spe: 92
     },
     weightKg: 24,
-    abilities: ["Commander", "Storm Drain"],
-    group: "Regular",
-    unreleased: true
+    abilities: ["Special Order"],
+    group: "Regular"
   },
   tatsugiridroopy: {
     name: "Tatsugiri-Droopy",
@@ -19796,9 +19810,8 @@ export const POKEMON_DATA = {
       spe: 92
     },
     weightKg: 24,
-    abilities: ["Commander", "Storm Drain"],
-    group: "Regular",
-    unreleased: true
+    abilities: ["Special Order"],
+    group: "Regular"
   },
   tatsugiristretchy: {
     name: "Tatsugiri-Stretchy",
@@ -19827,9 +19840,8 @@ export const POKEMON_DATA = {
       spe: 92
     },
     weightKg: 24,
-    abilities: ["Commander", "Storm Drain"],
-    group: "Regular",
-    unreleased: true
+    abilities: ["Special Order"],
+    group: "Regular"
   },
   annihilape: {
     name: "Annihilape",

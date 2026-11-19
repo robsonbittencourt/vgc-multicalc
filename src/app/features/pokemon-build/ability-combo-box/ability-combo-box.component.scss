@@ -24,6 +24,11 @@
   width: 3.5em;
 }
 
+app-fire-boost-button {
+  flex: 0 0 auto;
+  margin-bottom: var(--space-2xs);
+}
+
 .ability-mobile-trigger {
   flex: 1 1 0;
   min-width: 0;
@@ -43,5 +48,10 @@
     flex: 0 0 3.5em;
     width: 3.5em;
     margin-left: var(--space-sm);
+  }
+
+  app-fire-boost-button {
+    height: var(--control-height);
+    margin-bottom: 0;
   }
 }
