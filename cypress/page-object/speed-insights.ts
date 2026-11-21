@@ -1,3 +1,5 @@
+import { pokemonDisplayName } from "@data/i18n/localized-names"
+
 export class SpeedInsights {
   cardIsVisible() {
     cy.get('[data-cy="speed-insights-card"]').should("be.visible")
@@ -16,7 +18,7 @@ export class SpeedInsights {
   }
 
   nameIs(pokemon: string) {
-    cy.get('[data-cy="speed-insights-name"]').should("have.text", pokemon)
+    cy.get('[data-cy="speed-insights-name"]').should("have.text", pokemonDisplayName(pokemon, "en"))
   }
 
   baseIs(speed: number) {
