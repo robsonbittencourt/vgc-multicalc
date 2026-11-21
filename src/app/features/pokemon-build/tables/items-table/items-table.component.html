@@ -7,7 +7,7 @@
   [haveFocus]="haveFocus()"
   [isMobile]="isMobile()"
   [fillHeight]="fillHeight()"
-  [itemSize]="isMobile() ? 65 : 45"
+  [rowHeightEm]="isMobile() ? 5.75 : 5"
   (entrySelected)="itemSelected.emit($event)"
   (firstListEntry)="firstItemFromList.emit($event)"
   (escapeWasPressed)="escapeWasPressed.emit()" />

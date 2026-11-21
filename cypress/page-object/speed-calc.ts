@@ -1,3 +1,5 @@
+import { pokemonDisplayName } from "@data/i18n/localized-names"
+
 export class SpeedCalc {
   emptyMessageIsVisible() {
     cy.get('[data-cy="no-pokemon-message"]').filter(":visible").should("have.length.at.least", 1).and("contain.text", "You don't have any Pokémon yet")
@@ -171,7 +173,9 @@ export class SpeedCalc {
 
   outspeedButtonIs(pokemon: string) {
     cy.get('[data-cy="outspeed-button"]').scrollIntoView()
-    cy.get('[data-cy="outspeed-button"]').should("be.visible").and("have.text", `Outspeed ${pokemon}`)
+    cy.get('[data-cy="outspeed-button"]')
+      .should("be.visible")
+      .and("have.text", `Outspeed ${pokemonDisplayName(pokemon, "en")}`)
   }
 
   tierIsSelected(pokemon: string) {

@@ -10,12 +10,13 @@ import { ChunkErrorRecoveryService } from "@app/services/chunk-error-recovery.se
 import { FeedbackReplyService } from "@app/services/feedback-reply.service"
 import { ThemeService } from "@app/services/theme.service"
 import { filter, map, take } from "rxjs"
+import { TranslatePipe } from "@shared/localize/translate.pipe"
 
 @Component({
   selector: "app-root",
   templateUrl: "./app.component.html",
   styleUrls: ["./app.component.scss"],
-  imports: [RouterOutlet, AnnouncementPopupComponent, FeedbackReplyPopupComponent]
+  imports: [RouterOutlet, AnnouncementPopupComponent, FeedbackReplyPopupComponent, TranslatePipe]
 })
 export class AppComponent implements OnInit {
   private appUpdateService = inject(AppUpdateService)

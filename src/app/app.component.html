@@ -5,7 +5,7 @@
 @if (showAnnouncement()) {
   <app-announcement-popup
     [(visible)]="announcementVisible"
-    title="What's New!"
+    [title]="'What\'s New!' | t"
     [items]="[
       {
         text: 'On desktop, the header options moved into the new Menu. Open it with the Menu button at the top right to find the Mode, Create Paste, Team List, How to use, the themes and colors, and links to other VGC tools.',

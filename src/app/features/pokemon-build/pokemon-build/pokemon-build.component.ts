@@ -38,6 +38,9 @@ import { GUARANTEED_SUCCESS } from "@features/pokemon-build/utils/success-chance
 import { basePowerLabel } from "@features/pokemon-build/utils/base-power-label"
 import { DamageCalc } from "@multicalc/damage-calc"
 import { SpOptimizerPanelComponent } from "@features/pokemon-build/sp-optimizer/sp-optimizer-panel/sp-optimizer-panel.component"
+import { LocalizeNamePipe } from "@shared/localize/localize-name.pipe"
+import { TranslatePipe } from "@shared/localize/translate.pipe"
+import { LanguageStore } from "@store/language-store"
 
 @Component({
   selector: "app-pokemon-build",
@@ -66,7 +69,9 @@ import { SpOptimizerPanelComponent } from "@features/pokemon-build/sp-optimizer/
     ItemsTableComponent,
     PokemonTableComponent,
     SegmentedControlComponent,
-    SpOptimizerPanelComponent
+    SpOptimizerPanelComponent,
+    LocalizeNamePipe,
+    TranslatePipe
   ]
 })
 export class PokemonBuildComponent {
@@ -219,6 +224,8 @@ export class PokemonBuildComponent {
 
   isOptimizationSupported = computed(() => this.canOptimizeBulk() || this.canOptimizeDamage())
 
+  private languageStore = inject(LanguageStore)
+
   readonly optimizer = new SpOptimizer({
     status: () => this.optimizationStatus(),
     koChance: () => this.optimizationKoChance(),
@@ -231,7 +238,8 @@ export class PokemonBuildComponent {
     canOptimizeBulk: () => this.canOptimizeBulk(),
     canOptimizeDamage: () => this.canOptimizeDamage(),
     alternatingProtect: () => alternatingProtectSides(this.fieldStore.field(), this.menuStore.oneVsOneActivated(), this.reverse()),
-    successChance: this.optimizerSuccessChance
+    successChance: this.optimizerSuccessChance,
+    language: () => this.languageStore.language()
   })
 
   modifiedHp = computed(() => this.pokemon().modifiedHp)

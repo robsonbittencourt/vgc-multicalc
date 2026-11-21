@@ -2,68 +2,80 @@
   <div class="left-header">
     <img class="slowking-icon" src="assets/icons/slowking.png" width="96" height="96" alt="VGC Multicalc" />
     <img class="icon" src="assets/icons/calc-72x72.png" width="72" height="72" alt="" />
-    <h1 class="title"><a class="title-link" routerLink="/" (click)="onOneVsOneClick()" data-cy="site-name">VGC Multi Calc</a></h1>
+    <h1 class="title">
+      <a class="title-link" routerLink="/" (click)="onOneVsOneClick()" data-cy="site-name">{{ "VGC Multi Calc" | t }}</a>
+    </h1>
     <nav class="menu">
       <a class="menu-option" [routerLink]="['/one-vs-one']" [ngClass]="{ 'active-menu-option': menuStore.oneVsOneActivated() }" (click)="onOneVsOneClick()" data-cy="one-vs-one">
-        <span>One vs One</span>
+        <span>{{ "One vs One" | t }}</span>
       </a>
       <a class="menu-option" [routerLink]="['/team-vs-many']" [ngClass]="{ 'active-menu-option': menuStore.oneVsManyActivated() }" data-cy="team-vs-many">
-        <span>Team vs Many</span>
+        <span>{{ "Team vs Many" | t }}</span>
       </a>
       <a class="menu-option" [routerLink]="['/many-vs-team']" [ngClass]="{ 'active-menu-option': menuStore.manyVsOneActivated() }" (click)="onManyVsTeamClick()" data-cy="many-vs-team">
-        <span>Many vs Team</span>
+        <span>{{ "Many vs Team" | t }}</span>
       </a>
       <a class="menu-option" [routerLink]="['/speed-calc']" [ngClass]="{ 'active-menu-option': menuStore.speedCalcActivated() }" data-cy="speed-calc">
-        <span>Speed Calc</span>
+        <span>{{ "Speed Calc" | t }}</span>
       </a>
       <a class="menu-option" [routerLink]="['/probability-calc']" [ngClass]="{ 'active-menu-option': menuStore.probabilityCalcActivated() }" data-cy="probability-calc">
-        <span>Probability Calc</span>
+        <span>{{ "Probability Calc" | t }}</span>
       </a>
       <a class="menu-option" [routerLink]="['/type-calc']" [ngClass]="{ 'active-menu-option': menuStore.typeCalcActivated() }" data-cy="type-calc">
-        <span>Type Calc</span>
+        <span>{{ "Type Calc" | t }}</span>
       </a>
       <a class="menu-option" [routerLink]="['/teams']" [ngClass]="{ 'active-menu-option': menuStore.communityTeamsActivated() }" data-cy="teams">
-        <span>Teams</span>
+        <span>{{ "Teams" | t }}</span>
       </a>
     </nav>
   </div>
   <div class="right-header">
     @if (userDataLink) {
       <app-copy-button [value]="userDataLink" />
-      <a target="_blank" [href]="userDataLink" data-cy="user-data-link">Link</a>
+      <a target="_blank" [href]="userDataLink" data-cy="user-data-link">{{ "Link" | t }}</a>
     }
-    <button mat-flat-button color="link" (click)="openMenu()" data-cy="header-menu">Menu</button>
+    <button mat-flat-button color="link" (click)="openMenu()" data-cy="header-menu">{{ "Menu" | t }}</button>
   </div>
 </div>
 
 @if (menuOpen()) {
   <div class="drawer-scrim" (click)="closeMenu()"></div>
-  <nav class="drawer" aria-label="Menu" data-cy="header-drawer">
+  <nav class="drawer" [aria-label]="'Menu' | t" data-cy="header-drawer">
     <div class="drawer-header">
-      <span class="drawer-title">Menu</span>
-      <button class="drawer-close" (click)="closeMenu()" aria-label="Close menu" data-cy="header-drawer-close"><mat-icon>close</mat-icon></button>
+      <span class="drawer-title">{{ "Menu" | t }}</span>
+      <button class="drawer-close" (click)="closeMenu()" [aria-label]="'Close menu' | t" data-cy="header-drawer-close"><mat-icon>close</mat-icon></button>
     </div>
 
     @if (showModeSelector()) {
       <section class="drawer-section">
-        <span class="section-title">Mode</span>
+        <span class="section-title">{{ "Mode" | t }}</span>
         <app-mode-selector />
       </section>
     }
 
     <section class="drawer-section">
-      <span class="section-title">Tools</span>
-      <button class="drawer-tile" (click)="openCreatePaste()" data-cy="create-paste"><mat-icon>content_paste</mat-icon><span>Create Paste</span></button>
-      <button class="drawer-tile" (click)="openTeamList()" data-cy="team-list"><mat-icon>picture_as_pdf</mat-icon><span>Team List</span></button>
-      <button class="drawer-tile" (click)="enableHowToUse()" data-cy="how-to-use-button"><mat-icon>help</mat-icon><span>How to use</span></button>
-      <button class="drawer-tile" (click)="openFeedback()" data-cy="feedback"><mat-icon>feedback</mat-icon><span>Feedback</span></button>
+      <span class="section-title">{{ "Tools" | t }}</span>
+      <button class="drawer-tile" (click)="openCreatePaste()" data-cy="create-paste">
+        <mat-icon>content_paste</mat-icon><span>{{ "Create Paste" | t }}</span>
+      </button>
+      <button class="drawer-tile" (click)="openTeamList()" data-cy="team-list">
+        <mat-icon>picture_as_pdf</mat-icon><span>{{ "Team List" | t }}</span>
+      </button>
+      <button class="drawer-tile" (click)="enableHowToUse()" data-cy="how-to-use-button">
+        <mat-icon>help</mat-icon><span>{{ "How to use" | t }}</span>
+      </button>
+      <button class="drawer-tile" (click)="openFeedback()" data-cy="feedback">
+        <mat-icon>feedback</mat-icon><span>{{ "Feedback" | t }}</span>
+      </button>
       @if (features.shareCalcs) {
-        <button class="drawer-tile" (click)="uploadData()" data-cy="share-calcs-button"><mat-icon>share</mat-icon><span>Share your calcs</span></button>
+        <button class="drawer-tile" (click)="uploadData()" data-cy="share-calcs-button">
+          <mat-icon>share</mat-icon><span>{{ "Share your calcs" | t }}</span>
+        </button>
       }
     </section>
 
     <section class="drawer-section">
-      <span class="section-title">Theme</span>
+      <span class="section-title">{{ "Theme" | t }}</span>
       <div class="sprite-grid">
         @for (theme of themeService.getThemes(); track theme.name) {
           <button
@@ -73,14 +85,14 @@
             (click)="themeService.setTheme(theme.name)"
             [attr.data-cy]="'theme-' + theme.name">
             <img src="assets/sprites/menu/{{ theme.pokemon }}.webp" width="192" height="200" alt="" />
-            <span>{{ theme.name | titlecase }}</span>
+            <span>{{ theme.name | titlecase | t }}</span>
           </button>
         }
       </div>
     </section>
 
     <section class="drawer-section">
-      <span class="section-title">Color</span>
+      <span class="section-title">{{ "Color" | t }}</span>
       <div class="sprite-grid">
         @for (color of themeService.getColors(); track color.name) {
           <button
@@ -90,31 +102,61 @@
             (click)="themeService.setColor(color.name)"
             [attr.data-cy]="'color-' + color.name">
             <img src="assets/sprites/menu/{{ color.pokemon }}.webp" width="192" height="200" alt="" />
-            <span>{{ color.name | titlecase }}</span>
+            <span>{{ color.name | titlecase | t }}</span>
           </button>
         }
       </div>
     </section>
 
     <section class="drawer-section">
-      <span class="section-title">Links</span>
-      <div class="links-row">
-        <a class="link-button" target="_blank" href="https://twitter.com/rluizv" aria-label="Twitter"><img src="assets/icons/twitter.svg" width="30" height="30" alt="Twitter" /></a>
-        <a class="link-button" target="_blank" href="https://github.com/robsonbittencourt/vgc-multicalc" aria-label="GitHub"><img src="assets/icons/github.svg" width="30" height="30" alt="GitHub" /></a>
-        <a class="kofi-link" href="https://ko-fi.com/B0B2VFTC3" target="_blank"><img src="assets/icons/kofi.png" width="580" height="146" alt="Buy Me a Coffee at ko-fi.com" /></a>
+      <span class="section-title">{{ "Language" | t }}</span>
+      <div class="sprite-grid">
+        @for (option of languageOptions; track option.value) {
+          <button
+            class="sprite-option"
+            [class.selected]="languageStore.language() === option.value"
+            [attr.aria-pressed]="languageStore.language() === option.value"
+            (click)="languageStore.updateLanguage(option.value)"
+            [attr.data-cy]="'language-' + option.value">
+            <div class="language-slot">
+              @for (letter of option.unown; track $index) {
+                <img class="unown" src="assets/sprites/menu/unown-{{ letter }}.webp" height="200" alt="" />
+              }
+            </div>
+            <span>{{ option.label }}</span>
+          </button>
+        }
       </div>
     </section>
 
     <section class="drawer-section">
-      <span class="section-title">Other Tools</span>
+      <span class="section-title">{{ "Links" | t }}</span>
+      <div class="links-row">
+        <a class="link-button" target="_blank" href="https://twitter.com/rluizv" [aria-label]="'Twitter' | t"><img src="assets/icons/twitter.svg" width="30" height="30" alt="Twitter" /></a>
+        <a class="link-button" target="_blank" href="https://github.com/robsonbittencourt/vgc-multicalc" [aria-label]="'GitHub' | t"><img src="assets/icons/github.svg" width="30" height="30" alt="GitHub" /></a>
+        <a class="kofi-link" href="https://ko-fi.com/B0B2VFTC3" target="_blank" [aria-label]="'Buy Me a Coffee at ko-fi.com' | t"><img src="assets/icons/kofi.png" width="580" height="146" alt="Buy Me a Coffee at ko-fi.com" /></a>
+      </div>
+    </section>
+
+    <section class="drawer-section">
+      <span class="section-title">{{ "Other Tools" | t }}</span>
       <a class="drawer-tile" target="_blank" href="https://vsrecorder.app/" data-cy="other-tool-vs-recorder"
-        ><mat-icon>open_in_new</mat-icon><span class="tool-text"><span class="tool-name">VS Recorder</span><span class="tool-description">Replay analysis, team stats and matchup planning.</span></span></a
+        ><mat-icon>open_in_new</mat-icon
+        ><span class="tool-text"
+          ><span class="tool-name">VS Recorder</span><span class="tool-description">{{ "Replay analysis, team stats and matchup planning." | t }}</span></span
+        ></a
       >
       <a class="drawer-tile" target="_blank" href="https://vgcplanner.app/" data-cy="other-tool-vgc-planner"
-        ><mat-icon>open_in_new</mat-icon><span class="tool-text"><span class="tool-name">VGC Planner</span><span class="tool-description">Write and save game plans for your teams.</span></span></a
+        ><mat-icon>open_in_new</mat-icon
+        ><span class="tool-text"
+          ><span class="tool-name">VGC Planner</span><span class="tool-description">{{ "Write and save game plans for your teams." | t }}</span></span
+        ></a
       >
       <a class="drawer-tile" target="_blank" href="https://docs.google.com/spreadsheets/d/1axlwmzPA49rYkqXh7zHvAtSP-TKbM0ijGYBPRflLSWw/edit?gid=736919171#gid=736919171" data-cy="other-tool-vgc-pastes"
-        ><mat-icon>open_in_new</mat-icon><span class="tool-text"><span class="tool-name">VGCPastes Repository</span><span class="tool-description">Spreadsheet of tournament teams with their pastes.</span></span></a
+        ><mat-icon>open_in_new</mat-icon
+        ><span class="tool-text"
+          ><span class="tool-name">VGCPastes Repository</span><span class="tool-description">{{ "Spreadsheet of tournament teams with their pastes." | t }}</span></span
+        ></a
       >
     </section>
   </nav>

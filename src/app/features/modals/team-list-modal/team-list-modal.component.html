@@ -1,11 +1,11 @@
 <div>
-  <h2 mat-dialog-title>Team List</h2>
+  <h2 mat-dialog-title>{{ "Team List" | t }}</h2>
   <mat-dialog-content>
-    <p class="optional-hint">All fields are optional.</p>
+    <p class="optional-hint">{{ "All fields are optional." | t }}</p>
     <app-team-list-player-form [(info)]="playerInfo" />
   </mat-dialog-content>
   <mat-dialog-actions align="end">
-    <button mat-flat-button mat-dialog-close data-cy="team-list-cancel">Cancel</button>
-    <button mat-flat-button cdkFocusInitial (click)="export()" data-cy="team-list-export">Export</button>
+    <button mat-flat-button mat-dialog-close data-cy="team-list-cancel">{{ "Cancel" | t }}</button>
+    <button mat-flat-button cdkFocusInitial (click)="export()" data-cy="team-list-export">{{ "Export" | t }}</button>
   </mat-dialog-actions>
 </div>
