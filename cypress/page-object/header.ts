@@ -91,6 +91,12 @@ export class Header {
     return this
   }
 
+  selectLanguage(language: string): Header {
+    this.openThemeMenu()
+    cy.get(`[data-cy=language-${language}]`).click({ force: true })
+    return this
+  }
+
   selectTheme(themeName: string): Header {
     this.openMenu()
     cy.get(`[data-cy=theme-${themeName.toLowerCase()}]`).click({ force: true })
