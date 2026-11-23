@@ -21,6 +21,7 @@ export class HowToUseSpeedCalcComponent extends HowToUseSubpageSeo {
       es: () => import("@pages/how-to-use/how-to-use-speed-calc/content/how-to-use-speed-calc-es.component").then(m => m.HowToUseSpeedCalcEsComponent),
       "es-419": () => import("@pages/how-to-use/how-to-use-speed-calc/content/how-to-use-speed-calc-es-419.component").then(m => m.HowToUseSpeedCalcEs419Component),
       ja: () => import("@pages/how-to-use/how-to-use-speed-calc/content/how-to-use-speed-calc-ja.component").then(m => m.HowToUseSpeedCalcJaComponent),
+      "pt-BR": () => import("@pages/how-to-use/how-to-use-speed-calc/content/how-to-use-speed-calc-pt-BR.component").then(m => m.HowToUseSpeedCalcPtBrComponent),
       "zh-Hant": () => import("@pages/how-to-use/how-to-use-speed-calc/content/how-to-use-speed-calc-zh-Hant.component").then(m => m.HowToUseSpeedCalcZhHantComponent),
       "zh-Hans": () => import("@pages/how-to-use/how-to-use-speed-calc/content/how-to-use-speed-calc-zh-Hans.component").then(m => m.HowToUseSpeedCalcZhHansComponent),
       ko: () => import("@pages/how-to-use/how-to-use-speed-calc/content/how-to-use-speed-calc-ko.component").then(m => m.HowToUseSpeedCalcKoComponent),

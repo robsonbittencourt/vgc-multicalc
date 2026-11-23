@@ -1,0 +1,64 @@
+<p>O <strong>Calc de Probabilidade</strong> mostra o quanto seu time é confiável em batalha. Ele olha a precisão dos seus golpes e a chance de eventos comuns de jogo, para você escolher seu time e seus golpes conhecendo os riscos.</p>
+
+<div class="subsection">
+  <h3 class="subsection-title">Pontuação de Consistência</h3>
+  <app-how-to-use-figure [image]="images.consistencyScore" alt="Pontuação de Consistência do Time">A Pontuação de Consistência do Time e a pontuação de cada Pokémon.</app-how-to-use-figure>
+  <p>A <span class="highlight-term">Pontuação de Consistência</span> mede o quanto seu time é confiável com base na precisão dos golpes. Cada Pokémon ganha uma pontuação de 0 a 100, e elas se combinam na pontuação do time.</p>
+
+  <div class="callout">
+    <div class="callout-content">
+      <p><strong>Compare times:</strong> a pontuação foi feita para comparar times. Uma pontuação maior significa um time que se comporta do mesmo jeito com mais frequência, o que ajuda a escolher entre duas versões de um time.</p>
+    </div>
+  </div>
+
+  <p>
+    Golpes com 100% de precisão aumentam a pontuação e golpes menos precisos a diminuem. Um Pokémon com vários golpes imprecisos ganha uma penalidade extra, porque todo o moveset fica menos confiável. Um único golpe muito impreciso pode baixar
+    bastante a pontuação, já que pode custar uma partida.
+  </p>
+</div>
+
+<div class="subsection">
+  <h3 class="subsection-title">Probabilidades dos Golpes</h3>
+  <app-how-to-use-figure [image]="images.moveProbabilities" alt="Tabela de Probabilidades por Pokémon">A chance de cada golpe ao longo de cinco turnos.</app-how-to-use-figure>
+  <p>Para cada golpe do seu time, uma tabela mostra a chance de sucesso ao longo de vários turnos:</p>
+
+  <ul class="subsection-list columns-2">
+    <li>Chances de acerto e erro</li>
+    <li>Chances de efeitos secundários</li>
+    <li>Chances ao longo de vários turnos</li>
+    <li>Golpes de área e golpes de alvo único</li>
+  </ul>
+
+  <p>Habilidades e itens que mudam a precisão, como Compound Eyes ou Wide Lens, entram na conta.</p>
+</div>
+
+<div class="subsection">
+  <h3 class="subsection-title">Probabilidade Combinada</h3>
+  <p class="mobile-only">A Probabilidade Combinada e as tabelas de referência ficam na aba <strong>Geral</strong>.</p>
+  <app-how-to-use-figure [image]="images.combinedProbability" alt="Probabilidade Combinada">A chance de pelo menos um de dois eventos acontecer.</app-how-to-use-figure>
+  <p>Digite até cinco chances e escolha em <strong>Esperado</strong> o que você quer: <strong>Pelo menos um</strong>, <strong>Todos</strong> ou <strong>Nenhum</strong> deles acontecendo. O <strong>Resultado</strong> mostra a chance combinada.</p>
+</div>
+
+<div class="subsection">
+  <h3 class="subsection-title">Campo</h3>
+  <app-how-to-use-figure [image]="images.field" alt="Campo do Calc de Probabilidade">Clima e Gravity no Calc de Probabilidade.</app-how-to-use-figure>
+  <p>O clima e Gravity mudam a precisão dos golpes: Thunder e Hurricane nunca erram em Rain e caem para 50% em Sun, Blizzard nunca erra em Snow, e Gravity aumenta a precisão de todos os golpes.</p>
+</div>
+
+<div class="subsection">
+  <h3 class="subsection-title">Tabelas de Referência</h3>
+  <app-how-to-use-figure [image]="images.referenceTables" alt="Tabelas de Probabilidades Gerais">As tabelas de Probabilidades Gerais.</app-how-to-use-figure>
+  <p>O calc também tem tabelas de eventos comuns de jogo:</p>
+
+  <ul class="subsection-list columns-2">
+    <li>Acertos críticos</li>
+    <li>Protect usado seguido</li>
+    <li>Turnos de Sleep e acordar</li>
+    <li>Travado pela Paralysis</li>
+    <li>Freeze</li>
+    <li>Sair da confusão</li>
+    <li>Golpes de múltiplos acertos</li>
+  </ul>
+
+  <p>Elas ajudam a planejar quando usar um golpe ou uma habilidade, sabendo a chance de cada evento.</p>
+</div>

@@ -8,6 +8,7 @@ import { DESCRIPTIONS as DESCRIPTIONS_IT, NAMES as NAMES_IT } from "@data/i18n/i
 import { DESCRIPTIONS as DESCRIPTIONS_KO, NAMES as NAMES_KO } from "@data/i18n/ko"
 import { DESCRIPTIONS as DESCRIPTIONS_ZH_HANS, NAMES as NAMES_ZH_HANS } from "@data/i18n/zh-Hans"
 import { DESCRIPTIONS as DESCRIPTIONS_ZH_HANT, NAMES as NAMES_ZH_HANT } from "@data/i18n/zh-Hant"
+import { DESCRIPTIONS as DESCRIPTIONS_PT_BR, NAMES as NAMES_PT_BR } from "@data/i18n/pt-BR"
 import { localizedDescription } from "@data/i18n/descriptions"
 import { localizedName, pokemonDisplayName, pokemonDisplayNameWithoutSuffix, registerDescriptions, registerNames } from "@data/i18n/localized-names"
 
@@ -153,7 +154,8 @@ describe("translations", () => {
     ["Italian", DESCRIPTIONS_IT],
     ["Korean", DESCRIPTIONS_KO],
     ["Simplified Chinese", DESCRIPTIONS_ZH_HANS],
-    ["Traditional Chinese", DESCRIPTIONS_ZH_HANT]
+    ["Traditional Chinese", DESCRIPTIONS_ZH_HANT],
+    ["Brazilian Portuguese", DESCRIPTIONS_PT_BR]
   ])("should translate every English description to %s", (_, descriptions) => {
     const missing = (["moves", "abilities", "items"] as const).flatMap(kind =>
       Object.keys(DESCRIPTIONS_EN[kind])
@@ -305,5 +307,22 @@ describe("Traditional Chinese names", () => {
     ]
 
     expect(names).toEqual(["振翼髮", "戲法空間", "威嚇", "固執", "洛托姆 清洗", "蕾冠王 騎白馬"])
+  })
+})
+
+describe("Brazilian Portuguese names", () => {
+  beforeAll(() => registerNames("pt-BR", NAMES_PT_BR))
+
+  it("should use the names of the game with the translated form", () => {
+    const names = [
+      localizedName("pokemon", "Flutter Mane", "pt-BR"),
+      localizedName("moves", "Trick Room", "pt-BR"),
+      localizedName("abilities", "Intimidate", "pt-BR"),
+      localizedName("natures", "Adamant", "pt-BR"),
+      pokemonDisplayName("Rotom-Wash", "pt-BR"),
+      pokemonDisplayName("Calyrex-Ice", "pt-BR")
+    ]
+
+    expect(names).toEqual(["Flutter Mane", "Trick Room", "Intimidate", "Adamant", "Rotom Wash", "Calyrex Ice"])
   })
 })

@@ -22,6 +22,7 @@ export class HowToUseProbabilityComponent extends HowToUseSubpageSeo {
       es: () => import("@pages/how-to-use/how-to-use-probability/content/how-to-use-probability-es.component").then(m => m.HowToUseProbabilityEsComponent),
       "es-419": () => import("@pages/how-to-use/how-to-use-probability/content/how-to-use-probability-es-419.component").then(m => m.HowToUseProbabilityEs419Component),
       ja: () => import("@pages/how-to-use/how-to-use-probability/content/how-to-use-probability-ja.component").then(m => m.HowToUseProbabilityJaComponent),
+      "pt-BR": () => import("@pages/how-to-use/how-to-use-probability/content/how-to-use-probability-pt-BR.component").then(m => m.HowToUseProbabilityPtBrComponent),
       "zh-Hant": () => import("@pages/how-to-use/how-to-use-probability/content/how-to-use-probability-zh-Hant.component").then(m => m.HowToUseProbabilityZhHantComponent),
       "zh-Hans": () => import("@pages/how-to-use/how-to-use-probability/content/how-to-use-probability-zh-Hans.component").then(m => m.HowToUseProbabilityZhHansComponent),
       ko: () => import("@pages/how-to-use/how-to-use-probability/content/how-to-use-probability-ko.component").then(m => m.HowToUseProbabilityKoComponent),

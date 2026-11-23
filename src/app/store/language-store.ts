@@ -19,7 +19,8 @@ export const LANGUAGE_OPTIONS: { value: Language; label: string; unown: string[]
   { value: "it", label: "Italiano", unown: ["i", "t"] },
   { value: "ko", label: "한국어", unown: ["k", "o"] },
   { value: "zh-Hans", label: "简体中文", unown: ["z", "h"] },
-  { value: "zh-Hant", label: "繁體中文", unown: ["z", "h"] }
+  { value: "zh-Hant", label: "繁體中文", unown: ["z", "h"] },
+  { value: "pt-BR", label: "Português (Brasil)", unown: ["p", "t"] }
 ]
 
 export const DATE_FORMATS: Record<Language, string> = {
@@ -32,7 +33,8 @@ export const DATE_FORMATS: Record<Language, string> = {
   it: "d MMM y",
   ko: "y. M. d.",
   "zh-Hans": "y/M/d",
-  "zh-Hant": "y/M/d"
+  "zh-Hant": "y/M/d",
+  "pt-BR": "dd/MM/y"
 }
 
 const LANGUAGES = LANGUAGE_OPTIONS.map(option => option.value)
@@ -87,6 +89,11 @@ const LANGUAGE_LOADERS: Record<Exclude<Language, "en">, () => Promise<LanguageBu
   },
   "zh-Hant": async () => {
     const [data, ui, locale] = await Promise.all([import("@data/i18n/zh-Hant"), import("@app/i18n/zh-Hant/ui"), import("@angular/common/locales/zh-Hant")])
+
+    return { names: data.NAMES, descriptions: data.DESCRIPTIONS, ui: ui.UI_TEXTS, locale: locale.default }
+  },
+  "pt-BR": async () => {
+    const [data, ui, locale] = await Promise.all([import("@data/i18n/pt-BR"), import("@app/i18n/pt-BR/ui"), import("@angular/common/locales/pt")])
 
     return { names: data.NAMES, descriptions: data.DESCRIPTIONS, ui: ui.UI_TEXTS, locale: locale.default }
   }

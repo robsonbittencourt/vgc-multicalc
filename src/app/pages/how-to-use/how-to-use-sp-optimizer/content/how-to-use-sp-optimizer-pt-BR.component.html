@@ -1,0 +1,64 @@
+<p>
+  O <strong>Otimizador de SP</strong> encontra o menor número de Stat Points (SPs) que alcança um objetivo: <strong>Aguentar</strong> os ataques dos oponentes ou dar <strong>KO</strong> neles. Os SPs economizados podem ir para a Speed ou para outro
+  stat.
+</p>
+
+<div class="subsection">
+  <h3 class="subsection-title">Como Funciona</h3>
+  <app-how-to-use-figure [image]="images.survive" alt="Resultado do Otimizador de SP para Incineroar">Incineroar contra os atacantes do Meta: aguenta 53 de 60 com 52 SPs.</app-how-to-use-figure>
+  <p class="desktop-only">
+    O painel fica abaixo dos stats do build e se lê como uma frase: <strong>Gastar o mínimo de SPs para Aguentar o 2HKO do atacante</strong>, ou <strong>para KO o alvo com OHKO</strong>. Escolha o objetivo e o limite, clique em
+    <strong>Otimizar</strong> e confira o resultado. <strong>Aplicar</strong> grava o novo spread no build, <strong>Descartar</strong> mantém o antigo.
+  </p>
+  <p class="mobile-only">O painel fica abaixo dos stats do build. Escolha o limite, toque em <strong>Otimizar</strong> e confira o resultado. <strong>Aplicar</strong> grava o novo spread no build, <strong>Descartar</strong> mantém o antigo.</p>
+
+  <ul class="subsection-list">
+    <li><strong>Aguentar:</strong> no Um vs Um e no Vários vs Time.</li>
+    <li><strong>KO:</strong> no Um vs Um e no Time vs Vários.</li>
+  </ul>
+
+  <p class="mobile-only">O objetivo segue a tela: KO no Time vs Vários, Aguentar no Vários vs Time e, no Um vs Um, KO para o lado que ataca e Aguentar para o lado que defende.</p>
+</div>
+
+<div class="subsection">
+  <h3 class="subsection-title">Aguentar</h3>
+  <p>Aguentar coloca SPs em HP, Defense e Special Defense.</p>
+
+  <ul class="subsection-list">
+    <li><strong>2HKO:</strong> aguenta um golpe. Berries como Sitrus Berry contam quando ativam, também no meio de golpes de múltiplos acertos como Surging Strikes.</li>
+    <li><strong>3HKO e 4HKO:</strong> aguenta dois ou três golpes seguidos. Os efeitos de fim de turno entre os golpes contam: Leftovers, Grassy Terrain, clima, Burn e Poison.</li>
+    <li><strong>Vários atacantes:</strong> no Vários vs Time, protege contra o máximo de atacantes da lista que conseguir. O resultado diz quantos cobre e qual é o pior caso.</li>
+    <li><strong>Atacantes combinados:</strong> com dois atacantes combinados, encontra a resistência para aguentar os dois golpes no mesmo turno.</li>
+    <li><strong>Empates:</strong> quando dois spreads custam os mesmos SPs, escolhe o que tem mais HP.</li>
+  </ul>
+</div>
+
+<div class="subsection">
+  <h3 class="subsection-title">KO</h3>
+  <app-how-to-use-figure [image]="images.ko" alt="Resultado de KO do Otimizador de SP">Gholdengo precisa de 22 SpA para dar 2HKO em Charizard-Mega-Y com Shadow Ball.</app-how-to-use-figure>
+  <p>KO coloca SPs em Attack ou Special Attack, conforme o golpe, para alcançar o OHKO, 2HKO, 3HKO ou 4HKO no alvo.</p>
+
+  <ul class="subsection-list">
+    <li><strong>Vários alvos:</strong> no Time vs Vários, alcança o KO no máximo de oponentes da lista que conseguir.</li>
+    <li><strong>Atacantes combinados:</strong> com dois dos seus Pokémon combinados, cada um ganha sua própria linha com suas próprias opções, e o resultado mostra o custo de cada um.</li>
+  </ul>
+</div>
+
+<div class="subsection">
+  <h3 class="subsection-title">Opções</h3>
+
+  <ul class="subsection-list columns-2">
+    <li><strong>mantendo SPs:</strong> os SPs que você já tem ficam, e o otimizador só adiciona por cima deles.</li>
+    <li><strong>mudando a natureza:</strong> deixa o otimizador trocar para uma natureza que economiza SPs, como Bold ou Calm para aguentar, ou Adamant ou Modest para dar KO.</li>
+    <li><strong>Nível de Roll:</strong> o otimizador usa o nível de roll do calc. <strong>Alto</strong> cobre todos os rolls, <strong>Médio</strong> e <strong>Baixo</strong> ignoram os mais altos.</li>
+    <li><strong>Usos Seguidos:</strong> golpes usados várias vezes seguidas contam com as mudanças de stats de cada uso.</li>
+  </ul>
+</div>
+
+<div class="subsection">
+  <h3 class="subsection-title">Melhor Resultado</h3>
+  <p>
+    Quando nenhum spread alcança o objetivo, o otimizador propõe o spread que chega mais perto e diz o quanto chegou, por exemplo <strong>Melhor resultado: 28.9% de chance de 2HKO</strong>. Quando nenhum spread consegue alcançar o objetivo, ele
+    avisa: <strong>Nenhum spread alcança este KO</strong> ou <strong>Nenhum spread aguenta este ataque</strong>.
+  </p>
+</div>

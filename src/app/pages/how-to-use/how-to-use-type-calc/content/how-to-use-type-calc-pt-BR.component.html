@@ -1,0 +1,62 @@
+<p>O <strong>Calc de Tipos</strong> mostra a <strong>Cobertura Ofensiva</strong> e a <strong>Cobertura Defensiva</strong> do seu time inteiro, para você ver onde ele é forte e onde fica exposto.</p>
+
+<div class="subsection">
+  <h3 class="subsection-title">Contra Outro Time</h3>
+  <app-how-to-use-figure [image]="images.matchup" alt="Cobertura ofensiva contra outro time">Seus Pokémon contra os Pokémon do time vice-campeão de Baltimore.</app-how-to-use-figure>
+  <p>Diferente de uma tabela de tipos simples, o calc usa os golpes e as habilidades do seu time. Ele atualiza assim que você muda um Pokémon ou um golpe.</p>
+
+  <div class="callout">
+    <div class="callout-content">
+      <p class="desktop-only">
+        <strong>Segundo time:</strong> segure <strong>Ctrl</strong> (<strong>Cmd</strong> no Mac) e clique em outro time no widget de <strong>Times</strong>. As tabelas passam a mostrar seus Pokémon contra os Pokémon daquele time, em vez de contra
+        cada tipo.
+      </p>
+      <p class="mobile-only"><strong>Segundo time:</strong> na aba <strong>Times</strong>, arraste outro time sobre o seu. As tabelas passam a mostrar seus Pokémon contra os Pokémon daquele time, em vez de contra cada tipo.</p>
+    </div>
+  </div>
+
+  <p>Habilidades e itens que mudam os confrontos de tipo entram na conta, como Levitate, Air Balloon, Scrappy, Mold Breaker, Pixilate e Freeze-Dry contra Water.</p>
+</div>
+
+<div class="subsection">
+  <h3 class="subsection-title">Cobertura Ofensiva</h3>
+  <p>Mostra como seu time acerta cada tipo:</p>
+
+  <ul class="subsection-list">
+    <li><strong>Super Efetivo:</strong> quais tipos são fracos a pelo menos um golpe do seu time.</li>
+    <li><strong>Cada Pokémon:</strong> a melhor efetividade dos golpes de cada um dos seus Pokémon contra cada tipo.</li>
+    <li><strong>Lacunas:</strong> os tipos que seu time não consegue acertar com dano neutro ou super efetivo.</li>
+  </ul>
+
+  <app-how-to-use-figure [image]="images.offensiveCoverage" alt="Tabela de Cobertura Ofensiva">A Cobertura Ofensiva do time campeão de Frankfurt.</app-how-to-use-figure>
+</div>
+
+<div class="subsection">
+  <h3 class="subsection-title">Cobertura Defensiva</h3>
+  <p>Mostra como cada tipo acerta seu time:</p>
+
+  <ul class="subsection-list">
+    <li><strong>Fraquezas:</strong> quais tipos causam dano super efetivo em cada um dos seus Pokémon.</li>
+    <li><strong>Resistências e Imunidades:</strong> em quais tipos seus Pokémon podem entrar com segurança.</li>
+    <li><strong>Total Fraco e Total Resiste:</strong> quantos dos seus Pokémon são fracos ou resistem a cada tipo, para achar fraquezas em comum.</li>
+  </ul>
+
+  <app-how-to-use-figure [image]="images.defensiveCoverage" alt="Tabela de Cobertura Defensiva">A Cobertura Defensiva do time campeão de Frankfurt.</app-how-to-use-figure>
+</div>
+
+<div class="subsection">
+  <h3 class="subsection-title">Análises</h3>
+  <p>
+    Um resumo da cobertura<span class="mobile-only">, na aba <strong>Análises</strong></span
+    >:
+  </p>
+
+  <ul class="subsection-list columns-2">
+    <li><strong>Ofensivo:</strong> seus dois Pokémon com mais acertos super efetivos, e os dois com mais acertos pouco efetivos.</li>
+    <li><strong>Tipos ofensivos:</strong> o tipo que seu time mais acerta de forma super efetiva, e o que mais acerta de forma pouco efetiva.</li>
+    <li><strong>Defensivo:</strong> seus dois Pokémon com mais resistências e imunidades, e os dois com mais fraquezas.</li>
+    <li><strong>Tipos defensivos:</strong> o tipo que seu time mais resiste, e o tipo a que ele é mais fraco.</li>
+  </ul>
+
+  <app-how-to-use-figure [image]="images.coverageInsights" alt="Análises de Cobertura">As Análises do time campeão de Frankfurt.</app-how-to-use-figure>
+</div>

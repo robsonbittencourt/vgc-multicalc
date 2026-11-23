@@ -21,6 +21,7 @@ export class HowToUseTeamsComponent extends HowToUseSubpageSeo {
       es: () => import("@pages/how-to-use/how-to-use-teams/content/how-to-use-teams-es.component").then(m => m.HowToUseTeamsEsComponent),
       "es-419": () => import("@pages/how-to-use/how-to-use-teams/content/how-to-use-teams-es-419.component").then(m => m.HowToUseTeamsEs419Component),
       ja: () => import("@pages/how-to-use/how-to-use-teams/content/how-to-use-teams-ja.component").then(m => m.HowToUseTeamsJaComponent),
+      "pt-BR": () => import("@pages/how-to-use/how-to-use-teams/content/how-to-use-teams-pt-BR.component").then(m => m.HowToUseTeamsPtBrComponent),
       "zh-Hant": () => import("@pages/how-to-use/how-to-use-teams/content/how-to-use-teams-zh-Hant.component").then(m => m.HowToUseTeamsZhHantComponent),
       "zh-Hans": () => import("@pages/how-to-use/how-to-use-teams/content/how-to-use-teams-zh-Hans.component").then(m => m.HowToUseTeamsZhHansComponent),
       ko: () => import("@pages/how-to-use/how-to-use-teams/content/how-to-use-teams-ko.component").then(m => m.HowToUseTeamsKoComponent),

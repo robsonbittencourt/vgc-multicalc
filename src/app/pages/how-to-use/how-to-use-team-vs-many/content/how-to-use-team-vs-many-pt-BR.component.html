@@ -1,0 +1,69 @@
+<p><strong>Time vs Vários</strong> calcula um dos seus Pokémon contra uma lista inteira de oponentes ao mesmo tempo. Use para ver o que seu atacante dá OHKO ou 2HKO no formato, e quais alvos ele não consegue derrubar.</p>
+
+<div class="subsection">
+  <app-how-to-use-figure [image]="images.teamVsMany" alt="Time vs Vários com Garchomp-Mega-Z">Garchomp-Mega-Z do seu time contra os oponentes do Meta.</app-how-to-use-figure>
+  <p class="desktop-only">Escolha o atacante em <strong>Seu Time</strong>. Cada oponente abaixo ganha uma carta com o dano do seu golpe e a chance de KO.</p>
+  <p class="mobile-only">Escolha o atacante nas abas de sprites no topo. Os oponentes vêm depois do build, uma carta cada, com o dano do seu golpe e a chance de KO.</p>
+
+  <div class="callout">
+    <div class="callout-content">
+      <p><strong>Todas as cartas atualizam:</strong> mude um golpe, um item, os SPs ou o campo e a lista inteira é recalculada.</p>
+    </div>
+  </div>
+</div>
+
+<div class="subsection">
+  <h3 class="subsection-title">Dano Combinado</h3>
+  <div class="callout">
+    <div class="callout-content">
+      <p class="desktop-only">
+        Para calcular dois dos seus Pokémon atacando o mesmo alvo, segure <strong>Ctrl</strong> (<strong>Cmd</strong> no Mac) e clique no segundo Pokémon, ou use <strong>Combinar Dano</strong>. Todas as cartas passam a mostrar o dano dos dois ataques
+        juntos.
+      </p>
+      <p class="mobile-only">Para calcular dois dos seus Pokémon atacando o mesmo alvo, segure o segundo Pokémon nas abas de sprites. Todas as cartas passam a mostrar o dano dos dois ataques juntos.</p>
+    </div>
+  </div>
+
+  <app-how-to-use-figure [image]="images.combinedDamage" alt="Dano combinado de Garchomp-Mega-Z e Rillaboom">Garchomp-Mega-Z e Rillaboom atacando juntos.</app-how-to-use-figure>
+</div>
+
+<div class="subsection">
+  <h3 class="subsection-title">Recursos Principais</h3>
+
+  <ul class="subsection-list columns-2">
+    <li>
+      <strong>Oponentes:</strong> escolha <strong>Minha Lista</strong> para os Pokémon que você adicionou, <strong>Meta</strong> para os Pokémon mais usados da Regulation atual, ou um dos seus times. Mudanças nos Pokémon do Meta se perdem ao
+      recarregar a página.
+    </li>
+    <li><strong>Ordenar por Dano:</strong> ordena as cartas do maior dano para o menor, então os KOs vêm primeiro.</li>
+    <li><strong>Melhor Golpe:</strong> usa, contra cada oponente, o golpe do seu atacante que causa mais dano.</li>
+    <li><strong>Nível de Roll: </strong><strong>Baixo</strong>, <strong>Médio</strong> ou <strong>Alto</strong> escolhe o roll usado por todas as cartas.</li>
+    <li><strong>Filtros: </strong><strong>Pokémon</strong> e <strong>Set</strong> mostram só os oponentes que você procura.</li>
+    <li><strong>Def e SpD:</strong> aplicam um boost ou queda de stat em todos os oponentes de uma vez.</li>
+    <li><strong>Exportar Calcs:</strong> copia a descrição do calc de todas as cartas.</li>
+    <li><strong>Abrir uma carta:</strong> clique em uma carta para editar o build daquele oponente.</li>
+  </ul>
+
+  <p class="mobile-only"><strong>Oponentes</strong>, os filtros, os boosts e <strong>Exportar Calcs</strong> ficam depois da lista de cartas. Nível de Roll, Ordenar por Dano e Melhor Golpe ficam na aba <strong>Modificadores</strong>.</p>
+
+  <p>O <strong>Otimizador de SP</strong> no modo <strong>KO</strong> encontra o menor número de SPs para nocautear os oponentes. Veja a página do Otimizador de SP.</p>
+</div>
+
+<div class="subsection">
+  <h3 class="subsection-title">Layout e Visualização</h3>
+  <p class="desktop-only">
+    Ao lado do título <strong>Defensores Oponentes</strong>, <strong>Empilhado</strong> coloca os oponentes abaixo do seu time e <strong>Lado a Lado</strong> coloca seu time à esquerda e os oponentes à direita, para você ver o dano mudar enquanto
+    edita seu Pokémon. No Lado a Lado, Nível de Roll, Ordenar por Dano, Melhor Golpe e os boosts ficam em <strong>Opções</strong>.
+  </p>
+
+  <app-how-to-use-figure class="desktop-only" [image]="images.sideBySide" alt="Layout Lado a Lado">Lado a Lado: seu time à esquerda, os oponentes à direita.</app-how-to-use-figure>
+
+  <p>
+    <strong>Cartas</strong> mostra uma carta por oponente. <strong>Densa</strong> agrupa os oponentes em OHKO, 2HKO, 3HKO e 4HKO+, do maior dano para o menor, com o dano embaixo de cada Pokémon.<span class="desktop-only">
+      Passe o mouse sobre um Pokémon para ver item, natureza, habilidade e SPs.</span
+    >
+  </p>
+  <p class="mobile-only">Ficam ao lado do título <strong>Oponentes</strong>. Na Densa, segure um Pokémon para ver item, natureza, habilidade e SPs.</p>
+
+  <app-how-to-use-figure [image]="images.dense" alt="Visualização Densa">Densa: os oponentes agrupados por quantos golpes são necessários para o KO.</app-how-to-use-figure>
+</div>

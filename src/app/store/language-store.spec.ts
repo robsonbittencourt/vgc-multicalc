@@ -121,6 +121,14 @@ describe("Language Store", () => {
     expect([store.language(), localizedName("items", "Sitrus Berry", "zh-Hant"), document.documentElement.lang, formatDate(Date.UTC(2026, 9, 31), DATE_FORMATS["zh-Hant"], "zh-Hant", "UTC")]).toEqual(["zh-Hant", "文柚果", "zh-Hant", "2026/10/31"])
   })
 
+  it("should load the Brazilian Portuguese names and texts", async () => {
+    const store = TestBed.inject(LanguageStore)
+
+    await store.updateLanguage("pt-BR")
+
+    expect([store.language(), localizedName("items", "Sitrus Berry", "pt-BR"), document.documentElement.lang, formatDate(Date.UTC(2026, 9, 31), "dd/MM/y", "pt-BR", "UTC")]).toEqual(["pt-BR", "Sitrus Berry", "pt-BR", "31/10/2026"])
+  })
+
   it("should format dates in the loaded language", async () => {
     const store = TestBed.inject(LanguageStore)
 

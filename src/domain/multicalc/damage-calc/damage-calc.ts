@@ -31,7 +31,8 @@ const WORST_MOVE_EVER: Record<Language, string> = {
   it: "forse la peggior mossa di sempre",
   ko: "역대 최악의 기술일지도 모른다",
   "zh-Hans": "可能是史上最差的招式",
-  "zh-Hant": "可能是史上最差的招式"
+  "zh-Hant": "可能是史上最差的招式",
+  "pt-BR": "talvez o pior golpe da história"
 }
 
 type KoChance = { text: string; hitsToKo: number }

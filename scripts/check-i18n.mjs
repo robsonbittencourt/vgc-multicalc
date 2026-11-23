@@ -21,6 +21,7 @@ const UNTRANSLATED = new Set([
   "Español (España)",
   "Español (LATAM)",
   "日本語",
+  "Português (Brasil)",
   "繁體中文",
   "简体中文",
   "한국어",

@@ -1,0 +1,50 @@
+<p><strong>Um vs Um</strong> é o calc de dano clássico: dois Pokémon atacando um ao outro. Você vê quanto dano o Pokémon da esquerda causa no da direita, e quanto recebe de volta.</p>
+
+<div class="subsection">
+  <h3 class="subsection-title">Lado a Lado</h3>
+  <app-how-to-use-figure [image]="images.oneVsOne" alt="Um vs Um com Gholdengo e Charizard-Mega-Y">Gholdengo e Charizard-Mega-Y calculados um contra o outro.</app-how-to-use-figure>
+  <p class="desktop-only">Cada lado tem seu próprio build e seus próprios golpes. O dano dos quatro golpes de cada Pokémon aparece no topo, ao lado da plaqueta com o nome.</p>
+  <p class="mobile-only">Os dois Pokémon são os sprites no topo. Toque em um para ver o build, os golpes e o dano que ele causa.</p>
+
+  <div class="callout">
+    <div class="callout-content">
+      <p><strong>Os dois lados atualizam juntos:</strong> mude um golpe, um item ou um stat de um lado e o dano dos dois lados é recalculado.</p>
+    </div>
+  </div>
+</div>
+
+<div class="subsection">
+  <h3 class="subsection-title">Dano e Rolls</h3>
+
+  <ul class="subsection-list">
+    <li><strong>Rolls:</strong> os 16 rolls de dano do golpe selecionado e a descrição do calc, pronta para copiar.</li>
+    <li><strong>Chance de KO:</strong> a chance de OHKO, 2HKO e além, contando HP, itens como Sitrus Berry e o dano de fim de turno.</li>
+    <li><strong>Nível de Roll: </strong><strong>Baixo</strong>, <strong>Médio</strong> ou <strong>Alto</strong> escolhe o roll usado pela barra de HP e pelos resultados de dano.</li>
+    <li><strong>Usos Seguidos:</strong> para golpes que mudam stats a cada uso, como Draco Meteor ou Overheat, escolha quantas vezes seguidas o golpe é usado. A chance de KO conta cada uso com as mudanças de stats dos usos anteriores.</li>
+  </ul>
+</div>
+
+<div class="subsection">
+  <h3 class="subsection-title">Build</h3>
+  <app-how-to-use-figure [image]="images.customization" alt="Build do Gholdengo">O build de cada lado, com Stat Points, natureza e o Otimizador de SP.</app-how-to-use-figure>
+  <p>Todos os detalhes dos dois Pokémon podem ser mudados no build:</p>
+
+  <ul class="subsection-list columns-2">
+    <li><strong>Stat Points:</strong> distribua até 66 SPs, no máximo 32 em um stat. Os stats finais atualizam enquanto você digita.</li>
+    <li><strong>Natureza e Mod.:</strong> escolha a natureza e os boosts ou quedas de cada stat.</li>
+    <li><strong>Habilidades e Itens:</strong> efeitos como Choice Specs, Life Orb ou Multiscale entram no dano.</li>
+    <li><strong>Mega Evolução:</strong> clique na Mega Stone ao lado do item para Mega Evoluir e para voltar.</li>
+    <li><strong>Status:</strong> Burn, Paralysis e as outras condições que mudam o dano.</li>
+    <li><strong>Salvar set:</strong> salva o build com um nome. O set aparece embaixo do Pokémon na lista de Pokémon.</li>
+  </ul>
+
+  <p>Abaixo dos stats, o <strong>Otimizador de SP</strong> encontra o menor número de SPs para aguentar o outro lado ou nocauteá-lo. Veja a página do Otimizador de SP.</p>
+</div>
+
+<div class="subsection">
+  <h3 class="subsection-title">Campo</h3>
+  <p>O campo vale para o calc dos dois lados. Clima, terreno, Gravity e as rooms ficam em <strong>Ambos</strong>. Barreiras, Helping Hand, Tailwind e as outras condições de lado ficam em <strong>Esquerda</strong> e <strong>Direita</strong>.</p>
+  <p class="mobile-only">O campo e o Nível de Roll ficam na aba <strong>Modificadores</strong>.</p>
+
+  <app-how-to-use-figure [image]="images.field" alt="Campo">O campo, dividido em Esquerda, Ambos e Direita.</app-how-to-use-figure>
+</div>
