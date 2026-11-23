@@ -196,19 +196,6 @@
   }
 }
 
-.language-slot {
-  display: flex;
-  align-items: center;
-  gap: var(--space-xs);
-  min-height: 4.5em;
-}
-
-.sprite-option .unown {
-  width: auto;
-  height: 2em;
-  filter: drop-shadow(1px 0 0 var(--sprite-outline)) drop-shadow(-1px 0 0 var(--sprite-outline)) drop-shadow(0 1px 0 var(--sprite-outline)) drop-shadow(0 -1px 0 var(--sprite-outline));
-}
-
 .drawer-tile:hover,
 .sprite-option:hover {
   background-color: var(--surface-hover);

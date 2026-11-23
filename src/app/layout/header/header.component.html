@@ -109,27 +109,6 @@
     </section>
 
     <section class="drawer-section">
-      <span class="section-title">{{ "Language" | t }}</span>
-      <div class="sprite-grid">
-        @for (option of languageOptions; track option.value) {
-          <button
-            class="sprite-option"
-            [class.selected]="languageStore.language() === option.value"
-            [attr.aria-pressed]="languageStore.language() === option.value"
-            (click)="languageStore.updateLanguage(option.value)"
-            [attr.data-cy]="'language-' + option.value">
-            <div class="language-slot">
-              @for (letter of option.unown; track $index) {
-                <img class="unown" src="assets/sprites/menu/unown-{{ letter }}.webp" height="200" alt="" />
-              }
-            </div>
-            <span>{{ option.label }}</span>
-          </button>
-        }
-      </div>
-    </section>
-
-    <section class="drawer-section">
       <span class="section-title">{{ "Links" | t }}</span>
       <div class="links-row">
         <a class="link-button" target="_blank" href="https://twitter.com/rluizv" [aria-label]="'Twitter' | t"><img src="assets/icons/twitter.svg" width="30" height="30" alt="Twitter" /></a>

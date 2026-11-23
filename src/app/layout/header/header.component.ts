@@ -6,7 +6,6 @@ import { RouterLink } from "@angular/router"
 import { CopyButtonComponent } from "@shared/copy-button/copy-button.component"
 import { ModeSelectorComponent } from "@shared/mode-selector/mode-selector.component"
 import { CalcStore } from "@store/calc-store"
-import { LANGUAGE_OPTIONS, LanguageStore } from "@store/language-store"
 import { MenuStore } from "@store/menu-store"
 import { buildSharedUserData } from "@store/utils/user-data-mapper"
 import { SnackbarService } from "@app/services/snackbar.service"
@@ -32,8 +31,6 @@ export class HeaderComponent {
   features = FEATURES
   menuStore = inject(MenuStore)
   themeService = inject(ThemeService)
-  languageStore = inject(LanguageStore)
-  languageOptions = LANGUAGE_OPTIONS
   private snackBar = inject(SnackbarService)
   private router = inject(Router)
 
