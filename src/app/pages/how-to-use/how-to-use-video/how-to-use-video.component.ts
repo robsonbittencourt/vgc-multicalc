@@ -22,6 +22,7 @@ export class HowToUseVideoComponent extends HowToUseSubpageSeo {
       es: () => import("@pages/how-to-use/how-to-use-video/content/how-to-use-video-es.component").then(m => m.HowToUseVideoEsComponent),
       "es-419": () => import("@pages/how-to-use/how-to-use-video/content/how-to-use-video-es-419.component").then(m => m.HowToUseVideoEs419Component),
       ja: () => import("@pages/how-to-use/how-to-use-video/content/how-to-use-video-ja.component").then(m => m.HowToUseVideoJaComponent),
+      "pt-BR": () => import("@pages/how-to-use/how-to-use-video/content/how-to-use-video-pt-BR.component").then(m => m.HowToUseVideoPtBrComponent),
       "zh-Hant": () => import("@pages/how-to-use/how-to-use-video/content/how-to-use-video-zh-Hant.component").then(m => m.HowToUseVideoZhHantComponent),
       "zh-Hans": () => import("@pages/how-to-use/how-to-use-video/content/how-to-use-video-zh-Hans.component").then(m => m.HowToUseVideoZhHansComponent),
       ko: () => import("@pages/how-to-use/how-to-use-video/content/how-to-use-video-ko.component").then(m => m.HowToUseVideoKoComponent),

@@ -21,6 +21,7 @@ export class HowToUseImportComponent extends HowToUseSubpageSeo {
       es: () => import("@pages/how-to-use/how-to-use-import/content/how-to-use-import-es.component").then(m => m.HowToUseImportEsComponent),
       "es-419": () => import("@pages/how-to-use/how-to-use-import/content/how-to-use-import-es-419.component").then(m => m.HowToUseImportEs419Component),
       ja: () => import("@pages/how-to-use/how-to-use-import/content/how-to-use-import-ja.component").then(m => m.HowToUseImportJaComponent),
+      "pt-BR": () => import("@pages/how-to-use/how-to-use-import/content/how-to-use-import-pt-BR.component").then(m => m.HowToUseImportPtBrComponent),
       "zh-Hant": () => import("@pages/how-to-use/how-to-use-import/content/how-to-use-import-zh-Hant.component").then(m => m.HowToUseImportZhHantComponent),
       "zh-Hans": () => import("@pages/how-to-use/how-to-use-import/content/how-to-use-import-zh-Hans.component").then(m => m.HowToUseImportZhHansComponent),
       ko: () => import("@pages/how-to-use/how-to-use-import/content/how-to-use-import-ko.component").then(m => m.HowToUseImportKoComponent),

@@ -1,0 +1,56 @@
+<p>A página de <strong>Times</strong> lista times de torneios de Pokémon Champions com sets completos, Stat Points e replica codes. Os times vêm do VGCPastes e de jogadores que enviam os próprios.</p>
+
+<div class="subsection">
+  <app-how-to-use-figure [image]="images.teams" alt="Página de Times">Os times mais recentes da Regulation M-C.</app-how-to-use-figure>
+</div>
+
+<div class="subsection">
+  <h3 class="subsection-title">Filtros</h3>
+
+  <ul class="subsection-list columns-2">
+    <li><strong>Regulation, Time, Criador e Evento:</strong> encontre os times de uma Regulation, um nome de time, um jogador ou um torneio.</li>
+    <li><strong>Fonte: </strong><strong>Todos</strong>, <strong>VGCPastes</strong> ou <strong>Comunidade</strong>, para os times enviados aqui.</li>
+    <li><strong>Colocação: </strong><strong>Todos</strong>, <strong>Top 8</strong> ou <strong>Campeões</strong>.</li>
+    <li><strong>Replica Code e SPs:</strong> só os times que têm replica code ou Stat Points completos.</li>
+    <li><strong>Pokémon: </strong><strong>Adicionar Pokémon</strong> para encontrar os times que usam esses Pokémon.</li>
+    <li class="desktop-only"><strong>Compacto e Detalhado:</strong> uma linha por time, ou os sets completos de todos os times.</li>
+  </ul>
+
+  <p class="mobile-only">Os filtros abrem em <strong>Filtros</strong>, e <strong>Eventos Recentes</strong> fica depois da lista.</p>
+  <p class="desktop-only">Ao lado da lista, <strong>Eventos Recentes</strong>, <strong>Times Recentes</strong> e <strong>Times Mais Vistos</strong> são atalhos para os times mais novos e mais vistos.</p>
+</div>
+
+<div class="subsection">
+  <h3 class="subsection-title">Usar um Time</h3>
+
+  <div class="callout desktop-only">
+    <div class="callout-content">
+      <p><strong>Copiar Para: </strong><strong>Meu time</strong> carrega o time como um dos seus times, <strong>Oponentes</strong> carrega como a lista de oponentes.</p>
+    </div>
+  </div>
+  <div class="callout mobile-only">
+    <div class="callout-content">
+      <p>Toque em um time para abrir o Paste dele. <strong>Abrir no Calc como</strong> carrega como <strong>Meu time</strong>, um dos seus times, ou como <strong>Oponentes</strong>, a lista de oponentes.</p>
+    </div>
+  </div>
+
+  <app-how-to-use-figure class="desktop-only" [image]="images.copiedOpponents" alt="Um time de torneio copiado para Oponentes">Um time de torneio copiado para Oponentes e em uso no Time vs Vários.</app-how-to-use-figure>
+
+  <p class="desktop-only"><strong>Paste</strong> abre o time como um Paste em uma nova aba, e o botão de copiar copia o texto do Showdown.</p>
+
+  <app-how-to-use-figure class="desktop-only" [image]="images.paste" alt="Paste de um time de torneio">O Paste do time campeão do Regional de Frankfurt.</app-how-to-use-figure>
+
+  <app-how-to-use-figure class="mobile-only" [image]="images.pasteMobile" alt="Paste de um time de torneio">O Paste do time campeão do Regional de Frankfurt.</app-how-to-use-figure>
+
+  <p class="mobile-only"><strong>Oponentes</strong> carrega o time como a lista de oponentes do Time vs Vários e do Vários vs Time.</p>
+
+  <app-how-to-use-figure class="mobile-only" [image]="images.copiedOpponentsMobile" alt="Um time de torneio copiado para Oponentes">Um time de torneio copiado para Oponentes e em uso no Time vs Vários.</app-how-to-use-figure>
+</div>
+
+<div class="subsection">
+  <h3 class="subsection-title">Enviar um Time</h3>
+  <p>
+    <strong class="desktop-only">Enviar Time</strong><strong class="mobile-only">Enviar</strong> adiciona seu próprio time à lista, com crédito para você. Cole o texto do Showdown e preencha o nome do time, o criador, seu Twitter, o evento, a
+    colocação e o replica code, e escolha SP ou EV para os spreads. Os times são moderados e podem ser removidos sem aviso.
+  </p>
+</div>
