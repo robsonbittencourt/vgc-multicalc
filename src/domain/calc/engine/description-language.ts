@@ -4,6 +4,7 @@ import { KoPhrases } from "@calc/engine/ko-phrases"
 import { DESCRIPTION_EN } from "@calc/engine/description-text"
 import { DESCRIPTION_ES, DESCRIPTION_ES_419 } from "@calc/engine/description-text-es"
 import { DESCRIPTION_JA } from "@calc/engine/description-text-ja"
+import { DESCRIPTION_PT_BR } from "@calc/engine/description-text-pt"
 import { DESCRIPTION_ZH_HANS, DESCRIPTION_ZH_HANT } from "@calc/engine/description-text-zh"
 import { DESCRIPTION_KO } from "@calc/engine/description-text-ko"
 import { DESCRIPTION_IT } from "@calc/engine/description-text-it"
@@ -39,7 +40,8 @@ export function descriptionLanguage(language: Language): DescriptionLanguage {
     it: DESCRIPTION_IT,
     ko: DESCRIPTION_KO,
     "zh-Hans": DESCRIPTION_ZH_HANS,
-    "zh-Hant": DESCRIPTION_ZH_HANT
+    "zh-Hant": DESCRIPTION_ZH_HANT,
+    "pt-BR": DESCRIPTION_PT_BR
   }
 
   return languages[language]

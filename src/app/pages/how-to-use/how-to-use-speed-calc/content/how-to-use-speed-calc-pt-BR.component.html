@@ -1,0 +1,84 @@
+<p>O <strong>Calc de Speed</strong> mostra onde seu Pokémon fica na ordem dos turnos contra os Pokémon do formato, seus oponentes ou um dos seus times. A ordem dos turnos decide muitas partidas, e a maioria dos spreads começa pela Speed.</p>
+
+<div class="subsection">
+  <h3 class="subsection-title">Lista de Speed</h3>
+  <app-how-to-use-figure [image]="images.speedList" alt="Lista de Speed">A Lista de Speed da Regulation M-C, com um Pokémon selecionado.</app-how-to-use-figure>
+  <p>
+    A lista coloca todos os Pokémon em uma escala de Speed, do mais lento ao mais rápido, com o seu Pokémon no meio. Embaixo de cada sprite você vê de onde vem o número: <strong>Mín</strong>, <strong>Máx</strong>, uma natureza, a parcela de jogadores
+    que usa aquela Speed, <strong>Scarf</strong> para um spread de Choice Scarf ou <strong>Booster</strong> para Booster Energy. <strong>Speed Tie</strong> marca dois Pokémon com a mesma Speed.
+  </p>
+
+  <div class="callout">
+    <div class="callout-content">
+      <p><strong>Speed efetiva:</strong> o calc aplica habilidades como Swift Swim em Rain, itens como Choice Scarf, Paralysis e o campo, e mostra o número usado na batalha, não só o stat.</p>
+    </div>
+  </div>
+
+  <p>Clique em um Pokémon da lista e <strong>Ser mais rápido que</strong> define o menor número de SPs de Speed que seu Pokémon precisa para agir antes dele.</p>
+</div>
+
+<div class="subsection">
+  <h3 class="subsection-title">Filtros</h3>
+  <p class="mobile-only">Os filtros ficam na aba <strong>Modificadores</strong>.</p>
+  <app-how-to-use-figure [image]="images.filters" alt="Filtros da Lista de Speed">Filtro, Mais Usados, Modo, Pokémon e Time Inteiro.</app-how-to-use-figure>
+
+  <ul class="subsection-list">
+    <li><strong>Filtro: </strong><strong>Reg M-C</strong> mostra os Pokémon da Regulation, <strong>Oponentes</strong> mostra sua lista de oponentes, ou escolha um dos seus times.</li>
+    <li><strong>Mais Usados:</strong> com uma Regulation, quantos dos seus Pokémon mais usados entram na lista.</li>
+    <li><strong>Modo:</strong> quais Speeds aparecem para cada Pokémon: <strong>Stats e Meta</strong>, <strong>Stats</strong>, <strong>Meta</strong> ou <strong>Base</strong>.</li>
+    <li><strong>Pokémon:</strong> busque um Pokémon para comparar sua Speed com todos os spreads dele.</li>
+    <li><strong>Time Inteiro:</strong> coloca todos os Pokémon do seu time na lista, não só o que você está editando.</li>
+  </ul>
+</div>
+
+<div class="subsection">
+  <h3 class="subsection-title">Modificadores de Speed</h3>
+  <p>Dois lugares mudam as Speeds da lista: <strong>Lado oponente</strong>, só para os oponentes, e o <strong>Campo</strong>, para os dois lados. Seu Pokémon também segue o próprio build.</p>
+
+  <p>
+    <strong>Lado oponente</strong><span class="desktop-only"> fica no canto superior direito da Lista de Speed.</span><span class="mobile-only"> fica na aba <strong>Modificadores</strong>.</span> Ele muda a Speed de todos os oponentes da lista:
+  </p>
+
+  <app-how-to-use-figure [image]="images.opponentOptions" alt="Opções do Lado oponente">Mod. Speed, Icy Wind, Paralyzed e Choice Scarf para os oponentes.</app-how-to-use-figure>
+
+  <ul class="subsection-list">
+    <li><strong>Modificador de Speed:</strong> um boost ou queda de Speed.</li>
+    <li><strong>Icy Wind:</strong> coloca o Mod. Speed em -1, como depois de Icy Wind ou Electroweb.</li>
+    <li><strong>Paralyzed:</strong> corta a Speed pela metade.</li>
+    <li>
+      <strong>Choice Scarf:</strong> calcula os oponentes segurando Choice Scarf. Pokémon Mega mantêm a Mega Stone. Com ele desligado, a lista da Regulation já mostra um spread de Scarf, com sua parcela de jogadores, para os Pokémon que são usados
+      com o item.
+    </li>
+  </ul>
+</div>
+
+<div class="subsection">
+  <h3 class="subsection-title">Campo</h3>
+  <p>
+    O <strong>Campo</strong> do Calc de Speed só tem o que muda a Speed, do seu Pokémon e dos oponentes.<span class="desktop-only"> Fica abaixo do widget de Times.</span
+    ><span class="mobile-only"> Fica na aba <strong>Modificadores</strong>, abaixo do Lado oponente.</span>
+  </p>
+
+  <app-how-to-use-figure [image]="images.field" alt="Campo do Calc de Speed">Tailwind de cada lado, o clima, Electric Terrain e Trick Room.</app-how-to-use-figure>
+
+  <ul class="subsection-list">
+    <li><strong>Tailwind:</strong> dobra a Speed. Em <strong>Atacante</strong> vale para o seu Pokémon, em <strong>Defensor</strong> para os oponentes.</li>
+    <li><strong>Trick Room:</strong> inverte a lista, então os Pokémon mais lentos agem primeiro.</li>
+    <li><strong>Clima e Electric Terrain:</strong> ativam habilidades de Speed como Swift Swim em Rain, Chlorophyll em Sun, Sand Rush, Slush Rush e Surge Surfer.</li>
+  </ul>
+</div>
+
+<div class="subsection">
+  <h3 class="subsection-title">Análises de Speed</h3>
+  <app-how-to-use-figure [image]="images.insights" alt="Análises de Speed">Análises de Speed do Pokémon selecionado na Regulation M-C.</app-how-to-use-figure>
+  <p>
+    Clique em um Pokémon da lista para ver as análises.<span class="mobile-only"> Elas ficam na aba <strong>Análises</strong>.</span>
+  </p>
+
+  <ul class="subsection-list columns-2">
+    <li><strong>Faixa:</strong> a Speed base, a faixa com natureza neutra, o topo com natureza positiva e 32 SPs e, para Pokémon de Trick Room, o mínimo com natureza negativa e 0 SPs.</li>
+    <li><strong>Speeds mais usadas:</strong> as Speeds que os jogadores mais usam, e de quantos Pokémon da mesma espécie cada uma é mais rápida ou empata.</li>
+    <li><strong>Itens de Speed:</strong> a Speed que alcança com Choice Scarf, ou com Booster Energy para Pokémon Paradox, e quantos jogadores usam o item.</li>
+    <li><strong>Fonte:</strong> as estatísticas vêm da ladder Bo3 do Pokémon Showdown, em todos os ratings.</li>
+  </ul>
+</div>
