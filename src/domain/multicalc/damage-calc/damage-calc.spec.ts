@@ -32,6 +32,38 @@ describe("Damage Calc Service", () => {
     expect(damageResult.attackerRolls).toEqual([[52, 54, 54, 54, 55, 55, 57, 57, 58, 58, 58, 60, 60, 61, 61, 63]])
   })
 
+  it("should count the hits to KO with Stamina and Leftovers between hits", () => {
+    const attacker = new Pokemon("Lopunny-Mega", { sps: { atk: 32 }, moveSet: new MoveSet(new Move("Close Combat"), new Move(""), new Move(""), new Move("")) })
+    const defender = new Pokemon("Archaludon", { nature: "Bold", ability: new Ability("Stamina"), item: "Leftovers", sps: { hp: 32, def: 0 } })
+    const field = new Field({ defenderSide: new FieldSide({ isReflect: true }) })
+
+    const damageResult = service.calcDamage(attacker, defender, field)
+
+    expect(damageResult.result).toEqual("52.7 - 62.9%")
+    expect(damageResult.koChance).toEqual("guaranteed 3HKO after Leftovers recovery")
+    expect(damageResult.hitsToKo).toEqual(3)
+  })
+
+  it("should count the hits to KO of each attack", () => {
+    const attacker = new Pokemon("Raging Bolt", { moveSet: new MoveSet(new Move("Thunderbolt"), new Move("Thunderclap"), new Move("Draco Meteor"), new Move("Protect")) })
+    const target = new Target(new Pokemon("Flutter Mane"))
+
+    const damageResults = service.calcDamageAllAttacks(attacker, target.pokemon, new Field(), true)
+
+    expect(damageResults.map(result => result.koChance)).toEqual(["guaranteed 3HKO", "92.7% chance to 3HKO", "Does not cause any damage", "Does not cause any damage"])
+    expect(damageResults.map(result => result.hitsToKo)).toEqual([3, 3, Infinity, Infinity])
+  })
+
+  it("should never KO when the attack is not a KO within the counted hits", () => {
+    const attacker = new Pokemon("Magikarp", { nature: "Bold", moveSet: new MoveSet(new Move("Tackle"), new Move(""), new Move(""), new Move("")) })
+    const defender = new Pokemon("Blissey", { sps: { hp: 32, def: 32 }, nature: "Bold" })
+
+    const damageResult = service.calcDamage(attacker, defender, new Field())
+
+    expect(damageResult.koChance).toEqual("")
+    expect(damageResult.hitsToKo).toEqual(Infinity)
+  })
+
   it("should apply Light Ball attack boost", () => {
     const attacker = new Pokemon("Pikachu", { item: "Light Ball", nature: "Hasty", sps: { spa: 32 }, moveSet: new MoveSet(new Move("Rising Voltage"), new Move(""), new Move(""), new Move("")) })
     const target = new Target(new Pokemon("Lucario-Mega", { sps: { hp: 0, spd: 2 } }))
@@ -160,6 +192,7 @@ describe("Damage Calc Service", () => {
     expect(damageResult.move).toEqual("Grassy Glide")
     expect(damageResult.result).toEqual("72.3 - 87.6%")
     expect(damageResult.koChance).toEqual("guaranteed 2HKO")
+    expect(damageResult.hitsToKo).toEqual(2)
     expect(damageResult.damage).toEqual(87.6)
     expect(damageResult.description).toEqual("0 Atk Rillaboom Grassy Glide AND 0 SpA Raging Bolt Thunderbolt vs. 0 HP / 0 Def / 0 SpD Assault Vest Flutter Mane: 94-114 (72.3 - 87.6%) -- guaranteed 2HKO")
     expect(damageResult.attackerRolls).toEqual([[60, 61, 61, 63, 63, 64, 64, 66, 66, 67, 67, 69, 69, 70, 70, 72]])

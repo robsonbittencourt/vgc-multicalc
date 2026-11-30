@@ -90,13 +90,7 @@ export class KoColumnsComponent implements OnDestroy {
 
     return KO_COLUMNS.map(column => ({
       ...column,
-      entries: sorted
-        .filter(result => {
-          const hits = result.hitsToKo(config)
-
-          return hits >= column.minHits && hits <= column.maxHits
-        })
-        .map(result => this.toEntry(result, config))
+      entries: sorted.filter(result => result.hitsToKo >= column.minHits && result.hitsToKo <= column.maxHits).map(result => this.toEntry(result, config))
     }))
   })
 

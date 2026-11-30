@@ -17,6 +17,7 @@ describe("MultiResult", () => {
 
       expect(single.getHKO()).toEqual("guaranteed 5HKO after toxic damage")
       expect(combined.getHKO()).toEqual("guaranteed 4HKO after toxic damage")
+      expect(combined.hitsToKo()).toEqual(4)
     })
 
     it("advances the toxic counter per turn, not per damage row", () => {
@@ -42,6 +43,17 @@ describe("MultiResult", () => {
         { turn: 2, residualDelta: -44, hp: 204 },
         { turn: 3, residualDelta: -66, hp: 92 }
       ])
+    })
+  })
+
+  describe("hitsToKo", () => {
+    it("never KOs when it takes ten turns or more", () => {
+      const defender = new Pokemon("Blissey", { sps: { hp: 32, def: 32 }, nature: "Bold" })
+
+      const result = calculateMulti(magikarp(), magikarp(), tackle(), tackle(), defender, new Field())
+
+      expect(result.getHKO()).toEqual("10HKO or more")
+      expect(result.hitsToKo()).toEqual(Infinity)
     })
   })
 

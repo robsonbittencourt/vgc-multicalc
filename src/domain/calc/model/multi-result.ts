@@ -318,29 +318,41 @@ export class MultiResult {
 
   getHKO(): string {
     const target = this.results[0].defender
+    const ko = this.firstKO()
+
+    if (!ko) return this.turns > 1 ? "not a KO" : "10HKO or more"
+
+    const { setup, turn, result } = ko
+    const koText = this.turns > 1 ? `KO in ${turn} turns` : turn === 1 ? "OHKO" : `${turn}HKO`
+    const berryText = result.berryConsumed ? ` after ${target.item} recovery` : ""
+    const eotText = this.eotAffectsKO(setup, turn, target, result.chance) ? ` after ${serializeEndOfTurnTexts(this.eot.texts)}` : ""
+
+    if (result.chance === 1) {
+      return `guaranteed ${koText}${berryText}${eotText}`
+    }
+
+    const percentage = roundChance(result.chance)
+
+    return `${percentage}% chance to ${koText}${berryText}${eotText}`
+  }
+
+  private firstKO() {
+    const target = this.results[0].defender
     const setup = this.koChanceSetup()
     const firstTurn = this.turns > 1 ? this.turns : 1
     const lastTurn = this.turns > 1 ? this.turns : 9
 
-    for (let i = firstTurn; i <= lastTurn; i++) {
-      const result = this.koChanceForTurn(setup, i, target, this.eot.damage)
+    for (let turn = firstTurn; turn <= lastTurn; turn++) {
+      const result = this.koChanceForTurn(setup, turn, target, this.eot.damage)
 
-      if (result.chance > 0) {
-        const koText = this.turns > 1 ? `KO in ${i} turns` : i === 1 ? "OHKO" : `${i}HKO`
-        const berryText = result.berryConsumed ? ` after ${target.item} recovery` : ""
-        const eotText = this.eotAffectsKO(setup, i, target, result.chance) ? ` after ${serializeEndOfTurnTexts(this.eot.texts)}` : ""
-
-        if (result.chance === 1) {
-          return `guaranteed ${koText}${berryText}${eotText}`
-        }
-
-        const percentage = roundChance(result.chance)
-
-        return `${percentage}% chance to ${koText}${berryText}${eotText}`
-      }
+      if (result.chance > 0) return { setup, turn, result }
     }
 
-    return this.turns > 1 ? "not a KO" : "10HKO or more"
+    return undefined
+  }
+
+  hitsToKo(): number {
+    return this.firstKO()?.turn ?? Infinity
   }
 
   private eotAffectsKO(setup: KOChanceSetup, turn: number, target: Pokemon, chance: number): boolean {

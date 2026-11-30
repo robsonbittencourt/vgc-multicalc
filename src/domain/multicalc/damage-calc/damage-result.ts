@@ -16,6 +16,7 @@ export class DamageResult {
   readonly secondAttackerRolls?: number[][]
   readonly berryHP?: number
   readonly moveType?: PokemonType
+  readonly hitsToKo: number
 
   private totalRolls: number[]
 
@@ -33,7 +34,8 @@ export class DamageResult {
     secondAttacker?: Pokemon,
     secondAttackerRolls?: number | number[] | number[][],
     berryHP?: number,
-    moveType?: PokemonType
+    moveType?: PokemonType,
+    hitsToKo = Infinity
   ) {
     this.id = attacker.id + defender.id
     this.attacker = attacker
@@ -49,6 +51,7 @@ export class DamageResult {
     this.totalRolls = this.sumRolls(this.attackerRolls, this.secondAttackerRolls)
     this.berryHP = berryHP
     this.moveType = moveType
+    this.hitsToKo = hitsToKo
   }
 
   damageByRollConfig(config: RollLevelConfig): number {
@@ -58,14 +61,6 @@ export class DamageResult {
 
   damagePercentage(config: RollLevelConfig): number {
     return (this.damageByRollConfig(config) / this.defender.hp) * 100
-  }
-
-  hitsToKo(config: RollLevelConfig): number {
-    const damage = this.damageByRollConfig(config)
-
-    if (damage <= 0) return Infinity
-
-    return Math.ceil(this.defender.actualHp / damage)
   }
 
   private adjustResult(result: string): string {

@@ -121,36 +121,15 @@ describe("DamageResult", () => {
     expect(percentage).toBeCloseTo(33.33, 2)
   })
 
-  it("should need one hit to KO when the roll equals the defender HP", () => {
-    const attackerRolls = [150, 152, 154, 156, 158, 160, 162, 164, 166, 168, 170, 172, 174, 176, 180, 183]
+  it("should keep the hits to KO informed by the calc", () => {
+    const damageResult = new DamageResult(new Pokemon("Lopunny-Mega"), new Pokemon("Archaludon"), "Close Combat", "", "", 62.9, "", [], undefined, undefined, undefined, undefined, 3)
 
-    const damageResult = new DamageResult(new Pokemon("Incineroar"), new Pokemon("Garchomp"), "", "", "", 1, "", attackerRolls)
-
-    expect(damageResult.hitsToKo(RollLevelConfig.high())).toEqual(1)
+    expect(damageResult.hitsToKo).toEqual(3)
   })
 
-  it("should round up the hits to KO using the selected roll level", () => {
-    const attackerRolls = [58, 58, 60, 60, 60, 61, 61, 63, 63, 64, 64, 66, 66, 67, 67, 92]
+  it("should never KO when the calc informs no hits to KO", () => {
+    const damageResult = new DamageResult(new Pokemon("Incineroar"), new Pokemon("Garchomp"), "", "", "", 0, "", [])
 
-    const damageResult = new DamageResult(new Pokemon("Incineroar"), new Pokemon("Garchomp"), "", "", "", 1, "", attackerRolls)
-
-    expect(damageResult.hitsToKo(RollLevelConfig.high())).toEqual(2)
-    expect(damageResult.hitsToKo(RollLevelConfig.low())).toEqual(4)
-  })
-
-  it("should count the hits to KO from the defender current HP", () => {
-    const attackerRolls = [58, 58, 60, 60, 60, 61, 61, 63, 63, 64, 64, 66, 66, 67, 67, 92]
-
-    const damageResult = new DamageResult(new Pokemon("Incineroar"), new Pokemon("Garchomp", { hpPercentage: 50 }), "", "", "", 1, "", attackerRolls)
-
-    expect(damageResult.hitsToKo(RollLevelConfig.high())).toEqual(1)
-  })
-
-  it("should never KO when the attack deals no damage", () => {
-    const attackerRolls = new Array(16).fill(0)
-
-    const damageResult = new DamageResult(new Pokemon("Incineroar"), new Pokemon("Garchomp"), "", "", "", 0, "", attackerRolls)
-
-    expect(damageResult.hitsToKo(RollLevelConfig.high())).toEqual(Infinity)
+    expect(damageResult.hitsToKo).toEqual(Infinity)
   })
 })

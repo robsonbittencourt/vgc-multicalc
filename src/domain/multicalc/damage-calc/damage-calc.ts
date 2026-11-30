@@ -20,6 +20,8 @@ import { spToEv } from "@multicalc/utils"
 import { PokemonType, PokemonTypes } from "@multicalc/types"
 import { RollLevelConfig } from "./roll-level-config"
 
+type KoChance = { text: string; hitsToKo: number }
+
 export class DamageCalc {
   ZERO_RESULT_DAMAGE = Array(RollLevelConfig.ROLLS_NUMBER).fill(0)
 
@@ -50,20 +52,22 @@ export class DamageCalc {
 
   calcDamage(attacker: Pokemon, target: Pokemon, field: Field, rightIsDefender = true, useSpsMode = false): DamageResult {
     const result = this.calculateResult(attacker, target, attacker.move, field, rightIsDefender)
+    const ko = this.koChance(result)
 
     return new DamageResult(
       attacker,
       target,
       attacker.move.name,
       result.moveDesc(),
-      this.koChance(result),
+      ko.text,
       this.maxPercentageDamage(result),
       this.damageDescription(result, useSpsMode),
       result.shownDamage(),
       undefined,
       undefined,
       result.afterTurn().residualHpInTurn(1),
-      this.moveType(result.move)
+      this.moveType(result.move),
+      ko.hitsToKo
     )
   }
 
@@ -74,20 +78,22 @@ export class DamageCalc {
   calcDamageAllAttacks(attacker: Pokemon, target: Pokemon, field: Field, rightIsDefender: boolean, useSpsMode = false, ally?: Pokemon): DamageResult[] {
     return attacker.moveSet.moves.map(move => {
       const result = this.calculateResult(attacker, target, move, field, rightIsDefender, ally)
+      const ko = this.koChance(result)
 
       return new DamageResult(
         attacker,
         target,
         move.name,
         result.moveDesc(),
-        this.koChance(result),
+        ko.text,
         this.maxPercentageDamage(result),
         this.damageDescription(result, useSpsMode),
         result.shownDamage(),
         undefined,
         undefined,
         result.afterTurn().residualHpInTurn(1),
-        this.moveType(result.move)
+        this.moveType(result.move),
+        ko.hitsToKo
       )
     })
   }
@@ -118,7 +124,8 @@ export class DamageCalc {
       secondAttackerOrdered,
       this.sixteenRolls(multiResult.rollsFor(1)),
       firstResult.afterTurn().residualHpInTurn(1),
-      this.moveType(firstResult.move)
+      this.moveType(firstResult.move),
+      multiResult.hitsToKo()
     )
   }
 
@@ -222,7 +229,7 @@ export class DamageCalc {
 
   koChanceForOneAttacker(attacker: Pokemon, target: Pokemon, field: Field, rightIsDefender = true): string {
     const result = this.calculateResult(attacker, target, attacker.move, field, rightIsDefender)
-    return this.koChance(result)
+    return this.koChance(result).text
   }
 
   koChanceForTwoAttackers(attacker: Pokemon, secondAttacker: Pokemon, target: Pokemon, field: Field, rightIsDefender = true): string {
@@ -282,11 +289,13 @@ export class DamageCalc {
     }, 0)
   }
 
-  private koChance(result: Result): string {
+  private koChance(result: Result): KoChance {
     try {
-      return result.koChance().text
+      const { chance, n, text } = result.koChance()
+
+      return { text, hitsToKo: chance === 0 ? Infinity : n }
     } catch (ex) {
-      return "Does not cause any damage"
+      return { text: "Does not cause any damage", hitsToKo: Infinity }
     }
   }
 
