@@ -188,11 +188,14 @@
 }
 
 .move-type-icon {
+  font-family: sans-serif;
   font: -webkit-small-control;
   font-size: inherit;
   width: calc(1lh + 2 * var(--space-sm));
   height: calc(1lh + 2 * var(--space-sm));
+  border: 1px solid transparent;
   margin-left: calc(-1 * var(--space-xs));
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
 }
 
 .sps-titles {

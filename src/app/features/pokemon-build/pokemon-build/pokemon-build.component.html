@@ -102,10 +102,17 @@
             (selected)="moveSelectorOnClick(1)"
             (lostFocus)="moveSelectorLostFocus(1)"
             [tabIndex]="tabIndexMove1()"
+            [squareRight]="!!pokemon().moveSet.move1.name"
             ariaLabel="Move 1"
             data-cy="pokemon-attack-1" />
           @if (pokemon().moveSet.move1.name) {
-            <img class="move-type-icon" src="assets/sprites/types/{{ pokemon().moveSet.move1.type | lowercase }}.png" width="60" height="60" [alt]="pokemon().moveSet.move1.type" />
+            <img
+              class="move-type-icon"
+              src="assets/sprites/types/{{ pokemon().moveSet.move1.type | lowercase }}.png"
+              [style.background-color]="'var(--type-' + (pokemon().moveSet.move1.type | lowercase) + ')'"
+              width="60"
+              height="60"
+              [alt]="pokemon().moveSet.move1.type" />
           }
         </div>
         <div class="move" [ngClass]="{ 'move-row-active': !moveSelectorDisabled(1) }">
@@ -118,10 +125,17 @@
             (selected)="moveSelectorOnClick(2)"
             (lostFocus)="moveSelectorLostFocus(2)"
             [tabIndex]="tabIndexMove2()"
+            [squareRight]="!!pokemon().moveSet.move2.name"
             ariaLabel="Move 2"
             data-cy="pokemon-attack-2" />
           @if (pokemon().moveSet.move2.name) {
-            <img class="move-type-icon" src="assets/sprites/types/{{ pokemon().moveSet.move2.type | lowercase }}.png" width="60" height="60" [alt]="pokemon().moveSet.move2.type" />
+            <img
+              class="move-type-icon"
+              src="assets/sprites/types/{{ pokemon().moveSet.move2.type | lowercase }}.png"
+              [style.background-color]="'var(--type-' + (pokemon().moveSet.move2.type | lowercase) + ')'"
+              width="60"
+              height="60"
+              [alt]="pokemon().moveSet.move2.type" />
           }
         </div>
         <div class="move" [ngClass]="{ 'move-row-active': !moveSelectorDisabled(2) }">
@@ -134,10 +148,17 @@
             (selected)="moveSelectorOnClick(3)"
             (lostFocus)="moveSelectorLostFocus(3)"
             [tabIndex]="tabIndexMove3()"
+            [squareRight]="!!pokemon().moveSet.move3.name"
             ariaLabel="Move 3"
             data-cy="pokemon-attack-3" />
           @if (pokemon().moveSet.move3.name) {
-            <img class="move-type-icon" src="assets/sprites/types/{{ pokemon().moveSet.move3.type | lowercase }}.png" width="60" height="60" [alt]="pokemon().moveSet.move3.type" />
+            <img
+              class="move-type-icon"
+              src="assets/sprites/types/{{ pokemon().moveSet.move3.type | lowercase }}.png"
+              [style.background-color]="'var(--type-' + (pokemon().moveSet.move3.type | lowercase) + ')'"
+              width="60"
+              height="60"
+              [alt]="pokemon().moveSet.move3.type" />
           }
         </div>
         <div class="move" [ngClass]="{ 'move-row-active': !moveSelectorDisabled(3) }">
@@ -150,10 +171,17 @@
             (selected)="moveSelectorOnClick(4)"
             (lostFocus)="moveSelectorLostFocus(4)"
             [tabIndex]="tabIndexMove4()"
+            [squareRight]="!!pokemon().moveSet.move4.name"
             ariaLabel="Move 4"
             data-cy="pokemon-attack-4" />
           @if (pokemon().moveSet.move4.name) {
-            <img class="move-type-icon" src="assets/sprites/types/{{ pokemon().moveSet.move4.type | lowercase }}.png" width="60" height="60" [alt]="pokemon().moveSet.move4.type" />
+            <img
+              class="move-type-icon"
+              src="assets/sprites/types/{{ pokemon().moveSet.move4.type | lowercase }}.png"
+              [style.background-color]="'var(--type-' + (pokemon().moveSet.move4.type | lowercase) + ')'"
+              width="60"
+              height="60"
+              [alt]="pokemon().moveSet.move4.type" />
           }
         </div>
       </div>

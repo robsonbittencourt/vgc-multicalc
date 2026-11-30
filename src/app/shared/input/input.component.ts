@@ -45,6 +45,8 @@ export class InputComponent {
 
   enableClear = input(false, { transform: booleanAttribute })
 
+  squareRight = input(false, { transform: booleanAttribute })
+
   onClick(event: FocusEvent) {
     ;(event.target as HTMLInputElement).select()
     this.selected.emit()

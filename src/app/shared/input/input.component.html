@@ -29,7 +29,7 @@
     (blur)="onBlur()"
     (focus)="onClick($event)"
     [tabindex]="tabIndex()"
-    [ngClass]="{ focus: haveFocus() }"
+    [ngClass]="{ focus: haveFocus(), 'square-right': squareRight() }"
     [attr.maxlength]="maxLength()"
     [attr.autocomplete]="autocomplete()"
     [attr.name]="name()"
