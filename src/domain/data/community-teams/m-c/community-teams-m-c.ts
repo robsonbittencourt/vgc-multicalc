@@ -2,6 +2,2196 @@ import { VgcPastesTeam } from "@data/community-teams/community-team-data"
 
 export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
   {
+    id: "MC1009",
+    description: "last_dress3's LAIC 2027 Champion Team",
+    player: "Masahiro Taoka",
+    handle: "last_dress3",
+    regulation: "M-C",
+    event: "LAIC 2027",
+    placement: "Champion",
+    date: "2026-11-21",
+    replicaCode: "N4BL4FBR4D",
+    pasteId: "GtYgesBy1q",
+    hasSps: true,
+    setsBlock: 0,
+    members: [
+      {
+        name: "Gengar-Mega",
+        item: "Gengarite"
+      },
+      {
+        name: "Swampert-Mega",
+        item: "Swampertite"
+      },
+      {
+        name: "Incineroar",
+        item: "Chople Berry"
+      },
+      {
+        name: "Politoed",
+        item: "Sitrus Berry"
+      },
+      {
+        name: "Rillaboom",
+        item: "Occa Berry"
+      },
+      {
+        name: "Archaludon",
+        item: "Leftovers"
+      }
+    ]
+  },
+  {
+    id: "MC1008",
+    description: "emforbes' LAIC 2027 Runner Up Team",
+    player: "Emilio Forbes",
+    handle: "gazemilyy",
+    regulation: "M-C",
+    event: "LAIC 2027",
+    placement: "2nd",
+    date: "2026-11-21",
+    pasteId: "3r5CuYd3Yi",
+    hasSps: false,
+    setsBlock: 0,
+    members: [
+      {
+        name: "Delphox-Mega",
+        item: "Delphoxite"
+      },
+      {
+        name: "Garchomp-Mega-Z",
+        item: "Garchompite Z"
+      },
+      {
+        name: "Torkoal",
+        item: "Charcoal"
+      },
+      {
+        name: "Venusaur",
+        item: "Focus Sash"
+      },
+      {
+        name: "Farigiraf",
+        item: "Sitrus Berry"
+      },
+      {
+        name: "Kingambit",
+        item: "Life Orb"
+      }
+    ]
+  },
+  {
+    id: "MC1007",
+    description: "Jrassicvgc's LAIC 2027 Runner Up Team (Seniors)",
+    player: "Jrassicvgc",
+    handle: "Jrassicvgc",
+    regulation: "M-C",
+    event: "LAIC 2027",
+    placement: "2nd",
+    date: "2026-11-24",
+    replicaCode: "19R2F8KH5M",
+    pasteId: "ZpUzEAqmHz",
+    hasSps: true,
+    setsBlock: 0,
+    members: [
+      {
+        name: "Charizard-Mega-Y",
+        item: "Charizardite Y"
+      },
+      {
+        name: "Salamence-Mega",
+        item: "Salamencite"
+      },
+      {
+        name: "Basculegion",
+        item: "Life Orb"
+      },
+      {
+        name: "Sneasler",
+        item: "White Herb"
+      },
+      {
+        name: "Whimsicott",
+        item: "Focus Sash"
+      },
+      {
+        name: "Kingambit",
+        item: "Chople Berry"
+      }
+    ]
+  },
+  {
+    id: "MC1006",
+    description: "Kinugawa's LAIC 2027 Top 4 Team",
+    player: "Yuma Kinugawa",
+    handle: "kinurincipall",
+    regulation: "M-C",
+    event: "LAIC 2027",
+    placement: "3rd",
+    date: "2026-11-21",
+    pasteId: "o7jwPzLStl",
+    hasSps: false,
+    setsBlock: 0,
+    members: [
+      {
+        name: "Salamence-Mega",
+        item: "Salamencite"
+      },
+      {
+        name: "Tyranitar-Mega",
+        item: "Tyranitarite"
+      },
+      {
+        name: "Milotic",
+        item: "Rindo Berry"
+      },
+      {
+        name: "Excadrill",
+        item: "Focus Sash"
+      },
+      {
+        name: "Sneasler",
+        item: "White Herb"
+      },
+      {
+        name: "Sinistcha",
+        item: "Coba Berry"
+      }
+    ]
+  },
+  {
+    id: "MC1005",
+    description: "Samuel Pereira's LAIC 2027 Top 4 Team",
+    player: "Samuel Pereira",
+    handle: "SamuVGC_",
+    regulation: "M-C",
+    event: "LAIC 2027",
+    placement: "4th",
+    date: "2026-11-22",
+    replicaCode: "PTM8CUKRJX",
+    pasteId: "cofHJY3RYp",
+    hasSps: true,
+    setsBlock: 0,
+    members: [
+      {
+        name: "Raichu-Mega-Y",
+        item: "Raichunite Y"
+      },
+      {
+        name: "Staraptor-Mega",
+        item: "Staraptite"
+      },
+      {
+        name: "Arcanine-Hisui",
+        item: "Focus Sash"
+      },
+      {
+        name: "Milotic",
+        item: "Leftovers"
+      },
+      {
+        name: "Rillaboom",
+        item: "Miracle Seed"
+      },
+      {
+        name: "Gholdengo",
+        item: "Life Orb"
+      }
+    ]
+  },
+  {
+    id: "MC1004",
+    description: "Candy's LAIC 2027 Top 8 Team",
+    player: "Kandai Nagatome",
+    handle: "sdlnfo",
+    regulation: "M-C",
+    event: "LAIC 2027",
+    placement: "5th",
+    date: "2026-11-21",
+    pasteId: "9u4sbsM3Wb",
+    hasSps: false,
+    setsBlock: 0,
+    members: [
+      {
+        name: "Floette-Mega",
+        item: "Floettite"
+      },
+      {
+        name: "Salamence-Mega",
+        item: "Salamencite"
+      },
+      {
+        name: "Incineroar",
+        item: "Sitrus Berry"
+      },
+      {
+        name: "Basculegion",
+        item: "Focus Sash"
+      },
+      {
+        name: "Rillaboom",
+        item: "Life Orb"
+      },
+      {
+        name: "Sneasler",
+        item: "White Herb"
+      }
+    ]
+  },
+  {
+    id: "MC1003",
+    description: "Louis' LAIC 2027 Top 8 Team",
+    player: "Louis Markl",
+    handle: "Louisvgc",
+    regulation: "M-C",
+    event: "LAIC 2027",
+    placement: "6th",
+    date: "2026-11-21",
+    pasteId: "fZacry4EWk",
+    hasSps: false,
+    setsBlock: 0,
+    members: [
+      {
+        name: "Floette-Mega",
+        item: "Floettite"
+      },
+      {
+        name: "Raichu-Mega-Y",
+        item: "Raichunite Y"
+      },
+      {
+        name: "Incineroar",
+        item: "Sitrus Berry"
+      },
+      {
+        name: "Volcarona",
+        item: "Leftovers"
+      },
+      {
+        name: "Basculegion",
+        item: "Choice Scarf"
+      },
+      {
+        name: "Rillaboom",
+        item: "Life Orb"
+      }
+    ]
+  },
+  {
+    id: "MC1002",
+    description: "Daibaa's LAIC 2027 Top 8 Team",
+    player: "Daniel Nuñez",
+    handle: "Daibaa_",
+    regulation: "M-C",
+    event: "LAIC 2027",
+    placement: "7th",
+    date: "2026-11-21",
+    pasteId: "Ohea2vX7Lp",
+    hasSps: false,
+    setsBlock: 0,
+    members: [
+      {
+        name: "Dragonite-Mega",
+        item: "Dragoninite"
+      },
+      {
+        name: "Raichu-Mega-Y",
+        item: "Raichunite Y"
+      },
+      {
+        name: "Basculegion",
+        item: "Focus Sash"
+      },
+      {
+        name: "Kingambit",
+        item: "Chople Berry"
+      },
+      {
+        name: "Sylveon",
+        item: "Fairy Feather"
+      },
+      {
+        name: "Garchomp",
+        item: "Choice Scarf"
+      }
+    ]
+  },
+  {
+    id: "MC1001",
+    description: "Fairteew's LAIC 2027 Top 8 Team (Seniors)",
+    player: "Fairteew",
+    handle: "Fairteew",
+    regulation: "M-C",
+    event: "LAIC 2027",
+    placement: "7th",
+    date: "2026-11-23",
+    replicaCode: "GL4HFM9DY3",
+    pasteId: "lNdj8qrBVG",
+    hasSps: true,
+    setsBlock: 0,
+    members: [
+      {
+        name: "Gardevoir-Mega",
+        item: "Gardevoirite"
+      },
+      {
+        name: "Gengar-Mega",
+        item: "Gengarite"
+      },
+      {
+        name: "Arcanine-Hisui",
+        item: "Focus Sash"
+      },
+      {
+        name: "Milotic",
+        item: "Sitrus Berry"
+      },
+      {
+        name: "Sneasler",
+        item: "Psychic Seed"
+      },
+      {
+        name: "Indeedee-F",
+        item: "Rocky Helmet"
+      }
+    ]
+  },
+  {
+    id: "MC1000",
+    description: "Shao's LAIC 2027 Top 8 Team",
+    player: "Adam Cherfaoui",
+    handle: "Shao_VG",
+    regulation: "M-C",
+    event: "LAIC 2027",
+    placement: "8th",
+    date: "2026-11-21",
+    pasteId: "eQwouqCNrV",
+    hasSps: false,
+    setsBlock: 0,
+    members: [
+      {
+        name: "Raichu-Mega-Y",
+        item: "Raichunite Y"
+      },
+      {
+        name: "Staraptor-Mega",
+        item: "Staraptite"
+      },
+      {
+        name: "Arcanine-Hisui",
+        item: "Focus Sash"
+      },
+      {
+        name: "Milotic",
+        item: "Leftovers"
+      },
+      {
+        name: "Rillaboom",
+        item: "Miracle Seed"
+      },
+      {
+        name: "Gholdengo",
+        item: "Life Orb"
+      }
+    ]
+  },
+  {
+    id: "MC999",
+    description: "FedeCampoVGC's LAIC 2027 Top 16 Team",
+    player: "Federico Camporesi",
+    handle: "FedeCampoVGC",
+    regulation: "M-C",
+    event: "LAIC 2027",
+    placement: "9th",
+    date: "2026-11-21",
+    pasteId: "gnqpdfvXHH",
+    hasSps: false,
+    setsBlock: 0,
+    members: [
+      {
+        name: "Froslass-Mega",
+        item: "Froslassite"
+      },
+      {
+        name: "Salamence-Mega",
+        item: "Salamencite"
+      },
+      {
+        name: "Volcarona",
+        item: "Focus Sash"
+      },
+      {
+        name: "Basculegion",
+        item: "Mystic Water"
+      },
+      {
+        name: "Sneasler",
+        item: "White Herb"
+      },
+      {
+        name: "Kingambit",
+        item: "Life Orb"
+      }
+    ]
+  },
+  {
+    id: "MC998",
+    description: "Agati's LAIC 2027 Top 16 Team",
+    player: "Gabriel Agati",
+    handle: "AgatiGa",
+    regulation: "M-C",
+    event: "LAIC 2027",
+    placement: "10th",
+    date: "2026-11-21",
+    pasteId: "9xbdGv2XkP",
+    hasSps: false,
+    setsBlock: 0,
+    members: [
+      {
+        name: "Gengar-Mega",
+        item: "Gengarite"
+      },
+      {
+        name: "Incineroar",
+        item: "Chople Berry"
+      },
+      {
+        name: "Politoed",
+        item: "Leftovers"
+      },
+      {
+        name: "Rillaboom",
+        item: "Sitrus Berry"
+      },
+      {
+        name: "Sneasler",
+        item: "Grassy Seed"
+      },
+      {
+        name: "Ninetales-Alola",
+        item: "Never-Melt Ice"
+      }
+    ]
+  },
+  {
+    id: "MC997",
+    description: "AlphaMystogan's LAIC 2027 Top 16 Team",
+    player: "AlphaMystogan",
+    handle: "AlphaMystogan",
+    regulation: "M-C",
+    event: "LAIC 2027",
+    placement: "11th",
+    date: "2026-11-21",
+    pasteId: "Q9PmcKKJPx",
+    hasSps: false,
+    setsBlock: 0,
+    members: [
+      {
+        name: "Camerupt-Mega",
+        item: "Cameruptite"
+      },
+      {
+        name: "Raichu-Mega-Y",
+        item: "Raichunite Y"
+      },
+      {
+        name: "Incineroar",
+        item: "White Herb"
+      },
+      {
+        name: "Rillaboom",
+        item: "Life Orb"
+      },
+      {
+        name: "Farigiraf",
+        item: "Sitrus Berry"
+      },
+      {
+        name: "Sylveon",
+        item: "Fairy Feather"
+      }
+    ]
+  },
+  {
+    id: "MC996",
+    description: "Feitosa's LAIC 2027 Top 16 Team",
+    player: "Pedro Feitosa",
+    handle: "PHSFeitosa",
+    regulation: "M-C",
+    event: "LAIC 2027",
+    placement: "12th",
+    date: "2026-11-21",
+    pasteId: "NQJwUOJOcJ",
+    hasSps: false,
+    setsBlock: 0,
+    members: [
+      {
+        name: "Froslass-Mega",
+        item: "Froslassite"
+      },
+      {
+        name: "Salamence-Mega",
+        item: "Salamencite"
+      },
+      {
+        name: "Arcanine-Hisui",
+        item: "Focus Sash"
+      },
+      {
+        name: "Rillaboom",
+        item: "Life Orb"
+      },
+      {
+        name: "Sneasler",
+        item: "White Herb"
+      },
+      {
+        name: "Kingambit",
+        item: "Chople Berry"
+      }
+    ]
+  },
+  {
+    id: "MC995",
+    description: "SlycedBread's LAIC 2027 Top 16 Team",
+    player: "SlycedBread",
+    handle: "SlycedBread",
+    regulation: "M-C",
+    event: "LAIC 2027",
+    placement: "13th",
+    date: "2026-11-24",
+    pasteId: "yZF0HdR3T1",
+    hasSps: true,
+    setsBlock: 0,
+    members: [
+      {
+        name: "Charizard-Mega-Y",
+        item: "Charizardite Y"
+      },
+      {
+        name: "Venusaur-Mega",
+        item: "Venusaurite"
+      },
+      {
+        name: "Politoed",
+        item: "Mystic Water"
+      },
+      {
+        name: "Runerigus",
+        item: "Sitrus Berry"
+      },
+      {
+        name: "Grimmsnarl",
+        item: "Light Clay"
+      },
+      {
+        name: "Archaludon",
+        item: "Leftovers"
+      }
+    ]
+  },
+  {
+    id: "MC994",
+    description: "CoachFiivee's LAIC 2027 Top 16 Team",
+    player: "CoachFiivee",
+    handle: "CoachFiivee",
+    regulation: "M-C",
+    event: "LAIC 2027",
+    placement: "15th",
+    date: "2026-11-25",
+    replicaCode: "1C8V81W5BK",
+    pasteId: "kspsGyswEE",
+    hasSps: true,
+    setsBlock: 0,
+    members: [
+      {
+        name: "Floette-Mega",
+        item: "Floettite"
+      },
+      {
+        name: "Salamence-Mega",
+        item: "Salamencite"
+      },
+      {
+        name: "Incineroar",
+        item: "Sitrus Berry"
+      },
+      {
+        name: "Basculegion",
+        item: "Focus Sash"
+      },
+      {
+        name: "Rillaboom",
+        item: "Life Orb"
+      },
+      {
+        name: "Sneasler",
+        item: "White Herb"
+      }
+    ]
+  },
+  {
+    id: "MC993",
+    description: "SNOW's LAIC 2027 Top 32 Team",
+    player: "Tomoyuki Yoshimura",
+    handle: "BlueYossi",
+    regulation: "M-C",
+    event: "LAIC 2027",
+    placement: "19th",
+    date: "2026-11-22",
+    replicaCode: "45H57YBJG5",
+    pasteId: "E7K5jkaofK",
+    hasSps: true,
+    setsBlock: 0,
+    members: [
+      {
+        name: "Floette-Mega",
+        item: "Floettite"
+      },
+      {
+        name: "Salamence-Mega",
+        item: "Salamencite"
+      },
+      {
+        name: "Incineroar",
+        item: "Chople Berry"
+      },
+      {
+        name: "Basculegion",
+        item: "Focus Sash"
+      },
+      {
+        name: "Rillaboom",
+        item: "Life Orb"
+      },
+      {
+        name: "Sneasler",
+        item: "White Herb"
+      }
+    ]
+  },
+  {
+    id: "MC992",
+    description: "YT's LAIC 2027 Top 32 Team",
+    player: "Yuya Tada",
+    handle: "YTpublic",
+    regulation: "M-C",
+    event: "LAIC 2027",
+    placement: "21st",
+    date: "2026-11-22",
+    replicaCode: "6BQ3E2XBL6",
+    pasteId: "xHNJNgaolS",
+    hasSps: true,
+    setsBlock: 0,
+    members: [
+      {
+        name: "Charizard-Mega-Y",
+        item: "Charizardite Y"
+      },
+      {
+        name: "Salamence-Mega",
+        item: "Salamencite"
+      },
+      {
+        name: "Basculegion",
+        item: "Life Orb"
+      },
+      {
+        name: "Sneasler",
+        item: "White Herb"
+      },
+      {
+        name: "Whimsicott",
+        item: "Focus Sash"
+      },
+      {
+        name: "Kingambit",
+        item: "Chople Berry"
+      }
+    ]
+  },
+  {
+    id: "MC991",
+    description: "Riopaser's LAIC 2027 Top 32 Team",
+    player: "Eric Ríos",
+    handle: "riopaser",
+    regulation: "M-C",
+    event: "LAIC 2027",
+    placement: "31st",
+    date: "2026-11-25",
+    replicaCode: "BG19GGJF5Y",
+    pasteId: "3rmeTK1ZU9",
+    hasSps: true,
+    setsBlock: 0,
+    members: [
+      {
+        name: "Charizard-Mega-Y",
+        item: "Charizardite Y"
+      },
+      {
+        name: "Floette-Mega",
+        item: "Floettite"
+      },
+      {
+        name: "Basculegion",
+        item: "Mystic Water"
+      },
+      {
+        name: "Whimsicott",
+        item: "Focus Sash"
+      },
+      {
+        name: "Kingambit",
+        item: "Occa Berry"
+      },
+      {
+        name: "Garchomp",
+        item: "Life Orb"
+      }
+    ]
+  },
+  {
+    id: "MC990",
+    description: "Juampi's LAIC 2027 Top 64 Team",
+    player: "Juan Pablo Cambón",
+    handle: "Juampi_Cambon15",
+    regulation: "M-C",
+    event: "LAIC 2027",
+    placement: "34th",
+    date: "2026-11-22",
+    replicaCode: "W67JFRFJ9N",
+    pasteId: "tPV7UiE9Mc",
+    hasSps: true,
+    setsBlock: 0,
+    members: [
+      {
+        name: "Camerupt-Mega",
+        item: "Cameruptite"
+      },
+      {
+        name: "Raichu-Mega-Y",
+        item: "Raichunite Y"
+      },
+      {
+        name: "Incineroar",
+        item: "Charcoal"
+      },
+      {
+        name: "Rillaboom",
+        item: "Life Orb"
+      },
+      {
+        name: "Farigiraf",
+        item: "Sitrus Berry"
+      },
+      {
+        name: "Sylveon",
+        item: "Fairy Feather"
+      }
+    ]
+  },
+  {
+    id: "MC989",
+    description: "Mesquo14's LAIC 2027 Top 64 Team",
+    player: "Mesquo14",
+    handle: "Mesquo14",
+    regulation: "M-C",
+    event: "LAIC 2027",
+    placement: "38th",
+    date: "2026-11-23",
+    pasteId: "x37Duuenvx",
+    hasSps: true,
+    setsBlock: 1,
+    members: [
+      {
+        name: "Floette-Mega",
+        item: "Floettite"
+      },
+      {
+        name: "Salamence-Mega",
+        item: "Salamencite"
+      },
+      {
+        name: "Incineroar",
+        item: "Sitrus Berry"
+      },
+      {
+        name: "Basculegion",
+        item: "Focus Sash"
+      },
+      {
+        name: "Rillaboom",
+        item: "Life Orb"
+      },
+      {
+        name: "Sneasler",
+        item: "White Herb"
+      }
+    ]
+  },
+  {
+    id: "MC988",
+    description: "Avatar Fede's LAIC 2027 Top 64 Team",
+    player: "Federico Turano",
+    handle: "AvatarFede",
+    regulation: "M-C",
+    event: "LAIC 2027",
+    placement: "57th",
+    date: "2026-11-25",
+    replicaCode: "MLR9YJLAPH",
+    pasteId: "bgMZIKgR1Y",
+    hasSps: true,
+    setsBlock: 1,
+    members: [
+      {
+        name: "Floette-Mega",
+        item: "Floettite"
+      },
+      {
+        name: "Salamence-Mega",
+        item: "Salamencite"
+      },
+      {
+        name: "Incineroar",
+        item: "Chople Berry"
+      },
+      {
+        name: "Rillaboom",
+        item: "Life Orb"
+      },
+      {
+        name: "Sneasler",
+        item: "White Herb"
+      },
+      {
+        name: "Espathra",
+        item: "Grassy Seed"
+      }
+    ]
+  },
+  {
+    id: "MC987",
+    description: "RoiRehh's LAIC 2027 Top 128 Team",
+    player: "RoiRehh",
+    handle: "RoiRehh",
+    regulation: "M-C",
+    event: "LAIC 2027",
+    placement: "66th",
+    date: "2026-11-22",
+    replicaCode: "VLLLD1RXQM",
+    pasteId: "RFQ7wWh2tC",
+    hasSps: true,
+    setsBlock: 1,
+    members: [
+      {
+        name: "Floette-Mega",
+        item: "Floettite"
+      },
+      {
+        name: "Raichu-Mega-Y",
+        item: "Raichunite Y"
+      },
+      {
+        name: "Incineroar",
+        item: "Sitrus Berry"
+      },
+      {
+        name: "Volcarona",
+        item: "Leftovers"
+      },
+      {
+        name: "Basculegion",
+        item: "Choice Scarf"
+      },
+      {
+        name: "Rillaboom",
+        item: "Life Orb"
+      }
+    ]
+  },
+  {
+    id: "MC986",
+    description: "GodKohl's LAIC 2027 Top 128 Team",
+    player: "GodKohl",
+    handle: "GodKohl",
+    regulation: "M-C",
+    event: "LAIC 2027",
+    placement: "77th",
+    date: "2026-11-23",
+    replicaCode: "C2SHCSN7QM",
+    pasteId: "DN8t8mDw8P",
+    hasSps: true,
+    setsBlock: 1,
+    members: [
+      {
+        name: "Glimmora-Mega",
+        item: "Glimmoranite"
+      },
+      {
+        name: "Salamence-Mega",
+        item: "Salamencite"
+      },
+      {
+        name: "Volcarona",
+        item: "Charti Berry"
+      },
+      {
+        name: "Rillaboom",
+        item: "Miracle Seed"
+      },
+      {
+        name: "Kingambit",
+        item: "Life Orb"
+      },
+      {
+        name: "Garchomp",
+        item: "Choice Scarf"
+      }
+    ]
+  },
+  {
+    id: "MC985",
+    description: "nivaldogmelo's LAIC 2027 Top 128 Team",
+    player: "nivaldogmelo",
+    handle: "nivaldogmelo",
+    regulation: "M-C",
+    event: "LAIC 2027",
+    placement: "87th",
+    date: "2026-11-22",
+    replicaCode: "ETARQ3BLP1",
+    pasteId: "t2trMhkTZU",
+    hasSps: true,
+    setsBlock: 1,
+    members: [
+      {
+        name: "Meganium-Mega",
+        item: "Meganiumite"
+      },
+      {
+        name: "Tyranitar-Mega",
+        item: "Tyranitarite"
+      },
+      {
+        name: "Incineroar",
+        item: "Black Belt"
+      },
+      {
+        name: "Milotic",
+        item: "Leftovers"
+      },
+      {
+        name: "Excadrill",
+        item: "Focus Sash"
+      },
+      {
+        name: "Sinistcha",
+        item: "Rocky Helmet"
+      }
+    ]
+  },
+  {
+    id: "MC984",
+    description: "Peters' LAIC 2027 Top 128 Team",
+    player: "Pierre Castro",
+    handle: "ad_petersvgc",
+    regulation: "M-C",
+    event: "LAIC 2027",
+    placement: "94th",
+    date: "2026-11-26",
+    replicaCode: "53VJDNLCLS",
+    pasteId: "oA2ZbCfyu5",
+    hasSps: true,
+    setsBlock: 1,
+    members: [
+      {
+        name: "Garchomp-Mega-Z",
+        item: "Garchompite Z"
+      },
+      {
+        name: "Incineroar",
+        item: "Expert Belt"
+      },
+      {
+        name: "Torkoal",
+        item: "Charcoal"
+      },
+      {
+        name: "Venusaur",
+        item: "Focus Sash"
+      },
+      {
+        name: "Farigiraf",
+        item: "Sitrus Berry"
+      },
+      {
+        name: "Sylveon",
+        item: "Fairy Feather"
+      }
+    ]
+  },
+  {
+    id: "MC983",
+    description: "KizVgc's Malaysia PBL 2027 Champion Team",
+    player: "KizVgc",
+    handle: "KizVgc",
+    regulation: "M-C",
+    event: "Malaysia PBL 2027",
+    placement: "Champion",
+    date: "2026-11-22",
+    replicaCode: "11TS7H8JXH",
+    pasteId: "kmeqG3DAHB",
+    hasSps: true,
+    setsBlock: 1,
+    members: [
+      {
+        name: "Raichu-Mega-Y",
+        item: "Raichunite Y"
+      },
+      {
+        name: "Salamence-Mega",
+        item: "Salamencite"
+      },
+      {
+        name: "Basculegion",
+        item: "Kasib Berry"
+      },
+      {
+        name: "Sneasler",
+        item: "Focus Sash"
+      },
+      {
+        name: "Kingambit",
+        item: "Chople Berry"
+      },
+      {
+        name: "Sylveon",
+        item: "Fairy Feather"
+      }
+    ]
+  },
+  {
+    id: "MC982",
+    description: "TheBottleOfJam1's Malaysia PBL 2027 Runner Up Team",
+    player: "TheBottleOfJam1",
+    handle: "TheBottleOfJam1",
+    regulation: "M-C",
+    event: "Malaysia PBL 2027",
+    placement: "2nd",
+    date: "2026-11-22",
+    replicaCode: "X4ABLAERSA",
+    pasteId: "cIbxjExVyj",
+    hasSps: true,
+    setsBlock: 1,
+    members: [
+      {
+        name: "Metagross-Mega",
+        item: "Metagrossite"
+      },
+      {
+        name: "Scovillain-Mega",
+        item: "Scovillainite"
+      },
+      {
+        name: "Pelipper",
+        item: "Choice Scarf"
+      },
+      {
+        name: "Grimmsnarl",
+        item: "Light Clay"
+      },
+      {
+        name: "Archaludon",
+        item: "Leftovers"
+      },
+      {
+        name: "Garchomp",
+        item: "Sitrus Berry"
+      }
+    ]
+  },
+  {
+    id: "MC981",
+    description: "Lucas Ren Sreenivasan's Malaysia PBL 2027 Top 4 Team",
+    player: "Lucas Ren Sreenivasan",
+    handle: "Lucas Ren Sreenivasan",
+    regulation: "M-C",
+    event: "Malaysia PBL 2027",
+    placement: "3rd",
+    date: "2026-11-21",
+    pasteId: "fiSBlJgouB",
+    hasSps: false,
+    setsBlock: 1,
+    members: [
+      {
+        name: "Raichu-Mega-Y",
+        item: "Raichunite Y"
+      },
+      {
+        name: "Staraptor-Mega",
+        item: "Staraptite"
+      },
+      {
+        name: "Arcanine-Hisui",
+        item: "Focus Sash"
+      },
+      {
+        name: "Primarina",
+        item: "Leftovers"
+      },
+      {
+        name: "Rillaboom",
+        item: "Miracle Seed"
+      },
+      {
+        name: "Gholdengo",
+        item: "Life Orb"
+      }
+    ]
+  },
+  {
+    id: "MC980",
+    description: "Sunny's Malaysia PBL 2027 Top 4 Team",
+    player: "Leong Yew Sun",
+    handle: "sunnyeong2",
+    regulation: "M-C",
+    event: "Malaysia PBL 2027",
+    placement: "4th",
+    date: "2026-11-21",
+    pasteId: "9Pwly8Ao0o",
+    hasSps: true,
+    setsBlock: 1,
+    members: [
+      {
+        name: "Camerupt-Mega",
+        item: "Cameruptite"
+      },
+      {
+        name: "Raichu-Mega-Y",
+        item: "Raichunite Y"
+      },
+      {
+        name: "Incineroar",
+        item: "White Herb"
+      },
+      {
+        name: "Rillaboom",
+        item: "Life Orb"
+      },
+      {
+        name: "Farigiraf",
+        item: "Sitrus Berry"
+      },
+      {
+        name: "Sylveon",
+        item: "Fairy Feather"
+      }
+    ]
+  },
+  {
+    id: "MC979",
+    description: "Lukman Hakim's Malaysia PBL 2027 Top 8 Team",
+    player: "Lukman Hakim",
+    handle: "Lukman Hakim",
+    regulation: "M-C",
+    event: "Malaysia PBL 2027",
+    placement: "5th",
+    date: "2026-11-21",
+    pasteId: "gp0G7xzN9A",
+    hasSps: false,
+    setsBlock: 1,
+    members: [
+      {
+        name: "Raichu-Mega-Y",
+        item: "Raichunite Y"
+      },
+      {
+        name: "Salamence-Mega",
+        item: "Salamencite"
+      },
+      {
+        name: "Blaziken",
+        item: "White Herb"
+      },
+      {
+        name: "Rillaboom",
+        item: "Grassy Seed"
+      },
+      {
+        name: "Whimsicott",
+        item: "Focus Sash"
+      },
+      {
+        name: "Farigiraf",
+        item: "Sitrus Berry"
+      }
+    ]
+  },
+  {
+    id: "MC978",
+    description: "ChiaZhengqi's Malaysia PBL 2027 Top 8 Team",
+    player: "ChiaZhengqi",
+    handle: "ChiaZhengqi",
+    regulation: "M-C",
+    event: "Malaysia PBL 2027",
+    placement: "6th",
+    date: "2026-11-21",
+    pasteId: "qHprQyORRe",
+    hasSps: false,
+    setsBlock: 1,
+    members: [
+      {
+        name: "Metagross-Mega",
+        item: "Metagrossite"
+      },
+      {
+        name: "Scovillain-Mega",
+        item: "Scovillainite"
+      },
+      {
+        name: "Pelipper",
+        item: "Choice Scarf"
+      },
+      {
+        name: "Grimmsnarl",
+        item: "Light Clay"
+      },
+      {
+        name: "Archaludon",
+        item: "Leftovers"
+      },
+      {
+        name: "Garchomp",
+        item: "Sitrus Berry"
+      }
+    ]
+  },
+  {
+    id: "MC977",
+    description: "shinythelynx's Malaysia PBL 2027 Top 8 Team",
+    player: "shinythelynx",
+    handle: "shinythelynx",
+    regulation: "M-C",
+    event: "Malaysia PBL 2027",
+    placement: "7th",
+    date: "2026-11-21",
+    pasteId: "1SNVmEbEh9",
+    hasSps: false,
+    setsBlock: 1,
+    members: [
+      {
+        name: "Froslass-Mega",
+        item: "Froslassite"
+      },
+      {
+        name: "Staraptor-Mega",
+        item: "Staraptite"
+      },
+      {
+        name: "Armarouge",
+        item: "Sitrus Berry"
+      },
+      {
+        name: "Glimmora",
+        item: "Focus Sash"
+      },
+      {
+        name: "Whimsicott",
+        item: "Fairy Feather"
+      },
+      {
+        name: "Kingambit",
+        item: "Life Orb"
+      }
+    ]
+  },
+  {
+    id: "MC976",
+    description: "Kevin Ngim's Malaysia PBL 2027 Top 8 Team",
+    player: "Kevin Ngim",
+    handle: "Kevin Ngim",
+    regulation: "M-C",
+    event: "Malaysia PBL 2027",
+    placement: "8th",
+    date: "2026-11-21",
+    pasteId: "Ey7cv5oAXY",
+    hasSps: false,
+    setsBlock: 1,
+    members: [
+      {
+        name: "Gengar-Mega",
+        item: "Gengarite"
+      },
+      {
+        name: "Incineroar",
+        item: "Chople Berry"
+      },
+      {
+        name: "Rillaboom",
+        item: "Occa Berry"
+      },
+      {
+        name: "Hippowdon",
+        item: "Leftovers"
+      },
+      {
+        name: "Sneasler",
+        item: "Grassy Seed"
+      },
+      {
+        name: "Kingambit",
+        item: "Life Orb"
+      }
+    ]
+  },
+  {
+    id: "MC975",
+    description: "Ng Chee Woon's Malaysia PBL 2027 Top 16 Team",
+    player: "Ng Chee Woon",
+    handle: "Ng Chee Woon",
+    regulation: "M-C",
+    event: "Malaysia PBL 2027",
+    placement: "9th",
+    date: "2026-11-21",
+    pasteId: "p7nUOJFgf4",
+    hasSps: false,
+    setsBlock: 1,
+    members: [
+      {
+        name: "Charizard-Mega-Y",
+        item: "Charizardite Y"
+      },
+      {
+        name: "Floette-Mega",
+        item: "Floettite"
+      },
+      {
+        name: "Basculegion",
+        item: "Colbur Berry"
+      },
+      {
+        name: "Whimsicott",
+        item: "Focus Sash"
+      },
+      {
+        name: "Kingambit",
+        item: "Chople Berry"
+      },
+      {
+        name: "Garchomp",
+        item: "Life Orb"
+      }
+    ]
+  },
+  {
+    id: "MC974",
+    description: "husky_vgc's Malaysia PBL 2027 Top 16 Team",
+    player: "husky_vgc",
+    handle: "husky_vgc",
+    regulation: "M-C",
+    event: "Malaysia PBL 2027",
+    placement: "10th",
+    date: "2026-11-21",
+    pasteId: "QImaYxnIZr",
+    hasSps: false,
+    setsBlock: 1,
+    members: [
+      {
+        name: "Charizard-Mega-Y",
+        item: "Charizardite Y"
+      },
+      {
+        name: "Salamence-Mega",
+        item: "Salamencite"
+      },
+      {
+        name: "Basculegion",
+        item: "Life Orb"
+      },
+      {
+        name: "Sneasler",
+        item: "White Herb"
+      },
+      {
+        name: "Whimsicott",
+        item: "Focus Sash"
+      },
+      {
+        name: "Kingambit",
+        item: "Chople Berry"
+      }
+    ]
+  },
+  {
+    id: "MC973",
+    description: "Gabriel Beh's Malaysia PBL 2027 Top 16 Team",
+    player: "Gabriel Beh",
+    handle: "Gabriel Beh",
+    regulation: "M-C",
+    event: "Malaysia PBL 2027",
+    placement: "11th",
+    date: "2026-11-21",
+    pasteId: "8Ho3v5DUnu",
+    hasSps: false,
+    setsBlock: 1,
+    members: [
+      {
+        name: "Charizard-Mega-Y",
+        item: "Charizardite Y"
+      },
+      {
+        name: "Pelipper",
+        item: "Sitrus Berry"
+      },
+      {
+        name: "Venusaur",
+        item: "Focus Sash"
+      },
+      {
+        name: "Grimmsnarl",
+        item: "Light Clay"
+      },
+      {
+        name: "Archaludon",
+        item: "Leftovers"
+      },
+      {
+        name: "Garchomp",
+        item: "Choice Scarf"
+      }
+    ]
+  },
+  {
+    id: "MC972",
+    description: "SLeong111's Malaysia PBL 2027 Top 16 Team",
+    player: "SLeong111",
+    handle: "SLeong111",
+    regulation: "M-C",
+    event: "Malaysia PBL 2027",
+    placement: "12th",
+    date: "2026-11-22",
+    replicaCode: "PFV04A04BP",
+    pasteId: "GIpZIY4YNn",
+    hasSps: true,
+    setsBlock: 1,
+    members: [
+      {
+        name: "Floette-Mega",
+        item: "Floettite"
+      },
+      {
+        name: "Raichu-Mega-Y",
+        item: "Raichunite Y"
+      },
+      {
+        name: "Incineroar",
+        item: "Sitrus Berry"
+      },
+      {
+        name: "Basculegion",
+        item: "Focus Sash"
+      },
+      {
+        name: "Rillaboom",
+        item: "Life Orb"
+      },
+      {
+        name: "Sneasler",
+        item: "White Herb"
+      }
+    ]
+  },
+  {
+    id: "MC971",
+    description: "Firdaus Azri's Malaysia PBL 2027 Top 16 Team",
+    player: "Firdaus Azri",
+    handle: "Firdaus Azri",
+    regulation: "M-C",
+    event: "Malaysia PBL 2027",
+    placement: "13th",
+    date: "2026-11-21",
+    pasteId: "p2XrjPia2e",
+    hasSps: false,
+    setsBlock: 1,
+    members: [
+      {
+        name: "Charizard-Mega-Y",
+        item: "Charizardite Y"
+      },
+      {
+        name: "Staraptor-Mega",
+        item: "Staraptite"
+      },
+      {
+        name: "Glimmora",
+        item: "Life Orb"
+      },
+      {
+        name: "Indeedee",
+        item: "Focus Sash"
+      },
+      {
+        name: "Whimsicott",
+        item: "Occa Berry"
+      },
+      {
+        name: "Garchomp",
+        item: "Choice Scarf"
+      }
+    ]
+  },
+  {
+    id: "MC970",
+    description: "Ong Zhen Hao's Malaysia PBL 2027 Top 16 Team",
+    player: "Ong Zhen Hao",
+    handle: "Ong Zhen Hao",
+    regulation: "M-C",
+    event: "Malaysia PBL 2027",
+    placement: "14th",
+    date: "2026-11-21",
+    pasteId: "xJbhYXmrfo",
+    hasSps: false,
+    setsBlock: 1,
+    members: [
+      {
+        name: "Golisopod-Mega",
+        item: "Golisopite"
+      },
+      {
+        name: "Raichu-Mega-X",
+        item: "Raichunite X"
+      },
+      {
+        name: "Basculegion-F",
+        item: "Focus Sash"
+      },
+      {
+        name: "Pelipper",
+        item: "Damp Rock"
+      },
+      {
+        name: "Sneasler",
+        item: "Electric Seed"
+      },
+      {
+        name: "Archaludon",
+        item: "Leftovers"
+      }
+    ]
+  },
+  {
+    id: "MC969",
+    description: "Seah Kai Yuen's Malaysia PBL 2027 Top 16 Team",
+    player: "Seah Kai Yuen",
+    handle: "Seah Kai Yuen",
+    regulation: "M-C",
+    event: "Malaysia PBL 2027",
+    placement: "15th",
+    date: "2026-11-21",
+    pasteId: "jDvznFVCCH",
+    hasSps: false,
+    setsBlock: 2,
+    members: [
+      {
+        name: "Delphox-Mega",
+        item: "Delphoxite"
+      },
+      {
+        name: "Floette-Mega",
+        item: "Floettite"
+      },
+      {
+        name: "Incineroar",
+        item: "Sitrus Berry"
+      },
+      {
+        name: "Sneasler",
+        item: "Focus Sash"
+      },
+      {
+        name: "Sinistcha-Masterpiece",
+        item: "Colbur Berry"
+      },
+      {
+        name: "Kingambit",
+        item: "Life Orb"
+      }
+    ]
+  },
+  {
+    id: "MC968",
+    description: "Khoo Shao Xuan's Malaysia PBL 2027 Top 16 Team",
+    player: "Khoo Shao Xuan",
+    handle: "Khoo Shao Xuan",
+    regulation: "M-C",
+    event: "Malaysia PBL 2027",
+    placement: "16th",
+    date: "2026-11-21",
+    pasteId: "kfnoq8o4nF",
+    hasSps: false,
+    setsBlock: 2,
+    members: [
+      {
+        name: "Raichu-Mega-Y",
+        item: "Raichunite Y"
+      },
+      {
+        name: "Staraptor-Mega",
+        item: "Staraptite"
+      },
+      {
+        name: "Arcanine-Hisui",
+        item: "Focus Sash"
+      },
+      {
+        name: "Primarina",
+        item: "Leftovers"
+      },
+      {
+        name: "Rillaboom",
+        item: "Miracle Seed"
+      },
+      {
+        name: "Gholdengo",
+        item: "Life Orb"
+      }
+    ]
+  },
+  {
+    id: "MC967",
+    description: "naniromaaaa's Torneo Clasificatorio #4 Runner Up Team",
+    player: "naniromaaaa",
+    handle: "naniromaaaa",
+    regulation: "M-C",
+    event: "Torneo Clasificatorio #4",
+    placement: "2nd",
+    date: "2026-11-23",
+    pasteId: "ZSS4eEnEIK",
+    hasSps: true,
+    setsBlock: 2,
+    members: [
+      {
+        name: "Raichu-Mega-Y",
+        item: "Raichunite Y"
+      },
+      {
+        name: "Salamence-Mega",
+        item: "Salamencite"
+      },
+      {
+        name: "Arcanine-Hisui",
+        item: "Focus Sash"
+      },
+      {
+        name: "Milotic",
+        item: "Leftovers"
+      },
+      {
+        name: "Rillaboom",
+        item: "Miracle Seed"
+      },
+      {
+        name: "Gholdengo",
+        item: "Life Orb"
+      }
+    ]
+  },
+  {
+    id: "MC966",
+    description: "CrownFan02's OTS Pokemon VGC Arena #3 Champion Team",
+    player: "CrownFan02",
+    handle: "CrownFan02",
+    regulation: "M-C",
+    event: "OTS Pokemon VGC Arena #3",
+    placement: "Champion",
+    date: "2026-11-24",
+    replicaCode: "TJDP2KUYHA",
+    pasteId: "WvsvmcQME4",
+    hasSps: true,
+    setsBlock: 2,
+    members: [
+      {
+        name: "Charizard-Mega-Y",
+        item: "Charizardite Y"
+      },
+      {
+        name: "Floette-Mega",
+        item: "Floettite"
+      },
+      {
+        name: "Basculegion",
+        item: "Life Orb"
+      },
+      {
+        name: "Whimsicott",
+        item: "Focus Sash"
+      },
+      {
+        name: "Kingambit",
+        item: "Chople Berry"
+      },
+      {
+        name: "Garchomp",
+        item: "Sitrus Berry"
+      }
+    ]
+  },
+  {
+    id: "MC965",
+    description: "V1nz's TPF Runner Up Team",
+    player: "V1nz",
+    handle: "v1nzvgc",
+    regulation: "M-C",
+    event: "TPF",
+    placement: "2nd",
+    date: "2026-11-22",
+    replicaCode: "3NA35W84KK",
+    pasteId: "FReorOYlHz",
+    hasSps: true,
+    setsBlock: 2,
+    members: [
+      {
+        name: "Golisopod-Mega",
+        item: "Golisopite"
+      },
+      {
+        name: "Raichu-Mega-X",
+        item: "Raichunite X"
+      },
+      {
+        name: "Pelipper",
+        item: "Damp Rock"
+      },
+      {
+        name: "Pikachu",
+        item: "Light Ball"
+      },
+      {
+        name: "Espathra",
+        item: "Electric Seed"
+      },
+      {
+        name: "Archaludon",
+        item: "Leftovers"
+      }
+    ]
+  },
+  {
+    id: "MC964",
+    description: "Xena's Raichu-Y Salamence Team",
+    player: "Xena",
+    handle: "Xenagaming248",
+    regulation: "M-C",
+    date: "2026-11-24",
+    replicaCode: "0QMY93B11E",
+    pasteId: "99hG84SsmY",
+    hasSps: true,
+    setsBlock: 2,
+    members: [
+      {
+        name: "Raichu-Mega-Y",
+        item: "Raichunite Y"
+      },
+      {
+        name: "Salamence-Mega",
+        item: "Salamencite"
+      },
+      {
+        name: "Volcarona",
+        item: "Charti Berry"
+      },
+      {
+        name: "Basculegion",
+        item: "Sitrus Berry"
+      },
+      {
+        name: "Kingambit",
+        item: "Life Orb"
+      },
+      {
+        name: "Kommo-o",
+        item: "Focus Sash"
+      }
+    ]
+  },
+  {
+    id: "MC963",
+    description: "Gworf's Froslass Staraptor Team",
+    player: "Zach Knight",
+    handle: "gworfvgc",
+    regulation: "M-C",
+    date: "2026-11-24",
+    replicaCode: "05TLC44FYH",
+    pasteId: "T6C0vz1GBO",
+    hasSps: true,
+    setsBlock: 2,
+    members: [
+      {
+        name: "Froslass-Mega",
+        item: "Froslassite"
+      },
+      {
+        name: "Staraptor-Mega",
+        item: "Staraptite"
+      },
+      {
+        name: "Incineroar",
+        item: "Passho Berry"
+      },
+      {
+        name: "Sneasler",
+        item: "Psychic Seed"
+      },
+      {
+        name: "Indeedee",
+        item: "Focus Sash"
+      },
+      {
+        name: "Garchomp",
+        item: "Life Orb"
+      }
+    ]
+  },
+  {
+    id: "MC962",
+    description: "DreamStan124's Dragonite Floette Team",
+    player: "DreamStan124",
+    handle: "DreamStan124",
+    regulation: "M-C",
+    date: "2026-11-24",
+    replicaCode: "X10STRS1BV",
+    pasteId: "eupN3kabB6",
+    hasSps: true,
+    setsBlock: 2,
+    members: [
+      {
+        name: "Dragonite-Mega",
+        item: "Dragoninite"
+      },
+      {
+        name: "Floette-Mega",
+        item: "Floettite"
+      },
+      {
+        name: "Basculegion",
+        item: "Choice Scarf"
+      },
+      {
+        name: "Sneasler",
+        item: "Psychic Seed"
+      },
+      {
+        name: "Indeedee",
+        item: "Focus Sash"
+      },
+      {
+        name: "Kingambit",
+        item: "Chople Berry"
+      }
+    ]
+  },
+  {
+    id: "MC961",
+    description: "barudoru's Mawile Grapploct Sand Team",
+    player: "Ryota Otsubo",
+    handle: "barudoru",
+    regulation: "M-C",
+    date: "2026-11-23",
+    replicaCode: "5S1R17YA5T",
+    pasteId: "BRs6SFVCQL",
+    hasSps: true,
+    setsBlock: 2,
+    members: [
+      {
+        name: "Mawile-Mega",
+        item: "Mawilite"
+      },
+      {
+        name: "Tyranitar-Mega",
+        item: "Tyranitarite"
+      },
+      {
+        name: "Excadrill",
+        item: "Focus Sash"
+      },
+      {
+        name: "Grapploct",
+        item: "Black Belt"
+      },
+      {
+        name: "Staraptor",
+        item: "Choice Scarf"
+      },
+      {
+        name: "Farigiraf",
+        item: "Sitrus Berry"
+      }
+    ]
+  },
+  {
+    id: "MC960",
+    description: "dodoriosiriru's Staraptor Drampa Team",
+    player: "Hijito Kihara",
+    handle: "dodoriosiriru",
+    regulation: "M-C",
+    date: "2026-11-23",
+    replicaCode: "YSC0MXW446",
+    pasteId: "lDW70nApDd",
+    hasSps: true,
+    setsBlock: 2,
+    members: [
+      {
+        name: "Raichu-Mega-Y",
+        item: "Raichunite Y"
+      },
+      {
+        name: "Staraptor-Mega",
+        item: "Staraptite"
+      },
+      {
+        name: "Kangaskhan",
+        item: "Silk Scarf"
+      },
+      {
+        name: "Farigiraf",
+        item: "Focus Sash"
+      },
+      {
+        name: "Gholdengo",
+        item: "Life Orb"
+      },
+      {
+        name: "Drampa",
+        item: "Expert Belt"
+      }
+    ]
+  },
+  {
+    id: "MC959",
+    description: "BTrickroomZ's Charizard-Y Salamence Team",
+    player: "Yuta Ishigaki",
+    handle: "BTrickroomZ",
+    regulation: "M-C",
+    date: "2026-11-22",
+    pasteId: "NbkAsdq5lX",
+    hasSps: true,
+    setsBlock: 2,
+    members: [
+      {
+        name: "Charizard-Mega-Y",
+        item: "Charizardite Y"
+      },
+      {
+        name: "Salamence-Mega",
+        item: "Salamencite"
+      },
+      {
+        name: "Basculegion",
+        item: "Life Orb"
+      },
+      {
+        name: "Rillaboom",
+        item: "Miracle Seed"
+      },
+      {
+        name: "Sneasler",
+        item: "Grassy Seed"
+      },
+      {
+        name: "Kingambit",
+        item: "Chople Berry"
+      }
+    ]
+  },
+  {
+    id: "MC958",
+    description: "AxoIotIMan's Golisopod Runerigus Rain Team",
+    player: "AxoIotIMan",
+    handle: "axoiotiman",
+    regulation: "M-C",
+    date: "2026-11-20",
+    pasteId: "DymsZITV1D",
+    hasSps: true,
+    setsBlock: 2,
+    members: [
+      {
+        name: "Golisopod-Mega",
+        item: "Golisopite"
+      },
+      {
+        name: "Salamence-Mega",
+        item: "Salamencite"
+      },
+      {
+        name: "Basculegion",
+        item: "Choice Scarf"
+      },
+      {
+        name: "Pelipper",
+        item: "Focus Sash"
+      },
+      {
+        name: "Runerigus",
+        item: "Mental Herb"
+      },
+      {
+        name: "Archaludon",
+        item: "Leftovers"
+      }
+    ]
+  },
+  {
+    id: "MC957",
+    description: "Trick Room's Charizard-Y Skarmory Team",
+    player: "Trick Room",
+    handle: "tr_pkmchampions",
+    regulation: "M-C",
+    date: "2026-11-19",
+    replicaCode: "T4QD6NAJ42",
+    pasteId: "THFDD294IJ",
+    hasSps: true,
+    setsBlock: 2,
+    members: [
+      {
+        name: "Charizard-Mega-Y",
+        item: "Charizardite Y"
+      },
+      {
+        name: "Skarmory-Mega",
+        item: "Skarmorite"
+      },
+      {
+        name: "Annihilape",
+        item: "Focus Sash"
+      },
+      {
+        name: "Whimsicott",
+        item: "Occa Berry"
+      },
+      {
+        name: "Sylveon",
+        item: "Fairy Feather"
+      },
+      {
+        name: "Garchomp",
+        item: "Life Orb"
+      }
+    ]
+  },
+  {
+    id: "MC956",
+    description: "45mice's Scovillain Raichu-Y Rain Team",
+    player: "Justin Knox",
+    handle: "45mice",
+    regulation: "M-C",
+    date: "2026-11-19",
+    replicaCode: "VF1HU7VY38",
+    pasteId: "ECxqTZSgEE",
+    hasSps: true,
+    setsBlock: 2,
+    members: [
+      {
+        name: "Raichu-Mega-Y",
+        item: "Raichunite Y"
+      },
+      {
+        name: "Scovillain-Mega",
+        item: "Scovillainite"
+      },
+      {
+        name: "Pelipper",
+        item: "Sitrus Berry"
+      },
+      {
+        name: "Gholdengo",
+        item: "Life Orb"
+      },
+      {
+        name: "Grimmsnarl",
+        item: "Light Clay"
+      },
+      {
+        name: "Archaludon",
+        item: "Leftovers"
+      }
+    ]
+  },
+  {
+    id: "MC955",
+    description: "Darth_AaronVGC's Dragonite Raichu-Y Team",
+    player: "Darth_AaronVGC",
+    handle: "Darth_AaronVGC",
+    regulation: "M-C",
+    date: "2026-11-18",
+    replicaCode: "4QY3QTE82N",
+    pasteId: "FJhncrJqXc",
+    hasSps: true,
+    setsBlock: 2,
+    members: [
+      {
+        name: "Dragonite-Mega",
+        item: "Dragoninite"
+      },
+      {
+        name: "Raichu-Mega-Y",
+        item: "Raichunite Y"
+      },
+      {
+        name: "Basculegion",
+        item: "Choice Scarf"
+      },
+      {
+        name: "Rillaboom",
+        item: "Grassy Seed"
+      },
+      {
+        name: "Sneasler",
+        item: "Focus Sash"
+      },
+      {
+        name: "Kingambit",
+        item: "Life Orb"
+      }
+    ]
+  },
+  {
+    id: "MC954",
+    description: "TheGlenko's Dragon Ball Theme Team",
+    player: "TheGlenko",
+    handle: "TheGlenko",
+    regulation: "M-C",
+    date: "2026-11-16",
+    replicaCode: "DCP00GYW2F",
+    pasteId: "wRQV7A01Pg",
+    hasSps: true,
+    setsBlock: 2,
+    members: [
+      {
+        name: "Charizard-Mega-Y",
+        item: "Charizardite Y"
+      },
+      {
+        name: "Gardevoir-Mega",
+        item: "Gardevoirite"
+      },
+      {
+        name: "Indeedee-F",
+        item: "Rocky Helmet"
+      },
+      {
+        name: "Whimsicott",
+        item: "Focus Sash"
+      },
+      {
+        name: "Kingambit",
+        item: "Chople Berry"
+      },
+      {
+        name: "Garchomp",
+        item: "Life Orb"
+      }
+    ]
+  },
+  {
     id: "MC953",
     description: "Eze's Buenos Aires SPE 2027 Champion Team",
     player: "Ezequiel Bustamente",
@@ -13,7 +2203,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "7D0JB7WVTH",
     pasteId: "cSdPHTPWDe",
     hasSps: true,
-    setsBlock: 0,
+    setsBlock: 2,
     members: [
       {
         name: "Baxcalibur-Mega",
@@ -52,7 +2242,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-11-15",
     pasteId: "bQmMMcCEdO",
     hasSps: false,
-    setsBlock: 0,
+    setsBlock: 2,
     members: [
       {
         name: "Aerodactyl-Mega",
@@ -91,7 +2281,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-11-15",
     pasteId: "ZQIVrIAw0b",
     hasSps: false,
-    setsBlock: 0,
+    setsBlock: 2,
     members: [
       {
         name: "Staraptor-Mega",
@@ -130,7 +2320,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-11-15",
     pasteId: "vWV4Tr8Dfl",
     hasSps: false,
-    setsBlock: 0,
+    setsBlock: 2,
     members: [
       {
         name: "Salamence-Mega",
@@ -169,7 +2359,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-11-15",
     pasteId: "ypi1xAD3lT",
     hasSps: false,
-    setsBlock: 0,
+    setsBlock: 3,
     members: [
       {
         name: "Charizard-Mega-Y",
@@ -208,7 +2398,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-11-15",
     pasteId: "cASeqQxEGF",
     hasSps: false,
-    setsBlock: 0,
+    setsBlock: 3,
     members: [
       {
         name: "Glimmora-Mega",
@@ -247,7 +2437,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-11-15",
     pasteId: "SrD3KnyJyS",
     hasSps: false,
-    setsBlock: 0,
+    setsBlock: 3,
     members: [
       {
         name: "Raichu-Mega-Y",
@@ -286,7 +2476,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-11-15",
     pasteId: "tfr9d5WXfG",
     hasSps: false,
-    setsBlock: 0,
+    setsBlock: 3,
     members: [
       {
         name: "Froslass-Mega",
@@ -325,7 +2515,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-11-15",
     pasteId: "YRrrFf0G0o",
     hasSps: false,
-    setsBlock: 0,
+    setsBlock: 3,
     members: [
       {
         name: "Charizard-Mega-Y",
@@ -364,7 +2554,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-11-15",
     pasteId: "nyPezHWwt6",
     hasSps: false,
-    setsBlock: 0,
+    setsBlock: 3,
     members: [
       {
         name: "Charizard-Mega-Y",
@@ -403,7 +2593,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-11-15",
     pasteId: "4JffN5Vhf2",
     hasSps: false,
-    setsBlock: 0,
+    setsBlock: 3,
     members: [
       {
         name: "Floette-Mega",
@@ -442,7 +2632,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-11-15",
     pasteId: "xXoUv5omMh",
     hasSps: false,
-    setsBlock: 0,
+    setsBlock: 3,
     members: [
       {
         name: "Charizard-Mega-Y",
@@ -481,7 +2671,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-11-15",
     pasteId: "kV7VkD01rZ",
     hasSps: false,
-    setsBlock: 0,
+    setsBlock: 3,
     members: [
       {
         name: "Froslass-Mega",
@@ -520,7 +2710,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-11-15",
     pasteId: "E6Ved1Wfev",
     hasSps: false,
-    setsBlock: 0,
+    setsBlock: 3,
     members: [
       {
         name: "Floette-Mega",
@@ -559,7 +2749,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-11-15",
     pasteId: "dYNNYO0P5E",
     hasSps: false,
-    setsBlock: 0,
+    setsBlock: 3,
     members: [
       {
         name: "Raichu-Mega-Y",
@@ -598,7 +2788,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-11-15",
     pasteId: "lo3doipdOE",
     hasSps: false,
-    setsBlock: 0,
+    setsBlock: 3,
     members: [
       {
         name: "Gengar-Mega",
@@ -637,7 +2827,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-11-15",
     pasteId: "d2xvhHy3RI",
     hasSps: false,
-    setsBlock: 0,
+    setsBlock: 3,
     members: [
       {
         name: "Gengar-Mega",
@@ -676,7 +2866,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-11-15",
     pasteId: "YiPUYj0mnA",
     hasSps: false,
-    setsBlock: 0,
+    setsBlock: 3,
     members: [
       {
         name: "Raichu-Mega-Y",
@@ -715,7 +2905,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-11-15",
     pasteId: "mtPT9sQxAO",
     hasSps: false,
-    setsBlock: 0,
+    setsBlock: 3,
     members: [
       {
         name: "Staraptor-Mega",
@@ -754,7 +2944,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-11-15",
     pasteId: "CZTI3vfgLW",
     hasSps: false,
-    setsBlock: 0,
+    setsBlock: 3,
     members: [
       {
         name: "Charizard-Mega-Y",
@@ -793,7 +2983,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-11-15",
     pasteId: "vaucrHVDvp",
     hasSps: false,
-    setsBlock: 1,
+    setsBlock: 3,
     members: [
       {
         name: "Floette-Mega",
@@ -832,7 +3022,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-11-15",
     pasteId: "FP2b3Eqoci",
     hasSps: false,
-    setsBlock: 1,
+    setsBlock: 3,
     members: [
       {
         name: "Floette-Mega",
@@ -870,7 +3060,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "7DCN9BSNQK",
     pasteId: "1ED3VjtakB",
     hasSps: true,
-    setsBlock: 1,
+    setsBlock: 3,
     members: [
       {
         name: "Gengar-Mega",
@@ -910,7 +3100,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "0S6WUPH7FQ",
     pasteId: "GtTEqqfuyr",
     hasSps: true,
-    setsBlock: 1,
+    setsBlock: 3,
     members: [
       {
         name: "Blastoise-Mega",
@@ -950,7 +3140,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "FQR86Y4K23",
     pasteId: "fd8zT92amF",
     hasSps: true,
-    setsBlock: 1,
+    setsBlock: 4,
     members: [
       {
         name: "Charizard-Mega-Y",
@@ -990,7 +3180,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "NTVSUWYLL4",
     pasteId: "9t6qUTCI2p",
     hasSps: true,
-    setsBlock: 1,
+    setsBlock: 4,
     members: [
       {
         name: "Raichu-Mega-X",
@@ -1027,9 +3217,9 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     event: "Gdańsk Regional 2027",
     date: "2026-11-01",
     replicaCode: "M2JDG402G6",
-    pasteId: "d3nKYxDi6t",
+    pasteId: "1AwO3CNxSO",
     hasSps: true,
-    setsBlock: 1,
+    setsBlock: 4,
     members: [
       {
         name: "Charizard-Mega-Y",
@@ -1069,7 +3259,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "LW1GN6UJPN",
     pasteId: "InrSd7Aolo",
     hasSps: true,
-    setsBlock: 1,
+    setsBlock: 4,
     members: [
       {
         name: "Camerupt-Mega",
@@ -1108,7 +3298,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-11-08",
     pasteId: "KXZvIa0gzQ",
     hasSps: false,
-    setsBlock: 1,
+    setsBlock: 4,
     members: [
       {
         name: "Golisopod-Mega",
@@ -1148,7 +3338,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "M6XF3FFXS5",
     pasteId: "ShibJL1HC9",
     hasSps: true,
-    setsBlock: 1,
+    setsBlock: 4,
     members: [
       {
         name: "Charizard-Mega-Y",
@@ -1187,7 +3377,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-11-08",
     pasteId: "Yl65ZZRcWm",
     hasSps: false,
-    setsBlock: 1,
+    setsBlock: 4,
     members: [
       {
         name: "Floette-Mega",
@@ -1226,7 +3416,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-11-08",
     pasteId: "wNtDFmot8v",
     hasSps: false,
-    setsBlock: 1,
+    setsBlock: 4,
     members: [
       {
         name: "Gengar-Mega",
@@ -1265,7 +3455,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-11-08",
     pasteId: "BqITFXcBgB",
     hasSps: false,
-    setsBlock: 1,
+    setsBlock: 4,
     members: [
       {
         name: "Blastoise-Mega",
@@ -1304,7 +3494,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-11-08",
     pasteId: "iDEIBaLWlu",
     hasSps: false,
-    setsBlock: 1,
+    setsBlock: 4,
     members: [
       {
         name: "Charizard-Mega-Y",
@@ -1343,7 +3533,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-11-08",
     pasteId: "GWPN8fn2nn",
     hasSps: true,
-    setsBlock: 1,
+    setsBlock: 4,
     members: [
       {
         name: "Garchomp-Mega-Z",
@@ -1382,7 +3572,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-11-08",
     pasteId: "GzbveqlwDG",
     hasSps: false,
-    setsBlock: 1,
+    setsBlock: 4,
     members: [
       {
         name: "Delphox-Mega",
@@ -1421,7 +3611,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-11-08",
     pasteId: "JXCPm764Zm",
     hasSps: false,
-    setsBlock: 1,
+    setsBlock: 4,
     members: [
       {
         name: "Golisopod-Mega",
@@ -1460,7 +3650,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-11-08",
     pasteId: "CVjDaLGcmO",
     hasSps: false,
-    setsBlock: 1,
+    setsBlock: 4,
     members: [
       {
         name: "Glimmora-Mega",
@@ -1499,7 +3689,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-11-08",
     pasteId: "FG8I6n2WXK",
     hasSps: false,
-    setsBlock: 1,
+    setsBlock: 4,
     members: [
       {
         name: "Camerupt-Mega",
@@ -1538,7 +3728,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-11-08",
     pasteId: "EGR7uxxGwX",
     hasSps: false,
-    setsBlock: 1,
+    setsBlock: 4,
     members: [
       {
         name: "Staraptor-Mega",
@@ -1577,7 +3767,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-11-08",
     pasteId: "lRERBncT9o",
     hasSps: false,
-    setsBlock: 2,
+    setsBlock: 4,
     members: [
       {
         name: "Charizard-Mega-Y",
@@ -1616,7 +3806,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-11-08",
     pasteId: "Kuo8dn7SXU",
     hasSps: false,
-    setsBlock: 2,
+    setsBlock: 4,
     members: [
       {
         name: "Golisopod-Mega",
@@ -1655,7 +3845,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-11-08",
     pasteId: "RBz2MQ7DhK",
     hasSps: true,
-    setsBlock: 2,
+    setsBlock: 4,
     members: [
       {
         name: "Floette-Mega",
@@ -1694,7 +3884,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-11-08",
     pasteId: "uTGXmYUryg",
     hasSps: false,
-    setsBlock: 2,
+    setsBlock: 4,
     members: [
       {
         name: "Staraptor-Mega",
@@ -1733,7 +3923,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-11-08",
     pasteId: "idi20fBmet",
     hasSps: false,
-    setsBlock: 2,
+    setsBlock: 5,
     members: [
       {
         name: "Blastoise-Mega",
@@ -1772,7 +3962,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-11-08",
     pasteId: "vX9B06NWWe",
     hasSps: false,
-    setsBlock: 2,
+    setsBlock: 5,
     members: [
       {
         name: "Gengar-Mega",
@@ -1811,7 +4001,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-11-08",
     pasteId: "S4LydMdEo5",
     hasSps: false,
-    setsBlock: 2,
+    setsBlock: 5,
     members: [
       {
         name: "Delphox-Mega",
@@ -1850,7 +4040,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-11-08",
     pasteId: "Rddakf6cQp",
     hasSps: false,
-    setsBlock: 2,
+    setsBlock: 5,
     members: [
       {
         name: "Gardevoir-Mega",
@@ -1889,7 +4079,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-11-08",
     pasteId: "E6GYcWndrj",
     hasSps: false,
-    setsBlock: 2,
+    setsBlock: 5,
     members: [
       {
         name: "Gengar-Mega",
@@ -1928,7 +4118,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-11-08",
     pasteId: "6omRwUXkcy",
     hasSps: false,
-    setsBlock: 2,
+    setsBlock: 5,
     members: [
       {
         name: "Raichu-Mega-Y",
@@ -1968,7 +4158,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "EMWUXPP8DS",
     pasteId: "hslhrAQI2s",
     hasSps: true,
-    setsBlock: 2,
+    setsBlock: 5,
     members: [
       {
         name: "Garchomp-Mega-Z",
@@ -2007,7 +4197,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-11-08",
     pasteId: "TLf57Ya9Um",
     hasSps: false,
-    setsBlock: 2,
+    setsBlock: 5,
     members: [
       {
         name: "Charizard-Mega-Y",
@@ -2046,7 +4236,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-11-08",
     pasteId: "r75nCOQmgX",
     hasSps: false,
-    setsBlock: 2,
+    setsBlock: 5,
     members: [
       {
         name: "Golisopod-Mega",
@@ -2085,7 +4275,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-11-08",
     pasteId: "1YFOa4lyxA",
     hasSps: false,
-    setsBlock: 2,
+    setsBlock: 5,
     members: [
       {
         name: "Gengar-Mega",
@@ -2125,7 +4315,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "TSTXQXU28U",
     pasteId: "2BUF45miuj",
     hasSps: true,
-    setsBlock: 2,
+    setsBlock: 5,
     members: [
       {
         name: "Gengar-Mega",
@@ -2164,7 +4354,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-11-08",
     pasteId: "WIPi6l0m5J",
     hasSps: false,
-    setsBlock: 2,
+    setsBlock: 5,
     members: [
       {
         name: "Charizard-Mega-Y",
@@ -2203,7 +4393,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-11-08",
     pasteId: "ZkTWDeLhfm",
     hasSps: false,
-    setsBlock: 2,
+    setsBlock: 5,
     members: [
       {
         name: "Raichu-Mega-Y",
@@ -2242,7 +4432,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-11-08",
     pasteId: "UCJrpe1rsW",
     hasSps: false,
-    setsBlock: 2,
+    setsBlock: 5,
     members: [
       {
         name: "Garchomp-Mega-Z",
@@ -2281,7 +4471,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-11-08",
     pasteId: "Op0mrYnMo1",
     hasSps: false,
-    setsBlock: 2,
+    setsBlock: 5,
     members: [
       {
         name: "Gengar-Mega",
@@ -2320,7 +4510,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-11-08",
     pasteId: "LAu88riHcC",
     hasSps: false,
-    setsBlock: 2,
+    setsBlock: 5,
     members: [
       {
         name: "Charizard-Mega-Y",
@@ -2358,7 +4548,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-11-07",
     pasteId: "Mgy6vBoiGS",
     hasSps: true,
-    setsBlock: 3,
+    setsBlock: 5,
     members: [
       {
         name: "Glimmora-Mega",
@@ -2397,7 +4587,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "T7L0UJPU47",
     pasteId: "8AdJUCoQbk",
     hasSps: true,
-    setsBlock: 3,
+    setsBlock: 5,
     members: [
       {
         name: "Raichu-Mega-X",
@@ -2437,7 +4627,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "BSS4HQPN8B",
     pasteId: "YU9o6iZmEc",
     hasSps: true,
-    setsBlock: 3,
+    setsBlock: 5,
     members: [
       {
         name: "Floette-Mega",
@@ -2477,7 +4667,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "DTB8105M99",
     pasteId: "y78PbNzhKG",
     hasSps: true,
-    setsBlock: 3,
+    setsBlock: 5,
     members: [
       {
         name: "Glimmora-Mega",
@@ -2516,7 +4706,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-11-08",
     pasteId: "7Lk7kC2KKK",
     hasSps: false,
-    setsBlock: 3,
+    setsBlock: 6,
     members: [
       {
         name: "Charizard-Mega-Y",
@@ -2555,7 +4745,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-11-08",
     pasteId: "UTtIXdAKeH",
     hasSps: false,
-    setsBlock: 3,
+    setsBlock: 6,
     members: [
       {
         name: "Floette-Mega",
@@ -2594,7 +4784,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-11-08",
     pasteId: "3Y7VZofXQh",
     hasSps: false,
-    setsBlock: 3,
+    setsBlock: 6,
     members: [
       {
         name: "Dragonite-Mega",
@@ -2633,7 +4823,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-11-08",
     pasteId: "wLv5EcCqFa",
     hasSps: false,
-    setsBlock: 3,
+    setsBlock: 6,
     members: [
       {
         name: "Charizard-Mega-Y",
@@ -2672,7 +4862,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-11-08",
     pasteId: "L7C7KKFmWg",
     hasSps: false,
-    setsBlock: 3,
+    setsBlock: 6,
     members: [
       {
         name: "Charizard-Mega-Y",
@@ -2711,7 +4901,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-11-08",
     pasteId: "0TduldZPR4",
     hasSps: false,
-    setsBlock: 3,
+    setsBlock: 6,
     members: [
       {
         name: "Floette-Mega",
@@ -2750,7 +4940,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-11-08",
     pasteId: "IHSDYovaJD",
     hasSps: false,
-    setsBlock: 3,
+    setsBlock: 6,
     members: [
       {
         name: "Charizard-Mega-Y",
@@ -2789,7 +4979,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-11-08",
     pasteId: "u8JvDHzz3W",
     hasSps: false,
-    setsBlock: 3,
+    setsBlock: 6,
     members: [
       {
         name: "Charizard-Mega-Y",
@@ -2828,7 +5018,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-11-08",
     pasteId: "V0rjcBrOqZ",
     hasSps: false,
-    setsBlock: 3,
+    setsBlock: 6,
     members: [
       {
         name: "Charizard-Mega-Y",
@@ -2867,7 +5057,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-11-08",
     pasteId: "12xAonpOWN",
     hasSps: false,
-    setsBlock: 3,
+    setsBlock: 6,
     members: [
       {
         name: "Staraptor-Mega",
@@ -2905,7 +5095,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "JBQ9R170NL",
     pasteId: "kzMclKpXIu",
     hasSps: true,
-    setsBlock: 3,
+    setsBlock: 6,
     members: [
       {
         name: "Delphox-Mega",
@@ -2942,7 +5132,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-11-10",
     pasteId: "h97dg6YbAd",
     hasSps: false,
-    setsBlock: 3,
+    setsBlock: 6,
     members: [
       {
         name: "Gengar-Mega",
@@ -2980,7 +5170,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "YYG0UU9QF8",
     pasteId: "EbYiLTByUa",
     hasSps: true,
-    setsBlock: 3,
+    setsBlock: 6,
     members: [
       {
         name: "Floette-Mega",
@@ -3018,7 +5208,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "SJH931RW90",
     pasteId: "lTqaddcIhm",
     hasSps: true,
-    setsBlock: 3,
+    setsBlock: 6,
     members: [
       {
         name: "Lopunny-Mega",
@@ -3058,7 +5248,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "8DCB5LMJ1U",
     pasteId: "P23LROAGPr",
     hasSps: true,
-    setsBlock: 3,
+    setsBlock: 6,
     members: [
       {
         name: "Charizard-Mega-Y",
@@ -3098,7 +5288,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "F5JQV16SGQ",
     pasteId: "qH7WZnR4Rc",
     hasSps: true,
-    setsBlock: 3,
+    setsBlock: 6,
     members: [
       {
         name: "Charizard-Mega-Y",
@@ -3138,7 +5328,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "HFQH948TUW",
     pasteId: "Qab9GgxHEY",
     hasSps: true,
-    setsBlock: 4,
+    setsBlock: 6,
     members: [
       {
         name: "Charizard-Mega-Y",
@@ -3178,7 +5368,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "R11GXTR5MU",
     pasteId: "rS57z6ABPT",
     hasSps: true,
-    setsBlock: 4,
+    setsBlock: 6,
     members: [
       {
         name: "Dragonite-Mega",
@@ -3218,7 +5408,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "SAWJ74SJRW",
     pasteId: "LdYvD5bECx",
     hasSps: true,
-    setsBlock: 4,
+    setsBlock: 6,
     members: [
       {
         name: "Staraptor-Mega",
@@ -3258,7 +5448,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "UW39TSQ7DP",
     pasteId: "7MbqxNUIGO",
     hasSps: true,
-    setsBlock: 4,
+    setsBlock: 6,
     members: [
       {
         name: "Floette-Mega",
@@ -3298,7 +5488,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "A9QA7JYHYG",
     pasteId: "EgVpFO7T1W",
     hasSps: true,
-    setsBlock: 4,
+    setsBlock: 7,
     members: [
       {
         name: "Raichu-Mega-Y",
@@ -3338,7 +5528,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "931XGFXFSQ",
     pasteId: "JpD8sR9tSd",
     hasSps: true,
-    setsBlock: 4,
+    setsBlock: 7,
     members: [
       {
         name: "Floette-Mega",
@@ -3378,7 +5568,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "YECYD8SWGK",
     pasteId: "C4vKLlFnnV",
     hasSps: true,
-    setsBlock: 4,
+    setsBlock: 7,
     members: [
       {
         name: "Dragonite-Mega",
@@ -3418,7 +5608,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "CK3DLQMVTH",
     pasteId: "fY2Vz19R4n",
     hasSps: true,
-    setsBlock: 4,
+    setsBlock: 7,
     members: [
       {
         name: "Charizard-Mega-Y",
@@ -3458,7 +5648,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "3JXYNEUGQE",
     pasteId: "SLd7FaECKi",
     hasSps: true,
-    setsBlock: 4,
+    setsBlock: 7,
     members: [
       {
         name: "Raichu-Mega-Y",
@@ -3498,7 +5688,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "CTMHV2C733",
     pasteId: "awK8mW9LH7",
     hasSps: true,
-    setsBlock: 4,
+    setsBlock: 7,
     members: [
       {
         name: "Gengar-Mega",
@@ -3538,7 +5728,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "P9S5X48KEN",
     pasteId: "Tl4T7YjhxJ",
     hasSps: true,
-    setsBlock: 4,
+    setsBlock: 7,
     members: [
       {
         name: "Heracross-Mega",
@@ -3578,7 +5768,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "2AJ95SDGY5",
     pasteId: "zji46v0iWd",
     hasSps: true,
-    setsBlock: 4,
+    setsBlock: 7,
     members: [
       {
         name: "Aerodactyl-Mega",
@@ -3618,7 +5808,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "PTWXRD14MU",
     pasteId: "27cjG68Vo7",
     hasSps: true,
-    setsBlock: 4,
+    setsBlock: 7,
     members: [
       {
         name: "Drampa-Mega",
@@ -3658,7 +5848,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "91QNX94B9B",
     pasteId: "K9AcJ3SA9D",
     hasSps: true,
-    setsBlock: 4,
+    setsBlock: 7,
     members: [
       {
         name: "Absol-Mega-Z",
@@ -3698,7 +5888,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "5DLBKPF9VD",
     pasteId: "cvPKNTT8gz",
     hasSps: true,
-    setsBlock: 4,
+    setsBlock: 7,
     members: [
       {
         name: "Staraptor-Mega",
@@ -3738,7 +5928,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "4S1C60GNRQ",
     pasteId: "O7ISfLnevP",
     hasSps: true,
-    setsBlock: 4,
+    setsBlock: 7,
     members: [
       {
         name: "Raichu-Mega-Y",
@@ -3778,7 +5968,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "0GPM2REWBQ",
     pasteId: "PqPXQF92We",
     hasSps: true,
-    setsBlock: 4,
+    setsBlock: 7,
     members: [
       {
         name: "Charizard-Mega-Y",
@@ -3818,7 +6008,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "9C0RSMPGDE",
     pasteId: "3fc8W5ctRG",
     hasSps: true,
-    setsBlock: 4,
+    setsBlock: 7,
     members: [
       {
         name: "Raichu-Mega-X",
@@ -3858,7 +6048,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "F5FFTA32NF",
     pasteId: "LljRjdhJNx",
     hasSps: true,
-    setsBlock: 4,
+    setsBlock: 7,
     members: [
       {
         name: "Gardevoir-Mega",
@@ -3898,7 +6088,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "2FDRQS1LV1",
     pasteId: "evYnjf1l7k",
     hasSps: true,
-    setsBlock: 4,
+    setsBlock: 7,
     members: [
       {
         name: "Dragonite-Mega",
@@ -3938,7 +6128,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "VVMKH8V2LG",
     pasteId: "xbMCblyPmC",
     hasSps: true,
-    setsBlock: 5,
+    setsBlock: 7,
     members: [
       {
         name: "Charizard-Mega-Y",
@@ -3978,7 +6168,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "43UHAEPV9G",
     pasteId: "4i6ROQ3URl",
     hasSps: true,
-    setsBlock: 5,
+    setsBlock: 7,
     members: [
       {
         name: "Salamence-Mega",
@@ -4018,7 +6208,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "LHTQJ8LC6F",
     pasteId: "vk6mvMwAD7",
     hasSps: true,
-    setsBlock: 5,
+    setsBlock: 7,
     members: [
       {
         name: "Charizard-Mega-Y",
@@ -4058,7 +6248,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "F1NQXYJ0UY",
     pasteId: "jg5lhyj7ep",
     hasSps: true,
-    setsBlock: 5,
+    setsBlock: 7,
     members: [
       {
         name: "Gengar-Mega",
@@ -4097,7 +6287,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-11-02",
     pasteId: "7uRYm8wnA2",
     hasSps: true,
-    setsBlock: 5,
+    setsBlock: 8,
     members: [
       {
         name: "Gengar-Mega",
@@ -4136,7 +6326,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-11-02",
     pasteId: "6MeatN4MiP",
     hasSps: true,
-    setsBlock: 5,
+    setsBlock: 8,
     members: [
       {
         name: "Staraptor-Mega",
@@ -4176,7 +6366,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "X11HA44MJ7",
     pasteId: "TJQc54L7pW",
     hasSps: true,
-    setsBlock: 5,
+    setsBlock: 8,
     members: [
       {
         name: "Gengar-Mega",
@@ -4216,7 +6406,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "2AJ95SDGY5",
     pasteId: "i4pWAOB6Hz",
     hasSps: true,
-    setsBlock: 5,
+    setsBlock: 8,
     members: [
       {
         name: "Aerodactyl-Mega",
@@ -4256,7 +6446,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "KHDQPSFP8C",
     pasteId: "vyW9P6Ms6p",
     hasSps: true,
-    setsBlock: 5,
+    setsBlock: 8,
     members: [
       {
         name: "Staraptor-Mega",
@@ -4296,7 +6486,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "7PR2WE5XGH",
     pasteId: "hW5Za3Oyni",
     hasSps: true,
-    setsBlock: 5,
+    setsBlock: 8,
     members: [
       {
         name: "Altaria-Mega",
@@ -4336,7 +6526,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "8U33UA8GLY",
     pasteId: "wwK7MDa1CU",
     hasSps: true,
-    setsBlock: 5,
+    setsBlock: 8,
     members: [
       {
         name: "Dragonite-Mega",
@@ -4375,7 +6565,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-11-02",
     pasteId: "dP3GQjJ51Q",
     hasSps: true,
-    setsBlock: 5,
+    setsBlock: 8,
     members: [
       {
         name: "Ampharos-Mega",
@@ -4415,7 +6605,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "CMB286EHE7",
     pasteId: "5Gb2fvvPvS",
     hasSps: true,
-    setsBlock: 5,
+    setsBlock: 8,
     members: [
       {
         name: "Raichu-Mega-Y",
@@ -4455,7 +6645,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "XAQKWTUVKY",
     pasteId: "dpWCWD4URI",
     hasSps: true,
-    setsBlock: 5,
+    setsBlock: 8,
     members: [
       {
         name: "Garchomp-Mega-Z",
@@ -4495,7 +6685,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "WTSS85SG4F",
     pasteId: "CuKLDPs2K6",
     hasSps: true,
-    setsBlock: 5,
+    setsBlock: 8,
     members: [
       {
         name: "Charizard-Mega-Y",
@@ -4535,7 +6725,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "G43HEB8MTL",
     pasteId: "fXZkmbPmAO",
     hasSps: true,
-    setsBlock: 5,
+    setsBlock: 8,
     members: [
       {
         name: "Gengar-Mega",
@@ -4575,7 +6765,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "VDHSBG9VAQ",
     pasteId: "H4iZvci3ss",
     hasSps: true,
-    setsBlock: 5,
+    setsBlock: 8,
     members: [
       {
         name: "Raichu-Mega-Y",
@@ -4615,7 +6805,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "K8JFC99UYB",
     pasteId: "rK9bxRjC2P",
     hasSps: true,
-    setsBlock: 5,
+    setsBlock: 8,
     members: [
       {
         name: "Staraptor-Mega",
@@ -4655,7 +6845,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "K51K78VAAN",
     pasteId: "D42TIEnjzi",
     hasSps: true,
-    setsBlock: 5,
+    setsBlock: 8,
     members: [
       {
         name: "Delphox-Mega",
@@ -4695,7 +6885,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "J826EGJ4UX",
     pasteId: "f7OPO3mRL1",
     hasSps: true,
-    setsBlock: 5,
+    setsBlock: 8,
     members: [
       {
         name: "Charizard-Mega-Y",
@@ -4735,7 +6925,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "HWJP9LX695",
     pasteId: "L5lhZsQ22i",
     hasSps: true,
-    setsBlock: 6,
+    setsBlock: 8,
     members: [
       {
         name: "Delphox-Mega",
@@ -4775,7 +6965,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "F209748LA2",
     pasteId: "9BPUVq71HQ",
     hasSps: true,
-    setsBlock: 6,
+    setsBlock: 8,
     members: [
       {
         name: "Dragonite-Mega",
@@ -4815,7 +7005,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "7LMD0PPFBN",
     pasteId: "l93AusRxLl",
     hasSps: true,
-    setsBlock: 6,
+    setsBlock: 8,
     members: [
       {
         name: "Gardevoir-Mega",
@@ -4854,7 +7044,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-11-05",
     pasteId: "rzt1wiJWx4",
     hasSps: true,
-    setsBlock: 6,
+    setsBlock: 8,
     members: [
       {
         name: "Raichu-Mega-Y",
@@ -4894,7 +7084,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "EURSHS4T1Y",
     pasteId: "tckk5m1f4p",
     hasSps: true,
-    setsBlock: 6,
+    setsBlock: 9,
     members: [
       {
         name: "Dragonite-Mega",
@@ -4934,7 +7124,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "XRWKCU45WC",
     pasteId: "ORVknicVI0",
     hasSps: true,
-    setsBlock: 6,
+    setsBlock: 9,
     members: [
       {
         name: "Dragonite-Mega",
@@ -4974,7 +7164,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "BP8NN87JBU",
     pasteId: "1FwGiRNoII",
     hasSps: true,
-    setsBlock: 6,
+    setsBlock: 9,
     members: [
       {
         name: "Floette-Mega",
@@ -5013,7 +7203,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-11-02",
     pasteId: "qmdkos0x28",
     hasSps: true,
-    setsBlock: 6,
+    setsBlock: 9,
     members: [
       {
         name: "Charizard-Mega-Y",
@@ -5053,7 +7243,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "G5EMS9S8CA",
     pasteId: "pP5sFi6XsG",
     hasSps: true,
-    setsBlock: 6,
+    setsBlock: 9,
     members: [
       {
         name: "Charizard-Mega-Y",
@@ -5093,7 +7283,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "1FB5N56JE9",
     pasteId: "XzbGXav5Ny",
     hasSps: true,
-    setsBlock: 6,
+    setsBlock: 9,
     members: [
       {
         name: "Charizard-Mega-Y",
@@ -5133,7 +7323,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "FQR86Y4K23",
     pasteId: "X6dTclPHQs",
     hasSps: true,
-    setsBlock: 6,
+    setsBlock: 9,
     members: [
       {
         name: "Charizard-Mega-Y",
@@ -5173,7 +7363,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "K6TA4CNWFQ",
     pasteId: "BVqZmwJrFY",
     hasSps: true,
-    setsBlock: 6,
+    setsBlock: 9,
     members: [
       {
         name: "Charizard-Mega-Y",
@@ -5213,7 +7403,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "51MXQ9LDE4",
     pasteId: "81fbuob2k5",
     hasSps: true,
-    setsBlock: 6,
+    setsBlock: 9,
     members: [
       {
         name: "Charizard-Mega-Y",
@@ -5253,7 +7443,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "7D869YP7BE",
     pasteId: "tfzjKgoB8Y",
     hasSps: true,
-    setsBlock: 6,
+    setsBlock: 9,
     members: [
       {
         name: "Aerodactyl-Mega",
@@ -5293,7 +7483,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "BLJLXF74HS",
     pasteId: "9GFQuQQK8q",
     hasSps: true,
-    setsBlock: 6,
+    setsBlock: 9,
     members: [
       {
         name: "Dragonite-Mega",
@@ -5333,7 +7523,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "VGDP4630X8",
     pasteId: "mnm4qrIGSp",
     hasSps: true,
-    setsBlock: 6,
+    setsBlock: 9,
     members: [
       {
         name: "Charizard-Mega-Y",
@@ -5373,7 +7563,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "AVTF73NS47",
     pasteId: "fF5lUHLfs2",
     hasSps: true,
-    setsBlock: 6,
+    setsBlock: 9,
     members: [
       {
         name: "Golisopod-Mega",
@@ -5413,7 +7603,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "6E2GS1EWG7",
     pasteId: "m9utbxBPjY",
     hasSps: true,
-    setsBlock: 6,
+    setsBlock: 9,
     members: [
       {
         name: "Blastoise-Mega",
@@ -5453,7 +7643,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "NKLDK2E0AS",
     pasteId: "pr26w8BhGa",
     hasSps: true,
-    setsBlock: 6,
+    setsBlock: 9,
     members: [
       {
         name: "Dragonite-Mega",
@@ -5492,7 +7682,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-11-02",
     pasteId: "ZOsjEBGV8N",
     hasSps: true,
-    setsBlock: 6,
+    setsBlock: 9,
     members: [
       {
         name: "Charizard-Mega-Y",
@@ -5531,7 +7721,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-11-02",
     pasteId: "cgPlGlb1bW",
     hasSps: true,
-    setsBlock: 7,
+    setsBlock: 9,
     members: [
       {
         name: "Charizard-Mega-Y",
@@ -5571,7 +7761,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "0B0998RJPR",
     pasteId: "0J75BjQLHq",
     hasSps: true,
-    setsBlock: 7,
+    setsBlock: 9,
     members: [
       {
         name: "Charizard-Mega-Y",
@@ -5611,7 +7801,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "PJJLN7YQTE",
     pasteId: "7C9gBbZsyb",
     hasSps: true,
-    setsBlock: 7,
+    setsBlock: 9,
     members: [
       {
         name: "Garchomp-Mega",
@@ -5651,7 +7841,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "NH5KAB2FEC",
     pasteId: "5yO7XDjrpj",
     hasSps: true,
-    setsBlock: 7,
+    setsBlock: 9,
     members: [
       {
         name: "Gengar-Mega",
@@ -5690,7 +7880,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-11-02",
     pasteId: "xpyuQCZhdw",
     hasSps: true,
-    setsBlock: 7,
+    setsBlock: 10,
     members: [
       {
         name: "Metagross-Mega",
@@ -5730,7 +7920,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "HD44APBCS7",
     pasteId: "5vOaaxneoQ",
     hasSps: true,
-    setsBlock: 7,
+    setsBlock: 10,
     members: [
       {
         name: "Floette-Mega",
@@ -5770,7 +7960,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "KNBA0SNV8V",
     pasteId: "YJGFtEAB5c",
     hasSps: true,
-    setsBlock: 7,
+    setsBlock: 10,
     members: [
       {
         name: "Gardevoir-Mega",
@@ -5810,7 +8000,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "WQBRGKATC2",
     pasteId: "LfcN2aOuhm",
     hasSps: true,
-    setsBlock: 7,
+    setsBlock: 10,
     members: [
       {
         name: "Charizard-Mega-Y",
@@ -5850,7 +8040,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "9Q4U923PFQ",
     pasteId: "tZTu7XGUxs",
     hasSps: true,
-    setsBlock: 7,
+    setsBlock: 10,
     members: [
       {
         name: "Blastoise-Mega",
@@ -5890,7 +8080,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "JYYNJ6D976",
     pasteId: "EF8n0AJtJd",
     hasSps: true,
-    setsBlock: 7,
+    setsBlock: 10,
     members: [
       {
         name: "Absol-Mega-Z",
@@ -5928,7 +8118,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-11-02",
     pasteId: "ohQ7DsH4v6",
     hasSps: true,
-    setsBlock: 7,
+    setsBlock: 10,
     members: [
       {
         name: "Charizard-Mega-Y",
@@ -5967,7 +8157,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "3JXYNEUGQE",
     pasteId: "mjEnllTubM",
     hasSps: true,
-    setsBlock: 7,
+    setsBlock: 10,
     members: [
       {
         name: "Raichu-Mega-Y",
@@ -6006,7 +8196,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "83TMDHG9EH",
     pasteId: "DaiKAcRGOo",
     hasSps: true,
-    setsBlock: 7,
+    setsBlock: 10,
     members: [
       {
         name: "Pyroar-Mega",
@@ -6045,7 +8235,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "7T6PB29L6C",
     pasteId: "Kr5e84UyF9",
     hasSps: true,
-    setsBlock: 7,
+    setsBlock: 10,
     members: [
       {
         name: "Raichu-Mega-Y",
@@ -6083,7 +8273,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-11-02",
     pasteId: "GglbRemwS7",
     hasSps: true,
-    setsBlock: 7,
+    setsBlock: 10,
     members: [
       {
         name: "Raichu-Mega-X",
@@ -6121,7 +8311,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-11-02",
     pasteId: "JfLKTZd0ED",
     hasSps: true,
-    setsBlock: 7,
+    setsBlock: 10,
     members: [
       {
         name: "Dragonite-Mega",
@@ -6160,7 +8350,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "68UQ9CYWUX",
     pasteId: "KG2dkg4m2S",
     hasSps: true,
-    setsBlock: 7,
+    setsBlock: 10,
     members: [
       {
         name: "Raichu-Mega-Y",
@@ -6199,7 +8389,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "F8FKT9YKXC",
     pasteId: "18lMbiwOOj",
     hasSps: true,
-    setsBlock: 7,
+    setsBlock: 10,
     members: [
       {
         name: "Raichu-Mega-X",
@@ -6238,7 +8428,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "KXNVBUBLPA",
     pasteId: "QiaZIKuN7W",
     hasSps: true,
-    setsBlock: 7,
+    setsBlock: 10,
     members: [
       {
         name: "Blastoise-Mega",
@@ -6277,7 +8467,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "5L1S5FL4FK",
     pasteId: "IXDv6qbmC7",
     hasSps: true,
-    setsBlock: 7,
+    setsBlock: 10,
     members: [
       {
         name: "Charizard-Mega-Y",
@@ -6316,7 +8506,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "XDC11HGXH2",
     pasteId: "0QdZNA1Gvr",
     hasSps: true,
-    setsBlock: 8,
+    setsBlock: 10,
     members: [
       {
         name: "Gardevoir-Mega",
@@ -6355,7 +8545,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "TKNNNA5JJK",
     pasteId: "k1ViaeFMGl",
     hasSps: true,
-    setsBlock: 8,
+    setsBlock: 10,
     members: [
       {
         name: "Drampa-Mega",
@@ -6394,7 +8584,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "PJGRYLQQ4V",
     pasteId: "xulu4hrBsO",
     hasSps: true,
-    setsBlock: 8,
+    setsBlock: 10,
     members: [
       {
         name: "Barbaracle-Mega",
@@ -6431,7 +8621,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-11-05",
     pasteId: "eAoKSDVNJr",
     hasSps: true,
-    setsBlock: 8,
+    setsBlock: 10,
     members: [
       {
         name: "Metagross-Mega",
@@ -6468,7 +8658,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-11-04",
     pasteId: "kC0B97qhF5",
     hasSps: true,
-    setsBlock: 8,
+    setsBlock: 11,
     members: [
       {
         name: "Dragonite-Mega",
@@ -6506,7 +8696,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "T6R01MXBHW",
     pasteId: "h8mSj5hoDO",
     hasSps: true,
-    setsBlock: 8,
+    setsBlock: 11,
     members: [
       {
         name: "Raichu-Mega-Y",
@@ -6544,7 +8734,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "D170EQ156B",
     pasteId: "N9EDwVfkIZ",
     hasSps: true,
-    setsBlock: 8,
+    setsBlock: 11,
     members: [
       {
         name: "Garchomp-Mega-Z",
@@ -6582,7 +8772,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "K8R1AK718E",
     pasteId: "UZ3m0aAfEE",
     hasSps: true,
-    setsBlock: 8,
+    setsBlock: 11,
     members: [
       {
         name: "Staraptor-Mega",
@@ -6620,7 +8810,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "C3AD4NG2GS",
     pasteId: "YLgDIgGOst",
     hasSps: true,
-    setsBlock: 8,
+    setsBlock: 11,
     members: [
       {
         name: "Charizard-Mega-Y",
@@ -6659,7 +8849,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-11-02",
     pasteId: "TnZxmwxKNT",
     hasSps: true,
-    setsBlock: 8,
+    setsBlock: 11,
     members: [
       {
         name: "Mawile-Mega",
@@ -6698,7 +8888,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-11-06",
     pasteId: "ViV2KBE6Oa",
     hasSps: true,
-    setsBlock: 8,
+    setsBlock: 11,
     members: [
       {
         name: "Blastoise-Mega",
@@ -6738,7 +8928,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "1V4XVBR3Y6",
     pasteId: "skUZrdsMm1",
     hasSps: true,
-    setsBlock: 8,
+    setsBlock: 11,
     members: [
       {
         name: "Staraptor-Mega",
@@ -6778,7 +8968,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "C8BN5AKEH8",
     pasteId: "BvTyneYM9h",
     hasSps: true,
-    setsBlock: 8,
+    setsBlock: 11,
     members: [
       {
         name: "Floette-Mega",
@@ -6818,7 +9008,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "JQDVTFK10X",
     pasteId: "p6rhqq2SX2",
     hasSps: true,
-    setsBlock: 8,
+    setsBlock: 11,
     members: [
       {
         name: "Charizard-Mega-Y",
@@ -6858,7 +9048,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "RK5BCHW4S0",
     pasteId: "qE09SPcidc",
     hasSps: true,
-    setsBlock: 8,
+    setsBlock: 11,
     members: [
       {
         name: "Charizard-Mega-Y",
@@ -6897,7 +9087,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-11-02",
     pasteId: "ngdh8fuBUo",
     hasSps: false,
-    setsBlock: 8,
+    setsBlock: 11,
     members: [
       {
         name: "Charizard-Mega-Y",
@@ -6936,7 +9126,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-11-02",
     pasteId: "YCfwewiiS0",
     hasSps: false,
-    setsBlock: 8,
+    setsBlock: 11,
     members: [
       {
         name: "Floette-Mega",
@@ -6975,7 +9165,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-11-02",
     pasteId: "GExDNI3iBD",
     hasSps: false,
-    setsBlock: 8,
+    setsBlock: 11,
     members: [
       {
         name: "Charizard-Mega-Y",
@@ -7014,7 +9204,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-11-02",
     pasteId: "XQzkCTqxGR",
     hasSps: false,
-    setsBlock: 8,
+    setsBlock: 11,
     members: [
       {
         name: "Delphox-Mega",
@@ -7053,7 +9243,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-11-02",
     pasteId: "JT2Mdkud2Q",
     hasSps: false,
-    setsBlock: 8,
+    setsBlock: 11,
     members: [
       {
         name: "Charizard-Mega-Y",
@@ -7092,7 +9282,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-11-02",
     pasteId: "3ck4vXfZnM",
     hasSps: false,
-    setsBlock: 9,
+    setsBlock: 11,
     members: [
       {
         name: "Charizard-Mega-Y",
@@ -7131,7 +9321,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-11-02",
     pasteId: "M1WGAljLCv",
     hasSps: false,
-    setsBlock: 9,
+    setsBlock: 11,
     members: [
       {
         name: "Charizard-Mega-Y",
@@ -7170,7 +9360,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-11-02",
     pasteId: "B72WSS02da",
     hasSps: false,
-    setsBlock: 9,
+    setsBlock: 11,
     members: [
       {
         name: "Raichu-Mega-Y",
@@ -7209,7 +9399,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-11-02",
     pasteId: "NEsSwpmks8",
     hasSps: false,
-    setsBlock: 9,
+    setsBlock: 11,
     members: [
       {
         name: "Raichu-Mega-Y",
@@ -7248,7 +9438,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-11-02",
     pasteId: "mYgqCCYcyT",
     hasSps: false,
-    setsBlock: 9,
+    setsBlock: 12,
     members: [
       {
         name: "Dragonite-Mega",
@@ -7288,7 +9478,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "6CNDDNSNSW",
     pasteId: "utcaH01x6P",
     hasSps: true,
-    setsBlock: 9,
+    setsBlock: 12,
     members: [
       {
         name: "Glimmora-Mega",
@@ -7328,7 +9518,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "MC027MKNDF",
     pasteId: "f1eSBfgzLG",
     hasSps: true,
-    setsBlock: 9,
+    setsBlock: 12,
     members: [
       {
         name: "Froslass-Mega",
@@ -7368,7 +9558,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "5GCS285NPL",
     pasteId: "DSqDAJBxEm",
     hasSps: true,
-    setsBlock: 9,
+    setsBlock: 12,
     members: [
       {
         name: "Charizard-Mega-Y",
@@ -7408,7 +9598,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "BKS8L17LK5",
     pasteId: "Z3CGVZbVu8",
     hasSps: true,
-    setsBlock: 9,
+    setsBlock: 12,
     members: [
       {
         name: "Aerodactyl-Mega",
@@ -7448,7 +9638,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "RJWTJGEJH1",
     pasteId: "lZqHh2A3yr",
     hasSps: true,
-    setsBlock: 9,
+    setsBlock: 12,
     members: [
       {
         name: "Golisopod-Mega",
@@ -7488,7 +9678,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "MGKLWBSEVE",
     pasteId: "9o1uDDLsgW",
     hasSps: true,
-    setsBlock: 9,
+    setsBlock: 12,
     members: [
       {
         name: "Golisopod-Mega",
@@ -7528,7 +9718,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "SN0Q5JTUCH",
     pasteId: "febx1gjL2i",
     hasSps: true,
-    setsBlock: 9,
+    setsBlock: 12,
     members: [
       {
         name: "Blaziken-Mega",
@@ -7568,7 +9758,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "BGR86EBGRT",
     pasteId: "EwEgCzn1C1",
     hasSps: true,
-    setsBlock: 9,
+    setsBlock: 12,
     members: [
       {
         name: "Delphox-Mega",
@@ -7608,7 +9798,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "UXBHR9D5RK",
     pasteId: "6Hk8VqTXwH",
     hasSps: true,
-    setsBlock: 9,
+    setsBlock: 12,
     members: [
       {
         name: "Staraptor-Mega",
@@ -7648,7 +9838,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "CKFBRD3UUR",
     pasteId: "O9seReQv4B",
     hasSps: true,
-    setsBlock: 9,
+    setsBlock: 12,
     members: [
       {
         name: "Gardevoir-Mega",
@@ -7688,7 +9878,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "EN43XY37V1",
     pasteId: "X2qeL2UQ63",
     hasSps: true,
-    setsBlock: 9,
+    setsBlock: 12,
     members: [
       {
         name: "Charizard-Mega-Y",
@@ -7728,7 +9918,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "8Q5AAFHHMM",
     pasteId: "GEjCRrV906",
     hasSps: true,
-    setsBlock: 9,
+    setsBlock: 12,
     members: [
       {
         name: "Aerodactyl-Mega",
@@ -7766,7 +9956,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "9KDKCQ8YAY",
     pasteId: "EoXVtPAD9n",
     hasSps: true,
-    setsBlock: 9,
+    setsBlock: 12,
     members: [
       {
         name: "Camerupt-Mega",
@@ -7803,7 +9993,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-10-29",
     pasteId: "ReNWLO3e5w",
     hasSps: false,
-    setsBlock: 9,
+    setsBlock: 12,
     members: [
       {
         name: "Camerupt-Mega",
@@ -7843,7 +10033,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "LRA7PMUAAF",
     pasteId: "5OFjbH7hwq",
     hasSps: true,
-    setsBlock: 9,
+    setsBlock: 12,
     members: [
       {
         name: "Glimmora-Mega",
@@ -7881,7 +10071,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "EGJR0PYH5A",
     pasteId: "7hSWylkhOD",
     hasSps: true,
-    setsBlock: 10,
+    setsBlock: 12,
     members: [
       {
         name: "Floette-Mega",
@@ -7921,7 +10111,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "0QK4AB237U",
     pasteId: "im7bb7AWqD",
     hasSps: true,
-    setsBlock: 10,
+    setsBlock: 12,
     members: [
       {
         name: "Charizard-Mega-Y",
@@ -7960,7 +10150,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-10-25",
     pasteId: "zr6JOH9wiS",
     hasSps: false,
-    setsBlock: 10,
+    setsBlock: 12,
     members: [
       {
         name: "Raichu-Mega-Y",
@@ -7999,7 +10189,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-10-25",
     pasteId: "eU6jH4KsYt",
     hasSps: false,
-    setsBlock: 10,
+    setsBlock: 12,
     members: [
       {
         name: "Staraptor-Mega",
@@ -8038,7 +10228,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-10-25",
     pasteId: "7KE4WGhI68",
     hasSps: false,
-    setsBlock: 10,
+    setsBlock: 13,
     members: [
       {
         name: "Blaziken-Mega",
@@ -8077,7 +10267,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-10-25",
     pasteId: "LNS5slVE64",
     hasSps: false,
-    setsBlock: 10,
+    setsBlock: 13,
     members: [
       {
         name: "Charizard-Mega-Y",
@@ -8116,7 +10306,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-10-25",
     pasteId: "lzKXcBs7m3",
     hasSps: false,
-    setsBlock: 10,
+    setsBlock: 13,
     members: [
       {
         name: "Aerodactyl-Mega",
@@ -8155,7 +10345,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-10-25",
     pasteId: "Dib6qu9qIP",
     hasSps: false,
-    setsBlock: 10,
+    setsBlock: 13,
     members: [
       {
         name: "Charizard-Mega-Y",
@@ -8194,7 +10384,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-10-25",
     pasteId: "lcNFWQem71",
     hasSps: false,
-    setsBlock: 10,
+    setsBlock: 13,
     members: [
       {
         name: "Charizard-Mega-Y",
@@ -8233,7 +10423,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-10-25",
     pasteId: "Nc1YshJoVM",
     hasSps: false,
-    setsBlock: 10,
+    setsBlock: 13,
     members: [
       {
         name: "Floette-Mega",
@@ -8272,7 +10462,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-10-25",
     pasteId: "Ir1MziPJ5Y",
     hasSps: false,
-    setsBlock: 10,
+    setsBlock: 13,
     members: [
       {
         name: "Delphox-Mega",
@@ -8311,7 +10501,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-10-25",
     pasteId: "dWdErpQ5HU",
     hasSps: false,
-    setsBlock: 10,
+    setsBlock: 13,
     members: [
       {
         name: "Delphox-Mega",
@@ -8351,7 +10541,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "5BM86P0C7E",
     pasteId: "XtAxVVKB54",
     hasSps: true,
-    setsBlock: 10,
+    setsBlock: 13,
     members: [
       {
         name: "Charizard-Mega-Y",
@@ -8391,7 +10581,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "06QQRF03CE",
     pasteId: "jttpzqIOyV",
     hasSps: true,
-    setsBlock: 10,
+    setsBlock: 13,
     members: [
       {
         name: "Garchomp-Mega-Z",
@@ -8431,7 +10621,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "199JW2B5GE",
     pasteId: "HSXfYBTfS8",
     hasSps: true,
-    setsBlock: 10,
+    setsBlock: 13,
     members: [
       {
         name: "Gardevoir-Mega",
@@ -8471,7 +10661,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "PUMVJSDMM2",
     pasteId: "xm6ZgqOmtB",
     hasSps: true,
-    setsBlock: 10,
+    setsBlock: 13,
     members: [
       {
         name: "Gengar-Mega",
@@ -8510,7 +10700,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "47RPQ8H6X8",
     pasteId: "KZw9cyC41W",
     hasSps: true,
-    setsBlock: 10,
+    setsBlock: 13,
     members: [
       {
         name: "Raichu-Mega-Y",
@@ -8549,7 +10739,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "WB89UA0F2Y",
     pasteId: "mcCFUHDvJ9",
     hasSps: true,
-    setsBlock: 10,
+    setsBlock: 13,
     members: [
       {
         name: "Delphox-Mega",
@@ -8589,7 +10779,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "L5RBYL90F2",
     pasteId: "ioWOY3rQzY",
     hasSps: true,
-    setsBlock: 10,
+    setsBlock: 13,
     members: [
       {
         name: "Charizard-Mega-Y",
@@ -8629,7 +10819,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "QGFP9HR7QT",
     pasteId: "3RMEoCrxJO",
     hasSps: true,
-    setsBlock: 10,
+    setsBlock: 13,
     members: [
       {
         name: "Golisopod-Mega",
@@ -8668,7 +10858,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-10-25",
     pasteId: "9Vi4wIEtmm",
     hasSps: false,
-    setsBlock: 11,
+    setsBlock: 13,
     members: [
       {
         name: "Golisopod-Mega",
@@ -8707,7 +10897,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-10-26",
     pasteId: "UxMbqnhBrt",
     hasSps: true,
-    setsBlock: 11,
+    setsBlock: 13,
     members: [
       {
         name: "Froslass-Mega",
@@ -8746,7 +10936,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-10-25",
     pasteId: "Ob34bg4TLk",
     hasSps: false,
-    setsBlock: 11,
+    setsBlock: 13,
     members: [
       {
         name: "Camerupt-Mega",
@@ -8785,7 +10975,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-10-25",
     pasteId: "16Elp4S0EG",
     hasSps: false,
-    setsBlock: 11,
+    setsBlock: 13,
     members: [
       {
         name: "Charizard-Mega-Y",
@@ -8824,7 +11014,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-10-25",
     pasteId: "aqL3rNJbPb",
     hasSps: false,
-    setsBlock: 11,
+    setsBlock: 14,
     members: [
       {
         name: "Raichu-Mega-Y",
@@ -8863,7 +11053,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-10-25",
     pasteId: "UJBUzMulR2",
     hasSps: false,
-    setsBlock: 11,
+    setsBlock: 14,
     members: [
       {
         name: "Floette-Mega",
@@ -8902,7 +11092,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-10-25",
     pasteId: "Z7bjeH84Yl",
     hasSps: false,
-    setsBlock: 11,
+    setsBlock: 14,
     members: [
       {
         name: "Staraptor-Mega",
@@ -8941,7 +11131,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-10-25",
     pasteId: "e8OAynlhKV",
     hasSps: false,
-    setsBlock: 11,
+    setsBlock: 14,
     members: [
       {
         name: "Charizard-Mega-Y",
@@ -8980,7 +11170,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-10-25",
     pasteId: "38JZb5v9pk",
     hasSps: false,
-    setsBlock: 11,
+    setsBlock: 14,
     members: [
       {
         name: "Garchomp-Mega-Z",
@@ -9019,7 +11209,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-10-25",
     pasteId: "Qum67yfBkw",
     hasSps: false,
-    setsBlock: 11,
+    setsBlock: 14,
     members: [
       {
         name: "Floette-Mega",
@@ -9058,7 +11248,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-10-25",
     pasteId: "gS82sqOPv7",
     hasSps: false,
-    setsBlock: 11,
+    setsBlock: 14,
     members: [
       {
         name: "Delphox-Mega",
@@ -9098,7 +11288,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "3NY791SDCM",
     pasteId: "mTrv5iHg4u",
     hasSps: true,
-    setsBlock: 11,
+    setsBlock: 14,
     members: [
       {
         name: "Floette-Mega",
@@ -9138,7 +11328,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "3TSWSCNCQM",
     pasteId: "ajQaGZCa89",
     hasSps: true,
-    setsBlock: 11,
+    setsBlock: 14,
     members: [
       {
         name: "Delphox-Mega",
@@ -9176,7 +11366,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "KNXUA8RUYQ",
     pasteId: "K50jBB3oBQ",
     hasSps: true,
-    setsBlock: 11,
+    setsBlock: 14,
     members: [
       {
         name: "Gallade-Mega",
@@ -9214,7 +11404,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "L2EXSMKPJX",
     pasteId: "KsWpkjrcTR",
     hasSps: true,
-    setsBlock: 11,
+    setsBlock: 14,
     members: [
       {
         name: "Gengar-Mega",
@@ -9252,7 +11442,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "0790HHX12R",
     pasteId: "7HynuV8vZ4",
     hasSps: true,
-    setsBlock: 11,
+    setsBlock: 14,
     members: [
       {
         name: "Aerodactyl-Mega",
@@ -9292,7 +11482,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "B1V7P36K13",
     pasteId: "pMypIQZuVe",
     hasSps: true,
-    setsBlock: 11,
+    setsBlock: 14,
     members: [
       {
         name: "Camerupt-Mega",
@@ -9332,7 +11522,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "5EQS0H68M0",
     pasteId: "sorPlPWwWb",
     hasSps: true,
-    setsBlock: 11,
+    setsBlock: 14,
     members: [
       {
         name: "Gengar-Mega",
@@ -9372,7 +11562,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "5C9LNUSWUY",
     pasteId: "GcziYKD3Hn",
     hasSps: true,
-    setsBlock: 11,
+    setsBlock: 14,
     members: [
       {
         name: "Raichu-Mega-Y",
@@ -9411,7 +11601,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-10-18",
     pasteId: "al6I0DAf0n",
     hasSps: true,
-    setsBlock: 11,
+    setsBlock: 14,
     members: [
       {
         name: "Charizard-Mega-Y",
@@ -9451,7 +11641,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "JRHT5NU7YT",
     pasteId: "BI5rX6EtmZ",
     hasSps: true,
-    setsBlock: 12,
+    setsBlock: 14,
     members: [
       {
         name: "Delphox-Mega",
@@ -9491,7 +11681,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "MD0U61Q01A",
     pasteId: "4AZWyawtFw",
     hasSps: true,
-    setsBlock: 12,
+    setsBlock: 14,
     members: [
       {
         name: "Froslass-Mega",
@@ -9531,7 +11721,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "SRVVV1PQ1Q",
     pasteId: "HoCma0RjfY",
     hasSps: true,
-    setsBlock: 12,
+    setsBlock: 14,
     members: [
       {
         name: "Delphox-Mega",
@@ -9571,7 +11761,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "VNG2L82NGQ",
     pasteId: "8l8uGuohzY",
     hasSps: true,
-    setsBlock: 12,
+    setsBlock: 14,
     members: [
       {
         name: "Glimmora-Mega",
@@ -9611,7 +11801,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "4A2NJKBK3X",
     pasteId: "pMBRLDJzeN",
     hasSps: true,
-    setsBlock: 12,
+    setsBlock: 15,
     members: [
       {
         name: "Raichu-Mega-Y",
@@ -9651,7 +11841,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "08D8P37WUD",
     pasteId: "D893CqZF8N",
     hasSps: true,
-    setsBlock: 12,
+    setsBlock: 15,
     members: [
       {
         name: "Charizard-Mega-Y",
@@ -9689,7 +11879,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-10-21",
     pasteId: "MMdpQleOlF",
     hasSps: true,
-    setsBlock: 12,
+    setsBlock: 15,
     members: [
       {
         name: "Froslass-Mega",
@@ -9728,7 +11918,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-10-19",
     pasteId: "XVn2jOo5Eg",
     hasSps: true,
-    setsBlock: 12,
+    setsBlock: 15,
     members: [
       {
         name: "Floette-Mega",
@@ -9767,7 +11957,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-10-18",
     pasteId: "VKHeUDSRih",
     hasSps: false,
-    setsBlock: 12,
+    setsBlock: 15,
     members: [
       {
         name: "Golisopod-Mega",
@@ -9806,7 +11996,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-10-18",
     pasteId: "rlAPVAkqxq",
     hasSps: false,
-    setsBlock: 12,
+    setsBlock: 15,
     members: [
       {
         name: "Charizard-Mega-Y",
@@ -9844,7 +12034,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "XRYULNM61Y",
     pasteId: "4nb8BCEtvG",
     hasSps: true,
-    setsBlock: 12,
+    setsBlock: 15,
     members: [
       {
         name: "Blaziken-Mega",
@@ -9881,7 +12071,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-10-18",
     pasteId: "TKmxUrOrOv",
     hasSps: true,
-    setsBlock: 12,
+    setsBlock: 15,
     members: [
       {
         name: "Floette-Mega",
@@ -9919,7 +12109,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "4KWLQW2D2E",
     pasteId: "phmq8fflEq",
     hasSps: true,
-    setsBlock: 12,
+    setsBlock: 15,
     members: [
       {
         name: "Beedrill-Mega",
@@ -9957,7 +12147,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "X08YRXV2LU",
     pasteId: "B9yDW3Aadd",
     hasSps: true,
-    setsBlock: 12,
+    setsBlock: 15,
     members: [
       {
         name: "Hawlucha-Mega",
@@ -9994,7 +12184,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-10-14",
     pasteId: "hQ8RHzjLta",
     hasSps: true,
-    setsBlock: 12,
+    setsBlock: 15,
     members: [
       {
         name: "Mawile-Mega",
@@ -10032,7 +12222,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "58SF7GD3WV",
     pasteId: "LJRgFAXAvc",
     hasSps: true,
-    setsBlock: 12,
+    setsBlock: 15,
     members: [
       {
         name: "Mawile-Mega",
@@ -10070,7 +12260,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "2Q2G3VQG8L",
     pasteId: "FyebbyhJRe",
     hasSps: true,
-    setsBlock: 12,
+    setsBlock: 15,
     members: [
       {
         name: "Golisopod-Mega",
@@ -10107,7 +12297,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-10-15",
     pasteId: "mU7tIwwBgE",
     hasSps: true,
-    setsBlock: 12,
+    setsBlock: 15,
     members: [
       {
         name: "Charizard-Mega-Y",
@@ -10145,7 +12335,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "FKCY78DKWR",
     pasteId: "K2OZx2ommz",
     hasSps: true,
-    setsBlock: 12,
+    setsBlock: 15,
     members: [
       {
         name: "Charizard-Mega-Y",
@@ -10183,7 +12373,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "7ATL96V93J",
     pasteId: "zQOyO96TQK",
     hasSps: true,
-    setsBlock: 12,
+    setsBlock: 15,
     members: [
       {
         name: "Dragonite-Mega",
@@ -10221,7 +12411,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "0PJRTPUDRQ",
     pasteId: "5z8ITXHCwx",
     hasSps: true,
-    setsBlock: 13,
+    setsBlock: 15,
     members: [
       {
         name: "Greninja-Mega",
@@ -10260,7 +12450,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-10-12",
     pasteId: "mF1NKv9qQt",
     hasSps: false,
-    setsBlock: 13,
+    setsBlock: 15,
     members: [
       {
         name: "Charizard-Mega-Y",
@@ -10299,7 +12489,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-10-12",
     pasteId: "LIXmRl2PPX",
     hasSps: true,
-    setsBlock: 13,
+    setsBlock: 15,
     members: [
       {
         name: "Charizard-Mega-Y",
@@ -10338,7 +12528,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-10-12",
     pasteId: "AYfGxhuHmB",
     hasSps: true,
-    setsBlock: 13,
+    setsBlock: 15,
     members: [
       {
         name: "Charizard-Mega-Y",
@@ -10378,7 +12568,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "9979JV2YPM",
     pasteId: "NMKQGhd5Vu",
     hasSps: true,
-    setsBlock: 13,
+    setsBlock: 16,
     members: [
       {
         name: "Staraptor-Mega",
@@ -10418,7 +12608,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "62NGNS441A",
     pasteId: "MUEsiHy2rL",
     hasSps: true,
-    setsBlock: 13,
+    setsBlock: 16,
     members: [
       {
         name: "Floette-Mega",
@@ -10458,7 +12648,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "2QWVB7XA7U",
     pasteId: "Oa3xql8ZT0",
     hasSps: true,
-    setsBlock: 13,
+    setsBlock: 16,
     members: [
       {
         name: "Garchomp-Mega-Z",
@@ -10497,7 +12687,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-10-12",
     pasteId: "1eT9s90Fq4",
     hasSps: false,
-    setsBlock: 13,
+    setsBlock: 16,
     members: [
       {
         name: "Floette-Mega",
@@ -10536,7 +12726,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-10-12",
     pasteId: "gomZfg8j9w",
     hasSps: false,
-    setsBlock: 13,
+    setsBlock: 16,
     members: [
       {
         name: "Dragonite-Mega",
@@ -10576,7 +12766,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "J0JKDSS5VV",
     pasteId: "rxTLwWDyxQ",
     hasSps: true,
-    setsBlock: 13,
+    setsBlock: 16,
     members: [
       {
         name: "Charizard-Mega-Y",
@@ -10616,7 +12806,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "1TK6W03RVK",
     pasteId: "K9ul3v90hW",
     hasSps: true,
-    setsBlock: 13,
+    setsBlock: 16,
     members: [
       {
         name: "Charizard-Mega-Y",
@@ -10655,7 +12845,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-10-12",
     pasteId: "90LpFiU2pd",
     hasSps: false,
-    setsBlock: 13,
+    setsBlock: 16,
     members: [
       {
         name: "Floette-Mega",
@@ -10694,7 +12884,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-10-12",
     pasteId: "Excdsz48th",
     hasSps: false,
-    setsBlock: 13,
+    setsBlock: 16,
     members: [
       {
         name: "Charizard-Mega-Y",
@@ -10733,7 +12923,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-10-12",
     pasteId: "BLHHQoPgzi",
     hasSps: false,
-    setsBlock: 13,
+    setsBlock: 16,
     members: [
       {
         name: "Froslass-Mega",
@@ -10772,7 +12962,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-10-12",
     pasteId: "n6g2C0hRHd",
     hasSps: false,
-    setsBlock: 13,
+    setsBlock: 16,
     members: [
       {
         name: "Golisopod-Mega",
@@ -10811,7 +13001,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-10-12",
     pasteId: "dwzJOTZ8Yh",
     hasSps: false,
-    setsBlock: 13,
+    setsBlock: 16,
     members: [
       {
         name: "Salamence-Mega",
@@ -10851,7 +13041,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "UVYDE4XLQB",
     pasteId: "WrQKTs40oB",
     hasSps: true,
-    setsBlock: 13,
+    setsBlock: 16,
     members: [
       {
         name: "Garchomp-Mega-Z",
@@ -10890,7 +13080,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-10-12",
     pasteId: "NkT6rxWEV1",
     hasSps: false,
-    setsBlock: 13,
+    setsBlock: 16,
     members: [
       {
         name: "Gengar-Mega",
@@ -10929,7 +13119,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-10-12",
     pasteId: "ZKANTreAu2",
     hasSps: false,
-    setsBlock: 13,
+    setsBlock: 16,
     members: [
       {
         name: "Floette-Mega",
@@ -10968,7 +13158,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-10-12",
     pasteId: "UeRs14dz6T",
     hasSps: false,
-    setsBlock: 13,
+    setsBlock: 16,
     members: [
       {
         name: "Raichu-Mega-Y",
@@ -11008,7 +13198,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "JC77DNAD2P",
     pasteId: "efgOjpkGvJ",
     hasSps: true,
-    setsBlock: 14,
+    setsBlock: 16,
     members: [
       {
         name: "Froslass-Mega",
@@ -11048,7 +13238,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "R2RWRDXEUF",
     pasteId: "3czYkfhNWl",
     hasSps: true,
-    setsBlock: 14,
+    setsBlock: 16,
     members: [
       {
         name: "Aerodactyl-Mega",
@@ -11088,7 +13278,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "GX6HA3X08F",
     pasteId: "UqzaVuFeFQ",
     hasSps: true,
-    setsBlock: 14,
+    setsBlock: 16,
     members: [
       {
         name: "Garchomp-Mega-Z",
@@ -11128,7 +13318,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "4UC8YMQRSL",
     pasteId: "2rLBiPDdny",
     hasSps: true,
-    setsBlock: 14,
+    setsBlock: 16,
     members: [
       {
         name: "Aerodactyl-Mega",
@@ -11168,7 +13358,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "M9C6GW0YJ4",
     pasteId: "yXS5aT2cIa",
     hasSps: true,
-    setsBlock: 14,
+    setsBlock: 17,
     members: [
       {
         name: "Golisopod-Mega",
@@ -11208,7 +13398,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "41EGDYHJ6K",
     pasteId: "AxK9ftMeKH",
     hasSps: true,
-    setsBlock: 14,
+    setsBlock: 17,
     members: [
       {
         name: "Charizard-Mega-Y",
@@ -11248,7 +13438,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "6UTUGC9ET3",
     pasteId: "ricgZVM6Ay",
     hasSps: true,
-    setsBlock: 14,
+    setsBlock: 17,
     members: [
       {
         name: "Floette-Mega",
@@ -11288,7 +13478,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "VG08GAG6UF",
     pasteId: "jQlmTa0XcT",
     hasSps: true,
-    setsBlock: 14,
+    setsBlock: 17,
     members: [
       {
         name: "Garchomp-Mega-Z",
@@ -11328,7 +13518,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "2168D2FJ0V",
     pasteId: "QHdjUYdwwe",
     hasSps: true,
-    setsBlock: 14,
+    setsBlock: 17,
     members: [
       {
         name: "Floette-Mega",
@@ -11368,7 +13558,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "8UPCLMXT9W",
     pasteId: "YA0mpoxu7g",
     hasSps: true,
-    setsBlock: 14,
+    setsBlock: 17,
     members: [
       {
         name: "Floette-Mega",
@@ -11408,7 +13598,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "NM8H38LF1P",
     pasteId: "2mZvx3ka7W",
     hasSps: true,
-    setsBlock: 14,
+    setsBlock: 17,
     members: [
       {
         name: "Dragonite-Mega",
@@ -11448,7 +13638,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "BGA5A31VJX",
     pasteId: "tt6hu0xoYU",
     hasSps: true,
-    setsBlock: 14,
+    setsBlock: 17,
     members: [
       {
         name: "Gengar-Mega",
@@ -11488,7 +13678,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "DW4QTDPM0J",
     pasteId: "CPADlI5wyz",
     hasSps: true,
-    setsBlock: 14,
+    setsBlock: 17,
     members: [
       {
         name: "Froslass-Mega",
@@ -11528,7 +13718,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "TC3QKLUP3B",
     pasteId: "w2Pg56opyr",
     hasSps: true,
-    setsBlock: 14,
+    setsBlock: 17,
     members: [
       {
         name: "Camerupt-Mega",
@@ -11568,7 +13758,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "6BPFLQ63KW",
     pasteId: "vNPbAHwYBJ",
     hasSps: true,
-    setsBlock: 14,
+    setsBlock: 17,
     members: [
       {
         name: "Delphox-Mega",
@@ -11608,7 +13798,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "A78VNCAMXA",
     pasteId: "VVO3eu7qAu",
     hasSps: true,
-    setsBlock: 14,
+    setsBlock: 17,
     members: [
       {
         name: "Raichu-Mega-Y",
@@ -11648,7 +13838,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "XMBHK6NCG3",
     pasteId: "UUJG1dcQIQ",
     hasSps: true,
-    setsBlock: 14,
+    setsBlock: 17,
     members: [
       {
         name: "Floette-Mega",
@@ -11688,7 +13878,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "8CDXNTN2BN",
     pasteId: "lgicH4kF1y",
     hasSps: true,
-    setsBlock: 14,
+    setsBlock: 17,
     members: [
       {
         name: "Delphox-Mega",
@@ -11728,7 +13918,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "C5J7JNM08S",
     pasteId: "PDM6dSZj67",
     hasSps: true,
-    setsBlock: 14,
+    setsBlock: 17,
     members: [
       {
         name: "Raichu-Mega-Y",
@@ -11767,7 +13957,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-10-12",
     pasteId: "T39aLwsHEI",
     hasSps: true,
-    setsBlock: 14,
+    setsBlock: 17,
     members: [
       {
         name: "Delphox-Mega",
@@ -11807,7 +13997,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "E9FSGE1E20",
     pasteId: "w04Zcb6mHf",
     hasSps: true,
-    setsBlock: 15,
+    setsBlock: 17,
     members: [
       {
         name: "Golisopod-Mega",
@@ -11847,7 +14037,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "637PKEXGBS",
     pasteId: "zyOngAEv5z",
     hasSps: true,
-    setsBlock: 15,
+    setsBlock: 17,
     members: [
       {
         name: "Delphox-Mega",
@@ -11887,7 +14077,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "1L43FDTM2U",
     pasteId: "uugoAbfkco",
     hasSps: true,
-    setsBlock: 15,
+    setsBlock: 17,
     members: [
       {
         name: "Floette-Mega",
@@ -11927,7 +14117,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "5K16F4SV1X",
     pasteId: "BW5EI8uaBv",
     hasSps: true,
-    setsBlock: 15,
+    setsBlock: 17,
     members: [
       {
         name: "Garchomp-Mega-Z",
@@ -11967,7 +14157,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "PK3AF17W7Y",
     pasteId: "UuIUZkwtK6",
     hasSps: true,
-    setsBlock: 15,
+    setsBlock: 18,
     members: [
       {
         name: "Charizard-Mega-Y",
@@ -12007,7 +14197,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "1RQ00RK04D",
     pasteId: "iZziNOa8dm",
     hasSps: true,
-    setsBlock: 15,
+    setsBlock: 18,
     members: [
       {
         name: "Raichu-Mega-Y",
@@ -12047,7 +14237,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "3LNRVHHJUB",
     pasteId: "86d5VBK6jf",
     hasSps: true,
-    setsBlock: 15,
+    setsBlock: 18,
     members: [
       {
         name: "Charizard-Mega-Y",
@@ -12087,7 +14277,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "LWP6WVMPDV",
     pasteId: "W50WezeIBt",
     hasSps: true,
-    setsBlock: 15,
+    setsBlock: 18,
     members: [
       {
         name: "Floette-Mega",
@@ -12126,7 +14316,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-10-12",
     pasteId: "O0GuXitCDZ",
     hasSps: true,
-    setsBlock: 15,
+    setsBlock: 18,
     members: [
       {
         name: "Dragonite-Mega",
@@ -12166,7 +14356,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "TB0C85121Q",
     pasteId: "wPBokOtsgd",
     hasSps: true,
-    setsBlock: 15,
+    setsBlock: 18,
     members: [
       {
         name: "Charizard-Mega-Y",
@@ -12206,7 +14396,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "EG9Q2MP2DV",
     pasteId: "0llUcRWrbU",
     hasSps: true,
-    setsBlock: 15,
+    setsBlock: 18,
     members: [
       {
         name: "Mawile-Mega",
@@ -12245,7 +14435,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-10-11",
     pasteId: "pV3N2GJfmF",
     hasSps: false,
-    setsBlock: 15,
+    setsBlock: 18,
     members: [
       {
         name: "Gardevoir-Mega",
@@ -12284,7 +14474,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-10-11",
     pasteId: "F43RbNpdUL",
     hasSps: false,
-    setsBlock: 15,
+    setsBlock: 18,
     members: [
       {
         name: "Delphox-Mega",
@@ -12324,7 +14514,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "K81FNUHF62",
     pasteId: "2Rl0FyM1OR",
     hasSps: true,
-    setsBlock: 15,
+    setsBlock: 18,
     members: [
       {
         name: "Raichu-Mega-Y",
@@ -12363,7 +14553,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-10-11",
     pasteId: "nEx4gCXwrg",
     hasSps: false,
-    setsBlock: 15,
+    setsBlock: 18,
     members: [
       {
         name: "Aerodactyl-Mega",
@@ -12402,7 +14592,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-10-11",
     pasteId: "gVrRtFjhzu",
     hasSps: false,
-    setsBlock: 15,
+    setsBlock: 18,
     members: [
       {
         name: "Charizard-Mega-Y",
@@ -12441,7 +14631,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-10-11",
     pasteId: "TKcNftv019",
     hasSps: false,
-    setsBlock: 15,
+    setsBlock: 18,
     members: [
       {
         name: "Garchomp-Mega-Z",
@@ -12480,7 +14670,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-10-11",
     pasteId: "hhIDI7u7P3",
     hasSps: false,
-    setsBlock: 15,
+    setsBlock: 18,
     members: [
       {
         name: "Floette-Mega",
@@ -12519,7 +14709,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-10-11",
     pasteId: "ox9lQqfUvW",
     hasSps: false,
-    setsBlock: 15,
+    setsBlock: 18,
     members: [
       {
         name: "Charizard-Mega-Y",
@@ -12558,7 +14748,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-10-11",
     pasteId: "mqakvwCddR",
     hasSps: false,
-    setsBlock: 15,
+    setsBlock: 18,
     members: [
       {
         name: "Floette-Mega",
@@ -12597,7 +14787,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-10-11",
     pasteId: "EnvYtLyFjs",
     hasSps: false,
-    setsBlock: 16,
+    setsBlock: 18,
     members: [
       {
         name: "Gengar-Mega",
@@ -12637,7 +14827,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "Q7CS64N6GL",
     pasteId: "9Z4QNfTZQ4",
     hasSps: true,
-    setsBlock: 16,
+    setsBlock: 18,
     members: [
       {
         name: "Salamence-Mega",
@@ -12676,7 +14866,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-10-12",
     pasteId: "DCxX0b9KGP",
     hasSps: true,
-    setsBlock: 16,
+    setsBlock: 18,
     members: [
       {
         name: "Delphox-Mega",
@@ -12716,7 +14906,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "3S29PX2HHF",
     pasteId: "lWBwQRqM8K",
     hasSps: true,
-    setsBlock: 16,
+    setsBlock: 18,
     members: [
       {
         name: "Garchomp-Mega-Z",
@@ -12754,7 +14944,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "LNU2LAQAGG",
     pasteId: "ydTOCimh9V",
     hasSps: true,
-    setsBlock: 16,
+    setsBlock: 19,
     members: [
       {
         name: "Salamence-Mega",
@@ -12792,7 +14982,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "T085AN97W0",
     pasteId: "mXLAb31992",
     hasSps: true,
-    setsBlock: 16,
+    setsBlock: 19,
     members: [
       {
         name: "Floette-Mega",
@@ -12830,7 +15020,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "Q43JP7TH08",
     pasteId: "i5TiTtuKl1",
     hasSps: true,
-    setsBlock: 16,
+    setsBlock: 19,
     members: [
       {
         name: "Froslass-Mega",
@@ -12868,7 +15058,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "CPQRMEGCFM",
     pasteId: "7mi3HJvUtR",
     hasSps: true,
-    setsBlock: 16,
+    setsBlock: 19,
     members: [
       {
         name: "Froslass-Mega",
@@ -12906,7 +15096,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "8AY0LCXBPL",
     pasteId: "lv62KYQ0TR",
     hasSps: true,
-    setsBlock: 16,
+    setsBlock: 19,
     members: [
       {
         name: "Floette-Mega",
@@ -12944,7 +15134,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "UUTL6XH2V6",
     pasteId: "2MgTc2EYyT",
     hasSps: true,
-    setsBlock: 16,
+    setsBlock: 19,
     members: [
       {
         name: "Raichu-Mega-Y",
@@ -12982,7 +15172,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "E2ENKW4L8F",
     pasteId: "ylbPpKyfCY",
     hasSps: true,
-    setsBlock: 16,
+    setsBlock: 19,
     members: [
       {
         name: "Garchomp-Mega-Z",
@@ -13020,7 +15210,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "NBLEWS1B46",
     pasteId: "A8sdmMB1la",
     hasSps: true,
-    setsBlock: 16,
+    setsBlock: 19,
     members: [
       {
         name: "Dragonite-Mega",
@@ -13058,7 +15248,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "83Q2UJM17G",
     pasteId: "ap31aSEzcL",
     hasSps: true,
-    setsBlock: 16,
+    setsBlock: 19,
     members: [
       {
         name: "Gardevoir-Mega",
@@ -13096,7 +15286,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "2JGGEM5YU7",
     pasteId: "2McNdO85VP",
     hasSps: true,
-    setsBlock: 16,
+    setsBlock: 19,
     members: [
       {
         name: "Raichu-Mega-Y",
@@ -13134,7 +15324,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "WMF9SYYDXT",
     pasteId: "2fP75bRljd",
     hasSps: true,
-    setsBlock: 16,
+    setsBlock: 19,
     members: [
       {
         name: "Salamence-Mega",
@@ -13174,7 +15364,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "S3Q83HYNH0",
     pasteId: "jQ9vlTcO9Z",
     hasSps: true,
-    setsBlock: 16,
+    setsBlock: 19,
     members: [
       {
         name: "Charizard-Mega-Y",
@@ -13214,7 +15404,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "KQK6SB39AJ",
     pasteId: "DRvCPXenq8",
     hasSps: true,
-    setsBlock: 16,
+    setsBlock: 19,
     members: [
       {
         name: "Charizard-Mega-Y",
@@ -13253,7 +15443,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-10-07",
     pasteId: "XPQlnIGYaF",
     hasSps: true,
-    setsBlock: 16,
+    setsBlock: 19,
     members: [
       {
         name: "Golisopod-Mega",
@@ -13293,7 +15483,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "N2RYASNLNJ",
     pasteId: "uog54ER5Lj",
     hasSps: true,
-    setsBlock: 16,
+    setsBlock: 19,
     members: [
       {
         name: "Floette-Mega",
@@ -13333,7 +15523,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "7D9QJMW1KN",
     pasteId: "jHDfiNWwM9",
     hasSps: true,
-    setsBlock: 16,
+    setsBlock: 19,
     members: [
       {
         name: "Dragonite-Mega",
@@ -13373,7 +15563,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "B3FHCE059U",
     pasteId: "MGREjPOafm",
     hasSps: true,
-    setsBlock: 17,
+    setsBlock: 19,
     members: [
       {
         name: "Raichu-Mega-Y",
@@ -13413,7 +15603,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "1T1M4UQVCF",
     pasteId: "9rMQV1SUOe",
     hasSps: true,
-    setsBlock: 17,
+    setsBlock: 19,
     members: [
       {
         name: "Floette-Mega",
@@ -13453,7 +15643,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "F2X3RFT42E",
     pasteId: "kNsV1n1jWv",
     hasSps: true,
-    setsBlock: 17,
+    setsBlock: 19,
     members: [
       {
         name: "Mawile-Mega",
@@ -13493,7 +15683,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "77YKYY69EP",
     pasteId: "XTgJzTa7Br",
     hasSps: true,
-    setsBlock: 17,
+    setsBlock: 19,
     members: [
       {
         name: "Golisopod-Mega",
@@ -13532,7 +15722,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-10-07",
     pasteId: "5JvZrj7OAt",
     hasSps: true,
-    setsBlock: 17,
+    setsBlock: 20,
     members: [
       {
         name: "Aerodactyl-Mega",
@@ -13572,7 +15762,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "KGL6KCRQM8",
     pasteId: "GhdFdq51Kp",
     hasSps: true,
-    setsBlock: 17,
+    setsBlock: 20,
     members: [
       {
         name: "Golisopod-Mega",
@@ -13611,7 +15801,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-10-07",
     pasteId: "07mGLqh6mt",
     hasSps: true,
-    setsBlock: 17,
+    setsBlock: 20,
     members: [
       {
         name: "Aerodactyl-Mega",
@@ -13651,7 +15841,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "AYDR9GMFLK",
     pasteId: "q22pCKa55t",
     hasSps: true,
-    setsBlock: 17,
+    setsBlock: 20,
     members: [
       {
         name: "Gardevoir-Mega",
@@ -13691,7 +15881,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "NJMPAYLQLR",
     pasteId: "fxBqEGAfiP",
     hasSps: true,
-    setsBlock: 17,
+    setsBlock: 20,
     members: [
       {
         name: "Camerupt-Mega",
@@ -13731,7 +15921,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "WG1HTHQQ4G",
     pasteId: "IGuj8a3T7q",
     hasSps: true,
-    setsBlock: 17,
+    setsBlock: 20,
     members: [
       {
         name: "Garchomp-Mega-Z",
@@ -13771,7 +15961,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "P8R8JUAEMB",
     pasteId: "CKQKnZUhtR",
     hasSps: true,
-    setsBlock: 17,
+    setsBlock: 20,
     members: [
       {
         name: "Charizard-Mega-X",
@@ -13811,7 +16001,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "F7FL6R7NBL",
     pasteId: "dl9zCRl6Ss",
     hasSps: true,
-    setsBlock: 17,
+    setsBlock: 20,
     members: [
       {
         name: "Raichu-Mega-Y",
@@ -13850,7 +16040,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-10-04",
     pasteId: "Vdr044LSJ9",
     hasSps: false,
-    setsBlock: 17,
+    setsBlock: 20,
     members: [
       {
         name: "Charizard-Mega-Y",
@@ -13889,7 +16079,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-10-04",
     pasteId: "7Jh1FDGO8b",
     hasSps: false,
-    setsBlock: 17,
+    setsBlock: 20,
     members: [
       {
         name: "Garchomp-Mega-Z",
@@ -13928,7 +16118,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-10-04",
     pasteId: "WFdlKiFLkl",
     hasSps: false,
-    setsBlock: 17,
+    setsBlock: 20,
     members: [
       {
         name: "Floette-Mega",
@@ -13967,7 +16157,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-10-04",
     pasteId: "EmwI0VtRIz",
     hasSps: false,
-    setsBlock: 17,
+    setsBlock: 20,
     members: [
       {
         name: "Charizard-Mega-Y",
@@ -14006,7 +16196,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-10-04",
     pasteId: "wM5V92Lc1P",
     hasSps: false,
-    setsBlock: 17,
+    setsBlock: 20,
     members: [
       {
         name: "Garchomp-Mega-Z",
@@ -14046,7 +16236,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "S8DVVRCDPE",
     pasteId: "HSkBk5cqfF",
     hasSps: true,
-    setsBlock: 17,
+    setsBlock: 20,
     members: [
       {
         name: "Delphox-Mega",
@@ -14085,7 +16275,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-10-04",
     pasteId: "9ETXMiZ8oO",
     hasSps: false,
-    setsBlock: 17,
+    setsBlock: 20,
     members: [
       {
         name: "Raichu-Mega-Y",
@@ -14124,7 +16314,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-10-04",
     pasteId: "SpfU0HwaAW",
     hasSps: false,
-    setsBlock: 17,
+    setsBlock: 20,
     members: [
       {
         name: "Floette-Mega",
@@ -14163,7 +16353,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-10-04",
     pasteId: "zOA0hJeVJD",
     hasSps: false,
-    setsBlock: 18,
+    setsBlock: 20,
     members: [
       {
         name: "Gardevoir-Mega",
@@ -14202,7 +16392,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-10-04",
     pasteId: "yuUPGM4Pak",
     hasSps: false,
-    setsBlock: 18,
+    setsBlock: 20,
     members: [
       {
         name: "Delphox-Mega",
@@ -14241,7 +16431,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-10-04",
     pasteId: "3VduXess4p",
     hasSps: false,
-    setsBlock: 18,
+    setsBlock: 20,
     members: [
       {
         name: "Aerodactyl-Mega",
@@ -14280,7 +16470,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-10-04",
     pasteId: "e8mQMer5TH",
     hasSps: false,
-    setsBlock: 18,
+    setsBlock: 20,
     members: [
       {
         name: "Floette-Mega",
@@ -14320,7 +16510,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "YWPGX07VVL",
     pasteId: "1KFPrvvkd9",
     hasSps: true,
-    setsBlock: 18,
+    setsBlock: 21,
     members: [
       {
         name: "Raichu-Mega-Y",
@@ -14359,7 +16549,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-10-04",
     pasteId: "gyAPpIuhtA",
     hasSps: false,
-    setsBlock: 18,
+    setsBlock: 21,
     members: [
       {
         name: "Garchomp-Mega-Z",
@@ -14398,7 +16588,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-10-04",
     pasteId: "XdsPe3N3Ih",
     hasSps: false,
-    setsBlock: 18,
+    setsBlock: 21,
     members: [
       {
         name: "Floette-Mega",
@@ -14437,7 +16627,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-10-04",
     pasteId: "ej8jwGDZRA",
     hasSps: false,
-    setsBlock: 18,
+    setsBlock: 21,
     members: [
       {
         name: "Floette-Mega",
@@ -14476,7 +16666,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-10-04",
     pasteId: "KEldU9ZNRr",
     hasSps: false,
-    setsBlock: 18,
+    setsBlock: 21,
     members: [
       {
         name: "Dragonite-Mega",
@@ -14515,7 +16705,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-10-04",
     pasteId: "XrvVk6v6XV",
     hasSps: false,
-    setsBlock: 18,
+    setsBlock: 21,
     members: [
       {
         name: "Garchomp-Mega-Z",
@@ -14554,7 +16744,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-10-04",
     pasteId: "dks0P3uiZr",
     hasSps: false,
-    setsBlock: 18,
+    setsBlock: 21,
     members: [
       {
         name: "Floette-Mega",
@@ -14593,7 +16783,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-10-04",
     pasteId: "2nIlq4xZGv",
     hasSps: false,
-    setsBlock: 18,
+    setsBlock: 21,
     members: [
       {
         name: "Raichu-Mega-Y",
@@ -14632,7 +16822,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-10-04",
     pasteId: "ypdNTsTrBr",
     hasSps: false,
-    setsBlock: 18,
+    setsBlock: 21,
     members: [
       {
         name: "Charizard-Mega-Y",
@@ -14671,7 +16861,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-10-04",
     pasteId: "OcPLfxUevQ",
     hasSps: false,
-    setsBlock: 18,
+    setsBlock: 21,
     members: [
       {
         name: "Garchomp-Mega-Z",
@@ -14710,7 +16900,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-10-04",
     pasteId: "8VZpgrdHnU",
     hasSps: false,
-    setsBlock: 18,
+    setsBlock: 21,
     members: [
       {
         name: "Gengar-Mega",
@@ -14749,7 +16939,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-10-04",
     pasteId: "zT5f5aPShB",
     hasSps: false,
-    setsBlock: 18,
+    setsBlock: 21,
     members: [
       {
         name: "Charizard-Mega-Y",
@@ -14788,7 +16978,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-10-04",
     pasteId: "ocPzHx2rYe",
     hasSps: false,
-    setsBlock: 18,
+    setsBlock: 21,
     members: [
       {
         name: "Gengar-Mega",
@@ -14828,7 +17018,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "X34342XC3Q",
     pasteId: "HfEgpplYU2",
     hasSps: true,
-    setsBlock: 18,
+    setsBlock: 21,
     members: [
       {
         name: "Raichu-Mega-Y",
@@ -14868,7 +17058,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "786CTUAM4G",
     pasteId: "q08DFMSJ11",
     hasSps: true,
-    setsBlock: 18,
+    setsBlock: 21,
     members: [
       {
         name: "Absol-Mega-Z",
@@ -14908,7 +17098,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "9J0NTVANYW",
     pasteId: "2xim9NU90C",
     hasSps: true,
-    setsBlock: 18,
+    setsBlock: 21,
     members: [
       {
         name: "Absol-Mega-Z",
@@ -14946,7 +17136,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "77W7JBTU4B",
     pasteId: "5TaYCCzWht",
     hasSps: true,
-    setsBlock: 19,
+    setsBlock: 21,
     members: [
       {
         name: "Gardevoir-Mega",
@@ -14984,7 +17174,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "MWN0NUA0WH",
     pasteId: "Gha75qG3VD",
     hasSps: true,
-    setsBlock: 19,
+    setsBlock: 21,
     members: [
       {
         name: "Gardevoir-Mega",
@@ -15022,7 +17212,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "K53XNDL2UR",
     pasteId: "5WB6oi4jkq",
     hasSps: true,
-    setsBlock: 19,
+    setsBlock: 21,
     members: [
       {
         name: "Golisopod-Mega",
@@ -15062,7 +17252,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "G45B9S5R7H",
     pasteId: "jSRSpN1TdO",
     hasSps: true,
-    setsBlock: 19,
+    setsBlock: 21,
     members: [
       {
         name: "Charizard-Mega-Y",
@@ -15102,7 +17292,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "72F6K8VLMN",
     pasteId: "3OlKt9sM76",
     hasSps: true,
-    setsBlock: 19,
+    setsBlock: 22,
     members: [
       {
         name: "Lucario-Mega-Z",
@@ -15141,7 +17331,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-09-28",
     pasteId: "xNT7WBVLVr",
     hasSps: false,
-    setsBlock: 19,
+    setsBlock: 22,
     members: [
       {
         name: "Gengar-Mega",
@@ -15181,7 +17371,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "8FV8TBKFQ6",
     pasteId: "2i4Bvizjvf",
     hasSps: true,
-    setsBlock: 19,
+    setsBlock: 22,
     members: [
       {
         name: "Golisopod-Mega",
@@ -15221,7 +17411,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "WNU8A38RYN",
     pasteId: "TYtzS63Gqg",
     hasSps: true,
-    setsBlock: 19,
+    setsBlock: 22,
     members: [
       {
         name: "Froslass-Mega",
@@ -15261,7 +17451,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "BJ0R6F4VNF",
     pasteId: "bvrHoly4Vs",
     hasSps: true,
-    setsBlock: 19,
+    setsBlock: 22,
     members: [
       {
         name: "Gardevoir-Mega",
@@ -15301,7 +17491,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "MDXTLWPYQ4",
     pasteId: "kp8xu277fG",
     hasSps: true,
-    setsBlock: 19,
+    setsBlock: 22,
     members: [
       {
         name: "Floette-Mega",
@@ -15341,7 +17531,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "5LJJ2GCBK3",
     pasteId: "mYCDg01fQi",
     hasSps: true,
-    setsBlock: 19,
+    setsBlock: 22,
     members: [
       {
         name: "Golisopod-Mega",
@@ -15381,7 +17571,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "W1HUFX5WMX",
     pasteId: "QJdyFn36D2",
     hasSps: true,
-    setsBlock: 19,
+    setsBlock: 22,
     members: [
       {
         name: "Pyroar-Mega",
@@ -15421,7 +17611,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "SRWNDPYTRV",
     pasteId: "Fl8So2rYQZ",
     hasSps: true,
-    setsBlock: 19,
+    setsBlock: 22,
     members: [
       {
         name: "Charizard-Mega-Y",
@@ -15461,7 +17651,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "M8TLVULCLS",
     pasteId: "EiGn3R6ssh",
     hasSps: true,
-    setsBlock: 19,
+    setsBlock: 22,
     members: [
       {
         name: "Charizard-Mega-Y",
@@ -15501,7 +17691,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "K6AA7SP529",
     pasteId: "f0pxCJ4wM1",
     hasSps: true,
-    setsBlock: 19,
+    setsBlock: 22,
     members: [
       {
         name: "Dragonite-Mega",
@@ -15541,7 +17731,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "1T1M4UQVCF",
     pasteId: "jXE5LY0A5h",
     hasSps: true,
-    setsBlock: 19,
+    setsBlock: 22,
     members: [
       {
         name: "Floette-Mega",
@@ -15581,7 +17771,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "EN7AY7M70N",
     pasteId: "2Lpcn1BgWo",
     hasSps: true,
-    setsBlock: 19,
+    setsBlock: 22,
     members: [
       {
         name: "Swampert-Mega",
@@ -15621,7 +17811,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "55TPTK7HML",
     pasteId: "uLZ4ov1Cj4",
     hasSps: true,
-    setsBlock: 19,
+    setsBlock: 22,
     members: [
       {
         name: "Golisopod-Mega",
@@ -15661,7 +17851,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "GB86E3YACK",
     pasteId: "uQEds8c6Ym",
     hasSps: true,
-    setsBlock: 19,
+    setsBlock: 22,
     members: [
       {
         name: "Charizard-Mega-Y",
@@ -15701,7 +17891,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "APD4QPNFWC",
     pasteId: "oi6eHN1iKc",
     hasSps: true,
-    setsBlock: 19,
+    setsBlock: 22,
     members: [
       {
         name: "Charizard-Mega-Y",
@@ -15740,7 +17930,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-09-27",
     pasteId: "sI1rDoaECR",
     hasSps: true,
-    setsBlock: 20,
+    setsBlock: 22,
     members: [
       {
         name: "Salamence-Mega",
@@ -15780,7 +17970,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "C2GW4YRA3E",
     pasteId: "egF4cgRlf3",
     hasSps: true,
-    setsBlock: 20,
+    setsBlock: 22,
     members: [
       {
         name: "Metagross-Mega",
@@ -15820,7 +18010,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "5HBAD38HGV",
     pasteId: "WBKg2bXGli",
     hasSps: true,
-    setsBlock: 20,
+    setsBlock: 22,
     members: [
       {
         name: "Floette-Mega",
@@ -15860,7 +18050,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "J5GLM0XGKF",
     pasteId: "i1zLOmDARi",
     hasSps: true,
-    setsBlock: 20,
+    setsBlock: 22,
     members: [
       {
         name: "Gengar-Mega",
@@ -15900,7 +18090,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "VR83SKNSWV",
     pasteId: "PXBAbSgqHJ",
     hasSps: true,
-    setsBlock: 20,
+    setsBlock: 23,
     members: [
       {
         name: "Raichu-Mega-Y",
@@ -15940,7 +18130,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "WDR7DTVKXH",
     pasteId: "sXvThQbX2e",
     hasSps: true,
-    setsBlock: 20,
+    setsBlock: 23,
     members: [
       {
         name: "Gardevoir-Mega",
@@ -15980,7 +18170,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "WHKDQWQYA1",
     pasteId: "XlqsZDUz22",
     hasSps: true,
-    setsBlock: 20,
+    setsBlock: 23,
     members: [
       {
         name: "Charizard-Mega-Y",
@@ -16020,7 +18210,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "6V5T35K5D0",
     pasteId: "P8i1o4tkgI",
     hasSps: true,
-    setsBlock: 20,
+    setsBlock: 23,
     members: [
       {
         name: "Gengar-Mega",
@@ -16060,7 +18250,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "NXM90ASEQS",
     pasteId: "PAo8e7VzHS",
     hasSps: true,
-    setsBlock: 20,
+    setsBlock: 23,
     members: [
       {
         name: "Gardevoir-Mega",
@@ -16100,7 +18290,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "M9BPUNP5HK",
     pasteId: "F4gXF4Cf4U",
     hasSps: true,
-    setsBlock: 20,
+    setsBlock: 23,
     members: [
       {
         name: "Dragonite-Mega",
@@ -16139,7 +18329,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-09-29",
     pasteId: "pmuSCgelGT",
     hasSps: true,
-    setsBlock: 20,
+    setsBlock: 23,
     members: [
       {
         name: "Charizard-Mega-Y",
@@ -16179,7 +18369,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "5NQSCYEG4A",
     pasteId: "7AtF7WbvMD",
     hasSps: true,
-    setsBlock: 20,
+    setsBlock: 23,
     members: [
       {
         name: "Charizard-Mega-Y",
@@ -16219,7 +18409,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "7K5B2RC3CW",
     pasteId: "PoGCoNdYX3",
     hasSps: true,
-    setsBlock: 20,
+    setsBlock: 23,
     members: [
       {
         name: "Charizard-Mega-Y",
@@ -16258,7 +18448,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-09-28",
     pasteId: "IPd9pBpkU3",
     hasSps: true,
-    setsBlock: 20,
+    setsBlock: 23,
     members: [
       {
         name: "Glimmora-Mega",
@@ -16298,7 +18488,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "X34342XC3Q",
     pasteId: "HdXldJLtwZ",
     hasSps: true,
-    setsBlock: 20,
+    setsBlock: 23,
     members: [
       {
         name: "Raichu-Mega-Y",
@@ -16338,7 +18528,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "A8W2JK35KJ",
     pasteId: "qGj3igHQUY",
     hasSps: true,
-    setsBlock: 20,
+    setsBlock: 23,
     members: [
       {
         name: "Gengar-Mega",
@@ -16378,7 +18568,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "P8STRCAE17",
     pasteId: "c5C9VXnuIj",
     hasSps: true,
-    setsBlock: 20,
+    setsBlock: 23,
     members: [
       {
         name: "Floette-Mega",
@@ -16418,7 +18608,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "9Y0AP8NQDQ",
     pasteId: "UG2zTlXBMF",
     hasSps: true,
-    setsBlock: 20,
+    setsBlock: 23,
     members: [
       {
         name: "Baxcalibur-Mega",
@@ -16458,7 +18648,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "B33CU8XHWH",
     pasteId: "XeAnhOkIz6",
     hasSps: true,
-    setsBlock: 20,
+    setsBlock: 23,
     members: [
       {
         name: "Floette-Mega",
@@ -16498,7 +18688,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "L4518D17P5",
     pasteId: "I8csXGwWOI",
     hasSps: true,
-    setsBlock: 20,
+    setsBlock: 23,
     members: [
       {
         name: "Charizard-Mega-Y",
@@ -16538,7 +18728,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "QSJCXP8CS2",
     pasteId: "MNE96WeEis",
     hasSps: true,
-    setsBlock: 21,
+    setsBlock: 23,
     members: [
       {
         name: "Raichu-Mega-Y",
@@ -16578,7 +18768,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "G3WHLG7HPH",
     pasteId: "CPESOG20m8",
     hasSps: true,
-    setsBlock: 21,
+    setsBlock: 23,
     members: [
       {
         name: "Glimmora-Mega",
@@ -16618,7 +18808,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "6BDJEKC8H0",
     pasteId: "vOMQMoqYrE",
     hasSps: true,
-    setsBlock: 21,
+    setsBlock: 23,
     members: [
       {
         name: "Froslass-Mega",
@@ -16658,7 +18848,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "YPDNWH93JG",
     pasteId: "I9vvcPWrLe",
     hasSps: true,
-    setsBlock: 21,
+    setsBlock: 23,
     members: [
       {
         name: "Charizard-Mega-Y",
@@ -16698,7 +18888,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "HH687KH8LN",
     pasteId: "7Kp6ZbGtvS",
     hasSps: true,
-    setsBlock: 21,
+    setsBlock: 24,
     members: [
       {
         name: "Floette-Mega",
@@ -16738,7 +18928,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "UJ0SCHLYME",
     pasteId: "QubmVlexSO",
     hasSps: true,
-    setsBlock: 21,
+    setsBlock: 24,
     members: [
       {
         name: "Gardevoir-Mega",
@@ -16778,7 +18968,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "8MLLN8M9M1",
     pasteId: "jkJChQlSn1",
     hasSps: true,
-    setsBlock: 21,
+    setsBlock: 24,
     members: [
       {
         name: "Gengar-Mega",
@@ -16818,7 +19008,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "SYF8N8BTX2",
     pasteId: "2AvIrJO5pC",
     hasSps: true,
-    setsBlock: 21,
+    setsBlock: 24,
     members: [
       {
         name: "Delphox-Mega",
@@ -16858,7 +19048,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "KTLK020WNV",
     pasteId: "PRTRbBtok6",
     hasSps: true,
-    setsBlock: 21,
+    setsBlock: 24,
     members: [
       {
         name: "Golisopod-Mega",
@@ -16897,7 +19087,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-09-27",
     pasteId: "fsUIESvCHP",
     hasSps: true,
-    setsBlock: 21,
+    setsBlock: 24,
     members: [
       {
         name: "Garchomp-Mega-Z",
@@ -16937,7 +19127,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "AD0KLKTPFC",
     pasteId: "FFWVdDhHkt",
     hasSps: true,
-    setsBlock: 21,
+    setsBlock: 24,
     members: [
       {
         name: "Froslass-Mega",
@@ -16977,7 +19167,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "8XNL323UJ2",
     pasteId: "5og2IRG0pp",
     hasSps: true,
-    setsBlock: 21,
+    setsBlock: 24,
     members: [
       {
         name: "Gengar-Mega",
@@ -17016,7 +19206,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "TY2PT7ARR8",
     pasteId: "0BgEUChFKC",
     hasSps: true,
-    setsBlock: 21,
+    setsBlock: 24,
     members: [
       {
         name: "Charizard-Mega-Y",
@@ -17055,7 +19245,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "CN5FB0C3C9",
     pasteId: "oglrwKsGB7",
     hasSps: true,
-    setsBlock: 21,
+    setsBlock: 24,
     members: [
       {
         name: "Charizard-Mega-Y",
@@ -17093,7 +19283,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-09-27",
     pasteId: "kbfzil5ZrO",
     hasSps: true,
-    setsBlock: 21,
+    setsBlock: 24,
     members: [
       {
         name: "Raichu-Mega-Y",
@@ -17132,7 +19322,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "P30BRLTJGT",
     pasteId: "uBuKb7YxNi",
     hasSps: true,
-    setsBlock: 21,
+    setsBlock: 24,
     members: [
       {
         name: "Charizard-Mega-Y",
@@ -17171,7 +19361,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "8WJ2CPQQKY",
     pasteId: "tYNuseqywu",
     hasSps: true,
-    setsBlock: 21,
+    setsBlock: 24,
     members: [
       {
         name: "Golisopod-Mega",
@@ -17210,7 +19400,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "S9VNU7J77K",
     pasteId: "YtKJRNiJRk",
     hasSps: true,
-    setsBlock: 21,
+    setsBlock: 24,
     members: [
       {
         name: "Charizard-Mega-Y",
@@ -17249,7 +19439,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "36G51HW3X3",
     pasteId: "KrTE5P0grR",
     hasSps: true,
-    setsBlock: 21,
+    setsBlock: 24,
     members: [
       {
         name: "Camerupt-Mega",
@@ -17288,7 +19478,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "RPHTNL72UL",
     pasteId: "sk96vh8dyI",
     hasSps: true,
-    setsBlock: 21,
+    setsBlock: 24,
     members: [
       {
         name: "Aerodactyl-Mega",
@@ -17327,7 +19517,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "5YT6RKNBMM",
     pasteId: "rV7fLPknE7",
     hasSps: true,
-    setsBlock: 22,
+    setsBlock: 24,
     members: [
       {
         name: "Metagross-Mega",
@@ -17365,7 +19555,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-09-27",
     pasteId: "9P3a586lFF",
     hasSps: true,
-    setsBlock: 22,
+    setsBlock: 24,
     members: [
       {
         name: "Garchomp-Mega-Z",
@@ -17404,7 +19594,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "X34342XV3Q",
     pasteId: "oZmAjy7ZZ3",
     hasSps: true,
-    setsBlock: 22,
+    setsBlock: 24,
     members: [
       {
         name: "Raichu-Mega-Y",
@@ -17443,7 +19633,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "U4UR5BDGE2",
     pasteId: "3YWQiq3SW8",
     hasSps: true,
-    setsBlock: 22,
+    setsBlock: 24,
     members: [
       {
         name: "Charizard-Mega-Y",
@@ -17481,7 +19671,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-09-28",
     pasteId: "4julGQafEn",
     hasSps: true,
-    setsBlock: 22,
+    setsBlock: 25,
     members: [
       {
         name: "Camerupt-Mega",
@@ -17520,7 +19710,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "14G2GN9MME",
     pasteId: "Pi61hSjRtT",
     hasSps: true,
-    setsBlock: 22,
+    setsBlock: 25,
     members: [
       {
         name: "Floette-Mega",
@@ -17558,7 +19748,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-09-27",
     pasteId: "hZn78ijHdh",
     hasSps: true,
-    setsBlock: 22,
+    setsBlock: 25,
     members: [
       {
         name: "Meowstic-M-Mega",
@@ -17596,7 +19786,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-09-27",
     pasteId: "LRai64p5Qr",
     hasSps: true,
-    setsBlock: 22,
+    setsBlock: 25,
     members: [
       {
         name: "Scovillain-Mega",
@@ -17636,7 +19826,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "9NNN3N8A4G",
     pasteId: "14D4Hv9czT",
     hasSps: true,
-    setsBlock: 22,
+    setsBlock: 25,
     members: [
       {
         name: "Garchomp-Mega-Z",
@@ -17676,7 +19866,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "VE6L0UD1B2",
     pasteId: "0uSwwo92Fc",
     hasSps: true,
-    setsBlock: 22,
+    setsBlock: 25,
     members: [
       {
         name: "Garchomp-Mega-Z",
@@ -17716,7 +19906,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "5R8L6GD1TA",
     pasteId: "FkD5Cj5d6N",
     hasSps: true,
-    setsBlock: 22,
+    setsBlock: 25,
     members: [
       {
         name: "Charizard-Mega-Y",
@@ -17756,7 +19946,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "E4RSMQ5WGV",
     pasteId: "QHFd0vl2ha",
     hasSps: true,
-    setsBlock: 22,
+    setsBlock: 25,
     members: [
       {
         name: "Dragonite-Mega",
@@ -17795,7 +19985,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-09-27",
     pasteId: "55oki8PGXK",
     hasSps: false,
-    setsBlock: 22,
+    setsBlock: 25,
     members: [
       {
         name: "Gengar-Mega",
@@ -17834,7 +20024,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-09-27",
     pasteId: "2z2MlAyv38",
     hasSps: false,
-    setsBlock: 22,
+    setsBlock: 25,
     members: [
       {
         name: "Charizard-Mega-Y",
@@ -17873,7 +20063,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-09-28",
     pasteId: "IzSWQ9lBlq",
     hasSps: false,
-    setsBlock: 22,
+    setsBlock: 25,
     members: [
       {
         name: "Froslass-Mega",
@@ -17912,7 +20102,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-09-27",
     pasteId: "TOrqYtxoOH",
     hasSps: false,
-    setsBlock: 22,
+    setsBlock: 25,
     members: [
       {
         name: "Dragonite-Mega",
@@ -17952,7 +20142,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "ETG9RJHL14",
     pasteId: "yd6urH0pJ3",
     hasSps: true,
-    setsBlock: 22,
+    setsBlock: 25,
     members: [
       {
         name: "Raichu-Mega-Y",
@@ -17991,7 +20181,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-09-27",
     pasteId: "L2JGYU6vFd",
     hasSps: false,
-    setsBlock: 22,
+    setsBlock: 25,
     members: [
       {
         name: "Delphox-Mega",
@@ -18031,7 +20221,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "P7HUFL6SXM",
     pasteId: "owZu3eWbqm",
     hasSps: true,
-    setsBlock: 22,
+    setsBlock: 25,
     members: [
       {
         name: "Golisopod-Mega",
@@ -18070,7 +20260,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-09-27",
     pasteId: "NkAFZPCoEX",
     hasSps: false,
-    setsBlock: 22,
+    setsBlock: 25,
     members: [
       {
         name: "Salamence-Mega",
@@ -18110,7 +20300,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "05U1RWADQY",
     pasteId: "gcWMCEgHMo",
     hasSps: true,
-    setsBlock: 23,
+    setsBlock: 25,
     members: [
       {
         name: "Charizard-Mega-Y",
@@ -18150,7 +20340,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "H8VRBRFXEC",
     pasteId: "6jiva7NzC3",
     hasSps: true,
-    setsBlock: 23,
+    setsBlock: 25,
     members: [
       {
         name: "Kangaskhan-Mega",
@@ -18190,7 +20380,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "9628U0H54X",
     pasteId: "knaCelXPAa",
     hasSps: true,
-    setsBlock: 23,
+    setsBlock: 25,
     members: [
       {
         name: "Charizard-Mega-Y",
@@ -18229,7 +20419,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-09-27",
     pasteId: "AG6UAatZ14",
     hasSps: true,
-    setsBlock: 23,
+    setsBlock: 25,
     members: [
       {
         name: "Charizard-Mega-Y",
@@ -18269,7 +20459,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "A5AXFWXKJV",
     pasteId: "jWTZoj9bJu",
     hasSps: true,
-    setsBlock: 23,
+    setsBlock: 26,
     members: [
       {
         name: "Sceptile-Mega",
@@ -18309,7 +20499,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "4M9T8TYAD0",
     pasteId: "swWcQHbIm0",
     hasSps: true,
-    setsBlock: 23,
+    setsBlock: 26,
     members: [
       {
         name: "Charizard-Mega-Y",
@@ -18349,7 +20539,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "TB0C85121Q",
     pasteId: "NrWExmoeH8",
     hasSps: true,
-    setsBlock: 23,
+    setsBlock: 26,
     members: [
       {
         name: "Charizard-Mega-Y",
@@ -18388,7 +20578,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-09-27",
     pasteId: "cwin3YiJGj",
     hasSps: false,
-    setsBlock: 23,
+    setsBlock: 26,
     members: [
       {
         name: "Floette-Mega",
@@ -18428,7 +20618,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "0RSMBR6WR8",
     pasteId: "EwPHEv7zrA",
     hasSps: true,
-    setsBlock: 23,
+    setsBlock: 26,
     members: [
       {
         name: "Floette-Mega",
@@ -18468,7 +20658,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "NY9XG3PEHS",
     pasteId: "N6OVQuDEO5",
     hasSps: true,
-    setsBlock: 23,
+    setsBlock: 26,
     members: [
       {
         name: "Floette-Mega",
@@ -18507,7 +20697,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-09-27",
     pasteId: "Zo5vr8eJ2e",
     hasSps: false,
-    setsBlock: 23,
+    setsBlock: 26,
     members: [
       {
         name: "Floette-Mega",
@@ -18546,7 +20736,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-09-27",
     pasteId: "RUxNqlWFaD",
     hasSps: false,
-    setsBlock: 23,
+    setsBlock: 26,
     members: [
       {
         name: "Salamence-Mega",
@@ -18586,7 +20776,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "2X8YA35UHA",
     pasteId: "j4DVO1VQVS",
     hasSps: true,
-    setsBlock: 23,
+    setsBlock: 26,
     members: [
       {
         name: "Floette-Mega",
@@ -18625,7 +20815,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-09-27",
     pasteId: "E4suWc7ZgB",
     hasSps: false,
-    setsBlock: 23,
+    setsBlock: 26,
     members: [
       {
         name: "Charizard-Mega-Y",
@@ -18664,7 +20854,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-09-27",
     pasteId: "JknQz8dpaj",
     hasSps: false,
-    setsBlock: 23,
+    setsBlock: 26,
     members: [
       {
         name: "Mawile-Mega",
@@ -18703,7 +20893,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-09-27",
     pasteId: "lZ5mIHFwPa",
     hasSps: false,
-    setsBlock: 23,
+    setsBlock: 26,
     members: [
       {
         name: "Delphox-Mega",
@@ -18742,7 +20932,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-09-27",
     pasteId: "tEVL048h4x",
     hasSps: false,
-    setsBlock: 23,
+    setsBlock: 26,
     members: [
       {
         name: "Salamence-Mega",
@@ -18782,7 +20972,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "4JPCDSBRGH",
     pasteId: "2WtvnOZtKd",
     hasSps: true,
-    setsBlock: 23,
+    setsBlock: 26,
     members: [
       {
         name: "Baxcalibur-Mega",
@@ -18822,7 +21012,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "EX9XBFDRDH",
     pasteId: "mSr4HmHJn2",
     hasSps: true,
-    setsBlock: 23,
+    setsBlock: 26,
     members: [
       {
         name: "Gengar-Mega",
@@ -18861,7 +21051,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-09-30",
     pasteId: "r4p0D3VJUm",
     hasSps: true,
-    setsBlock: 23,
+    setsBlock: 26,
     members: [
       {
         name: "Raichu-Mega-Y",
@@ -18899,7 +21089,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "JM44SXF99Y",
     pasteId: "Ff872rqklQ",
     hasSps: true,
-    setsBlock: 24,
+    setsBlock: 26,
     members: [
       {
         name: "Charizard-Mega-Y",
@@ -18937,7 +21127,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "MNESB8EL5A",
     pasteId: "9GBVY06oBF",
     hasSps: true,
-    setsBlock: 24,
+    setsBlock: 26,
     members: [
       {
         name: "Garchomp-Mega-Z",
@@ -18974,7 +21164,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-09-29",
     pasteId: "R10ziZiOBl",
     hasSps: true,
-    setsBlock: 24,
+    setsBlock: 26,
     members: [
       {
         name: "Garchomp-Mega-Z",
@@ -19011,7 +21201,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-09-29",
     pasteId: "T2ihbrkCUQ",
     hasSps: true,
-    setsBlock: 24,
+    setsBlock: 26,
     members: [
       {
         name: "Garchomp-Mega-Z",
@@ -19048,7 +21238,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-09-29",
     pasteId: "uyltGobwjr",
     hasSps: true,
-    setsBlock: 24,
+    setsBlock: 27,
     members: [
       {
         name: "Charizard-Mega-Y",
@@ -19085,7 +21275,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-09-29",
     pasteId: "VBLPNCZzfM",
     hasSps: true,
-    setsBlock: 24,
+    setsBlock: 27,
     members: [
       {
         name: "Dragonite-Mega",
@@ -19122,7 +21312,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-09-29",
     pasteId: "pFq0EiljCU",
     hasSps: true,
-    setsBlock: 24,
+    setsBlock: 27,
     members: [
       {
         name: "Gengar-Mega",
@@ -19159,7 +21349,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-09-29",
     pasteId: "LCDxyKklkE",
     hasSps: true,
-    setsBlock: 24,
+    setsBlock: 27,
     members: [
       {
         name: "Charizard-Mega-Y",
@@ -19196,7 +21386,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-09-29",
     pasteId: "kJwQTjwVGq",
     hasSps: true,
-    setsBlock: 24,
+    setsBlock: 27,
     members: [
       {
         name: "Froslass-Mega",
@@ -19233,7 +21423,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-09-29",
     pasteId: "IU4unbHiWi",
     hasSps: true,
-    setsBlock: 24,
+    setsBlock: 27,
     members: [
       {
         name: "Dragonite-Mega",
@@ -19271,7 +21461,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "W5T33WYHRY",
     pasteId: "4IvOr99CHJ",
     hasSps: true,
-    setsBlock: 24,
+    setsBlock: 27,
     members: [
       {
         name: "Floette-Mega",
@@ -19309,7 +21499,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "HS46CM8062",
     pasteId: "3qbxeFP1dn",
     hasSps: true,
-    setsBlock: 24,
+    setsBlock: 27,
     members: [
       {
         name: "Charizard-Mega-Y",
@@ -19347,7 +21537,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "2U6LP3DTG7",
     pasteId: "XAHCixj0JS",
     hasSps: true,
-    setsBlock: 24,
+    setsBlock: 27,
     members: [
       {
         name: "Metagross-Mega",
@@ -19385,7 +21575,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "Q92QR4ELT3",
     pasteId: "g3asBERqBG",
     hasSps: true,
-    setsBlock: 24,
+    setsBlock: 27,
     members: [
       {
         name: "Salamence-Mega",
@@ -19423,7 +21613,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "ALLU0HU82C",
     pasteId: "GU7FKBgS4u",
     hasSps: true,
-    setsBlock: 24,
+    setsBlock: 27,
     members: [
       {
         name: "Altaria-Mega",
@@ -19461,7 +21651,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "C73TXXBYWA",
     pasteId: "xE1qkjmj2Q",
     hasSps: true,
-    setsBlock: 24,
+    setsBlock: 27,
     members: [
       {
         name: "Floette-Mega",
@@ -19499,7 +21689,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "LJR3TH7W8U",
     pasteId: "pAkRSqSR5N",
     hasSps: true,
-    setsBlock: 24,
+    setsBlock: 27,
     members: [
       {
         name: "Blaziken-Mega",
@@ -19537,7 +21727,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "JRAXF7AKFG",
     pasteId: "0uzWVSbwrv",
     hasSps: true,
-    setsBlock: 24,
+    setsBlock: 27,
     members: [
       {
         name: "Swampert-Mega",
@@ -19575,7 +21765,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "VCWE3PNYAP",
     pasteId: "1VKAuieOnv",
     hasSps: true,
-    setsBlock: 24,
+    setsBlock: 27,
     members: [
       {
         name: "Garchomp-Mega-Z",
@@ -19613,7 +21803,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "R7YP0HF0VD",
     pasteId: "XRNrg7vNq4",
     hasSps: true,
-    setsBlock: 24,
+    setsBlock: 27,
     members: [
       {
         name: "Gengar-Mega",
@@ -19651,7 +21841,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "LQ3U8LTLUM",
     pasteId: "LLtapcHehS",
     hasSps: true,
-    setsBlock: 25,
+    setsBlock: 27,
     members: [
       {
         name: "Charizard-Mega-Y",
@@ -19689,7 +21879,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "DF6F9DUQML",
     pasteId: "k3jSIHbzj3",
     hasSps: true,
-    setsBlock: 25,
+    setsBlock: 27,
     members: [
       {
         name: "Raichu-Mega-Y",
@@ -19728,7 +21918,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-09-21",
     pasteId: "WLkh465vjK",
     hasSps: false,
-    setsBlock: 25,
+    setsBlock: 27,
     members: [
       {
         name: "Salamence-Mega",
@@ -19767,7 +21957,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-09-21",
     pasteId: "vJ33A03lMP",
     hasSps: true,
-    setsBlock: 25,
+    setsBlock: 27,
     members: [
       {
         name: "Charizard-Mega-Y",
@@ -19806,7 +21996,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-09-21",
     pasteId: "U3sB4YbR85",
     hasSps: true,
-    setsBlock: 25,
+    setsBlock: 28,
     members: [
       {
         name: "Gengar-Mega",
@@ -19845,7 +22035,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-09-21",
     pasteId: "CX2UxdcUuS",
     hasSps: false,
-    setsBlock: 25,
+    setsBlock: 28,
     members: [
       {
         name: "Metagross-Mega",
@@ -19885,7 +22075,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "X9L10UL8JM",
     pasteId: "un2CFJAChc",
     hasSps: true,
-    setsBlock: 25,
+    setsBlock: 28,
     members: [
       {
         name: "Raichu-Mega-Y",
@@ -19924,7 +22114,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-09-21",
     pasteId: "3ZnWk0voLY",
     hasSps: false,
-    setsBlock: 25,
+    setsBlock: 28,
     members: [
       {
         name: "Froslass-Mega",
@@ -19963,7 +22153,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-09-21",
     pasteId: "QGZn2bbNYQ",
     hasSps: true,
-    setsBlock: 25,
+    setsBlock: 28,
     members: [
       {
         name: "Raichu-Mega-Y",
@@ -20002,7 +22192,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-09-21",
     pasteId: "PyFtNJaHNi",
     hasSps: false,
-    setsBlock: 25,
+    setsBlock: 28,
     members: [
       {
         name: "Delphox-Mega",
@@ -20041,7 +22231,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-09-21",
     pasteId: "1ip3ENXGjM",
     hasSps: false,
-    setsBlock: 25,
+    setsBlock: 28,
     members: [
       {
         name: "Gengar-Mega",
@@ -20081,7 +22271,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "U9LAHRDYTD",
     pasteId: "PlosV6Nyi9",
     hasSps: true,
-    setsBlock: 25,
+    setsBlock: 28,
     members: [
       {
         name: "Gengar-Mega",
@@ -20120,7 +22310,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-09-21",
     pasteId: "AA8LfPvnKA",
     hasSps: false,
-    setsBlock: 25,
+    setsBlock: 28,
     members: [
       {
         name: "Aerodactyl-Mega",
@@ -20160,7 +22350,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "GBPUBW7UK9",
     pasteId: "NcnXlxnKKh",
     hasSps: true,
-    setsBlock: 25,
+    setsBlock: 28,
     members: [
       {
         name: "Delphox-Mega",
@@ -20199,7 +22389,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-09-21",
     pasteId: "nZk0SSzZ6L",
     hasSps: true,
-    setsBlock: 25,
+    setsBlock: 28,
     members: [
       {
         name: "Gardevoir-Mega",
@@ -20239,7 +22429,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "MHD8VN8CXC",
     pasteId: "8QgmiwLmFc",
     hasSps: true,
-    setsBlock: 25,
+    setsBlock: 28,
     members: [
       {
         name: "Metagross-Mega",
@@ -20279,7 +22469,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "4EYRS19FTW",
     pasteId: "zQ22W9gqpU",
     hasSps: true,
-    setsBlock: 25,
+    setsBlock: 28,
     members: [
       {
         name: "Salamence-Mega",
@@ -20319,7 +22509,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "JTJQ3LCV5K",
     pasteId: "lcH0c9FWyl",
     hasSps: true,
-    setsBlock: 25,
+    setsBlock: 28,
     members: [
       {
         name: "Gardevoir-Mega",
@@ -20359,7 +22549,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "U3JUJFWFD2",
     pasteId: "gYjF9DrBsQ",
     hasSps: true,
-    setsBlock: 25,
+    setsBlock: 28,
     members: [
       {
         name: "Metagross-Mega",
@@ -20399,7 +22589,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "NTB3MRCL6U",
     pasteId: "b1CIIVRnrr",
     hasSps: true,
-    setsBlock: 25,
+    setsBlock: 28,
     members: [
       {
         name: "Golisopod-Mega",
@@ -20439,7 +22629,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "VMB354UUA9",
     pasteId: "TZStCSqA5W",
     hasSps: true,
-    setsBlock: 26,
+    setsBlock: 28,
     members: [
       {
         name: "Garchomp-Mega-Z",
@@ -20479,7 +22669,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "6RYX4RDE6Y",
     pasteId: "vceXRmWPhk",
     hasSps: true,
-    setsBlock: 26,
+    setsBlock: 28,
     members: [
       {
         name: "Garchomp-Mega-Z",
@@ -20519,7 +22709,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "QMNWBAYCNN",
     pasteId: "ohN349OUmA",
     hasSps: true,
-    setsBlock: 26,
+    setsBlock: 28,
     members: [
       {
         name: "Charizard-Mega-Y",
@@ -20559,7 +22749,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "2N8VC5HBDL",
     pasteId: "YJiaAnt3WC",
     hasSps: true,
-    setsBlock: 26,
+    setsBlock: 28,
     members: [
       {
         name: "Froslass-Mega",
@@ -20599,7 +22789,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "82Y35N5N3L",
     pasteId: "pupkeuNpwi",
     hasSps: true,
-    setsBlock: 26,
+    setsBlock: 29,
     members: [
       {
         name: "Golisopod-Mega",
@@ -20639,7 +22829,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "F8Q309DHM7",
     pasteId: "AX38YGuX8Q",
     hasSps: true,
-    setsBlock: 26,
+    setsBlock: 29,
     members: [
       {
         name: "Charizard-Mega-Y",
@@ -20679,7 +22869,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "RLERK0LA50",
     pasteId: "NqmYhz0b3j",
     hasSps: true,
-    setsBlock: 26,
+    setsBlock: 29,
     members: [
       {
         name: "Raichu-Mega-Y",
@@ -20719,7 +22909,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "SYX3QFJ06Y",
     pasteId: "p3gYBUBQog",
     hasSps: true,
-    setsBlock: 26,
+    setsBlock: 29,
     members: [
       {
         name: "Raichu-Mega-Y",
@@ -20759,7 +22949,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "2J5B4BCSFM",
     pasteId: "EOO4EDJyim",
     hasSps: true,
-    setsBlock: 26,
+    setsBlock: 29,
     members: [
       {
         name: "Raichu-Mega-Y",
@@ -20799,7 +22989,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "9N6D350FMW",
     pasteId: "WV6x1HfdlZ",
     hasSps: true,
-    setsBlock: 26,
+    setsBlock: 29,
     members: [
       {
         name: "Salamence-Mega",
@@ -20839,7 +23029,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "FRQSEMR9CD",
     pasteId: "dweHn1zybZ",
     hasSps: true,
-    setsBlock: 26,
+    setsBlock: 29,
     members: [
       {
         name: "Salamence-Mega",
@@ -20879,7 +23069,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "2ECEVD4Y18",
     pasteId: "WLtBdELKOA",
     hasSps: true,
-    setsBlock: 26,
+    setsBlock: 29,
     members: [
       {
         name: "Gardevoir-Mega",
@@ -20919,7 +23109,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "17KDDQARA4",
     pasteId: "xKlPebCjW0",
     hasSps: true,
-    setsBlock: 26,
+    setsBlock: 29,
     members: [
       {
         name: "Floette-Mega",
@@ -20959,7 +23149,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "AMFS8YWTM1",
     pasteId: "ac3gs5rgjn",
     hasSps: true,
-    setsBlock: 26,
+    setsBlock: 29,
     members: [
       {
         name: "Charizard-Mega-Y",
@@ -20998,7 +23188,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-09-21",
     pasteId: "hMapDIkkHh",
     hasSps: true,
-    setsBlock: 26,
+    setsBlock: 29,
     members: [
       {
         name: "Gengar-Mega",
@@ -21038,7 +23228,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "7JJG0PKWNV",
     pasteId: "p8zC80oYVB",
     hasSps: true,
-    setsBlock: 26,
+    setsBlock: 29,
     members: [
       {
         name: "Golisopod-Mega",
@@ -21078,7 +23268,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "48M0M221JN",
     pasteId: "9csdv5LTO1",
     hasSps: true,
-    setsBlock: 26,
+    setsBlock: 29,
     members: [
       {
         name: "Delphox-Mega",
@@ -21118,7 +23308,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "GQQ9S7XG43",
     pasteId: "RQ5avJsFAG",
     hasSps: true,
-    setsBlock: 26,
+    setsBlock: 29,
     members: [
       {
         name: "Raichu-Mega-Y",
@@ -21158,7 +23348,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "0LR4N19G61",
     pasteId: "6f4PC8yOjd",
     hasSps: true,
-    setsBlock: 26,
+    setsBlock: 29,
     members: [
       {
         name: "Raichu-Mega-Y",
@@ -21198,7 +23388,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "GA0H1NLJ8J",
     pasteId: "AGWhAaM0GH",
     hasSps: true,
-    setsBlock: 26,
+    setsBlock: 29,
     members: [
       {
         name: "Charizard-Mega-Y",
@@ -21237,7 +23427,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "U5BVXHM6MF",
     pasteId: "JM6cj6daAv",
     hasSps: true,
-    setsBlock: 27,
+    setsBlock: 29,
     members: [
       {
         name: "Golisopod-Mega",
@@ -21276,7 +23466,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "DVKP84C1YX",
     pasteId: "GLBKQh0f5j",
     hasSps: true,
-    setsBlock: 27,
+    setsBlock: 29,
     members: [
       {
         name: "Charizard-Mega-Y",
@@ -21315,7 +23505,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "FCR4RCQEXY",
     pasteId: "zHXTDztJHj",
     hasSps: true,
-    setsBlock: 27,
+    setsBlock: 29,
     members: [
       {
         name: "Floette-Mega",
@@ -21354,7 +23544,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "VC29B1T07T",
     pasteId: "QEi7c3I5jP",
     hasSps: true,
-    setsBlock: 27,
+    setsBlock: 29,
     members: [
       {
         name: "Froslass-Mega",
@@ -21393,7 +23583,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "647JMM4R7W",
     pasteId: "axdN5hyvKI",
     hasSps: true,
-    setsBlock: 27,
+    setsBlock: 30,
     members: [
       {
         name: "Raichu-Mega-Y",
@@ -21432,7 +23622,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "S9SVTM7MDJ",
     pasteId: "BddkxYwIFF",
     hasSps: true,
-    setsBlock: 27,
+    setsBlock: 30,
     members: [
       {
         name: "Charizard-Mega-Y",
@@ -21471,7 +23661,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "LFGQJFN3TS",
     pasteId: "wOvOSoqbuu",
     hasSps: true,
-    setsBlock: 27,
+    setsBlock: 30,
     members: [
       {
         name: "Charizard-Mega-Y",
@@ -21510,7 +23700,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "RGQUJ0611F",
     pasteId: "y88jKywqQT",
     hasSps: true,
-    setsBlock: 27,
+    setsBlock: 30,
     members: [
       {
         name: "Raichu-Mega-Y",
@@ -21549,7 +23739,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "FDVBT1P6SM",
     pasteId: "8VylHRorew",
     hasSps: true,
-    setsBlock: 27,
+    setsBlock: 30,
     members: [
       {
         name: "Lucario-Mega-Z",
@@ -21588,7 +23778,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "SH9PE4TG4S",
     pasteId: "03M2Z4v3f9",
     hasSps: true,
-    setsBlock: 27,
+    setsBlock: 30,
     members: [
       {
         name: "Floette-Mega",
@@ -21627,7 +23817,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "WA181E3AQY",
     pasteId: "V3S7cnxXw0",
     hasSps: true,
-    setsBlock: 27,
+    setsBlock: 30,
     members: [
       {
         name: "Froslass-Mega",
@@ -21666,7 +23856,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-09-22",
     pasteId: "CvmF7kCuwO",
     hasSps: true,
-    setsBlock: 27,
+    setsBlock: 30,
     members: [
       {
         name: "Blaziken-Mega",
@@ -21704,7 +23894,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "KHV4QRC6A3",
     pasteId: "m7CKr5j3f3",
     hasSps: true,
-    setsBlock: 27,
+    setsBlock: 30,
     members: [
       {
         name: "Salamence-Mega",
@@ -21741,7 +23931,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-09-21",
     pasteId: "UwGmCohQUH",
     hasSps: true,
-    setsBlock: 27,
+    setsBlock: 30,
     members: [
       {
         name: "Charizard-Mega-Y",
@@ -21779,7 +23969,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "3DPJQY5JCK",
     pasteId: "p7oJG5M6qE",
     hasSps: true,
-    setsBlock: 27,
+    setsBlock: 30,
     members: [
       {
         name: "Camerupt-Mega",
@@ -21819,7 +24009,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "T6RDC0HVFE",
     pasteId: "7N7vR9DnzX",
     hasSps: true,
-    setsBlock: 27,
+    setsBlock: 30,
     members: [
       {
         name: "Raichu-Mega-Y",
@@ -21857,7 +24047,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "G4WXK11NVD",
     pasteId: "ao9YfJepvX",
     hasSps: true,
-    setsBlock: 27,
+    setsBlock: 30,
     members: [
       {
         name: "Garchomp-Mega-Z",
@@ -21897,7 +24087,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "5YXCVWYRVK",
     pasteId: "1tBbprISfx",
     hasSps: true,
-    setsBlock: 27,
+    setsBlock: 30,
     members: [
       {
         name: "Dragonite-Mega",
@@ -21936,7 +24126,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-09-20",
     pasteId: "LvWY58AcDE",
     hasSps: false,
-    setsBlock: 27,
+    setsBlock: 30,
     members: [
       {
         name: "Floette-Mega",
@@ -21975,7 +24165,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-09-20",
     pasteId: "ob8hxBSntA",
     hasSps: false,
-    setsBlock: 27,
+    setsBlock: 30,
     members: [
       {
         name: "Charizard-Mega-Y",
@@ -22014,7 +24204,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-09-20",
     pasteId: "3x22xgel53",
     hasSps: false,
-    setsBlock: 28,
+    setsBlock: 30,
     members: [
       {
         name: "Blastoise-Mega",
@@ -22053,7 +24243,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-09-20",
     pasteId: "33h9XmLl51",
     hasSps: false,
-    setsBlock: 28,
+    setsBlock: 30,
     members: [
       {
         name: "Raichu-Mega-Y",
@@ -22092,7 +24282,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-09-20",
     pasteId: "D7pc40oI1H",
     hasSps: false,
-    setsBlock: 28,
+    setsBlock: 30,
     members: [
       {
         name: "Gengar-Mega",
@@ -22131,7 +24321,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-09-20",
     pasteId: "eTsSxpwVaS",
     hasSps: false,
-    setsBlock: 28,
+    setsBlock: 30,
     members: [
       {
         name: "Floette-Mega",
@@ -22170,7 +24360,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-09-20",
     pasteId: "FoExTO480c",
     hasSps: false,
-    setsBlock: 28,
+    setsBlock: 31,
     members: [
       {
         name: "Garchomp-Mega-Z",
@@ -22209,7 +24399,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-09-20",
     pasteId: "F7SZLEntAm",
     hasSps: false,
-    setsBlock: 28,
+    setsBlock: 31,
     members: [
       {
         name: "Raichu-Mega-Y",
@@ -22249,7 +24439,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "N0KLQFB2SD",
     pasteId: "ynH54YR8oS",
     hasSps: true,
-    setsBlock: 28,
+    setsBlock: 31,
     members: [
       {
         name: "Floette-Mega",
@@ -22288,7 +24478,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-09-20",
     pasteId: "d7P8tPQNOo",
     hasSps: false,
-    setsBlock: 28,
+    setsBlock: 31,
     members: [
       {
         name: "Gardevoir-Mega",
@@ -22328,7 +24518,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "3W8FBWPT7M",
     pasteId: "EArhkuNRh2",
     hasSps: true,
-    setsBlock: 28,
+    setsBlock: 31,
     members: [
       {
         name: "Gengar-Mega",
@@ -22367,7 +24557,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-09-20",
     pasteId: "P4aOAfI96R",
     hasSps: false,
-    setsBlock: 28,
+    setsBlock: 31,
     members: [
       {
         name: "Raichu-Mega-Y",
@@ -22407,7 +24597,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "GCXR2RN1CQ",
     pasteId: "Rj61r3O1ih",
     hasSps: true,
-    setsBlock: 28,
+    setsBlock: 31,
     members: [
       {
         name: "Glimmora-Mega",
@@ -22447,7 +24637,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "B36UQTDY6T",
     pasteId: "m5R6Q58ofW",
     hasSps: true,
-    setsBlock: 28,
+    setsBlock: 31,
     members: [
       {
         name: "Raichu-Mega-Y",
@@ -22485,7 +24675,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "Q6BL3K1NMH",
     pasteId: "g1k52woMMA",
     hasSps: true,
-    setsBlock: 28,
+    setsBlock: 31,
     members: [
       {
         name: "Glimmora-Mega",
@@ -22525,7 +24715,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "K6C22A7L7U",
     pasteId: "njhNHFA0Qb",
     hasSps: true,
-    setsBlock: 28,
+    setsBlock: 31,
     members: [
       {
         name: "Floette-Mega",
@@ -22565,7 +24755,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "YKAFKMJ9FE",
     pasteId: "dEAFd4z9QJ",
     hasSps: true,
-    setsBlock: 28,
+    setsBlock: 31,
     members: [
       {
         name: "Raichu-Mega-Y",
@@ -22603,7 +24793,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "CUSLJQTRFX",
     pasteId: "vnrZPNWIrx",
     hasSps: true,
-    setsBlock: 28,
+    setsBlock: 31,
     members: [
       {
         name: "Raichu-Mega-Y",
@@ -22640,7 +24830,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-09-19",
     pasteId: "Ej7OJnUEiw",
     hasSps: true,
-    setsBlock: 28,
+    setsBlock: 31,
     members: [
       {
         name: "Garchomp-Mega-Z",
@@ -22680,7 +24870,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "CQ5CHD0L1B",
     pasteId: "K0QPrXP4g7",
     hasSps: true,
-    setsBlock: 28,
+    setsBlock: 31,
     members: [
       {
         name: "Salamence-Mega",
@@ -22718,7 +24908,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "K14DMAHNUM",
     pasteId: "fIyBAdbrvh",
     hasSps: true,
-    setsBlock: 28,
+    setsBlock: 31,
     members: [
       {
         name: "Glimmora-Mega",
@@ -22756,7 +24946,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "7XNGHA3RCK",
     pasteId: "7FJRnwoB7u",
     hasSps: true,
-    setsBlock: 28,
+    setsBlock: 31,
     members: [
       {
         name: "Lucario-Mega-Z",
@@ -22796,7 +24986,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "VAVLW41J1F",
     pasteId: "JlLAYbY6A7",
     hasSps: true,
-    setsBlock: 29,
+    setsBlock: 31,
     members: [
       {
         name: "Charizard-Mega-Y",
@@ -22834,7 +25024,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "XK0JD6L7WN",
     pasteId: "YlViIaWw5c",
     hasSps: true,
-    setsBlock: 29,
+    setsBlock: 31,
     members: [
       {
         name: "Meganium-Mega",
@@ -22874,7 +25064,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "S4XYHWGKKB",
     pasteId: "RorzhcKL6z",
     hasSps: true,
-    setsBlock: 29,
+    setsBlock: 31,
     members: [
       {
         name: "Froslass-Mega",
@@ -22914,7 +25104,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "KP152ABTM8",
     pasteId: "b9yaZTclNd",
     hasSps: true,
-    setsBlock: 29,
+    setsBlock: 31,
     members: [
       {
         name: "Absol-Mega-Z",
@@ -22952,7 +25142,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "TUANSUXE6G",
     pasteId: "P9E4Lxs9bP",
     hasSps: true,
-    setsBlock: 29,
+    setsBlock: 32,
     members: [
       {
         name: "Gengar-Mega",
@@ -22990,7 +25180,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "HDJWA9QXSQ",
     pasteId: "7yCwvyhdyb",
     hasSps: true,
-    setsBlock: 29,
+    setsBlock: 32,
     members: [
       {
         name: "Salamence-Mega",
@@ -23030,7 +25220,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "7VRGWMPSR5",
     pasteId: "ys6fSEs7YU",
     hasSps: true,
-    setsBlock: 29,
+    setsBlock: 32,
     members: [
       {
         name: "Camerupt-Mega",
@@ -23068,7 +25258,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "3KL0V0VR4F",
     pasteId: "ssh0GYAySY",
     hasSps: true,
-    setsBlock: 29,
+    setsBlock: 32,
     members: [
       {
         name: "Absol-Mega-Z",
@@ -23106,7 +25296,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "DS9NB5HHWV",
     pasteId: "P6iXjJHT6k",
     hasSps: true,
-    setsBlock: 29,
+    setsBlock: 32,
     members: [
       {
         name: "Metagross-Mega",
@@ -23144,7 +25334,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "7PS435Q34B",
     pasteId: "UJpzb3WKdn",
     hasSps: true,
-    setsBlock: 29,
+    setsBlock: 32,
     members: [
       {
         name: "Blaziken-Mega",
@@ -23184,7 +25374,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "0WFEL7DA5P",
     pasteId: "EPfSX8VKWI",
     hasSps: true,
-    setsBlock: 29,
+    setsBlock: 32,
     members: [
       {
         name: "Raichu-Mega-Y",
@@ -23222,7 +25412,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "6D92FFVNH4",
     pasteId: "LQRd2stxt7",
     hasSps: true,
-    setsBlock: 29,
+    setsBlock: 32,
     members: [
       {
         name: "Metagross-Mega",
@@ -23260,7 +25450,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "900RXJ1XNS",
     pasteId: "GU4jmHzKZR",
     hasSps: true,
-    setsBlock: 29,
+    setsBlock: 32,
     members: [
       {
         name: "Floette-Mega",
@@ -23298,7 +25488,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "4W8RLPR6A8",
     pasteId: "X4YeXCTcW0",
     hasSps: true,
-    setsBlock: 29,
+    setsBlock: 32,
     members: [
       {
         name: "Garchomp-Mega-Z",
@@ -23336,7 +25526,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "P52T1BTFR6",
     pasteId: "Rvs2yQ08OW",
     hasSps: true,
-    setsBlock: 29,
+    setsBlock: 32,
     members: [
       {
         name: "Absol-Mega-Z",
@@ -23374,7 +25564,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "PYW7V3TJRU",
     pasteId: "sVjOIjGX8R",
     hasSps: true,
-    setsBlock: 29,
+    setsBlock: 32,
     members: [
       {
         name: "Alakazam-Mega",
@@ -23412,7 +25602,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "SGYDB95UJS",
     pasteId: "TEoZpOJrsy",
     hasSps: true,
-    setsBlock: 29,
+    setsBlock: 32,
     members: [
       {
         name: "Raichu-Mega-Y",
@@ -23450,7 +25640,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "Q233CRT930",
     pasteId: "jIP1K33MaF",
     hasSps: true,
-    setsBlock: 29,
+    setsBlock: 32,
     members: [
       {
         name: "Gengar-Mega",
@@ -23487,7 +25677,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-09-15",
     pasteId: "XqNT9fKJ6B",
     hasSps: true,
-    setsBlock: 29,
+    setsBlock: 32,
     members: [
       {
         name: "Swampert-Mega",
@@ -23525,7 +25715,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "MF65CRMSM1",
     pasteId: "t2j268fGCy",
     hasSps: true,
-    setsBlock: 29,
+    setsBlock: 32,
     members: [
       {
         name: "Raichu-Mega-Y",
@@ -23563,7 +25753,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "JTKX5HBSR0",
     pasteId: "uYYb9YughI",
     hasSps: true,
-    setsBlock: 30,
+    setsBlock: 32,
     members: [
       {
         name: "Salamence-Mega",
@@ -23600,7 +25790,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-09-16",
     pasteId: "cQiDmcUkp0",
     hasSps: true,
-    setsBlock: 30,
+    setsBlock: 32,
     members: [
       {
         name: "Froslass-Mega",
@@ -23638,7 +25828,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "UQFC5CF03Y",
     pasteId: "gvcMH16545",
     hasSps: true,
-    setsBlock: 30,
+    setsBlock: 32,
     members: [
       {
         name: "Garchomp-Mega-Z",
@@ -23676,7 +25866,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "4S8YALQGXQ",
     pasteId: "3WEWVPDiKx",
     hasSps: true,
-    setsBlock: 30,
+    setsBlock: 32,
     members: [
       {
         name: "Golisopod-Mega",
@@ -23714,7 +25904,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "6BANCV9JKM",
     pasteId: "lXdaw1xun1",
     hasSps: true,
-    setsBlock: 30,
+    setsBlock: 33,
     members: [
       {
         name: "Dragonite-Mega",
@@ -23754,7 +25944,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "239LDM2XVV",
     pasteId: "yoP8LSUBm2",
     hasSps: true,
-    setsBlock: 30,
+    setsBlock: 33,
     members: [
       {
         name: "Floette-Mega",
@@ -23794,7 +25984,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "RK5QF9YU11",
     pasteId: "KeJjlxaLJA",
     hasSps: true,
-    setsBlock: 30,
+    setsBlock: 33,
     members: [
       {
         name: "Dragonite-Mega",
@@ -23832,7 +26022,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "1PGH7W0ST9",
     pasteId: "7N2NjJL2yY",
     hasSps: true,
-    setsBlock: 30,
+    setsBlock: 33,
     members: [
       {
         name: "Salamence-Mega",
@@ -23870,7 +26060,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "0E971GCPE2",
     pasteId: "GmwpmEwu9n",
     hasSps: true,
-    setsBlock: 30,
+    setsBlock: 33,
     members: [
       {
         name: "Absol-Mega-Z",
@@ -23908,7 +26098,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "0YFJBS02J5",
     pasteId: "eDjY89mHnk",
     hasSps: true,
-    setsBlock: 30,
+    setsBlock: 33,
     members: [
       {
         name: "Glalie-Mega",
@@ -23948,7 +26138,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "J4JDGYG5NG",
     pasteId: "qIljevnBzz",
     hasSps: true,
-    setsBlock: 30,
+    setsBlock: 33,
     members: [
       {
         name: "Charizard-Mega-Y",
@@ -23986,7 +26176,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "9KQTH4GY85",
     pasteId: "vycT16Xo5h",
     hasSps: true,
-    setsBlock: 30,
+    setsBlock: 33,
     members: [
       {
         name: "Froslass-Mega",
@@ -24024,7 +26214,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "V9L9NVYJNK",
     pasteId: "iziKUnYamJ",
     hasSps: true,
-    setsBlock: 30,
+    setsBlock: 33,
     members: [
       {
         name: "Absol-Mega-Z",
@@ -24062,7 +26252,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "TX94C8E6QY",
     pasteId: "ARP7SpFax4",
     hasSps: true,
-    setsBlock: 30,
+    setsBlock: 33,
     members: [
       {
         name: "Absol-Mega-Z",
@@ -24100,7 +26290,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "1D6WTK4CVH",
     pasteId: "m2ukAHd4hy",
     hasSps: true,
-    setsBlock: 30,
+    setsBlock: 33,
     members: [
       {
         name: "Garchomp-Mega-Z",
@@ -24138,7 +26328,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "8CTP4G2M3Q",
     pasteId: "XmLxGAXk0y",
     hasSps: true,
-    setsBlock: 30,
+    setsBlock: 33,
     members: [
       {
         name: "Floette-Mega",
@@ -24176,7 +26366,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "TF8RHQB04K",
     pasteId: "jhA1PI5SeW",
     hasSps: true,
-    setsBlock: 30,
+    setsBlock: 33,
     members: [
       {
         name: "Charizard-Mega-Y",
@@ -24214,7 +26404,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "GQX98HLKF4",
     pasteId: "l5LSIKXT60",
     hasSps: true,
-    setsBlock: 30,
+    setsBlock: 33,
     members: [
       {
         name: "Baxcalibur-Mega",
@@ -24252,7 +26442,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "IMUR6TYA84",
     pasteId: "n4ET1xAs3B",
     hasSps: true,
-    setsBlock: 30,
+    setsBlock: 33,
     members: [
       {
         name: "Golisopod-Mega",
@@ -24290,7 +26480,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "BS25SGLRE5",
     pasteId: "oOXr7JVJIa",
     hasSps: true,
-    setsBlock: 30,
+    setsBlock: 33,
     members: [
       {
         name: "Gardevoir-Mega",
@@ -24329,7 +26519,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-09-16",
     pasteId: "G83CRsGfha",
     hasSps: false,
-    setsBlock: 31,
+    setsBlock: 33,
     members: [
       {
         name: "Gardevoir-Mega",
@@ -24367,7 +26557,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "495UNG4R21",
     pasteId: "FkdjADkspT",
     hasSps: true,
-    setsBlock: 31,
+    setsBlock: 33,
     members: [
       {
         name: "Golisopod-Mega",
@@ -24405,7 +26595,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "LUVHWWVKFX",
     pasteId: "UdhkQOZQBs",
     hasSps: true,
-    setsBlock: 31,
+    setsBlock: 33,
     members: [
       {
         name: "Salamence-Mega",
@@ -24443,7 +26633,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "GMAWTS6D40",
     pasteId: "SL0jSzDPbz",
     hasSps: true,
-    setsBlock: 31,
+    setsBlock: 33,
     members: [
       {
         name: "Froslass-Mega",
@@ -24481,7 +26671,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "LP70GFVN3A",
     pasteId: "WPZCMxSVVD",
     hasSps: true,
-    setsBlock: 31,
+    setsBlock: 34,
     members: [
       {
         name: "Blastoise-Mega",
@@ -24519,7 +26709,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "98C2FYKDTA",
     pasteId: "WJ2PQKJs2y",
     hasSps: true,
-    setsBlock: 31,
+    setsBlock: 34,
     members: [
       {
         name: "Pyroar-Mega",
@@ -24557,7 +26747,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "SYNQAHRAS2",
     pasteId: "IPyaFELELo",
     hasSps: true,
-    setsBlock: 31,
+    setsBlock: 34,
     members: [
       {
         name: "Absol-Mega-Z",
@@ -24594,7 +26784,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-09-12",
     pasteId: "jrFoWIFSOF",
     hasSps: true,
-    setsBlock: 31,
+    setsBlock: 34,
     members: [
       {
         name: "Glimmora-Mega",
@@ -24632,7 +26822,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "F8Q1B39XCP",
     pasteId: "OuSdw0Ukh0",
     hasSps: true,
-    setsBlock: 31,
+    setsBlock: 34,
     members: [
       {
         name: "Floette-Mega",
@@ -24670,7 +26860,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "86F1HSTUG4",
     pasteId: "xgW4uhzc4Z",
     hasSps: true,
-    setsBlock: 31,
+    setsBlock: 34,
     members: [
       {
         name: "Raichu-Mega-Y",
@@ -24708,7 +26898,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "2LCHE26J77",
     pasteId: "ef0CtliWAM",
     hasSps: true,
-    setsBlock: 31,
+    setsBlock: 34,
     members: [
       {
         name: "Golisopod-Mega",
@@ -24746,7 +26936,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "085MDPDKDD",
     pasteId: "5ZKeytylsP",
     hasSps: true,
-    setsBlock: 31,
+    setsBlock: 34,
     members: [
       {
         name: "Salamence-Mega",
@@ -24786,7 +26976,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "WEANAKT70H",
     pasteId: "nMwKwAtqe4",
     hasSps: true,
-    setsBlock: 31,
+    setsBlock: 34,
     members: [
       {
         name: "Gengar-Mega",
@@ -24824,7 +27014,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "YM8P3T36XR",
     pasteId: "owraGIu1uK",
     hasSps: true,
-    setsBlock: 31,
+    setsBlock: 34,
     members: [
       {
         name: "Glimmora-Mega",
@@ -24862,7 +27052,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "0XJX4NBLXM",
     pasteId: "P53XftlYTb",
     hasSps: true,
-    setsBlock: 31,
+    setsBlock: 34,
     members: [
       {
         name: "Gardevoir-Mega",
@@ -24900,7 +27090,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "8T0AMYQ2C5",
     pasteId: "q1R1hqn7kI",
     hasSps: true,
-    setsBlock: 31,
+    setsBlock: 34,
     members: [
       {
         name: "Salamence-Mega",
@@ -24938,7 +27128,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "17SXQN4G6B",
     pasteId: "TTcOYZZuMH",
     hasSps: true,
-    setsBlock: 31,
+    setsBlock: 34,
     members: [
       {
         name: "Garchomp-Mega-Z",
@@ -24976,7 +27166,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "VETY6ESEJH",
     pasteId: "yDCK6YDFv6",
     hasSps: true,
-    setsBlock: 31,
+    setsBlock: 34,
     members: [
       {
         name: "Salamence-Mega",
@@ -25014,7 +27204,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "U7143RBX15",
     pasteId: "bHCsQ491IY",
     hasSps: true,
-    setsBlock: 31,
+    setsBlock: 34,
     members: [
       {
         name: "Floette-Mega",
@@ -25052,7 +27242,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "HQ9LV16V9V",
     pasteId: "soDqykalNW",
     hasSps: true,
-    setsBlock: 31,
+    setsBlock: 34,
     members: [
       {
         name: "Raichu-Mega-Y",
@@ -25092,7 +27282,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "FY0K55GDWA",
     pasteId: "VTMSdRWBJG",
     hasSps: true,
-    setsBlock: 32,
+    setsBlock: 34,
     members: [
       {
         name: "Raichu-Mega-Y",
@@ -25130,7 +27320,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "WV1V1B62FY",
     pasteId: "eN2P7D2GQq",
     hasSps: true,
-    setsBlock: 32,
+    setsBlock: 34,
     members: [
       {
         name: "Lucario-Mega-Z",
@@ -25168,7 +27358,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "MN1BMUTKR9",
     pasteId: "nKLC4RNXTy",
     hasSps: true,
-    setsBlock: 32,
+    setsBlock: 34,
     members: [
       {
         name: "Metagross-Mega",
@@ -25206,7 +27396,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "W3R78HB25U",
     pasteId: "v7siKJFavz",
     hasSps: true,
-    setsBlock: 32,
+    setsBlock: 34,
     members: [
       {
         name: "Gengar-Mega",
@@ -25244,7 +27434,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "SHY5JPBVRF",
     pasteId: "mhWiMQq498",
     hasSps: true,
-    setsBlock: 32,
+    setsBlock: 35,
     members: [
       {
         name: "Floette-Mega",
@@ -25282,7 +27472,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "XFDQ8SWWNC",
     pasteId: "RWgxgcEry6",
     hasSps: true,
-    setsBlock: 32,
+    setsBlock: 35,
     members: [
       {
         name: "Salamence-Mega",
@@ -25320,7 +27510,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "YDXMW5CTEP",
     pasteId: "TUZwl0XyiE",
     hasSps: true,
-    setsBlock: 32,
+    setsBlock: 35,
     members: [
       {
         name: "Lucario-Mega-Z",
@@ -25358,7 +27548,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "JTXXFG65C8",
     pasteId: "YbCDgITjje",
     hasSps: true,
-    setsBlock: 32,
+    setsBlock: 35,
     members: [
       {
         name: "Golisopod-Mega",
@@ -25396,7 +27586,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "LE60MQACCX",
     pasteId: "yO59ySq8Bt",
     hasSps: true,
-    setsBlock: 32,
+    setsBlock: 35,
     members: [
       {
         name: "Salamence-Mega",
@@ -25434,7 +27624,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "CRT6PQEPSN",
     pasteId: "RHwOTt0CZr",
     hasSps: true,
-    setsBlock: 32,
+    setsBlock: 35,
     members: [
       {
         name: "Raichu-Mega-Y",
@@ -25472,7 +27662,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "GAX8XCWEKG",
     pasteId: "Ddgq4jbwjo",
     hasSps: true,
-    setsBlock: 32,
+    setsBlock: 35,
     members: [
       {
         name: "Alakazam-Mega",
@@ -25510,7 +27700,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "JH1UCYJBKS",
     pasteId: "aC5QYCM2eR",
     hasSps: true,
-    setsBlock: 32,
+    setsBlock: 35,
     members: [
       {
         name: "Garchomp-Mega-Z",
@@ -25547,7 +27737,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-09-14",
     pasteId: "jQnDtt4rdX",
     hasSps: true,
-    setsBlock: 32,
+    setsBlock: 35,
     members: [
       {
         name: "Salamence-Mega",
@@ -25585,7 +27775,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "LEPRD6ER9T",
     pasteId: "kfsYFOPL8d",
     hasSps: true,
-    setsBlock: 32,
+    setsBlock: 35,
     members: [
       {
         name: "Charizard-Mega-X",
@@ -25623,7 +27813,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "523CL04SS7",
     pasteId: "zJOHYUem3t",
     hasSps: true,
-    setsBlock: 32,
+    setsBlock: 35,
     members: [
       {
         name: "Absol-Mega-Z",
@@ -25663,7 +27853,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "5EFXWLXV71",
     pasteId: "tbcXXMe9UA",
     hasSps: true,
-    setsBlock: 32,
+    setsBlock: 35,
     members: [
       {
         name: "Raichu-Mega-Y",
@@ -25703,7 +27893,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "4SVXQSPBQE",
     pasteId: "bKgrjMhNMp",
     hasSps: true,
-    setsBlock: 32,
+    setsBlock: 35,
     members: [
       {
         name: "Raichu-Mega-Y",
@@ -25742,7 +27932,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-09-13",
     pasteId: "tzRHXq74Ev",
     hasSps: false,
-    setsBlock: 32,
+    setsBlock: 35,
     members: [
       {
         name: "Raichu-Mega-Y",
@@ -25781,7 +27971,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-09-13",
     pasteId: "5gShWUs4Ho",
     hasSps: false,
-    setsBlock: 32,
+    setsBlock: 35,
     members: [
       {
         name: "Floette-Mega",
@@ -25820,7 +28010,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-09-13",
     pasteId: "IWwjzhK2Yx",
     hasSps: false,
-    setsBlock: 32,
+    setsBlock: 35,
     members: [
       {
         name: "Gardevoir-Mega",
@@ -25860,7 +28050,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "1DP66F7QFN",
     pasteId: "hRT7N6QeTT",
     hasSps: true,
-    setsBlock: 33,
+    setsBlock: 35,
     members: [
       {
         name: "Garchomp-Mega-Z",
@@ -25899,7 +28089,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-09-13",
     pasteId: "mgeqWADk6L",
     hasSps: true,
-    setsBlock: 33,
+    setsBlock: 35,
     members: [
       {
         name: "Froslass-Mega",
@@ -25938,7 +28128,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-09-13",
     pasteId: "VAXL8ZmYab",
     hasSps: false,
-    setsBlock: 33,
+    setsBlock: 35,
     members: [
       {
         name: "Metagross-Mega",
@@ -25977,7 +28167,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-09-13",
     pasteId: "DI2W3PMSXs",
     hasSps: false,
-    setsBlock: 33,
+    setsBlock: 35,
     members: [
       {
         name: "Staraptor-Mega",
@@ -26016,7 +28206,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-09-13",
     pasteId: "SDnY64As5L",
     hasSps: false,
-    setsBlock: 33,
+    setsBlock: 36,
     members: [
       {
         name: "Aerodactyl-Mega",
@@ -26056,7 +28246,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "7C8RLWGQWV",
     pasteId: "zOG0GWPqGF",
     hasSps: true,
-    setsBlock: 33,
+    setsBlock: 36,
     members: [
       {
         name: "Raichu-Mega-Y",
@@ -26096,7 +28286,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "PGARJCNDJJ",
     pasteId: "FK7LsC9NBQ",
     hasSps: true,
-    setsBlock: 33,
+    setsBlock: 36,
     members: [
       {
         name: "Garchomp-Mega-Z",
@@ -26135,7 +28325,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-09-13",
     pasteId: "DQa2r54K8q",
     hasSps: false,
-    setsBlock: 33,
+    setsBlock: 36,
     members: [
       {
         name: "Camerupt-Mega",
@@ -26174,7 +28364,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-09-13",
     pasteId: "snMCnrctMg",
     hasSps: false,
-    setsBlock: 33,
+    setsBlock: 36,
     members: [
       {
         name: "Gardevoir-Mega",
@@ -26213,7 +28403,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-09-13",
     pasteId: "1MPm0sGmlU",
     hasSps: false,
-    setsBlock: 33,
+    setsBlock: 36,
     members: [
       {
         name: "Charizard-Mega-Y",
@@ -26252,7 +28442,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "NGYJFBFALF",
     pasteId: "wdJh4pWOgF",
     hasSps: true,
-    setsBlock: 33,
+    setsBlock: 36,
     members: [
       {
         name: "Garchomp-Mega-Z",
@@ -26290,7 +28480,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "48NXDQUJMV",
     pasteId: "Fg4iv3W2ce",
     hasSps: true,
-    setsBlock: 33,
+    setsBlock: 36,
     members: [
       {
         name: "Absol-Mega-Z",
@@ -26328,7 +28518,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "4907CAA8K6",
     pasteId: "vfjukFtGGV",
     hasSps: true,
-    setsBlock: 33,
+    setsBlock: 36,
     members: [
       {
         name: "Baxcalibur-Mega",
@@ -26368,7 +28558,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "FNMLD0MNUH",
     pasteId: "TYIPlPVxyZ",
     hasSps: true,
-    setsBlock: 33,
+    setsBlock: 36,
     members: [
       {
         name: "Glimmora-Mega",
@@ -26406,7 +28596,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-09-13",
     pasteId: "uy8rrrKd2F",
     hasSps: true,
-    setsBlock: 33,
+    setsBlock: 36,
     members: [
       {
         name: "Garchomp-Mega-Z",
@@ -26444,7 +28634,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "QBK6NBT4HT",
     pasteId: "yYHsjaiB5B",
     hasSps: true,
-    setsBlock: 33,
+    setsBlock: 36,
     members: [
       {
         name: "Salamence-Mega",
@@ -26484,7 +28674,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "FL0AV1GKCS",
     pasteId: "NkKQgpWryM",
     hasSps: true,
-    setsBlock: 33,
+    setsBlock: 36,
     members: [
       {
         name: "Salamence-Mega",
@@ -26522,7 +28712,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "M9B2QPKFX0",
     pasteId: "ONlDjoVhTy",
     hasSps: true,
-    setsBlock: 33,
+    setsBlock: 36,
     members: [
       {
         name: "Baxcalibur-Mega",
@@ -26560,7 +28750,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "RK045FYW34",
     pasteId: "o6Yx8Bx0sb",
     hasSps: true,
-    setsBlock: 33,
+    setsBlock: 36,
     members: [
       {
         name: "Baxcalibur-Mega",
@@ -26598,7 +28788,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "UV9B1U8RD4",
     pasteId: "1icRU4wAqf",
     hasSps: true,
-    setsBlock: 33,
+    setsBlock: 36,
     members: [
       {
         name: "Absol-Mega-Z",
@@ -26636,7 +28826,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "EQ1E8KHQAP",
     pasteId: "zuvqoLoV4Y",
     hasSps: true,
-    setsBlock: 34,
+    setsBlock: 36,
     members: [
       {
         name: "Salamence-Mega",
@@ -26674,7 +28864,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "8NJRT9TFM4",
     pasteId: "IKZiFKxhc7",
     hasSps: true,
-    setsBlock: 34,
+    setsBlock: 36,
     members: [
       {
         name: "Salamence-Mega",
@@ -26712,7 +28902,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "TLGDS5M1XL",
     pasteId: "rIZyx4T1oi",
     hasSps: true,
-    setsBlock: 34,
+    setsBlock: 36,
     members: [
       {
         name: "Tyranitar-Mega",
@@ -26750,7 +28940,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "78ECP273HG",
     pasteId: "xq5dZVnZrk",
     hasSps: true,
-    setsBlock: 34,
+    setsBlock: 36,
     members: [
       {
         name: "Floette-Mega",
@@ -26789,7 +28979,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-09-13",
     pasteId: "cRyqAzAMGd",
     hasSps: true,
-    setsBlock: 34,
+    setsBlock: 37,
     members: [
       {
         name: "Dragonite-Mega",
@@ -26827,7 +29017,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "HS7HNR8V1V",
     pasteId: "bCc6nqhFQ5",
     hasSps: true,
-    setsBlock: 34,
+    setsBlock: 37,
     members: [
       {
         name: "Raichu-Mega-Y",
@@ -26864,7 +29054,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-09-13",
     pasteId: "dz2H7SvRV2",
     hasSps: true,
-    setsBlock: 34,
+    setsBlock: 37,
     members: [
       {
         name: "Charizard-Mega-Y",
@@ -26901,7 +29091,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-09-13",
     pasteId: "yMDNocSd9d",
     hasSps: true,
-    setsBlock: 34,
+    setsBlock: 37,
     members: [
       {
         name: "Froslass-Mega",
@@ -26938,7 +29128,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-09-13",
     pasteId: "qZ6tdt5UBk",
     hasSps: true,
-    setsBlock: 34,
+    setsBlock: 37,
     members: [
       {
         name: "Salamence-Mega",
@@ -26975,7 +29165,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-09-13",
     pasteId: "DgPfGqKUa4",
     hasSps: true,
-    setsBlock: 34,
+    setsBlock: 37,
     members: [
       {
         name: "Floette-Mega",
@@ -27012,7 +29202,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-09-13",
     pasteId: "HKE9SEhYNV",
     hasSps: true,
-    setsBlock: 34,
+    setsBlock: 37,
     members: [
       {
         name: "Floette-Mega",
@@ -27050,7 +29240,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "64VX7L8MHQ",
     pasteId: "g4Kcu1F7Jp",
     hasSps: true,
-    setsBlock: 34,
+    setsBlock: 37,
     members: [
       {
         name: "Salamence-Mega",
@@ -27090,7 +29280,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "CHKSYLXT6E",
     pasteId: "ChoeKNwlKz",
     hasSps: true,
-    setsBlock: 34,
+    setsBlock: 37,
     members: [
       {
         name: "Salamence-Mega",
@@ -27128,7 +29318,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "EXF4EY5G2P",
     pasteId: "oyPoSOO0QF",
     hasSps: true,
-    setsBlock: 34,
+    setsBlock: 37,
     members: [
       {
         name: "Salamence-Mega",
@@ -27166,7 +29356,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "A92BW0309S",
     pasteId: "Ns9vqXUWwD",
     hasSps: true,
-    setsBlock: 34,
+    setsBlock: 37,
     members: [
       {
         name: "Salamence-Mega",
@@ -27204,7 +29394,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "XBXPQ35S9X",
     pasteId: "DZxGI0W1KY",
     hasSps: true,
-    setsBlock: 34,
+    setsBlock: 37,
     members: [
       {
         name: "Garchomp-Mega-Z",
@@ -27242,7 +29432,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "HKD43P28BK",
     pasteId: "O9lkgVtigb",
     hasSps: true,
-    setsBlock: 34,
+    setsBlock: 37,
     members: [
       {
         name: "Golisopod-Mega",
@@ -27280,7 +29470,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "UUUPAUKUAD",
     pasteId: "Gr9uFIyKcb",
     hasSps: true,
-    setsBlock: 34,
+    setsBlock: 37,
     members: [
       {
         name: "Golisopod-Mega",
@@ -27318,7 +29508,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "9WG4B6PJA9",
     pasteId: "TsbxZTlNJU",
     hasSps: true,
-    setsBlock: 34,
+    setsBlock: 37,
     members: [
       {
         name: "Golisopod-Mega",
@@ -27356,7 +29546,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "H01QKV7GX1",
     pasteId: "Rum1UFV7Fs",
     hasSps: true,
-    setsBlock: 34,
+    setsBlock: 37,
     members: [
       {
         name: "Metagross-Mega",
@@ -27396,7 +29586,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "MUGYS5V4LF",
     pasteId: "QmJrzdTv1w",
     hasSps: true,
-    setsBlock: 35,
+    setsBlock: 37,
     members: [
       {
         name: "Floette-Mega",
@@ -27435,7 +29625,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-09-13",
     pasteId: "YRbNFNiThA",
     hasSps: true,
-    setsBlock: 35,
+    setsBlock: 37,
     members: [
       {
         name: "Blastoise-Mega",
@@ -27473,7 +29663,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "VXY11K38WJ",
     pasteId: "EWPYabMER6",
     hasSps: true,
-    setsBlock: 35,
+    setsBlock: 37,
     members: [
       {
         name: "Golisopod-Mega",
@@ -27510,7 +29700,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-09-13",
     pasteId: "sNAbT2HBPd",
     hasSps: true,
-    setsBlock: 35,
+    setsBlock: 37,
     members: [
       {
         name: "Baxcalibur-Mega",
@@ -27549,7 +29739,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-09-13",
     pasteId: "IuWQ9SjudC",
     hasSps: true,
-    setsBlock: 35,
+    setsBlock: 38,
     members: [
       {
         name: "Salamence-Mega",
@@ -27587,7 +29777,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "WJQCLMUXWT",
     pasteId: "8Zab2fdxTH",
     hasSps: true,
-    setsBlock: 35,
+    setsBlock: 38,
     members: [
       {
         name: "Floette-Mega",
@@ -27624,7 +29814,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-09-13",
     pasteId: "J0WjAtbMJG",
     hasSps: true,
-    setsBlock: 35,
+    setsBlock: 38,
     members: [
       {
         name: "Garchomp-Mega-Z",
@@ -27662,7 +29852,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "UUUM823R3G",
     pasteId: "dtcpnx4lVv",
     hasSps: true,
-    setsBlock: 35,
+    setsBlock: 38,
     members: [
       {
         name: "Lucario-Mega-Z",
@@ -27700,7 +29890,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "YJMHN5TTVR",
     pasteId: "5JZV4TWSOg",
     hasSps: true,
-    setsBlock: 35,
+    setsBlock: 38,
     members: [
       {
         name: "Blastoise-Mega",
@@ -27738,7 +29928,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "92UTSP0CH5",
     pasteId: "H0V6anoWI0",
     hasSps: true,
-    setsBlock: 35,
+    setsBlock: 38,
     members: [
       {
         name: "Golisopod-Mega",
@@ -27776,7 +29966,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "P0132G0K6S",
     pasteId: "kIk17UQIkz",
     hasSps: true,
-    setsBlock: 35,
+    setsBlock: 38,
     members: [
       {
         name: "Floette-Mega",
@@ -27814,7 +30004,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "DCJBEX6M9Y",
     pasteId: "RReNhsXxQ7",
     hasSps: true,
-    setsBlock: 35,
+    setsBlock: 38,
     members: [
       {
         name: "Froslass-Mega",
@@ -27852,7 +30042,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "XUA54FGRYJ",
     pasteId: "RlXUkHrnGK",
     hasSps: true,
-    setsBlock: 35,
+    setsBlock: 38,
     members: [
       {
         name: "Salamence-Mega",
@@ -27890,7 +30080,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "HEFTFWTKLL",
     pasteId: "3oV53zixML",
     hasSps: true,
-    setsBlock: 35,
+    setsBlock: 38,
     members: [
       {
         name: "Staraptor-Mega",
@@ -27928,7 +30118,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "6VWC9QSSPX",
     pasteId: "QLOddkuRvj",
     hasSps: true,
-    setsBlock: 35,
+    setsBlock: 38,
     members: [
       {
         name: "Charizard-Mega-Y",
@@ -27968,7 +30158,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "TUP1DWYLK9",
     pasteId: "uRD1z3PmV3",
     hasSps: true,
-    setsBlock: 35,
+    setsBlock: 38,
     members: [
       {
         name: "Golisopod-Mega",
@@ -28008,7 +30198,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "HL8WHRG0GE",
     pasteId: "QYyWTeCbxk",
     hasSps: true,
-    setsBlock: 35,
+    setsBlock: 38,
     members: [
       {
         name: "Golisopod-Mega",
@@ -28048,7 +30238,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "F8LK7PE99D",
     pasteId: "suzfqxGkiD",
     hasSps: true,
-    setsBlock: 35,
+    setsBlock: 38,
     members: [
       {
         name: "Salamence-Mega",
@@ -28086,7 +30276,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "M9QQESP9MV",
     pasteId: "cNZqgheClr",
     hasSps: true,
-    setsBlock: 35,
+    setsBlock: 38,
     members: [
       {
         name: "Golisopod-Mega",
@@ -28124,7 +30314,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "1GN0R3JLW4",
     pasteId: "axJJuiPrzg",
     hasSps: true,
-    setsBlock: 35,
+    setsBlock: 38,
     members: [
       {
         name: "Absol-Mega-Z",
@@ -28162,7 +30352,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "2Y87TU5RF9",
     pasteId: "fFPh9S2xBk",
     hasSps: true,
-    setsBlock: 36,
+    setsBlock: 38,
     members: [
       {
         name: "Lucario-Mega-Z",
@@ -28200,7 +30390,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "E5HEB51MUQ",
     pasteId: "GyqgU1Od2H",
     hasSps: true,
-    setsBlock: 36,
+    setsBlock: 38,
     members: [
       {
         name: "Salamence-Mega",
@@ -28238,7 +30428,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "PGARJCNDJJ",
     pasteId: "ZBniIjskyg",
     hasSps: true,
-    setsBlock: 36,
+    setsBlock: 38,
     members: [
       {
         name: "Garchomp-Mega-Z",
@@ -28278,7 +30468,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "QD8979FGEC",
     pasteId: "JToYFWI8ba",
     hasSps: true,
-    setsBlock: 36,
+    setsBlock: 38,
     members: [
       {
         name: "Lucario-Mega-Z",
@@ -28318,7 +30508,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "HBP260F81K",
     pasteId: "Myt6XL1EVQ",
     hasSps: true,
-    setsBlock: 36,
+    setsBlock: 39,
     members: [
       {
         name: "Floette-Mega",
@@ -28357,7 +30547,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "TV60BSCTYN",
     pasteId: "ecLvrFWr5Z",
     hasSps: true,
-    setsBlock: 36,
+    setsBlock: 39,
     members: [
       {
         name: "Floette-Mega",
@@ -28396,7 +30586,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "EJW0ASN15D",
     pasteId: "5P8JqPgD2g",
     hasSps: true,
-    setsBlock: 36,
+    setsBlock: 39,
     members: [
       {
         name: "Garchomp-Mega-Z",
@@ -28434,7 +30624,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-09-12",
     pasteId: "MK1LCOp0XD",
     hasSps: true,
-    setsBlock: 36,
+    setsBlock: 39,
     members: [
       {
         name: "Salamence-Mega",
@@ -28473,7 +30663,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "BR57D9M2GG",
     pasteId: "6BSrIccPF6",
     hasSps: true,
-    setsBlock: 36,
+    setsBlock: 39,
     members: [
       {
         name: "Gardevoir-Mega",
@@ -28512,7 +30702,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "C01R9UF7S2",
     pasteId: "33EjTmph40",
     hasSps: true,
-    setsBlock: 36,
+    setsBlock: 39,
     members: [
       {
         name: "Floette-Mega",
@@ -28551,7 +30741,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "3VTL67241W",
     pasteId: "Fr7EBERC3z",
     hasSps: true,
-    setsBlock: 36,
+    setsBlock: 39,
     members: [
       {
         name: "Floette-Mega",
@@ -28589,7 +30779,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "EMMGJSP2TQ",
     pasteId: "DY9UCbKWla",
     hasSps: true,
-    setsBlock: 36,
+    setsBlock: 39,
     members: [
       {
         name: "Garchomp-Mega-Z",
@@ -28627,7 +30817,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "37T7MMB5RM",
     pasteId: "ES2MqKdxam",
     hasSps: true,
-    setsBlock: 36,
+    setsBlock: 39,
     members: [
       {
         name: "Gengar-Mega",
@@ -28665,7 +30855,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "U163UFVG9H",
     pasteId: "5FMjBIcRh3",
     hasSps: true,
-    setsBlock: 36,
+    setsBlock: 39,
     members: [
       {
         name: "Garchomp-Mega-Z",
@@ -28703,7 +30893,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "F53ERXUPKQ",
     pasteId: "aIbZYQypP4",
     hasSps: true,
-    setsBlock: 36,
+    setsBlock: 39,
     members: [
       {
         name: "Golisopod-Mega",
@@ -28741,7 +30931,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "BEBE5Q7MTE",
     pasteId: "QLv5O17AQB",
     hasSps: true,
-    setsBlock: 36,
+    setsBlock: 39,
     members: [
       {
         name: "Gardevoir-Mega",
@@ -28779,7 +30969,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "TA0D9KY01Q",
     pasteId: "N9FaSAvk4P",
     hasSps: true,
-    setsBlock: 36,
+    setsBlock: 39,
     members: [
       {
         name: "Absol-Mega-Z",
@@ -28817,7 +31007,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "BRYQ42F0EG",
     pasteId: "fx5Y6TvzwW",
     hasSps: true,
-    setsBlock: 36,
+    setsBlock: 39,
     members: [
       {
         name: "Gardevoir-Mega",
@@ -28855,7 +31045,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "WDSKVB25L5",
     pasteId: "ZuSf1b5hOp",
     hasSps: true,
-    setsBlock: 36,
+    setsBlock: 39,
     members: [
       {
         name: "Golisopod-Mega",
@@ -28892,7 +31082,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-09-12",
     pasteId: "DsDOKvJNy0",
     hasSps: true,
-    setsBlock: 36,
+    setsBlock: 39,
     members: [
       {
         name: "Salamence-Mega",
@@ -28930,7 +31120,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "UYD2PNPAD6",
     pasteId: "EWeuYhVgS0",
     hasSps: true,
-    setsBlock: 37,
+    setsBlock: 39,
     members: [
       {
         name: "Garchomp-Mega-Z",
@@ -28968,7 +31158,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "5U61WWETEM",
     pasteId: "4NvAxrCC3Z",
     hasSps: true,
-    setsBlock: 37,
+    setsBlock: 39,
     members: [
       {
         name: "Garchomp-Mega-Z",
@@ -29006,7 +31196,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "FN17YL2SU2",
     pasteId: "PXCmlL1bHb",
     hasSps: true,
-    setsBlock: 37,
+    setsBlock: 39,
     members: [
       {
         name: "Salamence-Mega",
@@ -29044,7 +31234,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "VDKQ2DJ60H",
     pasteId: "uZqeXaJReG",
     hasSps: true,
-    setsBlock: 37,
+    setsBlock: 39,
     members: [
       {
         name: "Lucario-Mega-Z",
@@ -29082,7 +31272,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "88SS6FLWBS",
     pasteId: "3aTqojAOlX",
     hasSps: true,
-    setsBlock: 37,
+    setsBlock: 40,
     members: [
       {
         name: "Golisopod-Mega",
@@ -29120,7 +31310,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "VXDPWBSRBS",
     pasteId: "faE3bvirzI",
     hasSps: true,
-    setsBlock: 37,
+    setsBlock: 40,
     members: [
       {
         name: "Salamence-Mega",
@@ -29158,7 +31348,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "EFC1AHAE60",
     pasteId: "HwLxSrkjEB",
     hasSps: true,
-    setsBlock: 37,
+    setsBlock: 40,
     members: [
       {
         name: "Blastoise-Mega",
@@ -29196,7 +31386,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "X9G48T91TN",
     pasteId: "niXq9e57NK",
     hasSps: true,
-    setsBlock: 37,
+    setsBlock: 40,
     members: [
       {
         name: "Charizard-Mega-Y",
@@ -29234,7 +31424,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "UD523JVASY",
     pasteId: "GgAh0Jbjlg",
     hasSps: true,
-    setsBlock: 37,
+    setsBlock: 40,
     members: [
       {
         name: "Baxcalibur-Mega",
@@ -29272,7 +31462,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "US3A4EN5DA",
     pasteId: "kFJtDQGXKv",
     hasSps: true,
-    setsBlock: 37,
+    setsBlock: 40,
     members: [
       {
         name: "Gardevoir-Mega",
@@ -29310,7 +31500,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "804BR1KR27",
     pasteId: "Q3S87BBMwe",
     hasSps: true,
-    setsBlock: 37,
+    setsBlock: 40,
     members: [
       {
         name: "Charizard-Mega-Y",
@@ -29348,7 +31538,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "0JPEGSWCR3",
     pasteId: "CoPhVCCFEU",
     hasSps: true,
-    setsBlock: 37,
+    setsBlock: 40,
     members: [
       {
         name: "Blastoise-Mega",
@@ -29385,7 +31575,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-09-11",
     pasteId: "MIaa71fLka",
     hasSps: true,
-    setsBlock: 37,
+    setsBlock: 40,
     members: [
       {
         name: "Dragalge-Mega",
@@ -29423,7 +31613,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "VHTLD7XAWR",
     pasteId: "D6JMDNWxQp",
     hasSps: true,
-    setsBlock: 37,
+    setsBlock: 40,
     members: [
       {
         name: "Floette-Mega",
@@ -29461,7 +31651,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "RTY8SSU31N",
     pasteId: "gldbtRaoWa",
     hasSps: true,
-    setsBlock: 37,
+    setsBlock: 40,
     members: [
       {
         name: "Meowstic-F-Mega",
@@ -29499,7 +31689,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "PU0CVYXHFQ",
     pasteId: "bRm6m8rlDy",
     hasSps: true,
-    setsBlock: 37,
+    setsBlock: 40,
     members: [
       {
         name: "Baxcalibur-Mega",
@@ -29537,7 +31727,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "M8BH77EPAX",
     pasteId: "4YEtV2SPpS",
     hasSps: true,
-    setsBlock: 37,
+    setsBlock: 40,
     members: [
       {
         name: "Salamence-Mega",
@@ -29575,7 +31765,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "ML3BWUF1SL",
     pasteId: "LkdoE2DGCt",
     hasSps: true,
-    setsBlock: 37,
+    setsBlock: 40,
     members: [
       {
         name: "Salamence-Mega",
@@ -29613,7 +31803,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "B3P0DSYH06",
     pasteId: "8MgExnlL0I",
     hasSps: true,
-    setsBlock: 37,
+    setsBlock: 40,
     members: [
       {
         name: "Blaziken-Mega",
@@ -29651,7 +31841,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "EAKBUVSH66",
     pasteId: "7cEXBjLkCD",
     hasSps: true,
-    setsBlock: 37,
+    setsBlock: 40,
     members: [
       {
         name: "Baxcalibur-Mega",
@@ -29689,7 +31879,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "CEN216LL47",
     pasteId: "3zflEDqn82",
     hasSps: true,
-    setsBlock: 38,
+    setsBlock: 40,
     members: [
       {
         name: "Pyroar-Mega",
@@ -29727,7 +31917,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "XFJXTBMCES",
     pasteId: "tmFxIKg3zc",
     hasSps: true,
-    setsBlock: 38,
+    setsBlock: 40,
     members: [
       {
         name: "Lucario-Mega-Z",
@@ -29765,7 +31955,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "VQQY2CHPB6",
     pasteId: "lgiWYqD8ZG",
     hasSps: true,
-    setsBlock: 38,
+    setsBlock: 40,
     members: [
       {
         name: "Salamence-Mega",
@@ -29803,7 +31993,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "GMHVD1A3NJ",
     pasteId: "hzwIfz4wGJ",
     hasSps: true,
-    setsBlock: 38,
+    setsBlock: 40,
     members: [
       {
         name: "Floette-Mega",
@@ -29841,7 +32031,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "68723DKKQE",
     pasteId: "wzMp5AFDg9",
     hasSps: true,
-    setsBlock: 38,
+    setsBlock: 41,
     members: [
       {
         name: "Golisopod-Mega",
@@ -29881,7 +32071,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "7F8MM0LD1F",
     pasteId: "kdzqqlsw64",
     hasSps: true,
-    setsBlock: 38,
+    setsBlock: 41,
     members: [
       {
         name: "Gengar-Mega",
@@ -29919,7 +32109,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "HHUALS8V1N",
     pasteId: "ioiJ74nU9M",
     hasSps: true,
-    setsBlock: 38,
+    setsBlock: 41,
     members: [
       {
         name: "Lucario-Mega-Z",
@@ -29957,7 +32147,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "B82VE172P1",
     pasteId: "sc9OnLJvjx",
     hasSps: true,
-    setsBlock: 38,
+    setsBlock: 41,
     members: [
       {
         name: "Gardevoir-Mega",
@@ -29995,7 +32185,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "RYFCGG9UPX",
     pasteId: "GdSyyEk4kr",
     hasSps: true,
-    setsBlock: 38,
+    setsBlock: 41,
     members: [
       {
         name: "Charizard-Mega-Y",
@@ -30033,7 +32223,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "3LYS72E7KL",
     pasteId: "vILLy4aFx2",
     hasSps: true,
-    setsBlock: 38,
+    setsBlock: 41,
     members: [
       {
         name: "Golisopod-Mega",
@@ -30071,7 +32261,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "PEHAFRQ709",
     pasteId: "8T6lzuGXIl",
     hasSps: true,
-    setsBlock: 38,
+    setsBlock: 41,
     members: [
       {
         name: "Blaziken-Mega",
@@ -30108,7 +32298,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-09-11",
     pasteId: "78P4qW4qNg",
     hasSps: true,
-    setsBlock: 38,
+    setsBlock: 41,
     members: [
       {
         name: "Meowstic-F-Mega",
@@ -30146,7 +32336,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "PMMKYST03D",
     pasteId: "haKiN7dP4R",
     hasSps: true,
-    setsBlock: 38,
+    setsBlock: 41,
     members: [
       {
         name: "Floette-Mega",
@@ -30184,7 +32374,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "C8PTLS1X3C",
     pasteId: "PoxoMA7Gq2",
     hasSps: true,
-    setsBlock: 38,
+    setsBlock: 41,
     members: [
       {
         name: "Froslass-Mega",
@@ -30222,7 +32412,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "FJ5SKX8BY7",
     pasteId: "P4sXWr6xbH",
     hasSps: true,
-    setsBlock: 38,
+    setsBlock: 41,
     members: [
       {
         name: "Glimmora-Mega",
@@ -30259,7 +32449,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-09-10",
     pasteId: "crfAP8Z30H",
     hasSps: true,
-    setsBlock: 38,
+    setsBlock: 41,
     members: [
       {
         name: "Salamence-Mega",
@@ -30297,7 +32487,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "L3UMR0SKTD",
     pasteId: "0IxqoC4Qj8",
     hasSps: true,
-    setsBlock: 38,
+    setsBlock: 41,
     members: [
       {
         name: "Floette-Mega",
@@ -30335,7 +32525,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "PFG8J8EJHQ",
     pasteId: "6pbj4eBejD",
     hasSps: true,
-    setsBlock: 38,
+    setsBlock: 41,
     members: [
       {
         name: "Aerodactyl-Mega",
@@ -30373,7 +32563,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "YAP6ST51SY",
     pasteId: "dTld3hZ409",
     hasSps: true,
-    setsBlock: 38,
+    setsBlock: 41,
     members: [
       {
         name: "Aerodactyl-Mega",
@@ -30411,7 +32601,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "THVYCHSLCG",
     pasteId: "n3MgoKNifF",
     hasSps: true,
-    setsBlock: 38,
+    setsBlock: 41,
     members: [
       {
         name: "Gengar-Mega",
@@ -30449,7 +32639,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "952A1FPCQL",
     pasteId: "jOqoj3mB3m",
     hasSps: true,
-    setsBlock: 39,
+    setsBlock: 41,
     members: [
       {
         name: "Salamence-Mega",
@@ -30487,7 +32677,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "078CC72JFA",
     pasteId: "0tw5eqYEnE",
     hasSps: true,
-    setsBlock: 39,
+    setsBlock: 41,
     members: [
       {
         name: "Salamence-Mega",
@@ -30525,7 +32715,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "GQYUPQN7GS",
     pasteId: "DZS20pzB4v",
     hasSps: true,
-    setsBlock: 39,
+    setsBlock: 41,
     members: [
       {
         name: "Garchomp-Mega-Z",
@@ -30563,7 +32753,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "SUV4F1B12D",
     pasteId: "zdJDhZ4Fve",
     hasSps: true,
-    setsBlock: 39,
+    setsBlock: 41,
     members: [
       {
         name: "Baxcalibur-Mega",
@@ -30600,7 +32790,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-09-10",
     pasteId: "OtFjjYpi9v",
     hasSps: true,
-    setsBlock: 39,
+    setsBlock: 42,
     members: [
       {
         name: "Absol-Mega-Z",
@@ -30638,7 +32828,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "9RF8U5WEW9",
     pasteId: "ujzTkPRM0c",
     hasSps: true,
-    setsBlock: 39,
+    setsBlock: 42,
     members: [
       {
         name: "Abomasnow-Mega",
@@ -30676,7 +32866,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "3F0M59W18V",
     pasteId: "EVHQDvKfjC",
     hasSps: true,
-    setsBlock: 39,
+    setsBlock: 42,
     members: [
       {
         name: "Golisopod-Mega",
@@ -30714,7 +32904,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "NELUS13T1R",
     pasteId: "R6v8fUObyy",
     hasSps: true,
-    setsBlock: 39,
+    setsBlock: 42,
     members: [
       {
         name: "Baxcalibur-Mega",
@@ -30752,7 +32942,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "YQGWFB874W",
     pasteId: "zWY37efCl1",
     hasSps: true,
-    setsBlock: 39,
+    setsBlock: 42,
     members: [
       {
         name: "Chimecho-Mega",
@@ -30790,7 +32980,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "VK5EYBN16M",
     pasteId: "7H5vJ5f6kR",
     hasSps: true,
-    setsBlock: 39,
+    setsBlock: 42,
     members: [
       {
         name: "Metagross-Mega",
@@ -30828,7 +33018,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "22SAAGEMGL",
     pasteId: "WAm6vMcDT4",
     hasSps: true,
-    setsBlock: 39,
+    setsBlock: 42,
     members: [
       {
         name: "Gardevoir-Mega",
@@ -30866,7 +33056,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "KQDCQ9WNPA",
     pasteId: "sQwF6wAyht",
     hasSps: true,
-    setsBlock: 39,
+    setsBlock: 42,
     members: [
       {
         name: "Baxcalibur-Mega",
@@ -30904,7 +33094,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "MJA943MPMG",
     pasteId: "F4CsUIMol7",
     hasSps: true,
-    setsBlock: 39,
+    setsBlock: 42,
     members: [
       {
         name: "Charizard-Mega-X",
@@ -30943,7 +33133,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-09-10",
     pasteId: "RV8PvxT7MO",
     hasSps: true,
-    setsBlock: 39,
+    setsBlock: 42,
     members: [
       {
         name: "Gengar-Mega",
@@ -30981,7 +33171,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "02USVFLBYL",
     pasteId: "pswshdgkko",
     hasSps: true,
-    setsBlock: 39,
+    setsBlock: 42,
     members: [
       {
         name: "Floette-Mega",
@@ -31019,7 +33209,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "WT58M7RC84",
     pasteId: "nKnwtJ4hqS",
     hasSps: true,
-    setsBlock: 39,
+    setsBlock: 42,
     members: [
       {
         name: "Salamence-Mega",
@@ -31059,7 +33249,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "N13KQPPHU4",
     pasteId: "fkadtxMypw",
     hasSps: true,
-    setsBlock: 39,
+    setsBlock: 42,
     members: [
       {
         name: "Golisopod-Mega",
@@ -31097,7 +33287,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "UGARJRML06",
     pasteId: "zg5H6ibJd2",
     hasSps: true,
-    setsBlock: 39,
+    setsBlock: 42,
     members: [
       {
         name: "Lucario-Mega-Z",
@@ -31134,7 +33324,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-09-10",
     pasteId: "SuRfOHNO3O",
     hasSps: true,
-    setsBlock: 39,
+    setsBlock: 42,
     members: [
       {
         name: "Gardevoir-Mega",
@@ -31172,7 +33362,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "X2CS5VJAD9",
     pasteId: "S9gxk8NaE8",
     hasSps: true,
-    setsBlock: 39,
+    setsBlock: 42,
     members: [
       {
         name: "Delphox-Mega",
@@ -31210,7 +33400,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "G4VTTVVB1H",
     pasteId: "LDGXVadCxf",
     hasSps: true,
-    setsBlock: 40,
+    setsBlock: 42,
     members: [
       {
         name: "Lucario-Mega-Z",
@@ -31248,7 +33438,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "XUVA2BCT5A",
     pasteId: "H7fuCrZzZm",
     hasSps: true,
-    setsBlock: 40,
+    setsBlock: 42,
     members: [
       {
         name: "Gardevoir-Mega",
@@ -31286,7 +33476,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "8RXYJX9CKQ",
     pasteId: "HQoNzE4W1y",
     hasSps: true,
-    setsBlock: 40,
+    setsBlock: 42,
     members: [
       {
         name: "Floette-Mega",
@@ -31324,7 +33514,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "SDM2JBPAKC",
     pasteId: "CIomPNVy0C",
     hasSps: true,
-    setsBlock: 40,
+    setsBlock: 42,
     members: [
       {
         name: "Gardevoir-Mega",
@@ -31361,7 +33551,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-09-10",
     pasteId: "PD7cniSnjW",
     hasSps: true,
-    setsBlock: 40,
+    setsBlock: 43,
     members: [
       {
         name: "Floette-Mega",
@@ -31398,7 +33588,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-09-10",
     pasteId: "nAxYLnWVc3",
     hasSps: true,
-    setsBlock: 40,
+    setsBlock: 43,
     members: [
       {
         name: "Salamence-Mega",
@@ -31435,7 +33625,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-09-10",
     pasteId: "X5zbsXy3pv",
     hasSps: true,
-    setsBlock: 40,
+    setsBlock: 43,
     members: [
       {
         name: "Charizard-Mega-Y",
@@ -31472,7 +33662,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-09-10",
     pasteId: "hwY1fST0ZL",
     hasSps: true,
-    setsBlock: 40,
+    setsBlock: 43,
     members: [
       {
         name: "Baxcalibur-Mega",
@@ -31509,7 +33699,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-09-10",
     pasteId: "BHDesHhCfS",
     hasSps: true,
-    setsBlock: 40,
+    setsBlock: 43,
     members: [
       {
         name: "Baxcalibur-Mega",
@@ -31546,7 +33736,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-09-10",
     pasteId: "7uA0znCPkr",
     hasSps: true,
-    setsBlock: 40,
+    setsBlock: 43,
     members: [
       {
         name: "Gengar-Mega",
@@ -31583,7 +33773,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-09-10",
     pasteId: "kXzodvJulF",
     hasSps: true,
-    setsBlock: 40,
+    setsBlock: 43,
     members: [
       {
         name: "Aerodactyl-Mega",
@@ -31620,7 +33810,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-09-10",
     pasteId: "8HtS25eLqR",
     hasSps: true,
-    setsBlock: 40,
+    setsBlock: 43,
     members: [
       {
         name: "Golisopod-Mega",
@@ -31657,7 +33847,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-09-10",
     pasteId: "ngauCY3ZLe",
     hasSps: true,
-    setsBlock: 40,
+    setsBlock: 43,
     members: [
       {
         name: "Camerupt-Mega",
@@ -31694,7 +33884,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-09-10",
     pasteId: "Jx3FXIP7bS",
     hasSps: false,
-    setsBlock: 40,
+    setsBlock: 43,
     members: [
       {
         name: "Blastoise-Mega",
@@ -31732,7 +33922,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "0U7PD0A244",
     pasteId: "gVmf0S8VLX",
     hasSps: true,
-    setsBlock: 40,
+    setsBlock: 43,
     members: [
       {
         name: "Golisopod-Mega",
@@ -31770,7 +33960,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "171QECB5G8",
     pasteId: "NRTTxsTLRN",
     hasSps: true,
-    setsBlock: 40,
+    setsBlock: 43,
     members: [
       {
         name: "Charizard-Mega-Y",
@@ -31808,7 +33998,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "WE45X4MHDW",
     pasteId: "glMoqRJ8fD",
     hasSps: true,
-    setsBlock: 40,
+    setsBlock: 43,
     members: [
       {
         name: "Dragonite-Mega",
@@ -31846,7 +34036,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "U6FVDTRYC7",
     pasteId: "Acsncn9fst",
     hasSps: true,
-    setsBlock: 40,
+    setsBlock: 43,
     members: [
       {
         name: "Gardevoir-Mega",
@@ -31884,7 +34074,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "VBH7UKWK4D",
     pasteId: "1mtwYKlw1F",
     hasSps: true,
-    setsBlock: 40,
+    setsBlock: 43,
     members: [
       {
         name: "Golisopod-Mega",
@@ -31922,7 +34112,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "RSXUGRQGML",
     pasteId: "oKIYyiO1CX",
     hasSps: true,
-    setsBlock: 40,
+    setsBlock: 43,
     members: [
       {
         name: "Floette-Mega",
@@ -31960,7 +34150,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "XQPKM4CMKM",
     pasteId: "MN5j82OHzc",
     hasSps: true,
-    setsBlock: 41,
+    setsBlock: 43,
     members: [
       {
         name: "Floette-Mega",
@@ -31998,7 +34188,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "VWSW06XRGU",
     pasteId: "yFX3C3D9qm",
     hasSps: true,
-    setsBlock: 41,
+    setsBlock: 43,
     members: [
       {
         name: "Alakazam-Mega",
@@ -32036,7 +34226,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "NCTE6HNRYP",
     pasteId: "cMHgHCrNk1",
     hasSps: true,
-    setsBlock: 41,
+    setsBlock: 43,
     members: [
       {
         name: "Floette-Mega",
@@ -32074,7 +34264,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "X1GE4RK72A",
     pasteId: "1rKgHkc7ns",
     hasSps: true,
-    setsBlock: 41,
+    setsBlock: 43,
     members: [
       {
         name: "Blastoise-Mega",
@@ -32112,7 +34302,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "GVWCSL7DP8",
     pasteId: "nWb4K326b0",
     hasSps: true,
-    setsBlock: 41,
+    setsBlock: 44,
     members: [
       {
         name: "Floette-Mega",
@@ -32150,7 +34340,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "LNUNV885GT",
     pasteId: "PkvT3CVEcP",
     hasSps: true,
-    setsBlock: 41,
+    setsBlock: 44,
     members: [
       {
         name: "Garchomp-Mega-Z",
@@ -32188,7 +34378,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "NCKABQC8JU",
     pasteId: "qVhQIdHQq4",
     hasSps: true,
-    setsBlock: 41,
+    setsBlock: 44,
     members: [
       {
         name: "Gardevoir-Mega",
@@ -32225,7 +34415,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-09-10",
     pasteId: "JgZ8AII7nd",
     hasSps: true,
-    setsBlock: 41,
+    setsBlock: 44,
     members: [
       {
         name: "Salamence-Mega",
@@ -32263,7 +34453,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "SCJARVM38M",
     pasteId: "NTSLx5Njxz",
     hasSps: true,
-    setsBlock: 41,
+    setsBlock: 44,
     members: [
       {
         name: "Salamence-Mega",
@@ -32301,7 +34491,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "BNL3BTKUE8",
     pasteId: "EuUs6GY2iI",
     hasSps: true,
-    setsBlock: 41,
+    setsBlock: 44,
     members: [
       {
         name: "Lucario-Mega-Z",
@@ -32338,7 +34528,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-09-10",
     pasteId: "ax3Yj9O7Th",
     hasSps: true,
-    setsBlock: 41,
+    setsBlock: 44,
     members: [
       {
         name: "Golisopod-Mega",
@@ -32376,7 +34566,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "MRFQNR5CPY",
     pasteId: "Zh6lENACMV",
     hasSps: true,
-    setsBlock: 41,
+    setsBlock: 44,
     members: [
       {
         name: "Floette-Mega",
@@ -32414,7 +34604,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "WEWV50BU26",
     pasteId: "Yp8abWlDaN",
     hasSps: true,
-    setsBlock: 41,
+    setsBlock: 44,
     members: [
       {
         name: "Floette-Mega",
@@ -32452,7 +34642,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "AJRN2J18J4",
     pasteId: "84eQPxfX3V",
     hasSps: true,
-    setsBlock: 41,
+    setsBlock: 44,
     members: [
       {
         name: "Gardevoir-Mega",
@@ -32490,7 +34680,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "18MQFU5F04",
     pasteId: "S6Gk4Tp7od",
     hasSps: true,
-    setsBlock: 41,
+    setsBlock: 44,
     members: [
       {
         name: "Gardevoir-Mega",
@@ -32528,7 +34718,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "NABERUR3QX",
     pasteId: "GwETLoYeH8",
     hasSps: true,
-    setsBlock: 41,
+    setsBlock: 44,
     members: [
       {
         name: "Gardevoir-Mega",
@@ -32566,7 +34756,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "00YKNSDF20",
     pasteId: "0UTcmhwI6E",
     hasSps: true,
-    setsBlock: 41,
+    setsBlock: 44,
     members: [
       {
         name: "Dragalge-Mega",
@@ -32604,7 +34794,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "1XY6QGBE5H",
     pasteId: "KSokT3Z5BF",
     hasSps: true,
-    setsBlock: 41,
+    setsBlock: 44,
     members: [
       {
         name: "Floette-Mega",
@@ -32642,7 +34832,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "KW0178FPYJ",
     pasteId: "RBZxp4yGTD",
     hasSps: true,
-    setsBlock: 41,
+    setsBlock: 44,
     members: [
       {
         name: "Gardevoir-Mega",
@@ -32680,7 +34870,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "BSNTJXMV3Q",
     pasteId: "GrRI8RperF",
     hasSps: true,
-    setsBlock: 41,
+    setsBlock: 44,
     members: [
       {
         name: "Floette-Mega",
@@ -32718,7 +34908,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "2MBF314GRS",
     pasteId: "Bvj6KQr1ij",
     hasSps: true,
-    setsBlock: 42,
+    setsBlock: 44,
     members: [
       {
         name: "Floette-Mega",
@@ -32758,7 +34948,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "U7C92RMPR1",
     pasteId: "aFVgw1O3G8",
     hasSps: true,
-    setsBlock: 42,
+    setsBlock: 44,
     members: [
       {
         name: "Salamence-Mega",
@@ -32798,7 +34988,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "K812FV6JJ4",
     pasteId: "MUfVNDqQwM",
     hasSps: true,
-    setsBlock: 42,
+    setsBlock: 44,
     members: [
       {
         name: "Gardevoir-Mega",
@@ -32838,7 +35028,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "YMFG5BUF3X",
     pasteId: "uTbhQzpIUl",
     hasSps: true,
-    setsBlock: 42,
+    setsBlock: 44,
     members: [
       {
         name: "Froslass-Mega",
@@ -32878,7 +35068,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "2VGJHMF1UM",
     pasteId: "diluClJg8F",
     hasSps: true,
-    setsBlock: 42,
+    setsBlock: 45,
     members: [
       {
         name: "Charizard-Mega-Y",
@@ -32916,7 +35106,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "466NUT4SLJ",
     pasteId: "eFZ64Y9gNw",
     hasSps: true,
-    setsBlock: 42,
+    setsBlock: 45,
     members: [
       {
         name: "Floette-Mega",
@@ -32954,7 +35144,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "NQJM3N8UT4",
     pasteId: "Mjdu6fQq8V",
     hasSps: true,
-    setsBlock: 42,
+    setsBlock: 45,
     members: [
       {
         name: "Salamence-Mega",
@@ -32992,7 +35182,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "U84CQFTHWJ",
     pasteId: "8Gfhh9D2If",
     hasSps: true,
-    setsBlock: 42,
+    setsBlock: 45,
     members: [
       {
         name: "Raichu-Mega-Y",
@@ -33030,7 +35220,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "Q7B6R73C6D",
     pasteId: "sFYqVTJyxk",
     hasSps: true,
-    setsBlock: 42,
+    setsBlock: 45,
     members: [
       {
         name: "Salamence-Mega",
@@ -33068,7 +35258,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "AYF4QCYEKA",
     pasteId: "Bl0j8H6EEi",
     hasSps: true,
-    setsBlock: 42,
+    setsBlock: 45,
     members: [
       {
         name: "Mawile-Mega",
@@ -33106,7 +35296,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "4E0LQD3LCV",
     pasteId: "AVenfqIT2E",
     hasSps: true,
-    setsBlock: 42,
+    setsBlock: 45,
     members: [
       {
         name: "Tyranitar-Mega",
@@ -33144,7 +35334,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "86223BLSM6",
     pasteId: "y3ZEucVlDR",
     hasSps: true,
-    setsBlock: 42,
+    setsBlock: 45,
     members: [
       {
         name: "Baxcalibur-Mega",
@@ -33182,7 +35372,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "QWMMTSK8FR",
     pasteId: "r0oZfO4mgV",
     hasSps: true,
-    setsBlock: 42,
+    setsBlock: 45,
     members: [
       {
         name: "Salamence-Mega",
@@ -33220,7 +35410,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "1LGBX3TG3J",
     pasteId: "7ZuPHgQmW7",
     hasSps: true,
-    setsBlock: 42,
+    setsBlock: 45,
     members: [
       {
         name: "Aerodactyl-Mega",
@@ -33258,7 +35448,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "A8UJ8XSFNJ",
     pasteId: "5QVaHNiWhM",
     hasSps: true,
-    setsBlock: 42,
+    setsBlock: 45,
     members: [
       {
         name: "Baxcalibur-Mega",
@@ -33296,7 +35486,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "4P3G5VKFS2",
     pasteId: "M4byF3BY1W",
     hasSps: true,
-    setsBlock: 42,
+    setsBlock: 45,
     members: [
       {
         name: "Golisopod-Mega",
@@ -33333,7 +35523,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-09-10",
     pasteId: "4ATsQZyWb2",
     hasSps: true,
-    setsBlock: 42,
+    setsBlock: 45,
     members: [
       {
         name: "Salamence-Mega",
@@ -33372,7 +35562,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-09-10",
     pasteId: "ak2Zfosipp",
     hasSps: true,
-    setsBlock: 42,
+    setsBlock: 45,
     members: [
       {
         name: "Baxcalibur-Mega",
@@ -33410,7 +35600,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "81TBBT51AC",
     pasteId: "3ECbMvwCUQ",
     hasSps: true,
-    setsBlock: 42,
+    setsBlock: 45,
     members: [
       {
         name: "Charizard-Mega-X",
@@ -33448,7 +35638,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "4VKCSVPKB4",
     pasteId: "eip8NmPHQC",
     hasSps: true,
-    setsBlock: 42,
+    setsBlock: 45,
     members: [
       {
         name: "Floette-Mega",
@@ -33486,7 +35676,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "7Y7YT8CL9C",
     pasteId: "VrXoCwtioz",
     hasSps: true,
-    setsBlock: 43,
+    setsBlock: 45,
     members: [
       {
         name: "Floette-Mega",
@@ -33524,7 +35714,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "7FEHSG8BQQ",
     pasteId: "sdFW428MrH",
     hasSps: true,
-    setsBlock: 43,
+    setsBlock: 45,
     members: [
       {
         name: "Absol-Mega-Z",
@@ -33562,7 +35752,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "D1YWGB1B3L",
     pasteId: "9h59WiYXZV",
     hasSps: true,
-    setsBlock: 43,
+    setsBlock: 45,
     members: [
       {
         name: "Blaziken-Mega",
@@ -33600,7 +35790,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "6XLK6GJ9LT",
     pasteId: "XKkh8Ib0jo",
     hasSps: true,
-    setsBlock: 43,
+    setsBlock: 45,
     members: [
       {
         name: "Charizard-Mega-X",
@@ -33638,7 +35828,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "21HUMNS12V",
     pasteId: "n5Mlyqqm31",
     hasSps: true,
-    setsBlock: 43,
+    setsBlock: 46,
     members: [
       {
         name: "Floette-Mega",
@@ -33676,7 +35866,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "TE8BKYXFSU",
     pasteId: "5kxtVodeAq",
     hasSps: true,
-    setsBlock: 43,
+    setsBlock: 46,
     members: [
       {
         name: "Baxcalibur-Mega",
@@ -33714,7 +35904,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "WVK8WDGNGJ",
     pasteId: "cZCNViEZcz",
     hasSps: true,
-    setsBlock: 43,
+    setsBlock: 46,
     members: [
       {
         name: "Baxcalibur-Mega",
@@ -33752,7 +35942,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "TDYPHWLRXK",
     pasteId: "5kO2NOMTRk",
     hasSps: true,
-    setsBlock: 43,
+    setsBlock: 46,
     members: [
       {
         name: "Gardevoir-Mega",
@@ -33790,7 +35980,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "93U7AF0CAB",
     pasteId: "1QWROT7FsH",
     hasSps: true,
-    setsBlock: 43,
+    setsBlock: 46,
     members: [
       {
         name: "Gardevoir-Mega",
@@ -33828,7 +36018,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "0B05RNXB1P",
     pasteId: "NaUeoeHxoC",
     hasSps: true,
-    setsBlock: 43,
+    setsBlock: 46,
     members: [
       {
         name: "Golisopod-Mega",
@@ -33866,7 +36056,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "HRB6RYHY5N",
     pasteId: "9mJHQaF2B3",
     hasSps: true,
-    setsBlock: 43,
+    setsBlock: 46,
     members: [
       {
         name: "Salamence-Mega",
@@ -33904,7 +36094,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "UW1XVELLVG",
     pasteId: "RIKbAQRX6W",
     hasSps: true,
-    setsBlock: 43,
+    setsBlock: 46,
     members: [
       {
         name: "Baxcalibur-Mega",
@@ -33942,7 +36132,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "8WLWWDY6B5",
     pasteId: "vIyVinzmd4",
     hasSps: true,
-    setsBlock: 43,
+    setsBlock: 46,
     members: [
       {
         name: "Delphox-Mega",
@@ -33980,7 +36170,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "2K3CSBQEER",
     pasteId: "Vj23MNRANu",
     hasSps: true,
-    setsBlock: 43,
+    setsBlock: 46,
     members: [
       {
         name: "Floette-Mega",
@@ -34018,7 +36208,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "RAEJQG0B3G",
     pasteId: "o2JzFTofYD",
     hasSps: true,
-    setsBlock: 43,
+    setsBlock: 46,
     members: [
       {
         name: "Lucario-Mega-Z",
@@ -34056,7 +36246,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "C52NYCU9HN",
     pasteId: "clMPhVYFsN",
     hasSps: true,
-    setsBlock: 43,
+    setsBlock: 46,
     members: [
       {
         name: "Salamence-Mega",
@@ -34094,7 +36284,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "NR841LHXVR",
     pasteId: "fXZpBBJmZp",
     hasSps: true,
-    setsBlock: 43,
+    setsBlock: 46,
     members: [
       {
         name: "Floette-Mega",
@@ -34132,7 +36322,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "WC5SUN2MB4",
     pasteId: "yBRPa5AKmq",
     hasSps: true,
-    setsBlock: 43,
+    setsBlock: 46,
     members: [
       {
         name: "Floette-Mega",
@@ -34170,7 +36360,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "NMU2YLKG68",
     pasteId: "scnIkhppTM",
     hasSps: true,
-    setsBlock: 43,
+    setsBlock: 46,
     members: [
       {
         name: "Gardevoir-Mega",
@@ -34208,7 +36398,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "QLYBXTEE22",
     pasteId: "xvEWHHseIR",
     hasSps: true,
-    setsBlock: 43,
+    setsBlock: 46,
     members: [
       {
         name: "Salamence-Mega",
@@ -34246,7 +36436,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "X70LJN39KX",
     pasteId: "TbiuOnMPIn",
     hasSps: true,
-    setsBlock: 44,
+    setsBlock: 46,
     members: [
       {
         name: "Charizard-Mega-Y",
@@ -34284,7 +36474,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "NSHM408ED8",
     pasteId: "p5GZWQo7nC",
     hasSps: true,
-    setsBlock: 44,
+    setsBlock: 46,
     members: [
       {
         name: "Floette-Mega",
@@ -34322,7 +36512,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "AYEM7B94B4",
     pasteId: "bxKAuK1Z3y",
     hasSps: true,
-    setsBlock: 44,
+    setsBlock: 46,
     members: [
       {
         name: "Golisopod-Mega",
@@ -34360,7 +36550,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "1P115WNFVN",
     pasteId: "FapLIuJLZl",
     hasSps: true,
-    setsBlock: 44,
+    setsBlock: 46,
     members: [
       {
         name: "Golisopod-Mega",
@@ -34398,7 +36588,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "82KKN0KR3X",
     pasteId: "a3E7epHgeB",
     hasSps: true,
-    setsBlock: 44,
+    setsBlock: 47,
     members: [
       {
         name: "Golisopod-Mega",
@@ -34436,7 +36626,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "42P0DQ6YN6",
     pasteId: "AENd01ZjyH",
     hasSps: true,
-    setsBlock: 44,
+    setsBlock: 47,
     members: [
       {
         name: "Floette-Mega",
@@ -34474,7 +36664,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "R7TCSGXGPP",
     pasteId: "uSgfWBg6YW",
     hasSps: true,
-    setsBlock: 44,
+    setsBlock: 47,
     members: [
       {
         name: "Floette-Mega",
@@ -34512,7 +36702,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "XRT8JKBYJ4",
     pasteId: "mTSSZOZ4SS",
     hasSps: true,
-    setsBlock: 44,
+    setsBlock: 47,
     members: [
       {
         name: "Salamence-Mega",
@@ -34550,7 +36740,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "ME57NV296N",
     pasteId: "NBJlDK55Te",
     hasSps: true,
-    setsBlock: 44,
+    setsBlock: 47,
     members: [
       {
         name: "Floette-Mega",
@@ -34588,7 +36778,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "MAYNFW4V79",
     pasteId: "9d8s0Rxmit",
     hasSps: true,
-    setsBlock: 44,
+    setsBlock: 47,
     members: [
       {
         name: "Golisopod-Mega",
@@ -34626,7 +36816,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "F7H4HCA3VN",
     pasteId: "wmkNKgILC2",
     hasSps: true,
-    setsBlock: 44,
+    setsBlock: 47,
     members: [
       {
         name: "Delphox-Mega",
@@ -34664,7 +36854,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "4FDTHFE83V",
     pasteId: "OdjA6v0LBp",
     hasSps: true,
-    setsBlock: 44,
+    setsBlock: 47,
     members: [
       {
         name: "Floette-Mega",
@@ -34701,7 +36891,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     date: "2026-09-09",
     pasteId: "igcLCts7sE",
     hasSps: true,
-    setsBlock: 44,
+    setsBlock: 47,
     members: [
       {
         name: "Charizard-Mega-Y",
@@ -34739,7 +36929,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "MS5HHGYW2K",
     pasteId: "EZw76X2Rm0",
     hasSps: true,
-    setsBlock: 44,
+    setsBlock: 47,
     members: [
       {
         name: "Floette-Mega",
@@ -34777,7 +36967,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "2ELKCGFLT9",
     pasteId: "MSWzJyR2hH",
     hasSps: true,
-    setsBlock: 44,
+    setsBlock: 47,
     members: [
       {
         name: "Floette-Mega",
@@ -34815,7 +37005,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "KF5PSWX862",
     pasteId: "BSLNWBOW25",
     hasSps: true,
-    setsBlock: 44,
+    setsBlock: 47,
     members: [
       {
         name: "Golisopod-Mega",
@@ -34853,7 +37043,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "LT6EMR54YS",
     pasteId: "7Zu2eMhAuo",
     hasSps: true,
-    setsBlock: 44,
+    setsBlock: 47,
     members: [
       {
         name: "Baxcalibur-Mega",
@@ -34891,7 +37081,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "LQ9WRH3FVL",
     pasteId: "eX49uODVVM",
     hasSps: true,
-    setsBlock: 44,
+    setsBlock: 47,
     members: [
       {
         name: "Charizard-Mega-Y",
@@ -34929,7 +37119,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     replicaCode: "0GFR19MANX",
     pasteId: "OFPxvdfm0x",
     hasSps: true,
-    setsBlock: 44,
+    setsBlock: 47,
     members: [
       {
         name: "Baxcalibur-Mega",
@@ -34954,456 +37144,6 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
       {
         name: "Sneasler",
         item: "Grassy Seed"
-      }
-    ]
-  },
-  {
-    id: "MC12",
-    description: "Xena's Gardevoir Typhlosion-Hisui Team",
-    player: "Xena",
-    handle: "Xenagaming248",
-    regulation: "M-C",
-    date: "2026-09-09",
-    replicaCode: "2CEKEHREVC",
-    pasteId: "8rEKEp9wBQ",
-    hasSps: true,
-    setsBlock: 44,
-    members: [
-      {
-        name: "Gardevoir-Mega",
-        item: "Gardevoirite"
-      },
-      {
-        name: "Salamence-Mega",
-        item: "Salamencite"
-      },
-      {
-        name: "Torkoal",
-        item: "Charcoal"
-      },
-      {
-        name: "Typhlosion-Hisui",
-        item: "Choice Scarf"
-      },
-      {
-        name: "Sneasler",
-        item: "Focus Sash"
-      },
-      {
-        name: "Indeedee-F",
-        item: "Wide Lens"
-      }
-    ]
-  },
-  {
-    id: "MC11",
-    description: "Panda's Salamence Tailwind Team",
-    player: "Justin Tang",
-    handle: "unironicpanda",
-    regulation: "M-C",
-    date: "2026-09-09",
-    pasteId: "o9DTxfmOIz",
-    hasSps: true,
-    setsBlock: 45,
-    members: [
-      {
-        name: "Floette-Mega",
-        item: "Floettite"
-      },
-      {
-        name: "Salamence-Mega",
-        item: "Salamencite"
-      },
-      {
-        name: "Basculegion",
-        item: "Life Orb"
-      },
-      {
-        name: "Sneasler",
-        item: "Focus Sash"
-      },
-      {
-        name: "Kingambit",
-        item: "Chople Berry"
-      },
-      {
-        name: "Garchomp",
-        item: "Choice Scarf"
-      }
-    ]
-  },
-  {
-    id: "MC10",
-    description: "Panda's Terrain Pulse Blastoise Team",
-    player: "Justin Tang",
-    handle: "unironicpanda",
-    regulation: "M-C",
-    date: "2026-09-09",
-    pasteId: "5Oqmnvyclb",
-    hasSps: true,
-    setsBlock: 45,
-    members: [
-      {
-        name: "Blastoise-Mega",
-        item: "Blastoisinite"
-      },
-      {
-        name: "Floette-Mega",
-        item: "Floettite"
-      },
-      {
-        name: "Incineroar",
-        item: "Sitrus Berry"
-      },
-      {
-        name: "Rillaboom",
-        item: "Miracle Seed"
-      },
-      {
-        name: "Sneasler",
-        item: "Grassy Seed"
-      },
-      {
-        name: "Indeedee-F",
-        item: "Rocky Helmet"
-      }
-    ]
-  },
-  {
-    id: "MC9",
-    description: "Panda's Coaching Baxcalibur Team",
-    player: "Justin Tang",
-    handle: "unironicpanda",
-    regulation: "M-C",
-    date: "2026-09-09",
-    pasteId: "CjSwDJp2yB",
-    hasSps: true,
-    setsBlock: 45,
-    members: [
-      {
-        name: "Baxcalibur-Mega",
-        item: "Baxcalibrite"
-      },
-      {
-        name: "Froslass-Mega",
-        item: "Froslassite"
-      },
-      {
-        name: "Basculegion",
-        item: "Life Orb"
-      },
-      {
-        name: "Rillaboom",
-        item: "Miracle Seed"
-      },
-      {
-        name: "Sneasler",
-        item: "Focus Sash"
-      },
-      {
-        name: "Kingambit",
-        item: "Black Glasses"
-      }
-    ]
-  },
-  {
-    id: "MC8",
-    description: "Panda's Hatterene Trick Room Team",
-    player: "Justin Tang",
-    handle: "unironicpanda",
-    regulation: "M-C",
-    date: "2026-09-09",
-    pasteId: "rseHUq19Ff",
-    hasSps: true,
-    setsBlock: 45,
-    members: [
-      {
-        name: "Charizard-Mega-Y",
-        item: "Charizardite Y"
-      },
-      {
-        name: "Incineroar",
-        item: "White Herb"
-      },
-      {
-        name: "Torkoal",
-        item: "Charcoal"
-      },
-      {
-        name: "Indeedee-F",
-        item: "Rocky Helmet"
-      },
-      {
-        name: "Farigiraf",
-        item: "Sitrus Berry"
-      },
-      {
-        name: "Hatterene",
-        item: "Life Orb"
-      }
-    ]
-  },
-  {
-    id: "MC7",
-    description: "Panda's Gardevoir Psyspam Team",
-    player: "Justin Tang",
-    handle: "unironicpanda",
-    regulation: "M-C",
-    date: "2026-09-09",
-    pasteId: "xtUtvEaL2S",
-    hasSps: true,
-    setsBlock: 45,
-    members: [
-      {
-        name: "Charizard-Mega-Y",
-        item: "Charizardite Y"
-      },
-      {
-        name: "Gardevoir-Mega",
-        item: "Gardevoirite"
-      },
-      {
-        name: "Basculegion",
-        item: "Choice Scarf"
-      },
-      {
-        name: "Venusaur",
-        item: "Focus Sash"
-      },
-      {
-        name: "Sneasler",
-        item: "Psychic Seed"
-      },
-      {
-        name: "Indeedee-F",
-        item: "Colbur Berry"
-      }
-    ]
-  },
-  {
-    id: "MC6",
-    description: "Panda's Psyspam Sand Team",
-    player: "Justin Tang",
-    handle: "unironicpanda",
-    regulation: "M-C",
-    date: "2026-09-09",
-    pasteId: "jkkOAwEXrm",
-    hasSps: true,
-    setsBlock: 45,
-    members: [
-      {
-        name: "Tyranitar-Mega",
-        item: "Tyranitarite"
-      },
-      {
-        name: "Excadrill",
-        item: "Focus Sash"
-      },
-      {
-        name: "Sneasler",
-        item: "Psychic Seed"
-      },
-      {
-        name: "Indeedee",
-        item: "Choice Scarf"
-      },
-      {
-        name: "Corviknight",
-        item: "Leftovers"
-      },
-      {
-        name: "Hydreigon",
-        item: "Haban Berry"
-      }
-    ]
-  },
-  {
-    id: "MC5",
-    description: "koyuki's Salamence Sneasler Team",
-    player: "koyuki",
-    handle: "yuki_pkmon",
-    regulation: "M-C",
-    date: "2026-09-09",
-    replicaCode: "37GME3HHVL",
-    pasteId: "J6n5wGHxOT",
-    hasSps: true,
-    setsBlock: 45,
-    members: [
-      {
-        name: "Floette-Mega",
-        item: "Floettite"
-      },
-      {
-        name: "Salamence-Mega",
-        item: "Salamencite"
-      },
-      {
-        name: "Incineroar",
-        item: "Sitrus Berry"
-      },
-      {
-        name: "Basculegion",
-        item: "Life Orb"
-      },
-      {
-        name: "Rillaboom",
-        item: "Miracle Seed"
-      },
-      {
-        name: "Sneasler",
-        item: "Focus Sash"
-      }
-    ]
-  },
-  {
-    id: "MC4",
-    description: "Kurotama's Golisopod Tyranitar Team",
-    player: "Ryosuke Hamasato",
-    handle: "bale_tottenham",
-    regulation: "M-C",
-    date: "2026-09-09",
-    replicaCode: "JY0YN6MLE6",
-    pasteId: "47LFFh2pJb",
-    hasSps: true,
-    setsBlock: 45,
-    members: [
-      {
-        name: "Golisopod-Mega",
-        item: "Golisopite"
-      },
-      {
-        name: "Tyranitar-Mega",
-        item: "Tyranitarite"
-      },
-      {
-        name: "Incineroar",
-        item: "Sitrus Berry"
-      },
-      {
-        name: "Milotic",
-        item: "Leftovers"
-      },
-      {
-        name: "Sneasler",
-        item: "White Herb"
-      },
-      {
-        name: "Sinistcha",
-        item: "Colbur Berry"
-      }
-    ]
-  },
-  {
-    id: "MC3",
-    description: "ausma's Golisopod Rain Team",
-    player: "ausma",
-    handle: "ausmacon",
-    regulation: "M-C",
-    date: "2026-09-09",
-    replicaCode: "7CS28A03AE",
-    pasteId: "ylk6dZQUXj",
-    hasSps: true,
-    setsBlock: 45,
-    members: [
-      {
-        name: "Golisopod-Mega",
-        item: "Golisopite"
-      },
-      {
-        name: "Basculegion",
-        item: "Choice Scarf"
-      },
-      {
-        name: "Politoed",
-        item: "Sitrus Berry"
-      },
-      {
-        name: "Lycanroc-Dusk",
-        item: "Focus Sash"
-      },
-      {
-        name: "Sinistcha",
-        item: "Kasib Berry"
-      },
-      {
-        name: "Archaludon",
-        item: "Leftovers"
-      }
-    ]
-  },
-  {
-    id: "MC2",
-    description: "garganaci's Salamence Floette Team",
-    player: "garganaci",
-    handle: "garganaci",
-    regulation: "M-C",
-    date: "2026-09-09",
-    replicaCode: "6D7MH3RT8D",
-    pasteId: "vk436fHeIw",
-    hasSps: true,
-    setsBlock: 45,
-    members: [
-      {
-        name: "Floette-Mega",
-        item: "Floettite"
-      },
-      {
-        name: "Salamence-Mega",
-        item: "Salamencite"
-      },
-      {
-        name: "Basculegion",
-        item: "Life Orb"
-      },
-      {
-        name: "Rillaboom",
-        item: "Miracle Seed"
-      },
-      {
-        name: "Sneasler",
-        item: "Grassy Seed"
-      },
-      {
-        name: "Kingambit",
-        item: "Focus Sash"
-      }
-    ]
-  },
-  {
-    id: "MC1",
-    description: "Shmon's Gardevoir Gallade Team",
-    player: "Simon Van Der Borght",
-    handle: "shmonstah",
-    regulation: "M-C",
-    date: "2026-09-09",
-    replicaCode: "JACB614WLG",
-    pasteId: "v99kQ9T7AW",
-    hasSps: true,
-    setsBlock: 45,
-    members: [
-      {
-        name: "Gardevoir-Mega",
-        item: "Gardevoirite"
-      },
-      {
-        name: "Torkoal",
-        item: "Charcoal"
-      },
-      {
-        name: "Basculegion",
-        item: "Choice Scarf"
-      },
-      {
-        name: "Gallade",
-        item: "White Herb"
-      },
-      {
-        name: "Indeedee-F",
-        item: "Colbur Berry"
-      },
-      {
-        name: "Hatterene",
-        item: "Life Orb"
       }
     ]
   }

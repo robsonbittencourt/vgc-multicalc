@@ -50,7 +50,9 @@ export const COMMUNITY_TEAM_REGULATIONS: CommunityTeamsRegulation[] = [
       () => import("@data/community-teams/m-c/community-team-sets-m-c-043").then(m => m.COMMUNITY_TEAM_SETS),
       () => import("@data/community-teams/m-c/community-team-sets-m-c-044").then(m => m.COMMUNITY_TEAM_SETS),
       () => import("@data/community-teams/m-c/community-team-sets-m-c-045").then(m => m.COMMUNITY_TEAM_SETS),
-      () => import("@data/community-teams/m-c/community-team-sets-m-c-046").then(m => m.COMMUNITY_TEAM_SETS)
+      () => import("@data/community-teams/m-c/community-team-sets-m-c-046").then(m => m.COMMUNITY_TEAM_SETS),
+      () => import("@data/community-teams/m-c/community-team-sets-m-c-047").then(m => m.COMMUNITY_TEAM_SETS),
+      () => import("@data/community-teams/m-c/community-team-sets-m-c-048").then(m => m.COMMUNITY_TEAM_SETS)
     ]
   },
   {
