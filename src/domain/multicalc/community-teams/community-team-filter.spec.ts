@@ -193,6 +193,15 @@ describe("mergeCommunityTeams", () => {
     expect(mergeCommunityTeams([local, international, globalChallenge, regionalChallenge, noEvent], [worlds]).map(t => t.id)).toEqual(["CommWorld1", "MC011", "MC012", "MC013", "MC010", "MC014"])
   })
 
+  it("should list the International, Special and Premier Ball League abbreviations as major events", () => {
+    const local = team("MC015", { event: "Alpensee Tour #76", date: "2026-11-28" })
+    const laic = team("MC016", { event: "LAIC 2027", date: "2026-11-22" })
+    const special = submitted("CommSpe001", { event: "Buenos Aires SPE 2027", date: "2026-11-15T10:00:00.000Z" })
+    const league = team("MC017", { event: "Taiwan PBL 2027 (Seniors)", date: "2026-11-08" })
+
+    expect(mergeCommunityTeams([local, laic, league], [special]).map(t => t.id)).toEqual(["MC016", "CommSpe001", "MC017", "MC015"])
+  })
+
   it("should mix the sources of the same event by placement", () => {
     const vgcPastesChampion = team("MC020", { event: "Louisville Regional 2027", placement: "Champion", date: "2026-10-12" })
     const vgcPastesTwentyFourth = team("MC021", { event: "Louisville Regional 2027", placement: "24th", date: "2026-10-12" })
