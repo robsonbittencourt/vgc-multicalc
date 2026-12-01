@@ -64,9 +64,20 @@ describe("MultiResult", () => {
       const afterTurn = afterTurnOf(defender)
 
       expect(afterTurn.afterTurnData.slice(0, 3)).toEqual([
-        { turn: 1, residualDelta: 22, hp: 362 },
-        { turn: 2, residualDelta: 22, hp: 362 },
-        { turn: 3, residualDelta: 22, hp: 362 }
+        { turn: 1, residualDelta: 18, hp: 362 },
+        { turn: 2, residualDelta: 18, hp: 362 },
+        { turn: 3, residualDelta: 18, hp: 362 }
+      ])
+    })
+
+    it("limits the simulated end of turn recovery to the HP the defender actually lost", () => {
+      const defender = new Pokemon("Archaludon", { sps: { hp: 32, def: 1 }, ability: "Stamina", item: "Leftovers" })
+
+      const afterTurn = calculateMulti(magikarp(), magikarp(), tackle(), tackle(), defender, new Field({ gameType: "Doubles" })).afterTurn()
+
+      expect(afterTurn.afterTurnData.slice(0, 2)).toEqual([
+        { turn: 1, residualDelta: 4, hp: 197 },
+        { turn: 2, residualDelta: 4, hp: 197 }
       ])
     })
 

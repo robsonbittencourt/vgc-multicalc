@@ -57,8 +57,10 @@ export function walkHpPath(input: HpPathInput, rollIndex: number): HpPath {
       } else {
         const turnEot = input.eot - input.toxicDamageForTurn(turns.length + 1)
 
-        hp = Math.min(input.maxHp, hp + turnEot)
-        turns.push({ hp, recovered: recovered + turnEot })
+        const hpAfterEot = Math.min(input.maxHp, hp + turnEot)
+
+        turns.push({ hp: hpAfterEot, recovered: recovered + hpAfterEot - hp })
+        hp = hpAfterEot
       }
 
       recovered = 0

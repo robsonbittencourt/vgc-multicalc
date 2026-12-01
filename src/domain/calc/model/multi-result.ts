@@ -95,12 +95,9 @@ export class MultiResult {
 
       const turnEotDamage = totalEotDamage - this.toxicDamageForTurn(i)
 
-      currentHP += turnEotDamage
-      turnValue += turnEotDamage
-
-      if (currentHP > defender.maxHp()) {
-        currentHP = defender.maxHp()
-      }
+      const hpAfterEot = Math.min(currentHP + turnEotDamage, defender.maxHp())
+      turnValue += hpAfterEot - currentHP
+      currentHP = hpAfterEot
 
       data.push({ turn: i, residualDelta: turnValue, hp: currentHP })
 

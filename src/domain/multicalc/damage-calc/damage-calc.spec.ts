@@ -251,6 +251,17 @@ describe("Damage Calc Service", () => {
     expect(damageResult.damageByRollConfig(RollLevelConfig.high())).toEqual(20)
   })
 
+  it("should not let the end of turn recovery turn a weak hit into negative damage", () => {
+    const attacker = new Pokemon("Archaludon", { nature: "Bold", sps: { spa: 1 }, moveSet: new MoveSet(new Move("Snarl"), new Move(""), new Move(""), new Move("")) })
+    const target = new Pokemon("Tyranitar-Mega", { item: "Tyranitarite", ability: new Ability("Sand Stream"), sps: { hp: 32 } })
+    const field = new Field({ weather: "Sand", terrain: "Grassy" })
+
+    const damageResult = service.calcDamage(attacker, target, field)
+
+    expect(damageResult.attackerRolls).toEqual([[5, 5, 5, 5, 5, 5, 5, 5, 6, 6, 6, 6, 6, 6, 6, 6]])
+    expect(damageResult.damageByRollConfig(RollLevelConfig.high())).toEqual(0)
+  })
+
   it("should double Round base power when evaluating all attacks of the slower ally", () => {
     const faster = new Pokemon("Garchomp-Mega-Z", {
       item: "Garchompite Z",

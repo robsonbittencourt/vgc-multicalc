@@ -153,12 +153,9 @@ export class Result {
 
         const turnEot = eot - this.toxicDamageForTurn(i)
 
-        currentHP += turnEot
-        turnValue += turnEot
-
-        if (currentHP > this.defender.maxHp()) {
-          currentHP = this.defender.maxHp()
-        }
+        const hpAfterEot = Math.min(currentHP + turnEot, this.defender.maxHp())
+        turnValue += hpAfterEot - currentHP
+        currentHP = hpAfterEot
 
         data.push({ turn: i, residualDelta: turnValue, hp: Math.max(0, currentHP) })
 

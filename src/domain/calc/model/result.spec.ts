@@ -192,7 +192,20 @@ describe("Result", () => {
       expect(afterTurn.afterTurnData.slice(0, 3)).toEqual([
         { turn: 1, residualDelta: 22, hp: 361 },
         { turn: 2, residualDelta: 22, hp: 362 },
-        { turn: 3, residualDelta: 22, hp: 362 }
+        { turn: 3, residualDelta: 21, hp: 362 }
+      ])
+    })
+
+    it("limits the end of turn recovery to the HP the defender actually lost", () => {
+      const attacker = new Pokemon("Archaludon", { sps: { spa: 1 }, nature: "Bold" })
+      const defender = new Pokemon("Tyranitar-Mega", { sps: { hp: 32 }, item: "Tyranitarite" })
+      const result = calculate(attacker, defender, new Move("Snarl"), new Field({ gameType: "Doubles", weather: "Sand", terrain: "Grassy" }))
+
+      const afterTurn = result.afterTurn()
+
+      expect(afterTurn.afterTurnData.slice(0, 2)).toEqual([
+        { turn: 1, residualDelta: 6, hp: 207 },
+        { turn: 2, residualDelta: 6, hp: 207 }
       ])
     })
 
