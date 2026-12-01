@@ -2,6 +2,7 @@ var APEX_HOST = "${apex_host}"
 var WWW_HOST = "${www_host}"
 var PRERENDERED_ROUTES = ${prerendered_routes}
 var CLIENT_ONLY_PREFIXES = ["/data/"]
+var MOVED_ROUTES = { "/how-to-use/ev-optimization": "/how-to-use/sp-optimizer/", "/how-to-use/ev-optimization/": "/how-to-use/sp-optimizer/" }
 
 function handler(event) {
   var request = event.request
@@ -10,6 +11,10 @@ function handler(event) {
 
   if (host === WWW_HOST) {
     return redirect("https://" + APEX_HOST + uri + serializeQuery(request.querystring))
+  }
+
+  if (MOVED_ROUTES[uri]) {
+    return redirect(MOVED_ROUTES[uri] + serializeQuery(request.querystring))
   }
 
   if (PRERENDERED_ROUTES.indexOf(uri) !== -1) {
