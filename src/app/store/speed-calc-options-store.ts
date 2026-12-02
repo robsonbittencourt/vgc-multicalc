@@ -11,6 +11,7 @@ import { FeatureFlagsStore } from "@store/feature-flags-store"
 import { KeyValuePair } from "@shared/input-autocomplete/input-autocomplete.component"
 
 const REGULATION_FILTER_LABELS: Record<string, Regulation> = {
+  "Reg M-D": "MD",
   "Reg M-C": "MC"
 }
 
@@ -33,7 +34,7 @@ type SpeedCalcOptionsState = {
 const initialState: SpeedCalcOptionsState = {
   topUsage: "60",
   filterType: "regulation",
-  regulation: "MC",
+  regulation: "MD",
   teamId: "",
   showMyTeam: true,
   targetName: "",
@@ -55,8 +56,9 @@ export class SpeedCalcOptionsStore extends signalStore({ protectedState: false }
     super()
 
     const initialMode = this.speedCalcService.hasStatisticsForRegulation(this.regulation()) ? SpeedCalcMode.StatsAndMeta : SpeedCalcMode.Stats
+    const hasUsageData = this.speedCalcService.hasUsageDataForRegulation(this.regulation())
 
-    patchState(this, () => ({ mode: initialMode }))
+    patchState(this, () => ({ mode: initialMode, ...(!hasUsageData ? { topUsage: "All" } : {}) }))
   }
 
   readonly options = computed(
@@ -94,14 +96,14 @@ export class SpeedCalcOptionsStore extends signalStore({ protectedState: false }
       return this.calcStore.teams().some(t => t.id === this.teamId()) ? this.teamId() : OPPONENTS_FILTER_LABEL
     }
 
-    return Object.keys(REGULATION_FILTER_LABELS).find(label => REGULATION_FILTER_LABELS[label] === this.regulation()) ?? "Reg M-C"
+    return Object.keys(REGULATION_FILTER_LABELS).find(label => REGULATION_FILTER_LABELS[label] === this.regulation()) ?? "Reg M-D"
   })
 
   readonly showTopUsage = computed(() => this.filterType() === "regulation")
 
   readonly topUsageDisabled = computed(() => !this.speedCalcService.hasUsageDataForRegulation(this.regulation()))
 
-  readonly regulationsList = computed(() => ["MC"])
+  readonly regulationsList = computed(() => ["MD", "MC"])
 
   readonly availableModes = computed(() => {
     if (this.filterType() !== "regulation" || !this.speedCalcService.hasStatisticsForRegulation(this.regulation())) {
@@ -128,7 +130,7 @@ export class SpeedCalcOptionsStore extends signalStore({ protectedState: false }
   }
 
   private availableMovesets(): Record<string, Moveset> {
-    const availableIds = new Set(availablePokemonIds(this.featureFlags.allowAllPokes()))
+    const availableIds = new Set(availablePokemonIds(this.featureFlags.allowAllPokes(), this.regulation()))
 
     return Object.fromEntries(Object.entries(MOVESETS).filter(([name]) => availableIds.has(toID(name))))
   }
@@ -193,11 +195,12 @@ export class SpeedCalcOptionsStore extends signalStore({ protectedState: false }
 
   updateRegulation(regulation: Regulation) {
     const hasStatistics = this.speedCalcService.hasStatisticsForRegulation(regulation)
+    const hasUsageData = this.speedCalcService.hasUsageDataForRegulation(regulation)
     const currentModeNeedsStatistics = this.mode() === SpeedCalcMode.StatsAndMeta || this.mode() === SpeedCalcMode.Meta
 
     const mode = hasStatistics ? SpeedCalcMode.StatsAndMeta : currentModeNeedsStatistics ? SpeedCalcMode.Stats : undefined
 
-    patchState(this, () => ({ filterType: "regulation" as SpeedFilterType, regulation, ...(mode ? { mode } : {}) }))
+    patchState(this, () => ({ filterType: "regulation" as SpeedFilterType, regulation, ...(mode ? { mode } : {}), ...(!hasUsageData ? { topUsage: "All" } : {}) }))
     this.clearTargetName()
   }
 

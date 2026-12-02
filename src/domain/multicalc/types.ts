@@ -6,7 +6,7 @@ export type Terrain = "Electric" | "Grassy" | "Psychic" | "Misty" | null
 
 export type Weather = "Sand" | "Sun" | "Rain" | "Snow" | "Harsh Sunshine" | "Heavy Rain" | "Strong Winds" | null
 
-export type Regulation = "MC"
+export type Regulation = "MC" | "MD"
 
 export type MoveTarget = "normal" | "allAdjacentFoes" | "self" | "any" | "adjacentAllyOrSelf" | "adjacentAlly" | "allySide" | "allAdjacent" | "all" | "allyTeam" | "adjacentFoe" | "scripted" | "allies" | "randomNormal" | "foeSide"
 

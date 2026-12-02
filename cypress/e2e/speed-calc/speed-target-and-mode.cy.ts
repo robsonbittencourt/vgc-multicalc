@@ -53,6 +53,7 @@ describe("Mode locked by Choice Scarf", () => {
   })
 
   it("Should switch to Stats and lock the mode while Choice Scarf is on, then restore the previous mode", () => {
+    speedCalc.filter("Reg M-C")
     speedCalc.mode("Meta")
 
     speedCalc.choiceScarf()
@@ -71,6 +72,7 @@ describe("Target Pokémon", () => {
   beforeEach(() => {
     header.openSpeedCalc()
     team.importPokemon(poke["tyranitar"])
+    speedCalc.filter("Reg M-C")
     speedCalc.topUsage("All")
   })
 
@@ -136,6 +138,7 @@ describe("Target cleared by any other filter", () => {
   beforeEach(() => {
     header.openSpeedCalc()
     team.importPokemon(poke["tyranitar"])
+    speedCalc.filter("Reg M-C")
     speedCalc.topUsage("All")
   })
 

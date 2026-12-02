@@ -48,7 +48,7 @@ describe("Speed Calc Options Store", () => {
 
       const options = store.options()
 
-      expect(options.regulation).toBe("MC")
+      expect(options.regulation).toBe("MD")
       expect(options.targetName).toBe("Pikachu")
       expect(options.speedModifier).toBe(-1)
       expect(options.speedDropActive).toBe(true)
@@ -64,13 +64,41 @@ describe("Speed Calc Options Store", () => {
       expect(pokemonList.includes("Kommo-o")).toBe(true)
     })
 
-    it("should restrict Top Usage All to the available Pokémon", () => {
+    it("should restrict Top Usage All to the available Pokémon of Regulation M-C", () => {
       store.updateRegulation("MC")
       store.updateTopUsage("All")
 
       const pokemonList = store.pokemonNamesByReg()
 
+      expect(pokemonList.length).toBe(374)
+    })
+
+    it("should restrict Top Usage All to the available Pokémon of Regulation M-D", () => {
+      store.updateRegulation("MD")
+      store.updateTopUsage("All")
+
+      const pokemonList = store.pokemonNamesByReg()
+
       expect(pokemonList.length).toBe(406)
+    })
+
+    it("should not list the Pokémon added in Regulation M-D on Regulation M-C", () => {
+      store.updateRegulation("MC")
+      store.updateTopUsage("All")
+
+      const pokemonList = store.pokemonNamesByReg()
+
+      expect(pokemonList.includes("Dondozo")).toBe(false)
+      expect(pokemonList.includes("Greninja-Bond")).toBe(false)
+      expect(pokemonList.includes("Greninja")).toBe(true)
+    })
+
+    it("should list the Pokémon of Regulation M-C and the ones added in Regulation M-D on Regulation M-D", () => {
+      const pokemonList = store.pokemonNamesByReg()
+
+      expect(pokemonList.includes("Dondozo")).toBe(true)
+      expect(pokemonList.includes("Greninja-Bond")).toBe(true)
+      expect(pokemonList.includes("Incineroar")).toBe(true)
     })
 
     it("should not list Pokémon outside the available list on Top Usage All", () => {
@@ -227,11 +255,11 @@ describe("Speed Calc Options Store", () => {
     it("should fall back to the default label for a regulation without a known name", () => {
       store.updateRegulation("MA" as never)
 
-      expect(store.selectedFilter()).toBe("Reg M-C")
+      expect(store.selectedFilter()).toBe("Reg M-D")
     })
 
     it("should expose the list of available regulations", () => {
-      expect(store.regulationsList()).toEqual(["MC"])
+      expect(store.regulationsList()).toEqual(["MD", "MC"])
     })
 
     it("should update Top Usage when it is changed", () => {
@@ -272,6 +300,7 @@ describe("Speed Calc Options Store", () => {
       const options = store.filterOptions()
 
       expect(options).toEqual([
+        { key: "Reg M-D", value: "Reg M-D" },
         { key: "Reg M-C", value: "Reg M-C" },
         { key: "Opponents", value: "Opponents" },
         { key: "My Team", value: "team-1" },
@@ -439,6 +468,34 @@ describe("Speed Calc Options Store", () => {
     })
   })
 
+  describe("Initial regulation", () => {
+    it("should start on Regulation M-D", () => {
+      expect(store.regulation()).toBe("MD")
+      expect(store.selectedFilter()).toBe("Reg M-D")
+    })
+
+    it("should start in Stats mode because Regulation M-D has no speed statistics", () => {
+      expect(store.mode()).toBe(SpeedCalcMode.Stats)
+      expect(store.availableModes()).not.toContain(SpeedCalcMode.StatsAndMeta)
+    })
+
+    it("should start with Top Usage on All and disabled because Regulation M-D has no usage data", () => {
+      expect(store.topUsage()).toBe("All")
+      expect(store.topUsageDisabled()).toBe(true)
+    })
+
+    it("should keep the initial Top Usage when the initial regulation has usage data", () => {
+      vi.spyOn(SpeedCalc.prototype, "hasUsageDataForRegulation").mockReturnValue(true)
+
+      TestBed.resetTestingModule()
+      TestBed.configureTestingModule({
+        providers: [provideZonelessChangeDetection(), SpeedCalcOptionsStore, { provide: CalcStore, useValue: { teams: signal([]), targets: signal([]) } }]
+      })
+
+      expect(TestBed.inject(SpeedCalcOptionsStore).topUsage()).toBe("60")
+    })
+  })
+
   describe("Initial mode", () => {
     it("should start in Stats mode when the initial regulation has no statistics", () => {
       vi.spyOn(SpeedCalc.prototype, "hasStatisticsForRegulation").mockReturnValue(false)
@@ -464,11 +521,29 @@ describe("Speed Calc Options Store", () => {
   })
 
   describe("Top Usage availability", () => {
-    it("should enable Top Usage for a regulation with usage data", () => {
+    it("should enable Top Usage and the speed statistics modes for a regulation with usage data", () => {
       store.updateRegulation("MC")
 
       expect(store.topUsageDisabled()).toBe(false)
-      expect(store.topUsage()).toBe("60")
+      expect(store.mode()).toBe(SpeedCalcMode.StatsAndMeta)
+    })
+
+    it("should move Top Usage to All when changing to a regulation without usage data", () => {
+      store.updateRegulation("MC")
+      store.updateTopUsage("60")
+
+      store.updateRegulation("MD")
+
+      expect(store.topUsage()).toBe("All")
+    })
+
+    it("should keep the chosen Top Usage when changing to a regulation with usage data", () => {
+      store.updateRegulation("MC")
+      store.updateTopUsage("100")
+
+      store.updateRegulation("MC")
+
+      expect(store.topUsage()).toBe("100")
     })
 
     it("should disable Top Usage for a regulation without usage data", () => {

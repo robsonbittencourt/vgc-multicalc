@@ -20,6 +20,7 @@ describe("Of the selected Pokémon", () => {
     openSpeedCalcWithEmptyTeam()
     team.importPokemon(poke["incineroar"])
     speedCalc.filter("Reg M-C")
+    speedCalc.topUsage("60")
     speedCalc.scaleSettles()
   })
 
@@ -49,6 +50,7 @@ describe("Labels following the SP toggle", () => {
   it("Should switch the labels between EVs and SPs with the toggle", () => {
     team.importPokemon(poke["incineroar"])
     speedCalc.filter("Reg M-C")
+    speedCalc.topUsage("60")
     speedCalc.scaleSettles()
 
     insights.positiveLabelIs("SP 32")
@@ -69,6 +71,7 @@ describe("Highlighting the most used spread", () => {
   it("Should point the most common speed only once", () => {
     team.add("Garchomp")
     speedCalc.filter("Reg M-C")
+    speedCalc.topUsage("60")
     speedCalc.scaleSettles()
 
     insights.usageListIsVisible()
@@ -85,6 +88,7 @@ describe("Item modifications", () => {
   it("Should describe the Choice Scarf speed of a Pokémon that uses it", () => {
     team.add(scarfUser)
     speedCalc.filter("Reg M-C")
+    speedCalc.topUsage("60")
     speedCalc.scaleSettles()
 
     insights.baseIs(scarfUserData.baseSpeed)
@@ -94,6 +98,7 @@ describe("Item modifications", () => {
   it("Should say the Choice Scarf is the most used item only when it is", () => {
     team.add(scarfIsTheMostUsed)
     speedCalc.filter("Reg M-C")
+    speedCalc.topUsage("60")
     speedCalc.scaleSettles()
 
     insights.scarfInsightIsVisible(scarfIsTheMostUsed)
@@ -103,6 +108,7 @@ describe("Item modifications", () => {
   it("Should not claim the Choice Scarf is the most used item when it is not", () => {
     team.add(scarfIsNotTheMostUsed)
     speedCalc.filter("Reg M-C")
+    speedCalc.topUsage("60")
     speedCalc.scaleSettles()
 
     insights.scarfInsightIsVisible(scarfIsNotTheMostUsed)
@@ -112,6 +118,7 @@ describe("Item modifications", () => {
   it("Should not show any Choice Scarf line for a Pokémon that does not use it", () => {
     team.importPokemon(poke["incineroar"])
     speedCalc.filter("Reg M-C")
+    speedCalc.topUsage("60")
     speedCalc.scaleSettles()
 
     insights.usageListIsVisible()
@@ -126,6 +133,8 @@ describe("Without statistics", () => {
 
   it("Should not break when the Pokémon has no metagame statistics", () => {
     team.add("Zangoose")
+    speedCalc.filter("Reg M-C")
+    speedCalc.topUsage("60")
     speedCalc.scaleSettles()
 
     insights.cardIsHidden()

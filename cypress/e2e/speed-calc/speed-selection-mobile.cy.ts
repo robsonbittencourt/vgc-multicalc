@@ -17,6 +17,7 @@ describe("Selecting a Pokémon on the scale", MOBILE_SUITE, () => {
 
     bottomNav.goTo("Modifiers")
     speedCalc.filter("Reg M-C")
+    speedCalc.topUsage("60")
     bottomNav.goTo("Speed")
 
     speedCalc.activePokemonName().then(name => {
