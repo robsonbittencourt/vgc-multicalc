@@ -300,6 +300,10 @@ export function buildAttackerDescription(description: RawDesc) {
     output += "(" + description.hits + " hits) "
   }
 
+  if (description.isSingleTarget) {
+    output += "(Single Target) "
+  }
+
   output = appendIfSet(output, description.moveTurns)
 
   return output

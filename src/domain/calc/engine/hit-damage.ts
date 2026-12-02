@@ -56,8 +56,15 @@ export function computeHitDamage(ctx: HitContext, state: HitState): number[] {
   return damage
 }
 
-export function isSpreadMove(move: Move, field: Field): boolean {
-  return field.gameType !== "Singles" && ["allAdjacent", "allAdjacentFoes"].includes(move.target)
+export function isSpreadMove(move: Move, field: Field, defender: Pokemon): boolean {
+  if (field.gameType === "Singles") return false
+  if (move.target === "allAdjacentFoes") return !defender.commanderActive
+
+  return move.target === "allAdjacent"
+}
+
+export function isSingleTargetByCommander(move: Move, field: Field, defender: Pokemon): boolean {
+  return field.gameType !== "Singles" && move.target === "allAdjacentFoes" && defender.commanderActive
 }
 
 function applyChain(value: number, mods: number[], lowerBound: number, upperBound: number): number {
@@ -137,8 +144,12 @@ function computeDefense(attacker: Pokemon, defender: Pokemon, move: Move, field:
 function computeBaseDamage(attacker: Pokemon, defender: Pokemon, basePower: number, attack: number, defense: number, move: Move, field: Field, description: RawDesc, isCritical: boolean): number {
   let baseDamage = getBaseDamage(attacker.level, basePower, attack, defense)
 
-  if (isSpreadMove(move, field)) {
+  if (isSpreadMove(move, field, defender)) {
     baseDamage = applyMod(baseDamage, MOD_0_75X)
+  }
+
+  if (isSingleTargetByCommander(move, field, defender)) {
+    description.isSingleTarget = true
   }
 
   if (move.isParentalBondChild) {
