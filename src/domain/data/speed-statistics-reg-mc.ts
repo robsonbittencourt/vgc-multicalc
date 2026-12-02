@@ -3,44 +3,8 @@
 import { SpeedData } from "./speed-data"
 
 export const SPEED_STATISTICS_REG_MC: Record<string, SpeedData> = {
-  Rillaboom: {
-    referenceDate: "2026-10",
-    baseSpeed: 85,
-    minSpeed: 105,
-    maxSpeed: 137,
-    minSpeedWithIvZero: 81,
-    minSpeedWithNegativeNature: 94,
-    maxSpeedWithNature: 150,
-    choiceScarfPercentage: 0,
-    choiceScarfIsMoreUsed: false,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [
-      { type: "usage", speed: 105, percentile: 25, percentage: 18, speedSp: 0, nature: "Adamant" },
-      { type: "usage", speed: 113, percentile: 64, percentage: 11, speedSp: 8, nature: "Adamant" },
-      { type: "usage", speed: 118, percentile: 83, percentage: 12, speedSp: 13, nature: "Adamant" }
-    ]
-  },
-  Incineroar: {
-    referenceDate: "2026-10",
-    baseSpeed: 60,
-    minSpeed: 80,
-    maxSpeed: 112,
-    minSpeedWithIvZero: 58,
-    minSpeedWithNegativeNature: 72,
-    maxSpeedWithNature: 123,
-    choiceScarfPercentage: 0,
-    choiceScarfIsMoreUsed: false,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [
-      { type: "usage", speed: 72, percentile: 18, percentage: 18, speedSp: 0, nature: "Sassy" },
-      { type: "usage", speed: 80, percentile: 46, percentage: 27, speedSp: 0, nature: "Careful" },
-      { type: "usage", speed: 82, percentile: 65, percentage: 13, speedSp: 2, nature: "Impish" }
-    ]
-  },
   Sneasler: {
-    referenceDate: "2026-10",
+    referenceDate: "2026-11",
     baseSpeed: 120,
     minSpeed: 140,
     maxSpeed: 172,
@@ -52,153 +16,13 @@ export const SPEED_STATISTICS_REG_MC: Record<string, SpeedData> = {
     boosterEnergyPercentage: 0,
     boosterEnergyIsMoreUsed: false,
     statistics: [
-      { type: "usage", speed: 170, percentile: 32, percentage: 14, speedSp: 30, nature: "Adamant" },
-      { type: "usage", speed: 172, percentile: 73, percentage: 40, speedSp: 32, nature: "Adamant" },
-      { type: "usage", speed: 189, percentile: 100, percentage: 24, speedSp: 32, nature: "Jolly" }
+      { type: "usage", speed: 162, percentile: 26, percentage: 12, speedSp: 22, nature: "Adamant" },
+      { type: "usage", speed: 172, percentile: 76, percentage: 36, speedSp: 32, nature: "Adamant" },
+      { type: "usage", speed: 189, percentile: 100, percentage: 21, speedSp: 32, nature: "Jolly" }
     ]
   },
-  Kingambit: {
-    referenceDate: "2026-10",
-    baseSpeed: 50,
-    minSpeed: 70,
-    maxSpeed: 102,
-    minSpeedWithIvZero: 49,
-    minSpeedWithNegativeNature: 63,
-    maxSpeedWithNature: 112,
-    choiceScarfPercentage: 0,
-    choiceScarfIsMoreUsed: false,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [
-      { type: "usage", speed: 70, percentile: 42, percentage: 35, speedSp: 0, nature: "Adamant" },
-      { type: "usage", speed: 71, percentile: 54, percentage: 12, speedSp: 1, nature: "Adamant" },
-      { type: "usage", speed: 102, percentile: 100, percentage: 14, speedSp: 32, nature: "Adamant" }
-    ]
-  },
-  "Raichu-Mega-Y": {
-    referenceDate: "2026-10",
-    baseSpeed: 130,
-    minSpeed: 150,
-    maxSpeed: 182,
-    minSpeedWithIvZero: 121,
-    minSpeedWithNegativeNature: 135,
-    maxSpeedWithNature: 200,
-    choiceScarfPercentage: 0,
-    choiceScarfIsMoreUsed: false,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [
-      { type: "usage", speed: 190, percentile: 39, percentage: 34, speedSp: 23, nature: "Timid" },
-      { type: "usage", speed: 200, percentile: 100, percentage: 31, speedSp: 32, nature: "Timid" }
-    ]
-  },
-  "Charizard-Mega-Y": {
-    referenceDate: "2026-10",
-    baseSpeed: 100,
-    minSpeed: 120,
-    maxSpeed: 152,
-    minSpeedWithIvZero: 94,
-    minSpeedWithNegativeNature: 108,
-    maxSpeedWithNature: 167,
-    choiceScarfPercentage: 0,
-    choiceScarfIsMoreUsed: false,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [
-      { type: "usage", speed: 133, percentile: 29, percentage: 11, speedSp: 13, nature: "Modest" },
-      { type: "usage", speed: 167, percentile: 100, percentage: 13, speedSp: 32, nature: "Timid" }
-    ]
-  },
-  "Garchomp-Mega-Z": {
-    referenceDate: "2026-10",
-    baseSpeed: 151,
-    minSpeed: 171,
-    maxSpeed: 203,
-    minSpeedWithIvZero: 140,
-    minSpeedWithNegativeNature: 153,
-    maxSpeedWithNature: 223,
-    choiceScarfPercentage: 0,
-    choiceScarfIsMoreUsed: false,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [
-      { type: "usage", speed: 203, percentile: 74, percentage: 59, speedSp: 32, nature: "Modest" },
-      { type: "usage", speed: 223, percentile: 100, percentage: 18, speedSp: 32, nature: "Timid" }
-    ]
-  },
-  Gholdengo: {
-    referenceDate: "2026-10",
-    baseSpeed: 84,
-    minSpeed: 104,
-    maxSpeed: 136,
-    minSpeedWithIvZero: 80,
-    minSpeedWithNegativeNature: 93,
-    maxSpeedWithNature: 149,
-    choiceScarfPercentage: 3,
-    choiceScarfIsMoreUsed: false,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [
-      { type: "usage", speed: 124, percentile: 56, percentage: 11, speedSp: 20, nature: "Modest" },
-      { type: "usage", speed: 136, percentile: 75, percentage: 13, speedSp: 32, nature: "Modest" },
-      { type: "usage", speed: 149, percentile: 100, percentage: 22, speedSp: 32, nature: "Timid" }
-    ]
-  },
-  Basculegion: {
-    referenceDate: "2026-10",
-    baseSpeed: 78,
-    minSpeed: 98,
-    maxSpeed: 130,
-    minSpeedWithIvZero: 74,
-    minSpeedWithNegativeNature: 88,
-    maxSpeedWithNature: 143,
-    choiceScarfPercentage: 48,
-    choiceScarfIsMoreUsed: true,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [
-      { type: "usage", speed: 130, percentile: 50, percentage: 16, speedSp: 32, nature: "Adamant" },
-      { type: "usage", speed: 143, percentile: 100, percentage: 36, speedSp: 32, nature: "Jolly" },
-      { type: "scarf", speed: 214, percentile: 100, percentage: 48, speedSp: 32, nature: "" }
-    ]
-  },
-  Farigiraf: {
-    referenceDate: "2026-10",
-    baseSpeed: 60,
-    minSpeed: 80,
-    maxSpeed: 112,
-    minSpeedWithIvZero: 58,
-    minSpeedWithNegativeNature: 72,
-    maxSpeedWithNature: 123,
-    choiceScarfPercentage: 0,
-    choiceScarfIsMoreUsed: false,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [
-      { type: "usage", speed: 72, percentile: 41, percentage: 41, speedSp: 0, nature: "Sassy" },
-      { type: "usage", speed: 80, percentile: 96, percentage: 55, speedSp: 0, nature: "Modest" }
-    ]
-  },
-  Garchomp: {
-    referenceDate: "2026-10",
-    baseSpeed: 102,
-    minSpeed: 122,
-    maxSpeed: 154,
-    minSpeedWithIvZero: 96,
-    minSpeedWithNegativeNature: 109,
-    maxSpeedWithNature: 169,
-    choiceScarfPercentage: 29,
-    choiceScarfIsMoreUsed: true,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [
-      { type: "usage", speed: 154, percentile: 72, percentage: 52, speedSp: 32, nature: "Modest" },
-      { type: "usage", speed: 169, percentile: 100, percentage: 25, speedSp: 32, nature: "Jolly" },
-      { type: "scarf", speed: 253, percentile: 100, percentage: 29, speedSp: 32, nature: "" }
-    ]
-  },
-  Archaludon: {
-    referenceDate: "2026-10",
+  Rillaboom: {
+    referenceDate: "2026-11",
     baseSpeed: 85,
     minSpeed: 105,
     maxSpeed: 137,
@@ -210,30 +34,133 @@ export const SPEED_STATISTICS_REG_MC: Record<string, SpeedData> = {
     boosterEnergyPercentage: 0,
     boosterEnergyIsMoreUsed: false,
     statistics: [
-      { type: "usage", speed: 105, percentile: 29, percentage: 28, speedSp: 0, nature: "Calm" },
-      { type: "usage", speed: 108, percentile: 48, percentage: 11, speedSp: 3, nature: "Modest" }
+      { type: "usage", speed: 105, percentile: 27, percentage: 17, speedSp: 0, nature: "Adamant" },
+      { type: "usage", speed: 113, percentile: 64, percentage: 11, speedSp: 8, nature: "Adamant" }
     ]
   },
-  Pelipper: {
-    referenceDate: "2026-10",
-    baseSpeed: 65,
-    minSpeed: 85,
-    maxSpeed: 117,
-    minSpeedWithIvZero: 63,
-    minSpeedWithNegativeNature: 76,
-    maxSpeedWithNature: 128,
-    choiceScarfPercentage: 2,
+  Kingambit: {
+    referenceDate: "2026-11",
+    baseSpeed: 50,
+    minSpeed: 70,
+    maxSpeed: 102,
+    minSpeedWithIvZero: 49,
+    minSpeedWithNegativeNature: 63,
+    maxSpeedWithNature: 112,
+    choiceScarfPercentage: 0,
     choiceScarfIsMoreUsed: false,
     boosterEnergyPercentage: 0,
     boosterEnergyIsMoreUsed: false,
     statistics: [
-      { type: "usage", speed: 85, percentile: 25, percentage: 24, speedSp: 0, nature: "Bold" },
-      { type: "usage", speed: 117, percentile: 89, percentage: 15, speedSp: 32, nature: "Modest" },
-      { type: "usage", speed: 128, percentile: 100, percentage: 11, speedSp: 32, nature: "Timid" }
+      { type: "usage", speed: 70, percentile: 33, percentage: 29, speedSp: 0, nature: "Adamant" },
+      { type: "usage", speed: 71, percentile: 55, percentage: 22, speedSp: 1, nature: "Adamant" },
+      { type: "usage", speed: 102, percentile: 100, percentage: 11, speedSp: 32, nature: "Adamant" }
+    ]
+  },
+  Incineroar: {
+    referenceDate: "2026-11",
+    baseSpeed: 60,
+    minSpeed: 80,
+    maxSpeed: 112,
+    minSpeedWithIvZero: 58,
+    minSpeedWithNegativeNature: 72,
+    maxSpeedWithNature: 123,
+    choiceScarfPercentage: 0,
+    choiceScarfIsMoreUsed: false,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [
+      { type: "usage", speed: 72, percentile: 25, percentage: 25, speedSp: 0, nature: "Sassy" },
+      { type: "usage", speed: 80, percentile: 54, percentage: 28, speedSp: 0, nature: "Careful" },
+      { type: "usage", speed: 82, percentile: 70, percentage: 12, speedSp: 2, nature: "Careful" }
+    ]
+  },
+  Basculegion: {
+    referenceDate: "2026-11",
+    baseSpeed: 78,
+    minSpeed: 98,
+    maxSpeed: 130,
+    minSpeedWithIvZero: 74,
+    minSpeedWithNegativeNature: 88,
+    maxSpeedWithNature: 143,
+    choiceScarfPercentage: 30,
+    choiceScarfIsMoreUsed: true,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [
+      { type: "usage", speed: 130, percentile: 51, percentage: 17, speedSp: 32, nature: "Adamant" },
+      { type: "usage", speed: 143, percentile: 100, percentage: 39, speedSp: 32, nature: "Jolly" },
+      { type: "scarf", speed: 214, percentile: 100, percentage: 30, speedSp: 32, nature: "" }
+    ]
+  },
+  "Charizard-Mega-Y": {
+    referenceDate: "2026-11",
+    baseSpeed: 100,
+    minSpeed: 120,
+    maxSpeed: 152,
+    minSpeedWithIvZero: 94,
+    minSpeedWithNegativeNature: 108,
+    maxSpeedWithNature: 167,
+    choiceScarfPercentage: 0,
+    choiceScarfIsMoreUsed: false,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [
+      { type: "usage", speed: 133, percentile: 39, percentage: 14, speedSp: 13, nature: "Modest" },
+      { type: "usage", speed: 167, percentile: 100, percentage: 12, speedSp: 32, nature: "Timid" }
+    ]
+  },
+  Garchomp: {
+    referenceDate: "2026-11",
+    baseSpeed: 102,
+    minSpeed: 122,
+    maxSpeed: 154,
+    minSpeedWithIvZero: 96,
+    minSpeedWithNegativeNature: 109,
+    maxSpeedWithNature: 169,
+    choiceScarfPercentage: 33,
+    choiceScarfIsMoreUsed: true,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [
+      { type: "usage", speed: 154, percentile: 61, percentage: 41, speedSp: 32, nature: "Adamant" },
+      { type: "usage", speed: 169, percentile: 100, percentage: 37, speedSp: 32, nature: "Jolly" },
+      { type: "scarf", speed: 253, percentile: 100, percentage: 33, speedSp: 32, nature: "" }
+    ]
+  },
+  Whimsicott: {
+    referenceDate: "2026-11",
+    baseSpeed: 116,
+    minSpeed: 136,
+    maxSpeed: 168,
+    minSpeedWithIvZero: 108,
+    minSpeedWithNegativeNature: 122,
+    maxSpeedWithNature: 184,
+    choiceScarfPercentage: 0,
+    choiceScarfIsMoreUsed: false,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [{ type: "usage", speed: 184, percentile: 100, percentage: 78, speedSp: 32, nature: "Timid" }]
+  },
+  "Raichu-Mega-Y": {
+    referenceDate: "2026-11",
+    baseSpeed: 130,
+    minSpeed: 150,
+    maxSpeed: 182,
+    minSpeedWithIvZero: 121,
+    minSpeedWithNegativeNature: 135,
+    maxSpeedWithNature: 200,
+    choiceScarfPercentage: 0,
+    choiceScarfIsMoreUsed: false,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [
+      { type: "usage", speed: 190, percentile: 39, percentage: 31, speedSp: 23, nature: "Timid" },
+      { type: "usage", speed: 191, percentile: 50, percentage: 11, speedSp: 24, nature: "Timid" },
+      { type: "usage", speed: 200, percentile: 100, percentage: 23, speedSp: 32, nature: "Timid" }
     ]
   },
   "Floette-Mega": {
-    referenceDate: "2026-10",
+    referenceDate: "2026-11",
     baseSpeed: 102,
     minSpeed: 122,
     maxSpeed: 154,
@@ -245,26 +172,96 @@ export const SPEED_STATISTICS_REG_MC: Record<string, SpeedData> = {
     boosterEnergyPercentage: 0,
     boosterEnergyIsMoreUsed: false,
     statistics: [
-      { type: "usage", speed: 137, percentile: 39, percentage: 12, speedSp: 15, nature: "Modest" },
-      { type: "usage", speed: 154, percentile: 83, percentage: 11, speedSp: 32, nature: "Modest" }
+      { type: "usage", speed: 131, percentile: 24, percentage: 13, speedSp: 9, nature: "Modest" },
+      { type: "usage", speed: 137, percentile: 40, percentage: 11, speedSp: 15, nature: "Modest" },
+      { type: "usage", speed: 141, percentile: 63, percentage: 17, speedSp: 19, nature: "Modest" }
     ]
   },
-  Volcarona: {
-    referenceDate: "2026-10",
-    baseSpeed: 100,
-    minSpeed: 120,
-    maxSpeed: 152,
-    minSpeedWithIvZero: 94,
-    minSpeedWithNegativeNature: 108,
-    maxSpeedWithNature: 167,
+  "Salamence-Mega": {
+    referenceDate: "2026-11",
+    baseSpeed: 120,
+    minSpeed: 140,
+    maxSpeed: 172,
+    minSpeedWithIvZero: 112,
+    minSpeedWithNegativeNature: 126,
+    maxSpeedWithNature: 189,
     choiceScarfPercentage: 0,
     choiceScarfIsMoreUsed: false,
     boosterEnergyPercentage: 0,
     boosterEnergyIsMoreUsed: false,
-    statistics: [{ type: "usage", speed: 157, percentile: 90, percentage: 25, speedSp: 23, nature: "Timid" }]
+    statistics: [
+      { type: "usage", speed: 172, percentile: 49, percentage: 26, speedSp: 32, nature: "Modest" },
+      { type: "usage", speed: 189, percentile: 100, percentage: 44, speedSp: 32, nature: "Timid" }
+    ]
+  },
+  Farigiraf: {
+    referenceDate: "2026-11",
+    baseSpeed: 60,
+    minSpeed: 80,
+    maxSpeed: 112,
+    minSpeedWithIvZero: 58,
+    minSpeedWithNegativeNature: 72,
+    maxSpeedWithNature: 123,
+    choiceScarfPercentage: 0,
+    choiceScarfIsMoreUsed: false,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [
+      { type: "usage", speed: 72, percentile: 38, percentage: 38, speedSp: 0, nature: "Sassy" },
+      { type: "usage", speed: 80, percentile: 94, percentage: 55, speedSp: 0, nature: "Calm" }
+    ]
+  },
+  Gholdengo: {
+    referenceDate: "2026-11",
+    baseSpeed: 84,
+    minSpeed: 104,
+    maxSpeed: 136,
+    minSpeedWithIvZero: 80,
+    minSpeedWithNegativeNature: 93,
+    maxSpeedWithNature: 149,
+    choiceScarfPercentage: 3,
+    choiceScarfIsMoreUsed: false,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [
+      { type: "usage", speed: 114, percentile: 30, percentage: 17, speedSp: 10, nature: "Modest" },
+      { type: "usage", speed: 136, percentile: 80, percentage: 14, speedSp: 32, nature: "Modest" },
+      { type: "usage", speed: 149, percentile: 100, percentage: 17, speedSp: 32, nature: "Timid" }
+    ]
+  },
+  Archaludon: {
+    referenceDate: "2026-11",
+    baseSpeed: 85,
+    minSpeed: 105,
+    maxSpeed: 137,
+    minSpeedWithIvZero: 81,
+    minSpeedWithNegativeNature: 94,
+    maxSpeedWithNature: 150,
+    choiceScarfPercentage: 1,
+    choiceScarfIsMoreUsed: false,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [
+      { type: "usage", speed: 105, percentile: 27, percentage: 25, speedSp: 0, nature: "Calm" },
+      { type: "usage", speed: 118, percentile: 88, percentage: 11, speedSp: 13, nature: "Modest" }
+    ]
+  },
+  "Staraptor-Mega": {
+    referenceDate: "2026-11",
+    baseSpeed: 110,
+    minSpeed: 130,
+    maxSpeed: 162,
+    minSpeedWithIvZero: 103,
+    minSpeedWithNegativeNature: 117,
+    maxSpeedWithNature: 178,
+    choiceScarfPercentage: 0,
+    choiceScarfIsMoreUsed: false,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [{ type: "usage", speed: 178, percentile: 100, percentage: 79, speedSp: 32, nature: "Jolly" }]
   },
   "Indeedee-F": {
-    referenceDate: "2026-10",
+    referenceDate: "2026-11",
     baseSpeed: 85,
     minSpeed: 105,
     maxSpeed: 137,
@@ -280,121 +277,8 @@ export const SPEED_STATISTICS_REG_MC: Record<string, SpeedData> = {
       { type: "usage", speed: 105, percentile: 95, percentage: 47, speedSp: 0, nature: "Bold" }
     ]
   },
-  Sylveon: {
-    referenceDate: "2026-10",
-    baseSpeed: 60,
-    minSpeed: 80,
-    maxSpeed: 112,
-    minSpeedWithIvZero: 58,
-    minSpeedWithNegativeNature: 72,
-    maxSpeedWithNature: 123,
-    choiceScarfPercentage: 0,
-    choiceScarfIsMoreUsed: false,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [
-      { type: "usage", speed: 80, percentile: 26, percentage: 17, speedSp: 0, nature: "Modest" },
-      { type: "usage", speed: 81, percentile: 49, percentage: 23, speedSp: 1, nature: "Modest" },
-      { type: "usage", speed: 95, percentile: 89, percentage: 14, speedSp: 15, nature: "Modest" }
-    ]
-  },
-  "Golisopod-Mega": {
-    referenceDate: "2026-10",
-    baseSpeed: 40,
-    minSpeed: 60,
-    maxSpeed: 92,
-    minSpeedWithIvZero: 40,
-    minSpeedWithNegativeNature: 54,
-    maxSpeedWithNature: 101,
-    choiceScarfPercentage: 0,
-    choiceScarfIsMoreUsed: false,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [
-      { type: "usage", speed: 54, percentile: 16, percentage: 16, speedSp: 0, nature: "Brave" },
-      { type: "usage", speed: 60, percentile: 74, percentage: 58, speedSp: 0, nature: "Adamant" },
-      { type: "usage", speed: 61, percentile: 86, percentage: 11, speedSp: 1, nature: "Adamant" }
-    ]
-  },
-  Whimsicott: {
-    referenceDate: "2026-10",
-    baseSpeed: 116,
-    minSpeed: 136,
-    maxSpeed: 168,
-    minSpeedWithIvZero: 108,
-    minSpeedWithNegativeNature: 122,
-    maxSpeedWithNature: 184,
-    choiceScarfPercentage: 0,
-    choiceScarfIsMoreUsed: false,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [{ type: "usage", speed: 184, percentile: 100, percentage: 72, speedSp: 32, nature: "Timid" }]
-  },
-  "Salamence-Mega": {
-    referenceDate: "2026-10",
-    baseSpeed: 120,
-    minSpeed: 140,
-    maxSpeed: 172,
-    minSpeedWithIvZero: 112,
-    minSpeedWithNegativeNature: 126,
-    maxSpeedWithNature: 189,
-    choiceScarfPercentage: 0,
-    choiceScarfIsMoreUsed: false,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [
-      { type: "usage", speed: 172, percentile: 34, percentage: 11, speedSp: 32, nature: "Modest" },
-      { type: "usage", speed: 189, percentile: 100, percentage: 59, speedSp: 32, nature: "Timid" }
-    ]
-  },
-  "Staraptor-Mega": {
-    referenceDate: "2026-10",
-    baseSpeed: 110,
-    minSpeed: 130,
-    maxSpeed: 162,
-    minSpeedWithIvZero: 103,
-    minSpeedWithNegativeNature: 117,
-    maxSpeedWithNature: 178,
-    choiceScarfPercentage: 0,
-    choiceScarfIsMoreUsed: false,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [{ type: "usage", speed: 178, percentile: 100, percentage: 74, speedSp: 32, nature: "Jolly" }]
-  },
-  Sinistcha: {
-    referenceDate: "2026-10",
-    baseSpeed: 70,
-    minSpeed: 90,
-    maxSpeed: 122,
-    minSpeedWithIvZero: 67,
-    minSpeedWithNegativeNature: 81,
-    maxSpeedWithNature: 134,
-    choiceScarfPercentage: 0,
-    choiceScarfIsMoreUsed: false,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [
-      { type: "usage", speed: 81, percentile: 15, percentage: 15, speedSp: 0, nature: "Relaxed" },
-      { type: "usage", speed: 90, percentile: 72, percentage: 56, speedSp: 0, nature: "Bold" },
-      { type: "usage", speed: 91, percentile: 96, percentage: 25, speedSp: 1, nature: "Bold" }
-    ]
-  },
-  Venusaur: {
-    referenceDate: "2026-10",
-    baseSpeed: 80,
-    minSpeed: 100,
-    maxSpeed: 132,
-    minSpeedWithIvZero: 76,
-    minSpeedWithNegativeNature: 90,
-    maxSpeedWithNature: 145,
-    choiceScarfPercentage: 0,
-    choiceScarfIsMoreUsed: false,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [{ type: "usage", speed: 132, percentile: 94, percentage: 78, speedSp: 32, nature: "Modest" }]
-  },
   Milotic: {
-    referenceDate: "2026-10",
+    referenceDate: "2026-11",
     baseSpeed: 81,
     minSpeed: 101,
     maxSpeed: 133,
@@ -406,143 +290,67 @@ export const SPEED_STATISTICS_REG_MC: Record<string, SpeedData> = {
     boosterEnergyPercentage: 0,
     boosterEnergyIsMoreUsed: false,
     statistics: [
-      { type: "usage", speed: 101, percentile: 41, percentage: 39, speedSp: 0, nature: "Calm" },
-      { type: "usage", speed: 103, percentile: 57, percentage: 12, speedSp: 2, nature: "Calm" }
+      { type: "usage", speed: 101, percentile: 30, percentage: 29, speedSp: 0, nature: "Calm" },
+      { type: "usage", speed: 103, percentile: 48, percentage: 16, speedSp: 2, nature: "Calm" },
+      { type: "usage", speed: 105, percentile: 68, percentage: 19, speedSp: 4, nature: "Calm" }
     ]
   },
-  "Arcanine-Hisui": {
-    referenceDate: "2026-10",
-    baseSpeed: 90,
-    minSpeed: 110,
-    maxSpeed: 142,
-    minSpeedWithIvZero: 85,
-    minSpeedWithNegativeNature: 99,
-    maxSpeedWithNature: 156,
-    choiceScarfPercentage: 2,
-    choiceScarfIsMoreUsed: false,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [{ type: "usage", speed: 156, percentile: 100, percentage: 91, speedSp: 32, nature: "Jolly" }]
-  },
-  "Delphox-Mega": {
-    referenceDate: "2026-10",
-    baseSpeed: 134,
-    minSpeed: 154,
-    maxSpeed: 186,
-    minSpeedWithIvZero: 125,
-    minSpeedWithNegativeNature: 138,
-    maxSpeedWithNature: 204,
-    choiceScarfPercentage: 0,
-    choiceScarfIsMoreUsed: false,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [{ type: "usage", speed: 204, percentile: 100, percentage: 87, speedSp: 32, nature: "Timid" }]
-  },
-  Grimmsnarl: {
-    referenceDate: "2026-10",
-    baseSpeed: 60,
-    minSpeed: 80,
-    maxSpeed: 112,
-    minSpeedWithIvZero: 58,
-    minSpeedWithNegativeNature: 72,
-    maxSpeedWithNature: 123,
-    choiceScarfPercentage: 0,
+  Pelipper: {
+    referenceDate: "2026-11",
+    baseSpeed: 65,
+    minSpeed: 85,
+    maxSpeed: 117,
+    minSpeedWithIvZero: 63,
+    minSpeedWithNegativeNature: 76,
+    maxSpeedWithNature: 128,
+    choiceScarfPercentage: 3,
     choiceScarfIsMoreUsed: false,
     boosterEnergyPercentage: 0,
     boosterEnergyIsMoreUsed: false,
     statistics: [
-      { type: "usage", speed: 72, percentile: 43, percentage: 43, speedSp: 0, nature: "Sassy" },
-      { type: "usage", speed: 80, percentile: 87, percentage: 44, speedSp: 0, nature: "Careful" }
+      { type: "usage", speed: 85, percentile: 28, percentage: 26, speedSp: 0, nature: "Bold" },
+      { type: "usage", speed: 117, percentile: 88, percentage: 18, speedSp: 32, nature: "Modest" },
+      { type: "usage", speed: 128, percentile: 100, percentage: 11, speedSp: 32, nature: "Timid" }
     ]
   },
-  "Gengar-Mega": {
-    referenceDate: "2026-10",
-    baseSpeed: 130,
-    minSpeed: 150,
-    maxSpeed: 182,
-    minSpeedWithIvZero: 121,
-    minSpeedWithNegativeNature: 135,
-    maxSpeedWithNature: 200,
-    choiceScarfPercentage: 0,
-    choiceScarfIsMoreUsed: false,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [
-      { type: "usage", speed: 157, percentile: 21, percentage: 12, speedSp: 7, nature: "Modest" },
-      { type: "usage", speed: 200, percentile: 100, percentage: 22, speedSp: 32, nature: "Timid" }
-    ]
-  },
-  Primarina: {
-    referenceDate: "2026-10",
-    baseSpeed: 60,
-    minSpeed: 80,
-    maxSpeed: 112,
-    minSpeedWithIvZero: 58,
-    minSpeedWithNegativeNature: 72,
-    maxSpeedWithNature: 123,
-    choiceScarfPercentage: 0,
-    choiceScarfIsMoreUsed: false,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [
-      { type: "usage", speed: 72, percentile: 14, percentage: 14, speedSp: 0, nature: "Quiet" },
-      { type: "usage", speed: 80, percentile: 38, percentage: 24, speedSp: 0, nature: "Modest" },
-      { type: "usage", speed: 96, percentile: 87, percentage: 15, speedSp: 16, nature: "Modest" }
-    ]
-  },
-  "Kommo-o": {
-    referenceDate: "2026-10",
-    baseSpeed: 85,
-    minSpeed: 105,
-    maxSpeed: 137,
-    minSpeedWithIvZero: 81,
-    minSpeedWithNegativeNature: 94,
-    maxSpeedWithNature: 150,
-    choiceScarfPercentage: 0,
-    choiceScarfIsMoreUsed: false,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [
-      { type: "usage", speed: 137, percentile: 86, percentage: 65, speedSp: 32, nature: "Modest" },
-      { type: "usage", speed: 150, percentile: 100, percentage: 11, speedSp: 32, nature: "Timid" }
-    ]
-  },
-  "Tyranitar-Mega": {
-    referenceDate: "2026-10",
-    baseSpeed: 71,
-    minSpeed: 91,
-    maxSpeed: 123,
-    minSpeedWithIvZero: 68,
+  Sinistcha: {
+    referenceDate: "2026-11",
+    baseSpeed: 70,
+    minSpeed: 90,
+    maxSpeed: 122,
+    minSpeedWithIvZero: 67,
     minSpeedWithNegativeNature: 81,
-    maxSpeedWithNature: 135,
+    maxSpeedWithNature: 134,
     choiceScarfPercentage: 0,
     choiceScarfIsMoreUsed: false,
     boosterEnergyPercentage: 0,
     boosterEnergyIsMoreUsed: false,
     statistics: [
-      { type: "usage", speed: 91, percentile: 15, percentage: 13, speedSp: 0, nature: "Adamant" },
-      { type: "usage", speed: 135, percentile: 100, percentage: 44, speedSp: 32, nature: "Jolly" }
+      { type: "usage", speed: 81, percentile: 13, percentage: 13, speedSp: 0, nature: "Relaxed" },
+      { type: "usage", speed: 90, percentile: 81, percentage: 68, speedSp: 0, nature: "Bold" },
+      { type: "usage", speed: 91, percentile: 97, percentage: 16, speedSp: 1, nature: "Bold" }
     ]
   },
-  "Raichu-Mega-X": {
-    referenceDate: "2026-10",
-    baseSpeed: 110,
-    minSpeed: 130,
-    maxSpeed: 162,
-    minSpeedWithIvZero: 103,
-    minSpeedWithNegativeNature: 117,
-    maxSpeedWithNature: 178,
+  Sylveon: {
+    referenceDate: "2026-11",
+    baseSpeed: 60,
+    minSpeed: 80,
+    maxSpeed: 112,
+    minSpeedWithIvZero: 58,
+    minSpeedWithNegativeNature: 72,
+    maxSpeedWithNature: 123,
     choiceScarfPercentage: 0,
     choiceScarfIsMoreUsed: false,
     boosterEnergyPercentage: 0,
     boosterEnergyIsMoreUsed: false,
     statistics: [
-      { type: "usage", speed: 173, percentile: 33, percentage: 19, speedSp: 28, nature: "Jolly" },
-      { type: "usage", speed: 178, percentile: 100, percentage: 65, speedSp: 32, nature: "Jolly" }
+      { type: "usage", speed: 80, percentile: 28, percentage: 19, speedSp: 0, nature: "Modest" },
+      { type: "usage", speed: 87, percentile: 67, percentage: 14, speedSp: 7, nature: "Modest" },
+      { type: "usage", speed: 95, percentile: 88, percentage: 11, speedSp: 15, nature: "Modest" }
     ]
   },
-  "Gardevoir-Mega": {
-    referenceDate: "2026-10",
+  Volcarona: {
+    referenceDate: "2026-11",
     baseSpeed: 100,
     minSpeed: 120,
     maxSpeed: 152,
@@ -554,13 +362,111 @@ export const SPEED_STATISTICS_REG_MC: Record<string, SpeedData> = {
     boosterEnergyPercentage: 0,
     boosterEnergyIsMoreUsed: false,
     statistics: [
-      { type: "usage", speed: 120, percentile: 19, percentage: 14, speedSp: 0, nature: "Modest" },
-      { type: "usage", speed: 152, percentile: 72, percentage: 13, speedSp: 32, nature: "Modest" },
-      { type: "usage", speed: 167, percentile: 100, percentage: 20, speedSp: 32, nature: "Timid" }
+      { type: "usage", speed: 120, percentile: 11, percentage: 11, speedSp: 0, nature: "Bold" },
+      { type: "usage", speed: 157, percentile: 84, percentage: 16, speedSp: 23, nature: "Timid" },
+      { type: "usage", speed: 167, percentile: 100, percentage: 13, speedSp: 32, nature: "Timid" }
+    ]
+  },
+  "Froslass-Mega": {
+    referenceDate: "2026-11",
+    baseSpeed: 120,
+    minSpeed: 140,
+    maxSpeed: 172,
+    minSpeedWithIvZero: 112,
+    minSpeedWithNegativeNature: 126,
+    maxSpeedWithNature: 189,
+    choiceScarfPercentage: 0,
+    choiceScarfIsMoreUsed: false,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [{ type: "usage", speed: 189, percentile: 100, percentage: 46, speedSp: 32, nature: "Timid" }]
+  },
+  "Tyranitar-Mega": {
+    referenceDate: "2026-11",
+    baseSpeed: 71,
+    minSpeed: 91,
+    maxSpeed: 123,
+    minSpeedWithIvZero: 68,
+    minSpeedWithNegativeNature: 81,
+    maxSpeedWithNature: 135,
+    choiceScarfPercentage: 0,
+    choiceScarfIsMoreUsed: false,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [{ type: "usage", speed: 135, percentile: 100, percentage: 58, speedSp: 32, nature: "Jolly" }]
+  },
+  "Golisopod-Mega": {
+    referenceDate: "2026-11",
+    baseSpeed: 40,
+    minSpeed: 60,
+    maxSpeed: 92,
+    minSpeedWithIvZero: 40,
+    minSpeedWithNegativeNature: 54,
+    maxSpeedWithNature: 101,
+    choiceScarfPercentage: 0,
+    choiceScarfIsMoreUsed: false,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [
+      { type: "usage", speed: 54, percentile: 17, percentage: 17, speedSp: 0, nature: "Brave" },
+      { type: "usage", speed: 60, percentile: 66, percentage: 49, speedSp: 0, nature: "Adamant" },
+      { type: "usage", speed: 62, percentile: 84, percentage: 11, speedSp: 2, nature: "Adamant" }
+    ]
+  },
+  Primarina: {
+    referenceDate: "2026-11",
+    baseSpeed: 60,
+    minSpeed: 80,
+    maxSpeed: 112,
+    minSpeedWithIvZero: 58,
+    minSpeedWithNegativeNature: 72,
+    maxSpeedWithNature: 123,
+    choiceScarfPercentage: 0,
+    choiceScarfIsMoreUsed: false,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [
+      { type: "usage", speed: 80, percentile: 34, percentage: 23, speedSp: 0, nature: "Modest" },
+      { type: "usage", speed: 96, percentile: 85, percentage: 12, speedSp: 16, nature: "Modest" },
+      { type: "usage", speed: 103, percentile: 98, percentage: 13, speedSp: 23, nature: "Modest" }
+    ]
+  },
+  "Arcanine-Hisui": {
+    referenceDate: "2026-11",
+    baseSpeed: 90,
+    minSpeed: 110,
+    maxSpeed: 142,
+    minSpeedWithIvZero: 85,
+    minSpeedWithNegativeNature: 99,
+    maxSpeedWithNature: 156,
+    choiceScarfPercentage: 3,
+    choiceScarfIsMoreUsed: false,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [
+      { type: "usage", speed: 142, percentile: 26, percentage: 23, speedSp: 32, nature: "Adamant" },
+      { type: "usage", speed: 156, percentile: 100, percentage: 73, speedSp: 32, nature: "Jolly" }
+    ]
+  },
+  "Garchomp-Mega-Z": {
+    referenceDate: "2026-11",
+    baseSpeed: 151,
+    minSpeed: 171,
+    maxSpeed: 203,
+    minSpeedWithIvZero: 140,
+    minSpeedWithNegativeNature: 153,
+    maxSpeedWithNature: 223,
+    choiceScarfPercentage: 0,
+    choiceScarfIsMoreUsed: false,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [
+      { type: "usage", speed: 203, percentile: 76, percentage: 59, speedSp: 32, nature: "Modest" },
+      { type: "usage", speed: 223, percentile: 100, percentage: 17, speedSp: 32, nature: "Timid" }
     ]
   },
   Excadrill: {
-    referenceDate: "2026-10",
+    referenceDate: "2026-11",
     baseSpeed: 88,
     minSpeed: 108,
     maxSpeed: 140,
@@ -572,43 +478,58 @@ export const SPEED_STATISTICS_REG_MC: Record<string, SpeedData> = {
     boosterEnergyPercentage: 0,
     boosterEnergyIsMoreUsed: false,
     statistics: [
-      { type: "usage", speed: 140, percentile: 72, percentage: 66, speedSp: 32, nature: "Adamant" },
-      { type: "usage", speed: 154, percentile: 100, percentage: 28, speedSp: 32, nature: "Jolly" }
+      { type: "usage", speed: 140, percentile: 84, percentage: 79, speedSp: 32, nature: "Adamant" },
+      { type: "usage", speed: 154, percentile: 100, percentage: 15, speedSp: 32, nature: "Jolly" }
     ]
   },
-  "Froslass-Mega": {
-    referenceDate: "2026-10",
-    baseSpeed: 120,
-    minSpeed: 140,
-    maxSpeed: 172,
-    minSpeedWithIvZero: 112,
-    minSpeedWithNegativeNature: 126,
-    maxSpeedWithNature: 189,
+  "Gengar-Mega": {
+    referenceDate: "2026-11",
+    baseSpeed: 130,
+    minSpeed: 150,
+    maxSpeed: 182,
+    minSpeedWithIvZero: 121,
+    minSpeedWithNegativeNature: 135,
+    maxSpeedWithNature: 200,
     choiceScarfPercentage: 0,
     choiceScarfIsMoreUsed: false,
     boosterEnergyPercentage: 0,
     boosterEnergyIsMoreUsed: false,
-    statistics: [{ type: "usage", speed: 189, percentile: 100, percentage: 52, speedSp: 32, nature: "Timid" }]
+    statistics: [
+      { type: "usage", speed: 157, percentile: 23, percentage: 11, speedSp: 7, nature: "Modest" },
+      { type: "usage", speed: 158, percentile: 43, percentage: 20, speedSp: 8, nature: "Modest" },
+      { type: "usage", speed: 200, percentile: 100, percentage: 21, speedSp: 32, nature: "Timid" }
+    ]
   },
-  Politoed: {
-    referenceDate: "2026-10",
-    baseSpeed: 70,
-    minSpeed: 90,
-    maxSpeed: 122,
-    minSpeedWithIvZero: 67,
-    minSpeedWithNegativeNature: 81,
-    maxSpeedWithNature: 134,
-    choiceScarfPercentage: 3,
+  "Delphox-Mega": {
+    referenceDate: "2026-11",
+    baseSpeed: 134,
+    minSpeed: 154,
+    maxSpeed: 186,
+    minSpeedWithIvZero: 125,
+    minSpeedWithNegativeNature: 138,
+    maxSpeedWithNature: 204,
+    choiceScarfPercentage: 0,
     choiceScarfIsMoreUsed: false,
     boosterEnergyPercentage: 0,
     boosterEnergyIsMoreUsed: false,
-    statistics: [
-      { type: "usage", speed: 90, percentile: 49, percentage: 44, speedSp: 0, nature: "Calm" },
-      { type: "usage", speed: 91, percentile: 61, percentage: 12, speedSp: 1, nature: "Modest" }
-    ]
+    statistics: [{ type: "usage", speed: 204, percentile: 100, percentage: 85, speedSp: 32, nature: "Timid" }]
+  },
+  Venusaur: {
+    referenceDate: "2026-11",
+    baseSpeed: 80,
+    minSpeed: 100,
+    maxSpeed: 132,
+    minSpeedWithIvZero: 76,
+    minSpeedWithNegativeNature: 90,
+    maxSpeedWithNature: 145,
+    choiceScarfPercentage: 0,
+    choiceScarfIsMoreUsed: false,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [{ type: "usage", speed: 132, percentile: 92, percentage: 70, speedSp: 32, nature: "Modest" }]
   },
   "Dragonite-Mega": {
-    referenceDate: "2026-10",
+    referenceDate: "2026-11",
     baseSpeed: 100,
     minSpeed: 120,
     maxSpeed: 152,
@@ -619,91 +540,45 @@ export const SPEED_STATISTICS_REG_MC: Record<string, SpeedData> = {
     choiceScarfIsMoreUsed: false,
     boosterEnergyPercentage: 0,
     boosterEnergyIsMoreUsed: false,
-    statistics: [{ type: "usage", speed: 152, percentile: 90, percentage: 63, speedSp: 32, nature: "Modest" }]
+    statistics: [{ type: "usage", speed: 152, percentile: 94, percentage: 59, speedSp: 32, nature: "Modest" }]
   },
-  "Basculegion-F": {
-    referenceDate: "2026-10",
-    baseSpeed: 78,
-    minSpeed: 98,
-    maxSpeed: 130,
-    minSpeedWithIvZero: 74,
-    minSpeedWithNegativeNature: 88,
-    maxSpeedWithNature: 143,
-    choiceScarfPercentage: 4,
-    choiceScarfIsMoreUsed: false,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [{ type: "usage", speed: 130, percentile: 94, percentage: 85, speedSp: 32, nature: "Modest" }]
-  },
-  Indeedee: {
-    referenceDate: "2026-10",
-    baseSpeed: 95,
-    minSpeed: 115,
-    maxSpeed: 147,
-    minSpeedWithIvZero: 90,
-    minSpeedWithNegativeNature: 103,
-    maxSpeedWithNature: 161,
-    choiceScarfPercentage: 57,
-    choiceScarfIsMoreUsed: true,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [
-      { type: "usage", speed: 147, percentile: 48, percentage: 35, speedSp: 32, nature: "Modest" },
-      { type: "usage", speed: 161, percentile: 100, percentage: 49, speedSp: 32, nature: "Timid" },
-      { type: "scarf", speed: 241, percentile: 100, percentage: 57, speedSp: 32, nature: "" }
-    ]
-  },
-  Torkoal: {
-    referenceDate: "2026-10",
-    baseSpeed: 20,
-    minSpeed: 40,
-    maxSpeed: 72,
-    minSpeedWithIvZero: 22,
-    minSpeedWithNegativeNature: 36,
-    maxSpeedWithNature: 79,
+  Grimmsnarl: {
+    referenceDate: "2026-11",
+    baseSpeed: 60,
+    minSpeed: 80,
+    maxSpeed: 112,
+    minSpeedWithIvZero: 58,
+    minSpeedWithNegativeNature: 72,
+    maxSpeedWithNature: 123,
     choiceScarfPercentage: 0,
     choiceScarfIsMoreUsed: false,
     boosterEnergyPercentage: 0,
     boosterEnergyIsMoreUsed: false,
     statistics: [
-      { type: "usage", speed: 36, percentile: 84, percentage: 84, speedSp: 0, nature: "Quiet" },
-      { type: "usage", speed: 40, percentile: 99, percentage: 15, speedSp: 0, nature: "Modest" }
+      { type: "usage", speed: 72, percentile: 28, percentage: 28, speedSp: 0, nature: "Sassy" },
+      { type: "usage", speed: 80, percentile: 82, percentage: 54, speedSp: 0, nature: "Careful" },
+      { type: "usage", speed: 81, percentile: 94, percentage: 13, speedSp: 1, nature: "Careful" }
     ]
   },
-  Armarouge: {
-    referenceDate: "2026-10",
-    baseSpeed: 75,
-    minSpeed: 95,
-    maxSpeed: 127,
-    minSpeedWithIvZero: 72,
-    minSpeedWithNegativeNature: 85,
-    maxSpeedWithNature: 139,
+  "Gardevoir-Mega": {
+    referenceDate: "2026-11",
+    baseSpeed: 100,
+    minSpeed: 120,
+    maxSpeed: 152,
+    minSpeedWithIvZero: 94,
+    minSpeedWithNegativeNature: 108,
+    maxSpeedWithNature: 167,
     choiceScarfPercentage: 0,
     choiceScarfIsMoreUsed: false,
     boosterEnergyPercentage: 0,
     boosterEnergyIsMoreUsed: false,
     statistics: [
-      { type: "usage", speed: 85, percentile: 20, percentage: 20, speedSp: 0, nature: "Quiet" },
-      { type: "usage", speed: 95, percentile: 38, percentage: 18, speedSp: 0, nature: "Modest" },
-      { type: "usage", speed: 127, percentile: 86, percentage: 23, speedSp: 32, nature: "Modest" }
+      { type: "usage", speed: 152, percentile: 66, percentage: 16, speedSp: 32, nature: "Modest" },
+      { type: "usage", speed: 167, percentile: 100, percentage: 29, speedSp: 32, nature: "Timid" }
     ]
   },
-  "Camerupt-Mega": {
-    referenceDate: "2026-10",
-    baseSpeed: 20,
-    minSpeed: 40,
-    maxSpeed: 72,
-    minSpeedWithIvZero: 22,
-    minSpeedWithNegativeNature: 36,
-    maxSpeedWithNature: 79,
-    choiceScarfPercentage: 0,
-    choiceScarfIsMoreUsed: false,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [{ type: "usage", speed: 36, percentile: 86, percentage: 86, speedSp: 0, nature: "Quiet" }]
-  },
-  "Metagross-Mega": {
-    referenceDate: "2026-10",
+  "Raichu-Mega-X": {
+    referenceDate: "2026-11",
     baseSpeed: 110,
     minSpeed: 130,
     maxSpeed: 162,
@@ -715,31 +590,90 @@ export const SPEED_STATISTICS_REG_MC: Record<string, SpeedData> = {
     boosterEnergyPercentage: 0,
     boosterEnergyIsMoreUsed: false,
     statistics: [
-      { type: "usage", speed: 157, percentile: 33, percentage: 13, speedSp: 27, nature: "Adamant" },
-      { type: "usage", speed: 178, percentile: 100, percentage: 33, speedSp: 32, nature: "Jolly" }
+      { type: "usage", speed: 173, percentile: 30, percentage: 19, speedSp: 28, nature: "Jolly" },
+      { type: "usage", speed: 178, percentile: 100, percentage: 68, speedSp: 32, nature: "Jolly" }
     ]
   },
-  Annihilape: {
-    referenceDate: "2026-10",
-    baseSpeed: 90,
-    minSpeed: 110,
-    maxSpeed: 142,
-    minSpeedWithIvZero: 85,
-    minSpeedWithNegativeNature: 99,
-    maxSpeedWithNature: 156,
-    choiceScarfPercentage: 57,
-    choiceScarfIsMoreUsed: true,
+  "Camerupt-Mega": {
+    referenceDate: "2026-11",
+    baseSpeed: 20,
+    minSpeed: 40,
+    maxSpeed: 72,
+    minSpeedWithIvZero: 22,
+    minSpeedWithNegativeNature: 36,
+    maxSpeedWithNature: 79,
+    choiceScarfPercentage: 0,
+    choiceScarfIsMoreUsed: false,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [{ type: "usage", speed: 36, percentile: 84, percentage: 84, speedSp: 0, nature: "Quiet" }]
+  },
+  Armarouge: {
+    referenceDate: "2026-11",
+    baseSpeed: 75,
+    minSpeed: 95,
+    maxSpeed: 127,
+    minSpeedWithIvZero: 72,
+    minSpeedWithNegativeNature: 85,
+    maxSpeedWithNature: 139,
+    choiceScarfPercentage: 1,
+    choiceScarfIsMoreUsed: false,
     boosterEnergyPercentage: 0,
     boosterEnergyIsMoreUsed: false,
     statistics: [
-      { type: "usage", speed: 110, percentile: 15, percentage: 14, speedSp: 0, nature: "Adamant" },
-      { type: "usage", speed: 142, percentile: 66, percentage: 21, speedSp: 32, nature: "Adamant" },
-      { type: "usage", speed: 156, percentile: 100, percentage: 27, speedSp: 32, nature: "Jolly" },
-      { type: "scarf", speed: 234, percentile: 100, percentage: 57, speedSp: 32, nature: "" }
+      { type: "usage", speed: 85, percentile: 14, percentage: 14, speedSp: 0, nature: "Quiet" },
+      { type: "usage", speed: 95, percentile: 30, percentage: 16, speedSp: 0, nature: "Modest" },
+      { type: "usage", speed: 127, percentile: 89, percentage: 35, speedSp: 32, nature: "Modest" }
+    ]
+  },
+  Politoed: {
+    referenceDate: "2026-11",
+    baseSpeed: 70,
+    minSpeed: 90,
+    maxSpeed: 122,
+    minSpeedWithIvZero: 67,
+    minSpeedWithNegativeNature: 81,
+    maxSpeedWithNature: 134,
+    choiceScarfPercentage: 4,
+    choiceScarfIsMoreUsed: false,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [{ type: "usage", speed: 90, percentile: 58, percentage: 54, speedSp: 0, nature: "Calm" }]
+  },
+  "Basculegion-F": {
+    referenceDate: "2026-11",
+    baseSpeed: 78,
+    minSpeed: 98,
+    maxSpeed: 130,
+    minSpeedWithIvZero: 74,
+    minSpeedWithNegativeNature: 88,
+    maxSpeedWithNature: 143,
+    choiceScarfPercentage: 4,
+    choiceScarfIsMoreUsed: false,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [{ type: "usage", speed: 130, percentile: 92, percentage: 82, speedSp: 32, nature: "Modest" }]
+  },
+  Indeedee: {
+    referenceDate: "2026-11",
+    baseSpeed: 95,
+    minSpeed: 115,
+    maxSpeed: 147,
+    minSpeedWithIvZero: 90,
+    minSpeedWithNegativeNature: 103,
+    maxSpeedWithNature: 161,
+    choiceScarfPercentage: 43,
+    choiceScarfIsMoreUsed: false,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [
+      { type: "usage", speed: 147, percentile: 41, percentage: 28, speedSp: 32, nature: "Modest" },
+      { type: "usage", speed: 161, percentile: 100, percentage: 55, speedSp: 32, nature: "Timid" },
+      { type: "scarf", speed: 241, percentile: 100, percentage: 43, speedSp: 32, nature: "" }
     ]
   },
   "Swampert-Mega": {
-    referenceDate: "2026-10",
+    referenceDate: "2026-11",
     baseSpeed: 70,
     minSpeed: 90,
     maxSpeed: 122,
@@ -751,129 +685,46 @@ export const SPEED_STATISTICS_REG_MC: Record<string, SpeedData> = {
     boosterEnergyPercentage: 0,
     boosterEnergyIsMoreUsed: false,
     statistics: [
-      { type: "usage", speed: 112, percentile: 49, percentage: 15, speedSp: 22, nature: "Adamant" },
-      { type: "usage", speed: 122, percentile: 97, percentage: 30, speedSp: 32, nature: "Adamant" }
+      { type: "usage", speed: 112, percentile: 56, percentage: 14, speedSp: 22, nature: "Adamant" },
+      { type: "usage", speed: 122, percentile: 98, percentage: 24, speedSp: 32, nature: "Adamant" }
     ]
   },
-  "Glimmora-Mega": {
-    referenceDate: "2026-10",
-    baseSpeed: 101,
-    minSpeed: 121,
-    maxSpeed: 153,
-    minSpeedWithIvZero: 95,
-    minSpeedWithNegativeNature: 108,
-    maxSpeedWithNature: 168,
+  "Kommo-o": {
+    referenceDate: "2026-11",
+    baseSpeed: 85,
+    minSpeed: 105,
+    maxSpeed: 137,
+    minSpeedWithIvZero: 81,
+    minSpeedWithNegativeNature: 94,
+    maxSpeedWithNature: 150,
     choiceScarfPercentage: 0,
     choiceScarfIsMoreUsed: false,
     boosterEnergyPercentage: 0,
     boosterEnergyIsMoreUsed: false,
     statistics: [
-      { type: "usage", speed: 153, percentile: 43, percentage: 30, speedSp: 32, nature: "Modest" },
-      { type: "usage", speed: 168, percentile: 100, percentage: 52, speedSp: 32, nature: "Timid" }
+      { type: "usage", speed: 137, percentile: 85, percentage: 58, speedSp: 32, nature: "Modest" },
+      { type: "usage", speed: 150, percentile: 100, percentage: 11, speedSp: 32, nature: "Timid" }
     ]
   },
-  Vivillon: {
-    referenceDate: "2026-10",
-    baseSpeed: 89,
-    minSpeed: 109,
-    maxSpeed: 141,
-    minSpeedWithIvZero: 84,
-    minSpeedWithNegativeNature: 98,
-    maxSpeedWithNature: 155,
-    choiceScarfPercentage: 7,
-    choiceScarfIsMoreUsed: false,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [
-      { type: "usage", speed: 155, percentile: 100, percentage: 98, speedSp: 32, nature: "Timid" },
-      { type: "scarf", speed: 232, percentile: 100, percentage: 7, speedSp: 32, nature: "" }
-    ]
-  },
-  "Aerodactyl-Mega": {
-    referenceDate: "2026-10",
-    baseSpeed: 150,
-    minSpeed: 170,
-    maxSpeed: 202,
-    minSpeedWithIvZero: 139,
-    minSpeedWithNegativeNature: 153,
-    maxSpeedWithNature: 222,
-    choiceScarfPercentage: 0,
-    choiceScarfIsMoreUsed: false,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [{ type: "usage", speed: 222, percentile: 100, percentage: 80, speedSp: 32, nature: "Jolly" }]
-  },
-  Toxapex: {
-    referenceDate: "2026-10",
-    baseSpeed: 35,
-    minSpeed: 55,
-    maxSpeed: 87,
-    minSpeedWithIvZero: 36,
-    minSpeedWithNegativeNature: 49,
-    maxSpeedWithNature: 95,
+  Torkoal: {
+    referenceDate: "2026-11",
+    baseSpeed: 20,
+    minSpeed: 40,
+    maxSpeed: 72,
+    minSpeedWithIvZero: 22,
+    minSpeedWithNegativeNature: 36,
+    maxSpeedWithNature: 79,
     choiceScarfPercentage: 0,
     choiceScarfIsMoreUsed: false,
     boosterEnergyPercentage: 0,
     boosterEnergyIsMoreUsed: false,
     statistics: [
-      { type: "usage", speed: 49, percentile: 55, percentage: 55, speedSp: 0, nature: "Relaxed" },
-      { type: "usage", speed: 55, percentile: 100, percentage: 45, speedSp: 0, nature: "Bold" }
-    ]
-  },
-  "Ninetales-Alola": {
-    referenceDate: "2026-10",
-    baseSpeed: 109,
-    minSpeed: 129,
-    maxSpeed: 161,
-    minSpeedWithIvZero: 102,
-    minSpeedWithNegativeNature: 116,
-    maxSpeedWithNature: 177,
-    choiceScarfPercentage: 31,
-    choiceScarfIsMoreUsed: false,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [
-      { type: "usage", speed: 161, percentile: 27, percentage: 11, speedSp: 32, nature: "Modest" },
-      { type: "usage", speed: 177, percentile: 100, percentage: 63, speedSp: 32, nature: "Timid" },
-      { type: "scarf", speed: 265, percentile: 100, percentage: 31, speedSp: 32, nature: "" }
-    ]
-  },
-  Dragapult: {
-    referenceDate: "2026-10",
-    baseSpeed: 142,
-    minSpeed: 162,
-    maxSpeed: 194,
-    minSpeedWithIvZero: 132,
-    minSpeedWithNegativeNature: 145,
-    maxSpeedWithNature: 213,
-    choiceScarfPercentage: 1,
-    choiceScarfIsMoreUsed: false,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [
-      { type: "usage", speed: 194, percentile: 21, percentage: 17, speedSp: 32, nature: "Modest" },
-      { type: "usage", speed: 213, percentile: 100, percentage: 54, speedSp: 32, nature: "Timid" }
-    ]
-  },
-  Corviknight: {
-    referenceDate: "2026-10",
-    baseSpeed: 67,
-    minSpeed: 87,
-    maxSpeed: 119,
-    minSpeedWithIvZero: 64,
-    minSpeedWithNegativeNature: 78,
-    maxSpeedWithNature: 130,
-    choiceScarfPercentage: 1,
-    choiceScarfIsMoreUsed: false,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [
-      { type: "usage", speed: 87, percentile: 45, percentage: 44, speedSp: 0, nature: "Careful" },
-      { type: "usage", speed: 104, percentile: 85, percentage: 12, speedSp: 17, nature: "Careful" }
+      { type: "usage", speed: 36, percentile: 75, percentage: 75, speedSp: 0, nature: "Quiet" },
+      { type: "usage", speed: 40, percentile: 100, percentage: 24, speedSp: 0, nature: "Modest" }
     ]
   },
   Glimmora: {
-    referenceDate: "2026-10",
+    referenceDate: "2026-11",
     baseSpeed: 86,
     minSpeed: 106,
     maxSpeed: 138,
@@ -885,12 +736,125 @@ export const SPEED_STATISTICS_REG_MC: Record<string, SpeedData> = {
     boosterEnergyPercentage: 0,
     boosterEnergyIsMoreUsed: false,
     statistics: [
-      { type: "usage", speed: 138, percentile: 53, percentage: 42, speedSp: 32, nature: "Modest" },
-      { type: "usage", speed: 151, percentile: 100, percentage: 44, speedSp: 32, nature: "Timid" }
+      { type: "usage", speed: 138, percentile: 71, percentage: 46, speedSp: 32, nature: "Modest" },
+      { type: "usage", speed: 151, percentile: 100, percentage: 28, speedSp: 32, nature: "Timid" }
+    ]
+  },
+  "Glimmora-Mega": {
+    referenceDate: "2026-11",
+    baseSpeed: 101,
+    minSpeed: 121,
+    maxSpeed: 153,
+    minSpeedWithIvZero: 95,
+    minSpeedWithNegativeNature: 108,
+    maxSpeedWithNature: 168,
+    choiceScarfPercentage: 0,
+    choiceScarfIsMoreUsed: false,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [
+      { type: "usage", speed: 139, percentile: 33, percentage: 18, speedSp: 18, nature: "Modest" },
+      { type: "usage", speed: 153, percentile: 64, percentage: 25, speedSp: 32, nature: "Modest" },
+      { type: "usage", speed: 168, percentile: 100, percentage: 34, speedSp: 32, nature: "Timid" }
+    ]
+  },
+  Annihilape: {
+    referenceDate: "2026-11",
+    baseSpeed: 90,
+    minSpeed: 110,
+    maxSpeed: 142,
+    minSpeedWithIvZero: 85,
+    minSpeedWithNegativeNature: 99,
+    maxSpeedWithNature: 156,
+    choiceScarfPercentage: 43,
+    choiceScarfIsMoreUsed: true,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [
+      { type: "usage", speed: 110, percentile: 27, percentage: 21, speedSp: 0, nature: "Adamant" },
+      { type: "usage", speed: 142, percentile: 65, percentage: 17, speedSp: 32, nature: "Adamant" },
+      { type: "usage", speed: 156, percentile: 100, percentage: 27, speedSp: 32, nature: "Jolly" },
+      { type: "scarf", speed: 234, percentile: 100, percentage: 43, speedSp: 32, nature: "" }
+    ]
+  },
+  "Aerodactyl-Mega": {
+    referenceDate: "2026-11",
+    baseSpeed: 150,
+    minSpeed: 170,
+    maxSpeed: 202,
+    minSpeedWithIvZero: 139,
+    minSpeedWithNegativeNature: 153,
+    maxSpeedWithNature: 222,
+    choiceScarfPercentage: 0,
+    choiceScarfIsMoreUsed: false,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [{ type: "usage", speed: 222, percentile: 100, percentage: 81, speedSp: 32, nature: "Jolly" }]
+  },
+  Toxapex: {
+    referenceDate: "2026-11",
+    baseSpeed: 35,
+    minSpeed: 55,
+    maxSpeed: 87,
+    minSpeedWithIvZero: 36,
+    minSpeedWithNegativeNature: 49,
+    maxSpeedWithNature: 95,
+    choiceScarfPercentage: 0,
+    choiceScarfIsMoreUsed: false,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [
+      { type: "usage", speed: 49, percentile: 31, percentage: 31, speedSp: 0, nature: "Relaxed" },
+      { type: "usage", speed: 55, percentile: 100, percentage: 68, speedSp: 0, nature: "Bold" }
+    ]
+  },
+  "Metagross-Mega": {
+    referenceDate: "2026-11",
+    baseSpeed: 110,
+    minSpeed: 130,
+    maxSpeed: 162,
+    minSpeedWithIvZero: 103,
+    minSpeedWithNegativeNature: 117,
+    maxSpeedWithNature: 178,
+    choiceScarfPercentage: 0,
+    choiceScarfIsMoreUsed: false,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [{ type: "usage", speed: 178, percentile: 100, percentage: 40, speedSp: 32, nature: "Jolly" }]
+  },
+  Hippowdon: {
+    referenceDate: "2026-11",
+    baseSpeed: 47,
+    minSpeed: 67,
+    maxSpeed: 99,
+    minSpeedWithIvZero: 46,
+    minSpeedWithNegativeNature: 60,
+    maxSpeedWithNature: 108,
+    choiceScarfPercentage: 0,
+    choiceScarfIsMoreUsed: false,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [{ type: "usage", speed: 67, percentile: 96, percentage: 89, speedSp: 0, nature: "Careful" }]
+  },
+  "Ninetales-Alola": {
+    referenceDate: "2026-11",
+    baseSpeed: 109,
+    minSpeed: 129,
+    maxSpeed: 161,
+    minSpeedWithIvZero: 102,
+    minSpeedWithNegativeNature: 116,
+    maxSpeedWithNature: 177,
+    choiceScarfPercentage: 22,
+    choiceScarfIsMoreUsed: false,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [
+      { type: "usage", speed: 177, percentile: 100, percentage: 69, speedSp: 32, nature: "Timid" },
+      { type: "scarf", speed: 265, percentile: 100, percentage: 22, speedSp: 32, nature: "" }
     ]
   },
   "Blastoise-Mega": {
-    referenceDate: "2026-10",
+    referenceDate: "2026-11",
     baseSpeed: 78,
     minSpeed: 98,
     maxSpeed: 130,
@@ -901,10 +865,47 @@ export const SPEED_STATISTICS_REG_MC: Record<string, SpeedData> = {
     choiceScarfIsMoreUsed: false,
     boosterEnergyPercentage: 0,
     boosterEnergyIsMoreUsed: false,
-    statistics: [{ type: "usage", speed: 130, percentile: 95, percentage: 32, speedSp: 32, nature: "Modest" }]
+    statistics: [
+      { type: "usage", speed: 130, percentile: 84, percentage: 35, speedSp: 32, nature: "Modest" },
+      { type: "usage", speed: 143, percentile: 100, percentage: 14, speedSp: 32, nature: "Timid" }
+    ]
+  },
+  Vivillon: {
+    referenceDate: "2026-11",
+    baseSpeed: 89,
+    minSpeed: 109,
+    maxSpeed: 141,
+    minSpeedWithIvZero: 84,
+    minSpeedWithNegativeNature: 98,
+    maxSpeedWithNature: 155,
+    choiceScarfPercentage: 5,
+    choiceScarfIsMoreUsed: false,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [
+      { type: "usage", speed: 155, percentile: 100, percentage: 95, speedSp: 32, nature: "Timid" },
+      { type: "scarf", speed: 232, percentile: 100, percentage: 5, speedSp: 32, nature: "" }
+    ]
+  },
+  "Garchomp-Mega": {
+    referenceDate: "2026-11",
+    baseSpeed: 92,
+    minSpeed: 112,
+    maxSpeed: 144,
+    minSpeedWithIvZero: 87,
+    minSpeedWithNegativeNature: 100,
+    maxSpeedWithNature: 158,
+    choiceScarfPercentage: 0,
+    choiceScarfIsMoreUsed: false,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [
+      { type: "usage", speed: 127, percentile: 47, percentage: 29, speedSp: 15, nature: "Adamant" },
+      { type: "usage", speed: 144, percentile: 89, percentage: 18, speedSp: 32, nature: "Adamant" }
+    ]
   },
   "Blaziken-Mega": {
-    referenceDate: "2026-10",
+    referenceDate: "2026-11",
     baseSpeed: 100,
     minSpeed: 120,
     maxSpeed: 152,
@@ -916,12 +917,48 @@ export const SPEED_STATISTICS_REG_MC: Record<string, SpeedData> = {
     boosterEnergyPercentage: 0,
     boosterEnergyIsMoreUsed: false,
     statistics: [
-      { type: "usage", speed: 150, percentile: 37, percentage: 14, speedSp: 30, nature: "Adamant" },
-      { type: "usage", speed: 152, percentile: 95, percentage: 57, speedSp: 32, nature: "Adamant" }
+      { type: "usage", speed: 150, percentile: 35, percentage: 11, speedSp: 30, nature: "Adamant" },
+      { type: "usage", speed: 152, percentile: 94, percentage: 58, speedSp: 32, nature: "Adamant" }
+    ]
+  },
+  Maushold: {
+    referenceDate: "2026-11",
+    baseSpeed: 111,
+    minSpeed: 131,
+    maxSpeed: 163,
+    minSpeedWithIvZero: 104,
+    minSpeedWithNegativeNature: 117,
+    maxSpeedWithNature: 179,
+    choiceScarfPercentage: 1,
+    choiceScarfIsMoreUsed: false,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [
+      { type: "usage", speed: 131, percentile: 18, percentage: 17, speedSp: 0, nature: "Impish" },
+      { type: "usage", speed: 163, percentile: 35, percentage: 11, speedSp: 32, nature: "Adamant" },
+      { type: "usage", speed: 179, percentile: 100, percentage: 57, speedSp: 32, nature: "Jolly" }
+    ]
+  },
+  Hydreigon: {
+    referenceDate: "2026-11",
+    baseSpeed: 98,
+    minSpeed: 118,
+    maxSpeed: 150,
+    minSpeedWithIvZero: 92,
+    minSpeedWithNegativeNature: 106,
+    maxSpeedWithNature: 165,
+    choiceScarfPercentage: 61,
+    choiceScarfIsMoreUsed: true,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [
+      { type: "usage", speed: 150, percentile: 52, percentage: 40, speedSp: 32, nature: "Modest" },
+      { type: "usage", speed: 165, percentile: 100, percentage: 39, speedSp: 32, nature: "Timid" },
+      { type: "scarf", speed: 247, percentile: 100, percentage: 61, speedSp: 32, nature: "" }
     ]
   },
   Talonflame: {
-    referenceDate: "2026-10",
+    referenceDate: "2026-11",
     baseSpeed: 126,
     minSpeed: 146,
     maxSpeed: 178,
@@ -933,12 +970,151 @@ export const SPEED_STATISTICS_REG_MC: Record<string, SpeedData> = {
     boosterEnergyPercentage: 0,
     boosterEnergyIsMoreUsed: false,
     statistics: [
-      { type: "usage", speed: 178, percentile: 22, percentage: 16, speedSp: 32, nature: "Adamant" },
-      { type: "usage", speed: 195, percentile: 100, percentage: 69, speedSp: 32, nature: "Jolly" }
+      { type: "usage", speed: 178, percentile: 23, percentage: 19, speedSp: 32, nature: "Adamant" },
+      { type: "usage", speed: 195, percentile: 100, percentage: 64, speedSp: 32, nature: "Jolly" }
+    ]
+  },
+  "Baxcalibur-Mega": {
+    referenceDate: "2026-11",
+    baseSpeed: 87,
+    minSpeed: 107,
+    maxSpeed: 139,
+    minSpeedWithIvZero: 82,
+    minSpeedWithNegativeNature: 96,
+    maxSpeedWithNature: 152,
+    choiceScarfPercentage: 0,
+    choiceScarfIsMoreUsed: false,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [
+      { type: "usage", speed: 107, percentile: 25, percentage: 20, speedSp: 0, nature: "Adamant" },
+      { type: "usage", speed: 112, percentile: 60, percentage: 24, speedSp: 5, nature: "Adamant" }
+    ]
+  },
+  "Scovillain-Mega": {
+    referenceDate: "2026-11",
+    baseSpeed: 75,
+    minSpeed: 95,
+    maxSpeed: 127,
+    minSpeedWithIvZero: 72,
+    minSpeedWithNegativeNature: 85,
+    maxSpeedWithNature: 139,
+    choiceScarfPercentage: 0,
+    choiceScarfIsMoreUsed: false,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [
+      { type: "usage", speed: 95, percentile: 66, percentage: 64, speedSp: 0, nature: "Calm" },
+      { type: "usage", speed: 100, percentile: 93, percentage: 12, speedSp: 5, nature: "Bold" }
+    ]
+  },
+  Ceruledge: {
+    referenceDate: "2026-11",
+    baseSpeed: 85,
+    minSpeed: 105,
+    maxSpeed: 137,
+    minSpeedWithIvZero: 81,
+    minSpeedWithNegativeNature: 94,
+    maxSpeedWithNature: 150,
+    choiceScarfPercentage: 1,
+    choiceScarfIsMoreUsed: false,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [
+      { type: "usage", speed: 105, percentile: 27, percentage: 27, speedSp: 0, nature: "Adamant" },
+      { type: "usage", speed: 106, percentile: 40, percentage: 12, speedSp: 1, nature: "Adamant" },
+      { type: "usage", speed: 150, percentile: 100, percentage: 22, speedSp: 32, nature: "Jolly" }
+    ]
+  },
+  Corviknight: {
+    referenceDate: "2026-11",
+    baseSpeed: 67,
+    minSpeed: 87,
+    maxSpeed: 119,
+    minSpeedWithIvZero: 64,
+    minSpeedWithNegativeNature: 78,
+    maxSpeedWithNature: 130,
+    choiceScarfPercentage: 0,
+    choiceScarfIsMoreUsed: false,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [
+      { type: "usage", speed: 87, percentile: 53, percentage: 49, speedSp: 0, nature: "Careful" },
+      { type: "usage", speed: 95, percentile: 73, percentage: 11, speedSp: 8, nature: "Careful" }
+    ]
+  },
+  Hatterene: {
+    referenceDate: "2026-11",
+    baseSpeed: 29,
+    minSpeed: 49,
+    maxSpeed: 81,
+    minSpeedWithIvZero: 30,
+    minSpeedWithNegativeNature: 44,
+    maxSpeedWithNature: 89,
+    choiceScarfPercentage: 0,
+    choiceScarfIsMoreUsed: false,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [
+      { type: "usage", speed: 44, percentile: 82, percentage: 82, speedSp: 0, nature: "Quiet" },
+      { type: "usage", speed: 49, percentile: 99, percentage: 16, speedSp: 0, nature: "Modest" }
+    ]
+  },
+  Espathra: {
+    referenceDate: "2026-11",
+    baseSpeed: 105,
+    minSpeed: 125,
+    maxSpeed: 157,
+    minSpeedWithIvZero: 99,
+    minSpeedWithNegativeNature: 112,
+    maxSpeedWithNature: 172,
+    choiceScarfPercentage: 0,
+    choiceScarfIsMoreUsed: false,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [
+      { type: "usage", speed: 151, percentile: 55, percentage: 21, speedSp: 13, nature: "Timid" },
+      { type: "usage", speed: 157, percentile: 73, percentage: 14, speedSp: 32, nature: "Modest" },
+      { type: "usage", speed: 172, percentile: 100, percentage: 19, speedSp: 32, nature: "Timid" }
+    ]
+  },
+  "Absol-Mega-Z": {
+    referenceDate: "2026-11",
+    baseSpeed: 151,
+    minSpeed: 171,
+    maxSpeed: 203,
+    minSpeedWithIvZero: 140,
+    minSpeedWithNegativeNature: 153,
+    maxSpeedWithNature: 223,
+    choiceScarfPercentage: 0,
+    choiceScarfIsMoreUsed: false,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [
+      { type: "usage", speed: 203, percentile: 23, percentage: 18, speedSp: 32, nature: "Adamant" },
+      { type: "usage", speed: 223, percentile: 100, percentage: 68, speedSp: 32, nature: "Jolly" }
+    ]
+  },
+  "Venusaur-Mega": {
+    referenceDate: "2026-11",
+    baseSpeed: 80,
+    minSpeed: 100,
+    maxSpeed: 132,
+    minSpeedWithIvZero: 76,
+    minSpeedWithNegativeNature: 90,
+    maxSpeedWithNature: 145,
+    choiceScarfPercentage: 0,
+    choiceScarfIsMoreUsed: false,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [
+      { type: "usage", speed: 100, percentile: 27, percentage: 26, speedSp: 0, nature: "Modest" },
+      { type: "usage", speed: 117, percentile: 71, percentage: 11, speedSp: 17, nature: "Modest" },
+      { type: "usage", speed: 132, percentile: 96, percentage: 13, speedSp: 32, nature: "Modest" }
     ]
   },
   "Lucario-Mega-Z": {
-    referenceDate: "2026-10",
+    referenceDate: "2026-11",
     baseSpeed: 151,
     minSpeed: 171,
     maxSpeed: 203,
@@ -951,317 +1127,115 @@ export const SPEED_STATISTICS_REG_MC: Record<string, SpeedData> = {
     boosterEnergyIsMoreUsed: false,
     statistics: [
       { type: "usage", speed: 203, percentile: 47, percentage: 23, speedSp: 32, nature: "Modest" },
-      { type: "usage", speed: 223, percentile: 100, percentage: 34, speedSp: 32, nature: "Timid" }
+      { type: "usage", speed: 223, percentile: 100, percentage: 37, speedSp: 32, nature: "Timid" }
     ]
   },
-  Maushold: {
-    referenceDate: "2026-10",
-    baseSpeed: 111,
-    minSpeed: 131,
-    maxSpeed: 163,
-    minSpeedWithIvZero: 104,
-    minSpeedWithNegativeNature: 117,
-    maxSpeedWithNature: 179,
-    choiceScarfPercentage: 1,
+  Dragapult: {
+    referenceDate: "2026-11",
+    baseSpeed: 142,
+    minSpeed: 162,
+    maxSpeed: 194,
+    minSpeedWithIvZero: 132,
+    minSpeedWithNegativeNature: 145,
+    maxSpeedWithNature: 213,
+    choiceScarfPercentage: 3,
     choiceScarfIsMoreUsed: false,
     boosterEnergyPercentage: 0,
     boosterEnergyIsMoreUsed: false,
     statistics: [
-      { type: "usage", speed: 131, percentile: 24, percentage: 24, speedSp: 0, nature: "Impish" },
-      { type: "usage", speed: 179, percentile: 100, percentage: 59, speedSp: 32, nature: "Jolly" }
-    ]
-  },
-  Ceruledge: {
-    referenceDate: "2026-10",
-    baseSpeed: 85,
-    minSpeed: 105,
-    maxSpeed: 137,
-    minSpeedWithIvZero: 81,
-    minSpeedWithNegativeNature: 94,
-    maxSpeedWithNature: 150,
-    choiceScarfPercentage: 0,
-    choiceScarfIsMoreUsed: false,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [
-      { type: "usage", speed: 105, percentile: 26, percentage: 25, speedSp: 0, nature: "Adamant" },
-      { type: "usage", speed: 106, percentile: 45, percentage: 20, speedSp: 1, nature: "Adamant" },
-      { type: "usage", speed: 150, percentile: 100, percentage: 21, speedSp: 32, nature: "Jolly" }
-    ]
-  },
-  Hatterene: {
-    referenceDate: "2026-10",
-    baseSpeed: 29,
-    minSpeed: 49,
-    maxSpeed: 81,
-    minSpeedWithIvZero: 30,
-    minSpeedWithNegativeNature: 44,
-    maxSpeedWithNature: 89,
-    choiceScarfPercentage: 0,
-    choiceScarfIsMoreUsed: false,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [
-      { type: "usage", speed: 44, percentile: 88, percentage: 88, speedSp: 0, nature: "Quiet" },
-      { type: "usage", speed: 49, percentile: 100, percentage: 11, speedSp: 0, nature: "Modest" }
-    ]
-  },
-  "Pyroar-Mega": {
-    referenceDate: "2026-10",
-    baseSpeed: 126,
-    minSpeed: 146,
-    maxSpeed: 178,
-    minSpeedWithIvZero: 117,
-    minSpeedWithNegativeNature: 131,
-    maxSpeedWithNature: 195,
-    choiceScarfPercentage: 0,
-    choiceScarfIsMoreUsed: false,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [{ type: "usage", speed: 195, percentile: 100, percentage: 80, speedSp: 32, nature: "Timid" }]
-  },
-  Espathra: {
-    referenceDate: "2026-10",
-    baseSpeed: 105,
-    minSpeed: 125,
-    maxSpeed: 157,
-    minSpeedWithIvZero: 99,
-    minSpeedWithNegativeNature: 112,
-    maxSpeedWithNature: 172,
-    choiceScarfPercentage: 0,
-    choiceScarfIsMoreUsed: false,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [
-      { type: "usage", speed: 151, percentile: 51, percentage: 16, speedSp: 13, nature: "Timid" },
-      { type: "usage", speed: 157, percentile: 78, percentage: 22, speedSp: 32, nature: "Modest" },
-      { type: "usage", speed: 172, percentile: 100, percentage: 11, speedSp: 32, nature: "Timid" }
-    ]
-  },
-  Hydreigon: {
-    referenceDate: "2026-10",
-    baseSpeed: 98,
-    minSpeed: 118,
-    maxSpeed: 150,
-    minSpeedWithIvZero: 92,
-    minSpeedWithNegativeNature: 106,
-    maxSpeedWithNature: 165,
-    choiceScarfPercentage: 60,
-    choiceScarfIsMoreUsed: true,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [
-      { type: "usage", speed: 150, percentile: 58, percentage: 45, speedSp: 32, nature: "Modest" },
-      { type: "usage", speed: 165, percentile: 100, percentage: 35, speedSp: 32, nature: "Timid" },
-      { type: "scarf", speed: 247, percentile: 100, percentage: 60, speedSp: 32, nature: "" }
-    ]
-  },
-  "Scovillain-Mega": {
-    referenceDate: "2026-10",
-    baseSpeed: 75,
-    minSpeed: 95,
-    maxSpeed: 127,
-    minSpeedWithIvZero: 72,
-    minSpeedWithNegativeNature: 85,
-    maxSpeedWithNature: 139,
-    choiceScarfPercentage: 0,
-    choiceScarfIsMoreUsed: false,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [{ type: "usage", speed: 95, percentile: 76, percentage: 72, speedSp: 0, nature: "Calm" }]
-  },
-  "Mawile-Mega": {
-    referenceDate: "2026-10",
-    baseSpeed: 50,
-    minSpeed: 70,
-    maxSpeed: 102,
-    minSpeedWithIvZero: 49,
-    minSpeedWithNegativeNature: 63,
-    maxSpeedWithNature: 112,
-    choiceScarfPercentage: 0,
-    choiceScarfIsMoreUsed: false,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [
-      { type: "usage", speed: 63, percentile: 45, percentage: 45, speedSp: 0, nature: "Brave" },
-      { type: "usage", speed: 70, percentile: 86, percentage: 41, speedSp: 0, nature: "Adamant" }
-    ]
-  },
-  Tyranitar: {
-    referenceDate: "2026-10",
-    baseSpeed: 61,
-    minSpeed: 81,
-    maxSpeed: 113,
-    minSpeedWithIvZero: 59,
-    minSpeedWithNegativeNature: 72,
-    maxSpeedWithNature: 124,
-    choiceScarfPercentage: 2,
-    choiceScarfIsMoreUsed: false,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [
-      { type: "usage", speed: 81, percentile: 18, percentage: 15, speedSp: 0, nature: "Adamant" },
-      { type: "usage", speed: 113, percentile: 51, percentage: 11, speedSp: 32, nature: "Adamant" },
-      { type: "usage", speed: 124, percentile: 100, percentage: 40, speedSp: 32, nature: "Jolly" }
-    ]
-  },
-  Hippowdon: {
-    referenceDate: "2026-10",
-    baseSpeed: 47,
-    minSpeed: 67,
-    maxSpeed: 99,
-    minSpeedWithIvZero: 46,
-    minSpeedWithNegativeNature: 60,
-    maxSpeedWithNature: 108,
-    choiceScarfPercentage: 0,
-    choiceScarfIsMoreUsed: false,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [
-      { type: "usage", speed: 60, percentile: 28, percentage: 28, speedSp: 0, nature: "Brave" },
-      { type: "usage", speed: 67, percentile: 94, percentage: 66, speedSp: 0, nature: "Careful" }
-    ]
-  },
-  "Baxcalibur-Mega": {
-    referenceDate: "2026-10",
-    baseSpeed: 87,
-    minSpeed: 107,
-    maxSpeed: 139,
-    minSpeedWithIvZero: 82,
-    minSpeedWithNegativeNature: 96,
-    maxSpeedWithNature: 152,
-    choiceScarfPercentage: 0,
-    choiceScarfIsMoreUsed: false,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [
-      { type: "usage", speed: 107, percentile: 31, percentage: 26, speedSp: 0, nature: "Adamant" },
-      { type: "usage", speed: 139, percentile: 86, percentage: 12, speedSp: 32, nature: "Adamant" }
-    ]
-  },
-  Pawmot: {
-    referenceDate: "2026-10",
-    baseSpeed: 105,
-    minSpeed: 125,
-    maxSpeed: 157,
-    minSpeedWithIvZero: 99,
-    minSpeedWithNegativeNature: 112,
-    maxSpeedWithNature: 172,
-    choiceScarfPercentage: 1,
-    choiceScarfIsMoreUsed: false,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [
-      { type: "usage", speed: 157, percentile: 16, percentage: 12, speedSp: 32, nature: "Adamant" },
-      { type: "usage", speed: 172, percentile: 100, percentage: 83, speedSp: 32, nature: "Jolly" }
-    ]
-  },
-  Sableye: {
-    referenceDate: "2026-10",
-    baseSpeed: 50,
-    minSpeed: 70,
-    maxSpeed: 102,
-    minSpeedWithIvZero: 49,
-    minSpeedWithNegativeNature: 63,
-    maxSpeedWithNature: 112,
-    choiceScarfPercentage: 0,
-    choiceScarfIsMoreUsed: false,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [
-      { type: "usage", speed: 63, percentile: 22, percentage: 22, speedSp: 0, nature: "Sassy" },
-      { type: "usage", speed: 70, percentile: 93, percentage: 71, speedSp: 0, nature: "Calm" }
-    ]
-  },
-  "Absol-Mega-Z": {
-    referenceDate: "2026-10",
-    baseSpeed: 151,
-    minSpeed: 171,
-    maxSpeed: 203,
-    minSpeedWithIvZero: 140,
-    minSpeedWithNegativeNature: 153,
-    maxSpeedWithNature: 223,
-    choiceScarfPercentage: 0,
-    choiceScarfIsMoreUsed: false,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [
-      { type: "usage", speed: 203, percentile: 32, percentage: 21, speedSp: 32, nature: "Adamant" },
-      { type: "usage", speed: 223, percentile: 100, percentage: 50, speedSp: 32, nature: "Jolly" }
-    ]
-  },
-  "Sceptile-Mega": {
-    referenceDate: "2026-10",
-    baseSpeed: 145,
-    minSpeed: 165,
-    maxSpeed: 197,
-    minSpeedWithIvZero: 135,
-    minSpeedWithNegativeNature: 148,
-    maxSpeedWithNature: 216,
-    choiceScarfPercentage: 0,
-    choiceScarfIsMoreUsed: false,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [
-      { type: "usage", speed: 197, percentile: 16, percentage: 11, speedSp: 32, nature: "Modest" },
-      { type: "usage", speed: 216, percentile: 100, percentage: 66, speedSp: 32, nature: "Timid" }
-    ]
-  },
-  "Rotom-Heat": {
-    referenceDate: "2026-10",
-    baseSpeed: 86,
-    minSpeed: 106,
-    maxSpeed: 138,
-    minSpeedWithIvZero: 81,
-    minSpeedWithNegativeNature: 95,
-    maxSpeedWithNature: 151,
-    choiceScarfPercentage: 73,
-    choiceScarfIsMoreUsed: true,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [
-      { type: "usage", speed: 151, percentile: 100, percentage: 57, speedSp: 32, nature: "Timid" },
-      { type: "scarf", speed: 226, percentile: 100, percentage: 73, speedSp: 32, nature: "" }
+      { type: "usage", speed: 194, percentile: 37, percentage: 28, speedSp: 32, nature: "Modest" },
+      { type: "usage", speed: 213, percentile: 100, percentage: 46, speedSp: 32, nature: "Timid" }
     ]
   },
   "Rotom-Wash": {
-    referenceDate: "2026-10",
+    referenceDate: "2026-11",
     baseSpeed: 86,
     minSpeed: 106,
     maxSpeed: 138,
     minSpeedWithIvZero: 81,
     minSpeedWithNegativeNature: 95,
     maxSpeedWithNature: 151,
-    choiceScarfPercentage: 22,
+    choiceScarfPercentage: 23,
     choiceScarfIsMoreUsed: false,
     boosterEnergyPercentage: 0,
     boosterEnergyIsMoreUsed: false,
     statistics: [
-      { type: "usage", speed: 106, percentile: 38, percentage: 36, speedSp: 0, nature: "Calm" },
-      { type: "usage", speed: 151, percentile: 100, percentage: 22, speedSp: 32, nature: "Timid" },
-      { type: "scarf", speed: 226, percentile: 100, percentage: 22, speedSp: 32, nature: "" }
+      { type: "usage", speed: 106, percentile: 31, percentage: 29, speedSp: 0, nature: "Calm" },
+      { type: "usage", speed: 151, percentile: 100, percentage: 25, speedSp: 32, nature: "Timid" },
+      { type: "scarf", speed: 226, percentile: 100, percentage: 23, speedSp: 32, nature: "" }
     ]
   },
-  "Garchomp-Mega": {
-    referenceDate: "2026-10",
-    baseSpeed: 92,
-    minSpeed: 112,
-    maxSpeed: 144,
-    minSpeedWithIvZero: 87,
-    minSpeedWithNegativeNature: 100,
-    maxSpeedWithNature: 158,
+  "Lycanroc-Dusk": {
+    referenceDate: "2026-11",
+    baseSpeed: 110,
+    minSpeed: 130,
+    maxSpeed: 162,
+    minSpeedWithIvZero: 103,
+    minSpeedWithNegativeNature: 117,
+    maxSpeedWithNature: 178,
     choiceScarfPercentage: 0,
     choiceScarfIsMoreUsed: false,
     boosterEnergyPercentage: 0,
     boosterEnergyIsMoreUsed: false,
     statistics: [
-      { type: "usage", speed: 127, percentile: 53, percentage: 30, speedSp: 15, nature: "Adamant" },
-      { type: "usage", speed: 144, percentile: 85, percentage: 18, speedSp: 32, nature: "Adamant" },
-      { type: "usage", speed: 158, percentile: 100, percentage: 13, speedSp: 32, nature: "Jolly" }
+      { type: "usage", speed: 162, percentile: 83, percentage: 82, speedSp: 32, nature: "Adamant" },
+      { type: "usage", speed: 178, percentile: 100, percentage: 17, speedSp: 32, nature: "Jolly" }
     ]
   },
-  Clefable: {
-    referenceDate: "2026-10",
+  Sableye: {
+    referenceDate: "2026-11",
+    baseSpeed: 50,
+    minSpeed: 70,
+    maxSpeed: 102,
+    minSpeedWithIvZero: 49,
+    minSpeedWithNegativeNature: 63,
+    maxSpeedWithNature: 112,
+    choiceScarfPercentage: 0,
+    choiceScarfIsMoreUsed: false,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [
+      { type: "usage", speed: 63, percentile: 19, percentage: 19, speedSp: 0, nature: "Sassy" },
+      { type: "usage", speed: 70, percentile: 90, percentage: 71, speedSp: 0, nature: "Calm" }
+    ]
+  },
+  "Mawile-Mega": {
+    referenceDate: "2026-11",
+    baseSpeed: 50,
+    minSpeed: 70,
+    maxSpeed: 102,
+    minSpeedWithIvZero: 49,
+    minSpeedWithNegativeNature: 63,
+    maxSpeedWithNature: 112,
+    choiceScarfPercentage: 0,
+    choiceScarfIsMoreUsed: false,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [
+      { type: "usage", speed: 63, percentile: 43, percentage: 43, speedSp: 0, nature: "Brave" },
+      { type: "usage", speed: 70, percentile: 81, percentage: 38, speedSp: 0, nature: "Adamant" }
+    ]
+  },
+  Mamoswine: {
+    referenceDate: "2026-11",
+    baseSpeed: 80,
+    minSpeed: 100,
+    maxSpeed: 132,
+    minSpeedWithIvZero: 76,
+    minSpeedWithNegativeNature: 90,
+    maxSpeedWithNature: 145,
+    choiceScarfPercentage: 23,
+    choiceScarfIsMoreUsed: false,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [
+      { type: "usage", speed: 132, percentile: 60, percentage: 39, speedSp: 32, nature: "Adamant" },
+      { type: "usage", speed: 145, percentile: 100, percentage: 38, speedSp: 32, nature: "Jolly" },
+      { type: "scarf", speed: 217, percentile: 100, percentage: 23, speedSp: 32, nature: "" }
+    ]
+  },
+  "Aegislash-Shield": {
+    referenceDate: "2026-11",
     baseSpeed: 60,
     minSpeed: 80,
     maxSpeed: 112,
@@ -1273,12 +1247,147 @@ export const SPEED_STATISTICS_REG_MC: Record<string, SpeedData> = {
     boosterEnergyPercentage: 0,
     boosterEnergyIsMoreUsed: false,
     statistics: [
-      { type: "usage", speed: 72, percentile: 15, percentage: 15, speedSp: 0, nature: "Sassy" },
-      { type: "usage", speed: 80, percentile: 88, percentage: 73, speedSp: 0, nature: "Bold" }
+      { type: "usage", speed: 72, percentile: 20, percentage: 20, speedSp: 0, nature: "Quiet" },
+      { type: "usage", speed: 80, percentile: 46, percentage: 26, speedSp: 0, nature: "Adamant" },
+      { type: "usage", speed: 112, percentile: 98, percentage: 27, speedSp: 32, nature: "Adamant" }
+    ]
+  },
+  "Pyroar-Mega": {
+    referenceDate: "2026-11",
+    baseSpeed: 126,
+    minSpeed: 146,
+    maxSpeed: 178,
+    minSpeedWithIvZero: 117,
+    minSpeedWithNegativeNature: 131,
+    maxSpeedWithNature: 195,
+    choiceScarfPercentage: 0,
+    choiceScarfIsMoreUsed: false,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [
+      { type: "usage", speed: 178, percentile: 16, percentage: 11, speedSp: 32, nature: "Modest" },
+      { type: "usage", speed: 195, percentile: 100, percentage: 71, speedSp: 32, nature: "Timid" }
+    ]
+  },
+  Tyranitar: {
+    referenceDate: "2026-11",
+    baseSpeed: 61,
+    minSpeed: 81,
+    maxSpeed: 113,
+    minSpeedWithIvZero: 59,
+    minSpeedWithNegativeNature: 72,
+    maxSpeedWithNature: 124,
+    choiceScarfPercentage: 1,
+    choiceScarfIsMoreUsed: false,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [
+      { type: "usage", speed: 81, percentile: 15, percentage: 12, speedSp: 0, nature: "Adamant" },
+      { type: "usage", speed: 124, percentile: 100, percentage: 55, speedSp: 32, nature: "Jolly" }
+    ]
+  },
+  Gliscor: {
+    referenceDate: "2026-11",
+    baseSpeed: 95,
+    minSpeed: 115,
+    maxSpeed: 147,
+    minSpeedWithIvZero: 90,
+    minSpeedWithNegativeNature: 103,
+    maxSpeedWithNature: 161,
+    choiceScarfPercentage: 0,
+    choiceScarfIsMoreUsed: false,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [
+      { type: "usage", speed: 115, percentile: 29, percentage: 28, speedSp: 0, nature: "Adamant" },
+      { type: "usage", speed: 161, percentile: 100, percentage: 12, speedSp: 32, nature: "Jolly" }
+    ]
+  },
+  Clefable: {
+    referenceDate: "2026-11",
+    baseSpeed: 60,
+    minSpeed: 80,
+    maxSpeed: 112,
+    minSpeedWithIvZero: 58,
+    minSpeedWithNegativeNature: 72,
+    maxSpeedWithNature: 123,
+    choiceScarfPercentage: 1,
+    choiceScarfIsMoreUsed: false,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [
+      { type: "usage", speed: 80, percentile: 79, percentage: 70, speedSp: 0, nature: "Bold" },
+      { type: "usage", speed: 81, percentile: 95, percentage: 16, speedSp: 1, nature: "Calm" }
+    ]
+  },
+  "Rotom-Heat": {
+    referenceDate: "2026-11",
+    baseSpeed: 86,
+    minSpeed: 106,
+    maxSpeed: 138,
+    minSpeedWithIvZero: 81,
+    minSpeedWithNegativeNature: 95,
+    maxSpeedWithNature: 151,
+    choiceScarfPercentage: 67,
+    choiceScarfIsMoreUsed: true,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [
+      { type: "usage", speed: 106, percentile: 12, percentage: 11, speedSp: 0, nature: "Modest" },
+      { type: "usage", speed: 151, percentile: 100, percentage: 48, speedSp: 32, nature: "Timid" },
+      { type: "scarf", speed: 226, percentile: 100, percentage: 67, speedSp: 32, nature: "" }
+    ]
+  },
+  Dragonite: {
+    referenceDate: "2026-11",
+    baseSpeed: 80,
+    minSpeed: 100,
+    maxSpeed: 132,
+    minSpeedWithIvZero: 76,
+    minSpeedWithNegativeNature: 90,
+    maxSpeedWithNature: 145,
+    choiceScarfPercentage: 0,
+    choiceScarfIsMoreUsed: false,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [{ type: "usage", speed: 132, percentile: 93, percentage: 52, speedSp: 32, nature: "Modest" }]
+  },
+  Drampa: {
+    referenceDate: "2026-11",
+    baseSpeed: 36,
+    minSpeed: 56,
+    maxSpeed: 88,
+    minSpeedWithIvZero: 36,
+    minSpeedWithNegativeNature: 50,
+    maxSpeedWithNature: 96,
+    choiceScarfPercentage: 0,
+    choiceScarfIsMoreUsed: false,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [
+      { type: "usage", speed: 50, percentile: 54, percentage: 54, speedSp: 0, nature: "Quiet" },
+      { type: "usage", speed: 56, percentile: 81, percentage: 25, speedSp: 0, nature: "Modest" }
+    ]
+  },
+  "Sceptile-Mega": {
+    referenceDate: "2026-11",
+    baseSpeed: 145,
+    minSpeed: 165,
+    maxSpeed: 197,
+    minSpeedWithIvZero: 135,
+    minSpeedWithNegativeNature: 148,
+    maxSpeedWithNature: 216,
+    choiceScarfPercentage: 0,
+    choiceScarfIsMoreUsed: false,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [
+      { type: "usage", speed: 197, percentile: 21, percentage: 16, speedSp: 32, nature: "Modest" },
+      { type: "usage", speed: 216, percentile: 100, percentage: 63, speedSp: 32, nature: "Timid" }
     ]
   },
   Aerodactyl: {
-    referenceDate: "2026-10",
+    referenceDate: "2026-11",
     baseSpeed: 130,
     minSpeed: 150,
     maxSpeed: 182,
@@ -1289,27 +1398,194 @@ export const SPEED_STATISTICS_REG_MC: Record<string, SpeedData> = {
     choiceScarfIsMoreUsed: false,
     boosterEnergyPercentage: 0,
     boosterEnergyIsMoreUsed: false,
-    statistics: [{ type: "usage", speed: 200, percentile: 100, percentage: 81, speedSp: 32, nature: "Jolly" }]
+    statistics: [{ type: "usage", speed: 200, percentile: 100, percentage: 83, speedSp: 32, nature: "Jolly" }]
   },
-  Gliscor: {
-    referenceDate: "2026-10",
+  Pawmot: {
+    referenceDate: "2026-11",
+    baseSpeed: 105,
+    minSpeed: 125,
+    maxSpeed: 157,
+    minSpeedWithIvZero: 99,
+    minSpeedWithNegativeNature: 112,
+    maxSpeedWithNature: 172,
+    choiceScarfPercentage: 1,
+    choiceScarfIsMoreUsed: false,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [{ type: "usage", speed: 172, percentile: 100, percentage: 87, speedSp: 32, nature: "Jolly" }]
+  },
+  "Meganium-Mega": {
+    referenceDate: "2026-11",
+    baseSpeed: 80,
+    minSpeed: 100,
+    maxSpeed: 132,
+    minSpeedWithIvZero: 76,
+    minSpeedWithNegativeNature: 90,
+    maxSpeedWithNature: 145,
+    choiceScarfPercentage: 0,
+    choiceScarfIsMoreUsed: false,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [
+      { type: "usage", speed: 100, percentile: 31, percentage: 20, speedSp: 0, nature: "Modest" },
+      { type: "usage", speed: 132, percentile: 80, percentage: 12, speedSp: 20, nature: "Timid" },
+      { type: "usage", speed: 145, percentile: 100, percentage: 15, speedSp: 32, nature: "Timid" }
+    ]
+  },
+  "Alakazam-Mega": {
+    referenceDate: "2026-11",
+    baseSpeed: 150,
+    minSpeed: 170,
+    maxSpeed: 202,
+    minSpeedWithIvZero: 139,
+    minSpeedWithNegativeNature: 153,
+    maxSpeedWithNature: 222,
+    choiceScarfPercentage: 0,
+    choiceScarfIsMoreUsed: false,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [
+      { type: "usage", speed: 202, percentile: 60, percentage: 49, speedSp: 32, nature: "Modest" },
+      { type: "usage", speed: 222, percentile: 100, percentage: 36, speedSp: 32, nature: "Timid" }
+    ]
+  },
+  Tsareena: {
+    referenceDate: "2026-11",
+    baseSpeed: 72,
+    minSpeed: 92,
+    maxSpeed: 124,
+    minSpeedWithIvZero: 69,
+    minSpeedWithNegativeNature: 82,
+    maxSpeedWithNature: 136,
+    choiceScarfPercentage: 30,
+    choiceScarfIsMoreUsed: false,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [
+      { type: "usage", speed: 92, percentile: 20, percentage: 19, speedSp: 0, nature: "Adamant" },
+      { type: "usage", speed: 124, percentile: 56, percentage: 14, speedSp: 32, nature: "Adamant" },
+      { type: "usage", speed: 136, percentile: 100, percentage: 32, speedSp: 32, nature: "Jolly" },
+      { type: "scarf", speed: 204, percentile: 100, percentage: 30, speedSp: 32, nature: "" }
+    ]
+  },
+  Houndstone: {
+    referenceDate: "2026-11",
+    baseSpeed: 68,
+    minSpeed: 88,
+    maxSpeed: 120,
+    minSpeedWithIvZero: 65,
+    minSpeedWithNegativeNature: 79,
+    maxSpeedWithNature: 132,
+    choiceScarfPercentage: 0,
+    choiceScarfIsMoreUsed: false,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [
+      { type: "usage", speed: 116, percentile: 70, percentage: 52, speedSp: 28, nature: "Adamant" },
+      { type: "usage", speed: 120, percentile: 91, percentage: 17, speedSp: 32, nature: "Adamant" }
+    ]
+  },
+  "Starmie-Mega": {
+    referenceDate: "2026-11",
+    baseSpeed: 120,
+    minSpeed: 140,
+    maxSpeed: 172,
+    minSpeedWithIvZero: 112,
+    minSpeedWithNegativeNature: 126,
+    maxSpeedWithNature: 189,
+    choiceScarfPercentage: 0,
+    choiceScarfIsMoreUsed: false,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [
+      { type: "usage", speed: 173, percentile: 38, percentage: 18, speedSp: 18, nature: "Hasty" },
+      { type: "usage", speed: 189, percentile: 100, percentage: 43, speedSp: 32, nature: "Jolly" }
+    ]
+  },
+  Blaziken: {
+    referenceDate: "2026-11",
+    baseSpeed: 80,
+    minSpeed: 100,
+    maxSpeed: 132,
+    minSpeedWithIvZero: 76,
+    minSpeedWithNegativeNature: 90,
+    maxSpeedWithNature: 145,
+    choiceScarfPercentage: 0,
+    choiceScarfIsMoreUsed: false,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [{ type: "usage", speed: 132, percentile: 89, percentage: 62, speedSp: 32, nature: "Adamant" }]
+  },
+  "Kangaskhan-Mega": {
+    referenceDate: "2026-11",
+    baseSpeed: 100,
+    minSpeed: 120,
+    maxSpeed: 152,
+    minSpeedWithIvZero: 94,
+    minSpeedWithNegativeNature: 108,
+    maxSpeedWithNature: 167,
+    choiceScarfPercentage: 0,
+    choiceScarfIsMoreUsed: false,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [
+      { type: "usage", speed: 108, percentile: 12, percentage: 12, speedSp: 0, nature: "Brave" },
+      { type: "usage", speed: 120, percentile: 69, percentage: 57, speedSp: 0, nature: "Adamant" }
+    ]
+  },
+  "Lopunny-Mega": {
+    referenceDate: "2026-11",
+    baseSpeed: 135,
+    minSpeed: 155,
+    maxSpeed: 187,
+    minSpeedWithIvZero: 126,
+    minSpeedWithNegativeNature: 139,
+    maxSpeedWithNature: 205,
+    choiceScarfPercentage: 0,
+    choiceScarfIsMoreUsed: false,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [{ type: "usage", speed: 205, percentile: 100, percentage: 86, speedSp: 32, nature: "Jolly" }]
+  },
+  "Typhlosion-Hisui": {
+    referenceDate: "2026-11",
     baseSpeed: 95,
     minSpeed: 115,
     maxSpeed: 147,
     minSpeedWithIvZero: 90,
     minSpeedWithNegativeNature: 103,
     maxSpeedWithNature: 161,
-    choiceScarfPercentage: 1,
+    choiceScarfPercentage: 87,
+    choiceScarfIsMoreUsed: true,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [
+      { type: "usage", speed: 147, percentile: 57, percentage: 50, speedSp: 32, nature: "Modest" },
+      { type: "usage", speed: 161, percentile: 100, percentage: 40, speedSp: 32, nature: "Timid" },
+      { type: "scarf", speed: 241, percentile: 100, percentage: 87, speedSp: 32, nature: "" }
+    ]
+  },
+  Gallade: {
+    referenceDate: "2026-11",
+    baseSpeed: 80,
+    minSpeed: 100,
+    maxSpeed: 132,
+    minSpeedWithIvZero: 76,
+    minSpeedWithNegativeNature: 90,
+    maxSpeedWithNature: 145,
+    choiceScarfPercentage: 8,
     choiceScarfIsMoreUsed: false,
     boosterEnergyPercentage: 0,
     boosterEnergyIsMoreUsed: false,
     statistics: [
-      { type: "usage", speed: 115, percentile: 26, percentage: 25, speedSp: 0, nature: "Adamant" },
-      { type: "usage", speed: 161, percentile: 100, percentage: 13, speedSp: 32, nature: "Jolly" }
+      { type: "usage", speed: 90, percentile: 41, percentage: 41, speedSp: 0, nature: "Brave" },
+      { type: "usage", speed: 100, percentile: 57, percentage: 16, speedSp: 0, nature: "Adamant" },
+      { type: "usage", speed: 145, percentile: 100, percentage: 18, speedSp: 32, nature: "Jolly" },
+      { type: "scarf", speed: 217, percentile: 100, percentage: 8, speedSp: 32, nature: "" }
     ]
   },
   "Meowstic-F-Mega": {
-    referenceDate: "2026-10",
+    referenceDate: "2026-11",
     baseSpeed: 124,
     minSpeed: 144,
     maxSpeed: 176,
@@ -1322,367 +1598,79 @@ export const SPEED_STATISTICS_REG_MC: Record<string, SpeedData> = {
     boosterEnergyIsMoreUsed: false,
     statistics: [{ type: "usage", speed: 193, percentile: 100, percentage: 83, speedSp: 32, nature: "Timid" }]
   },
-  "Venusaur-Mega": {
-    referenceDate: "2026-10",
-    baseSpeed: 80,
-    minSpeed: 100,
-    maxSpeed: 132,
-    minSpeedWithIvZero: 76,
-    minSpeedWithNegativeNature: 90,
-    maxSpeedWithNature: 145,
-    choiceScarfPercentage: 0,
-    choiceScarfIsMoreUsed: false,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [
-      { type: "usage", speed: 100, percentile: 29, percentage: 25, speedSp: 0, nature: "Modest" },
-      { type: "usage", speed: 132, percentile: 96, percentage: 12, speedSp: 32, nature: "Modest" }
-    ]
-  },
-  "Aegislash-Shield": {
-    referenceDate: "2026-10",
-    baseSpeed: 60,
-    minSpeed: 80,
-    maxSpeed: 112,
-    minSpeedWithIvZero: 58,
-    minSpeedWithNegativeNature: 72,
-    maxSpeedWithNature: 123,
-    choiceScarfPercentage: 0,
-    choiceScarfIsMoreUsed: false,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [
-      { type: "usage", speed: 72, percentile: 20, percentage: 20, speedSp: 0, nature: "Brave" },
-      { type: "usage", speed: 80, percentile: 56, percentage: 35, speedSp: 0, nature: "Adamant" },
-      { type: "usage", speed: 112, percentile: 99, percentage: 17, speedSp: 32, nature: "Adamant" }
-    ]
-  },
-  Grapploct: {
-    referenceDate: "2026-10",
-    baseSpeed: 42,
-    minSpeed: 62,
-    maxSpeed: 94,
-    minSpeedWithIvZero: 42,
-    minSpeedWithNegativeNature: 55,
-    maxSpeedWithNature: 103,
-    choiceScarfPercentage: 1,
-    choiceScarfIsMoreUsed: false,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [
-      { type: "usage", speed: 55, percentile: 46, percentage: 46, speedSp: 0, nature: "Brave" },
-      { type: "usage", speed: 62, percentile: 96, percentage: 50, speedSp: 0, nature: "Adamant" }
-    ]
-  },
-  Dragonite: {
-    referenceDate: "2026-10",
-    baseSpeed: 80,
-    minSpeed: 100,
-    maxSpeed: 132,
-    minSpeedWithIvZero: 76,
-    minSpeedWithNegativeNature: 90,
-    maxSpeedWithNature: 145,
-    choiceScarfPercentage: 0,
-    choiceScarfIsMoreUsed: false,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [{ type: "usage", speed: 132, percentile: 89, percentage: 58, speedSp: 32, nature: "Modest" }]
-  },
-  Mamoswine: {
-    referenceDate: "2026-10",
-    baseSpeed: 80,
-    minSpeed: 100,
-    maxSpeed: 132,
-    minSpeedWithIvZero: 76,
-    minSpeedWithNegativeNature: 90,
-    maxSpeedWithNature: 145,
-    choiceScarfPercentage: 19,
-    choiceScarfIsMoreUsed: false,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [
-      { type: "usage", speed: 132, percentile: 63, percentage: 41, speedSp: 32, nature: "Adamant" },
-      { type: "usage", speed: 145, percentile: 100, percentage: 31, speedSp: 32, nature: "Jolly" },
-      { type: "scarf", speed: 217, percentile: 100, percentage: 19, speedSp: 32, nature: "" }
-    ]
-  },
-  "Meganium-Mega": {
-    referenceDate: "2026-10",
-    baseSpeed: 80,
-    minSpeed: 100,
-    maxSpeed: 132,
-    minSpeedWithIvZero: 76,
-    minSpeedWithNegativeNature: 90,
-    maxSpeedWithNature: 145,
-    choiceScarfPercentage: 0,
-    choiceScarfIsMoreUsed: false,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [
-      { type: "usage", speed: 100, percentile: 22, percentage: 16, speedSp: 0, nature: "Modest" },
-      { type: "usage", speed: 102, percentile: 35, percentage: 12, speedSp: 2, nature: "Modest" },
-      { type: "usage", speed: 145, percentile: 100, percentage: 17, speedSp: 32, nature: "Timid" }
-    ]
-  },
-  "Typhlosion-Hisui": {
-    referenceDate: "2026-10",
-    baseSpeed: 95,
-    minSpeed: 115,
-    maxSpeed: 147,
-    minSpeedWithIvZero: 90,
-    minSpeedWithNegativeNature: 103,
-    maxSpeedWithNature: 161,
-    choiceScarfPercentage: 79,
-    choiceScarfIsMoreUsed: true,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [
-      { type: "usage", speed: 147, percentile: 48, percentage: 44, speedSp: 32, nature: "Modest" },
-      { type: "usage", speed: 161, percentile: 100, percentage: 50, speedSp: 32, nature: "Timid" },
-      { type: "scarf", speed: 241, percentile: 100, percentage: 79, speedSp: 32, nature: "" }
-    ]
-  },
-  Tsareena: {
-    referenceDate: "2026-10",
-    baseSpeed: 72,
-    minSpeed: 92,
-    maxSpeed: 124,
-    minSpeedWithIvZero: 69,
-    minSpeedWithNegativeNature: 82,
-    maxSpeedWithNature: 136,
-    choiceScarfPercentage: 32,
-    choiceScarfIsMoreUsed: false,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [
-      { type: "usage", speed: 92, percentile: 18, percentage: 17, speedSp: 0, nature: "Adamant" },
-      { type: "usage", speed: 124, percentile: 52, percentage: 13, speedSp: 32, nature: "Adamant" },
-      { type: "usage", speed: 136, percentile: 100, percentage: 35, speedSp: 32, nature: "Jolly" },
-      { type: "scarf", speed: 204, percentile: 100, percentage: 32, speedSp: 32, nature: "" }
-    ]
-  },
-  "Lopunny-Mega": {
-    referenceDate: "2026-10",
-    baseSpeed: 135,
-    minSpeed: 155,
-    maxSpeed: 187,
-    minSpeedWithIvZero: 126,
-    minSpeedWithNegativeNature: 139,
-    maxSpeedWithNature: 205,
-    choiceScarfPercentage: 0,
-    choiceScarfIsMoreUsed: false,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [{ type: "usage", speed: 205, percentile: 100, percentage: 88, speedSp: 32, nature: "Jolly" }]
-  },
-  Gallade: {
-    referenceDate: "2026-10",
-    baseSpeed: 80,
-    minSpeed: 100,
-    maxSpeed: 132,
-    minSpeedWithIvZero: 76,
-    minSpeedWithNegativeNature: 90,
-    maxSpeedWithNature: 145,
-    choiceScarfPercentage: 3,
-    choiceScarfIsMoreUsed: false,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [
-      { type: "usage", speed: 90, percentile: 33, percentage: 33, speedSp: 0, nature: "Brave" },
-      { type: "usage", speed: 100, percentile: 52, percentage: 18, speedSp: 0, nature: "Adamant" },
-      { type: "usage", speed: 145, percentile: 100, percentage: 13, speedSp: 32, nature: "Jolly" }
-    ]
-  },
-  "Lycanroc-Dusk": {
-    referenceDate: "2026-10",
+  "Zoroark-Hisui": {
+    referenceDate: "2026-11",
     baseSpeed: 110,
     minSpeed: 130,
     maxSpeed: 162,
     minSpeedWithIvZero: 103,
     minSpeedWithNegativeNature: 117,
     maxSpeedWithNature: 178,
-    choiceScarfPercentage: 1,
+    choiceScarfPercentage: 21,
     choiceScarfIsMoreUsed: false,
     boosterEnergyPercentage: 0,
     boosterEnergyIsMoreUsed: false,
     statistics: [
-      { type: "usage", speed: 162, percentile: 76, percentage: 75, speedSp: 32, nature: "Adamant" },
-      { type: "usage", speed: 178, percentile: 100, percentage: 24, speedSp: 32, nature: "Jolly" }
+      { type: "usage", speed: 162, percentile: 26, percentage: 21, speedSp: 32, nature: "Modest" },
+      { type: "usage", speed: 178, percentile: 100, percentage: 73, speedSp: 32, nature: "Timid" },
+      { type: "scarf", speed: 267, percentile: 100, percentage: 21, speedSp: 32, nature: "" }
     ]
   },
-  "Kangaskhan-Mega": {
-    referenceDate: "2026-10",
+  Palafin: {
+    referenceDate: "2026-11",
     baseSpeed: 100,
     minSpeed: 120,
     maxSpeed: 152,
     minSpeedWithIvZero: 94,
     minSpeedWithNegativeNature: 108,
     maxSpeedWithNature: 167,
-    choiceScarfPercentage: 0,
+    choiceScarfPercentage: 20,
     choiceScarfIsMoreUsed: false,
     boosterEnergyPercentage: 0,
     boosterEnergyIsMoreUsed: false,
     statistics: [
-      { type: "usage", speed: 108, percentile: 19, percentage: 19, speedSp: 0, nature: "Brave" },
-      { type: "usage", speed: 120, percentile: 71, percentage: 51, speedSp: 0, nature: "Adamant" }
-    ]
-  },
-  "Alakazam-Mega": {
-    referenceDate: "2026-10",
-    baseSpeed: 150,
-    minSpeed: 170,
-    maxSpeed: 202,
-    minSpeedWithIvZero: 139,
-    minSpeedWithNegativeNature: 153,
-    maxSpeedWithNature: 222,
-    choiceScarfPercentage: 0,
-    choiceScarfIsMoreUsed: false,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [
-      { type: "usage", speed: 202, percentile: 35, percentage: 29, speedSp: 32, nature: "Modest" },
-      { type: "usage", speed: 222, percentile: 100, percentage: 55, speedSp: 32, nature: "Timid" }
-    ]
-  },
-  "Zoroark-Hisui": {
-    referenceDate: "2026-10",
-    baseSpeed: 110,
-    minSpeed: 130,
-    maxSpeed: 162,
-    minSpeedWithIvZero: 103,
-    minSpeedWithNegativeNature: 117,
-    maxSpeedWithNature: 178,
-    choiceScarfPercentage: 22,
-    choiceScarfIsMoreUsed: false,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [
-      { type: "usage", speed: 162, percentile: 37, percentage: 27, speedSp: 32, nature: "Modest" },
-      { type: "usage", speed: 178, percentile: 100, percentage: 63, speedSp: 32, nature: "Timid" },
-      { type: "scarf", speed: 267, percentile: 100, percentage: 22, speedSp: 32, nature: "" }
-    ]
-  },
-  "Altaria-Mega": {
-    referenceDate: "2026-10",
-    baseSpeed: 80,
-    minSpeed: 100,
-    maxSpeed: 132,
-    minSpeedWithIvZero: 76,
-    minSpeedWithNegativeNature: 90,
-    maxSpeedWithNature: 145,
-    choiceScarfPercentage: 0,
-    choiceScarfIsMoreUsed: false,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [{ type: "usage", speed: 100, percentile: 36, percentage: 33, speedSp: 0, nature: "Calm" }]
-  },
-  Kleavor: {
-    referenceDate: "2026-10",
-    baseSpeed: 85,
-    minSpeed: 105,
-    maxSpeed: 137,
-    minSpeedWithIvZero: 81,
-    minSpeedWithNegativeNature: 94,
-    maxSpeedWithNature: 150,
-    choiceScarfPercentage: 27,
-    choiceScarfIsMoreUsed: false,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [
-      { type: "usage", speed: 137, percentile: 47, percentage: 39, speedSp: 32, nature: "Adamant" },
-      { type: "usage", speed: 150, percentile: 100, percentage: 50, speedSp: 32, nature: "Jolly" },
-      { type: "scarf", speed: 225, percentile: 100, percentage: 27, speedSp: 32, nature: "" }
+      { type: "usage", speed: 120, percentile: 16, percentage: 15, speedSp: 0, nature: "Adamant" },
+      { type: "usage", speed: 152, percentile: 65, percentage: 14, speedSp: 32, nature: "Adamant" },
+      { type: "usage", speed: 167, percentile: 100, percentage: 33, speedSp: 32, nature: "Jolly" },
+      { type: "scarf", speed: 250, percentile: 100, percentage: 20, speedSp: 32, nature: "" }
     ]
   },
   Empoleon: {
-    referenceDate: "2026-10",
+    referenceDate: "2026-11",
     baseSpeed: 60,
     minSpeed: 80,
     maxSpeed: 112,
     minSpeedWithIvZero: 58,
     minSpeedWithNegativeNature: 72,
     maxSpeedWithNature: 123,
+    choiceScarfPercentage: 2,
+    choiceScarfIsMoreUsed: false,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [
+      { type: "usage", speed: 72, percentile: 15, percentage: 15, speedSp: 0, nature: "Quiet" },
+      { type: "usage", speed: 80, percentile: 54, percentage: 39, speedSp: 0, nature: "Modest" }
+    ]
+  },
+  Snorlax: {
+    referenceDate: "2026-11",
+    baseSpeed: 30,
+    minSpeed: 50,
+    maxSpeed: 82,
+    minSpeedWithIvZero: 31,
+    minSpeedWithNegativeNature: 45,
+    maxSpeedWithNature: 90,
     choiceScarfPercentage: 0,
     choiceScarfIsMoreUsed: false,
     boosterEnergyPercentage: 0,
     boosterEnergyIsMoreUsed: false,
     statistics: [
-      { type: "usage", speed: 72, percentile: 13, percentage: 13, speedSp: 0, nature: "Quiet" },
-      { type: "usage", speed: 80, percentile: 66, percentage: 52, speedSp: 0, nature: "Modest" }
-    ]
-  },
-  "Charizard-Mega-X": {
-    referenceDate: "2026-10",
-    baseSpeed: 100,
-    minSpeed: 120,
-    maxSpeed: 152,
-    minSpeedWithIvZero: 94,
-    minSpeedWithNegativeNature: 108,
-    maxSpeedWithNature: 167,
-    choiceScarfPercentage: 0,
-    choiceScarfIsMoreUsed: false,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [
-      { type: "usage", speed: 150, percentile: 60, percentage: 13, speedSp: 17, nature: "Jolly" },
-      { type: "usage", speed: 152, percentile: 83, percentage: 20, speedSp: 32, nature: "Adamant" },
-      { type: "usage", speed: 167, percentile: 100, percentage: 11, speedSp: 32, nature: "Jolly" }
-    ]
-  },
-  Meowscarada: {
-    referenceDate: "2026-10",
-    baseSpeed: 123,
-    minSpeed: 143,
-    maxSpeed: 175,
-    minSpeedWithIvZero: 115,
-    minSpeedWithNegativeNature: 128,
-    maxSpeedWithNature: 192,
-    choiceScarfPercentage: 53,
-    choiceScarfIsMoreUsed: true,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [
-      { type: "usage", speed: 175, percentile: 44, percentage: 30, speedSp: 32, nature: "Adamant" },
-      { type: "usage", speed: 192, percentile: 100, percentage: 51, speedSp: 32, nature: "Jolly" },
-      { type: "scarf", speed: 288, percentile: 100, percentage: 53, speedSp: 32, nature: "" }
-    ]
-  },
-  "Chesnaught-Mega": {
-    referenceDate: "2026-10",
-    baseSpeed: 44,
-    minSpeed: 64,
-    maxSpeed: 96,
-    minSpeedWithIvZero: 44,
-    minSpeedWithNegativeNature: 57,
-    maxSpeedWithNature: 105,
-    choiceScarfPercentage: 0,
-    choiceScarfIsMoreUsed: false,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [
-      { type: "usage", speed: 57, percentile: 34, percentage: 34, speedSp: 0, nature: "Relaxed" },
-      { type: "usage", speed: 64, percentile: 90, percentage: 56, speedSp: 0, nature: "Adamant" }
-    ]
-  },
-  Blaziken: {
-    referenceDate: "2026-10",
-    baseSpeed: 80,
-    minSpeed: 100,
-    maxSpeed: 132,
-    minSpeedWithIvZero: 76,
-    minSpeedWithNegativeNature: 90,
-    maxSpeedWithNature: 145,
-    choiceScarfPercentage: 0,
-    choiceScarfIsMoreUsed: false,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [
-      { type: "usage", speed: 130, percentile: 31, percentage: 11, speedSp: 30, nature: "Adamant" },
-      { type: "usage", speed: 132, percentile: 93, percentage: 62, speedSp: 32, nature: "Adamant" }
+      { type: "usage", speed: 45, percentile: 70, percentage: 70, speedSp: 0, nature: "Relaxed" },
+      { type: "usage", speed: 50, percentile: 96, percentage: 26, speedSp: 0, nature: "Adamant" }
     ]
   },
   "Scrafty-Mega": {
-    referenceDate: "2026-10",
+    referenceDate: "2026-11",
     baseSpeed: 68,
     minSpeed: 88,
     maxSpeed: 120,
@@ -1694,66 +1682,99 @@ export const SPEED_STATISTICS_REG_MC: Record<string, SpeedData> = {
     boosterEnergyPercentage: 0,
     boosterEnergyIsMoreUsed: false,
     statistics: [
-      { type: "usage", speed: 79, percentile: 30, percentage: 30, speedSp: 0, nature: "Brave" },
-      { type: "usage", speed: 88, percentile: 88, percentage: 58, speedSp: 0, nature: "Adamant" }
+      { type: "usage", speed: 79, percentile: 36, percentage: 36, speedSp: 0, nature: "Brave" },
+      { type: "usage", speed: 88, percentile: 74, percentage: 38, speedSp: 0, nature: "Adamant" }
     ]
   },
-  Palafin: {
-    referenceDate: "2026-10",
-    baseSpeed: 100,
-    minSpeed: 120,
-    maxSpeed: 152,
-    minSpeedWithIvZero: 94,
-    minSpeedWithNegativeNature: 108,
-    maxSpeedWithNature: 167,
-    choiceScarfPercentage: 15,
+  Kleavor: {
+    referenceDate: "2026-11",
+    baseSpeed: 85,
+    minSpeed: 105,
+    maxSpeed: 137,
+    minSpeedWithIvZero: 81,
+    minSpeedWithNegativeNature: 94,
+    maxSpeedWithNature: 150,
+    choiceScarfPercentage: 27,
     choiceScarfIsMoreUsed: false,
     boosterEnergyPercentage: 0,
     boosterEnergyIsMoreUsed: false,
     statistics: [
-      { type: "usage", speed: 120, percentile: 14, percentage: 14, speedSp: 0, nature: "Adamant" },
-      { type: "usage", speed: 152, percentile: 58, percentage: 18, speedSp: 32, nature: "Adamant" },
-      { type: "usage", speed: 167, percentile: 100, percentage: 41, speedSp: 32, nature: "Jolly" },
-      { type: "scarf", speed: 250, percentile: 100, percentage: 15, speedSp: 32, nature: "" }
+      { type: "usage", speed: 137, percentile: 57, percentage: 41, speedSp: 32, nature: "Adamant" },
+      { type: "usage", speed: 150, percentile: 100, percentage: 41, speedSp: 32, nature: "Jolly" },
+      { type: "scarf", speed: 225, percentile: 100, percentage: 27, speedSp: 32, nature: "" }
     ]
   },
-  "Starmie-Mega": {
-    referenceDate: "2026-10",
-    baseSpeed: 120,
-    minSpeed: 140,
-    maxSpeed: 172,
-    minSpeedWithIvZero: 112,
-    minSpeedWithNegativeNature: 126,
-    maxSpeedWithNature: 189,
+  Araquanid: {
+    referenceDate: "2026-11",
+    baseSpeed: 42,
+    minSpeed: 62,
+    maxSpeed: 94,
+    minSpeedWithIvZero: 42,
+    minSpeedWithNegativeNature: 55,
+    maxSpeedWithNature: 103,
     choiceScarfPercentage: 0,
     choiceScarfIsMoreUsed: false,
     boosterEnergyPercentage: 0,
     boosterEnergyIsMoreUsed: false,
     statistics: [
-      { type: "usage", speed: 172, percentile: 24, percentage: 13, speedSp: 32, nature: "Adamant" },
-      { type: "usage", speed: 173, percentile: 39, percentage: 15, speedSp: 18, nature: "Hasty" },
-      { type: "usage", speed: 189, percentile: 100, percentage: 44, speedSp: 32, nature: "Jolly" }
+      { type: "usage", speed: 55, percentile: 33, percentage: 33, speedSp: 0, nature: "Brave" },
+      { type: "usage", speed: 62, percentile: 93, percentage: 60, speedSp: 0, nature: "Adamant" }
     ]
   },
-  Alcremie: {
-    referenceDate: "2026-10",
-    baseSpeed: 64,
-    minSpeed: 84,
-    maxSpeed: 116,
-    minSpeedWithIvZero: 62,
-    minSpeedWithNegativeNature: 75,
-    maxSpeedWithNature: 127,
-    choiceScarfPercentage: 4,
+  Meowscarada: {
+    referenceDate: "2026-11",
+    baseSpeed: 123,
+    minSpeed: 143,
+    maxSpeed: 175,
+    minSpeedWithIvZero: 115,
+    minSpeedWithNegativeNature: 128,
+    maxSpeedWithNature: 192,
+    choiceScarfPercentage: 43,
+    choiceScarfIsMoreUsed: true,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [
+      { type: "usage", speed: 175, percentile: 40, percentage: 32, speedSp: 32, nature: "Adamant" },
+      { type: "usage", speed: 192, percentile: 100, percentage: 53, speedSp: 32, nature: "Jolly" },
+      { type: "scarf", speed: 288, percentile: 100, percentage: 43, speedSp: 32, nature: "" }
+    ]
+  },
+  Runerigus: {
+    referenceDate: "2026-11",
+    baseSpeed: 30,
+    minSpeed: 50,
+    maxSpeed: 82,
+    minSpeedWithIvZero: 31,
+    minSpeedWithNegativeNature: 45,
+    maxSpeedWithNature: 90,
+    choiceScarfPercentage: 0,
     choiceScarfIsMoreUsed: false,
     boosterEnergyPercentage: 0,
     boosterEnergyIsMoreUsed: false,
     statistics: [
-      { type: "usage", speed: 75, percentile: 21, percentage: 21, speedSp: 0, nature: "Relaxed" },
-      { type: "usage", speed: 84, percentile: 87, percentage: 66, speedSp: 0, nature: "Bold" }
+      { type: "usage", speed: 45, percentile: 36, percentage: 36, speedSp: 0, nature: "Sassy" },
+      { type: "usage", speed: 50, percentile: 98, percentage: 63, speedSp: 0, nature: "Impish" }
+    ]
+  },
+  "Drampa-Mega": {
+    referenceDate: "2026-11",
+    baseSpeed: 36,
+    minSpeed: 56,
+    maxSpeed: 88,
+    minSpeedWithIvZero: 36,
+    minSpeedWithNegativeNature: 50,
+    maxSpeedWithNature: 96,
+    choiceScarfPercentage: 0,
+    choiceScarfIsMoreUsed: false,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [
+      { type: "usage", speed: 50, percentile: 63, percentage: 63, speedSp: 0, nature: "Quiet" },
+      { type: "usage", speed: 56, percentile: 97, percentage: 34, speedSp: 0, nature: "Modest" }
     ]
   },
   Mimikyu: {
-    referenceDate: "2026-10",
+    referenceDate: "2026-11",
     baseSpeed: 96,
     minSpeed: 116,
     maxSpeed: 148,
@@ -1765,151 +1786,44 @@ export const SPEED_STATISTICS_REG_MC: Record<string, SpeedData> = {
     boosterEnergyPercentage: 0,
     boosterEnergyIsMoreUsed: false,
     statistics: [
-      { type: "usage", speed: 104, percentile: 35, percentage: 35, speedSp: 0, nature: "Brave" },
-      { type: "usage", speed: 116, percentile: 50, percentage: 14, speedSp: 0, nature: "Adamant" },
-      { type: "usage", speed: 148, percentile: 89, percentage: 21, speedSp: 32, nature: "Adamant" }
+      { type: "usage", speed: 104, percentile: 36, percentage: 36, speedSp: 0, nature: "Brave" },
+      { type: "usage", speed: 116, percentile: 63, percentage: 27, speedSp: 0, nature: "Adamant" },
+      { type: "usage", speed: 162, percentile: 100, percentage: 14, speedSp: 32, nature: "Jolly" }
     ]
   },
   Weavile: {
-    referenceDate: "2026-10",
+    referenceDate: "2026-11",
     baseSpeed: 125,
     minSpeed: 145,
     maxSpeed: 177,
     minSpeedWithIvZero: 117,
     minSpeedWithNegativeNature: 130,
     maxSpeedWithNature: 194,
-    choiceScarfPercentage: 2,
+    choiceScarfPercentage: 1,
+    choiceScarfIsMoreUsed: false,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [{ type: "usage", speed: 194, percentile: 100, percentage: 84, speedSp: 32, nature: "Jolly" }]
+  },
+  Baxcalibur: {
+    referenceDate: "2026-11",
+    baseSpeed: 87,
+    minSpeed: 107,
+    maxSpeed: 139,
+    minSpeedWithIvZero: 82,
+    minSpeedWithNegativeNature: 96,
+    maxSpeedWithNature: 152,
+    choiceScarfPercentage: 1,
     choiceScarfIsMoreUsed: false,
     boosterEnergyPercentage: 0,
     boosterEnergyIsMoreUsed: false,
     statistics: [
-      { type: "usage", speed: 177, percentile: 14, percentage: 12, speedSp: 32, nature: "Adamant" },
-      { type: "usage", speed: 194, percentile: 100, percentage: 80, speedSp: 32, nature: "Jolly" }
+      { type: "usage", speed: 107, percentile: 28, percentage: 24, speedSp: 0, nature: "Adamant" },
+      { type: "usage", speed: 112, percentile: 59, percentage: 20, speedSp: 5, nature: "Adamant" }
     ]
   },
-  Snorlax: {
-    referenceDate: "2026-10",
-    baseSpeed: 30,
-    minSpeed: 50,
-    maxSpeed: 82,
-    minSpeedWithIvZero: 31,
-    minSpeedWithNegativeNature: 45,
-    maxSpeedWithNature: 90,
-    choiceScarfPercentage: 0,
-    choiceScarfIsMoreUsed: false,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [
-      { type: "usage", speed: 45, percentile: 57, percentage: 57, speedSp: 0, nature: "Relaxed" },
-      { type: "usage", speed: 50, percentile: 93, percentage: 36, speedSp: 0, nature: "Impish" }
-    ]
-  },
-  Klefki: {
-    referenceDate: "2026-10",
-    baseSpeed: 75,
-    minSpeed: 95,
-    maxSpeed: 127,
-    minSpeedWithIvZero: 72,
-    minSpeedWithNegativeNature: 85,
-    maxSpeedWithNature: 139,
-    choiceScarfPercentage: 0,
-    choiceScarfIsMoreUsed: false,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [
-      { type: "usage", speed: 85, percentile: 14, percentage: 14, speedSp: 0, nature: "Sassy" },
-      { type: "usage", speed: 95, percentile: 97, percentage: 83, speedSp: 0, nature: "Bold" }
-    ]
-  },
-  Ditto: {
-    referenceDate: "2026-10",
-    baseSpeed: 48,
-    minSpeed: 68,
-    maxSpeed: 100,
-    minSpeedWithIvZero: 47,
-    minSpeedWithNegativeNature: 61,
-    maxSpeedWithNature: 110,
-    choiceScarfPercentage: 20,
-    choiceScarfIsMoreUsed: false,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [
-      { type: "usage", speed: 68, percentile: 29, percentage: 27, speedSp: 0, nature: "Bold" },
-      { type: "usage", speed: 110, percentile: 100, percentage: 60, speedSp: 32, nature: "Timid" },
-      { type: "scarf", speed: 165, percentile: 100, percentage: 20, speedSp: 32, nature: "" }
-    ]
-  },
-  Drampa: {
-    referenceDate: "2026-10",
-    baseSpeed: 36,
-    minSpeed: 56,
-    maxSpeed: 88,
-    minSpeedWithIvZero: 36,
-    minSpeedWithNegativeNature: 50,
-    maxSpeedWithNature: 96,
-    choiceScarfPercentage: 0,
-    choiceScarfIsMoreUsed: false,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [
-      { type: "usage", speed: 50, percentile: 75, percentage: 75, speedSp: 0, nature: "Quiet" },
-      { type: "usage", speed: 56, percentile: 98, percentage: 23, speedSp: 0, nature: "Modest" }
-    ]
-  },
-  Ninetales: {
-    referenceDate: "2026-10",
-    baseSpeed: 100,
-    minSpeed: 120,
-    maxSpeed: 152,
-    minSpeedWithIvZero: 94,
-    minSpeedWithNegativeNature: 108,
-    maxSpeedWithNature: 167,
-    choiceScarfPercentage: 41,
-    choiceScarfIsMoreUsed: true,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [
-      { type: "usage", speed: 152, percentile: 53, percentage: 39, speedSp: 32, nature: "Modest" },
-      { type: "usage", speed: 167, percentile: 100, percentage: 46, speedSp: 32, nature: "Timid" },
-      { type: "scarf", speed: 250, percentile: 100, percentage: 41, speedSp: 32, nature: "" }
-    ]
-  },
-  Swampert: {
-    referenceDate: "2026-10",
-    baseSpeed: 60,
-    minSpeed: 80,
-    maxSpeed: 112,
-    minSpeedWithIvZero: 58,
-    minSpeedWithNegativeNature: 72,
-    maxSpeedWithNature: 123,
-    choiceScarfPercentage: 0,
-    choiceScarfIsMoreUsed: false,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [
-      { type: "usage", speed: 102, percentile: 54, percentage: 13, speedSp: 22, nature: "Adamant" },
-      { type: "usage", speed: 112, percentile: 98, percentage: 28, speedSp: 32, nature: "Adamant" }
-    ]
-  },
-  Overqwil: {
-    referenceDate: "2026-10",
-    baseSpeed: 85,
-    minSpeed: 105,
-    maxSpeed: 137,
-    minSpeedWithIvZero: 81,
-    minSpeedWithNegativeNature: 94,
-    maxSpeedWithNature: 150,
-    choiceScarfPercentage: 2,
-    choiceScarfIsMoreUsed: false,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [
-      { type: "usage", speed: 105, percentile: 32, percentage: 26, speedSp: 0, nature: "Careful" },
-      { type: "usage", speed: 137, percentile: 90, percentage: 37, speedSp: 32, nature: "Adamant" }
-    ]
-  },
-  Araquanid: {
-    referenceDate: "2026-10",
+  Grapploct: {
+    referenceDate: "2026-11",
     baseSpeed: 42,
     minSpeed: 62,
     maxSpeed: 94,
@@ -1921,116 +1835,12 @@ export const SPEED_STATISTICS_REG_MC: Record<string, SpeedData> = {
     boosterEnergyPercentage: 0,
     boosterEnergyIsMoreUsed: false,
     statistics: [
-      { type: "usage", speed: 55, percentile: 44, percentage: 44, speedSp: 0, nature: "Brave" },
-      { type: "usage", speed: 62, percentile: 95, percentage: 51, speedSp: 0, nature: "Adamant" }
-    ]
-  },
-  "Goodra-Hisui": {
-    referenceDate: "2026-10",
-    baseSpeed: 60,
-    minSpeed: 80,
-    maxSpeed: 112,
-    minSpeedWithIvZero: 58,
-    minSpeedWithNegativeNature: 72,
-    maxSpeedWithNature: 123,
-    choiceScarfPercentage: 0,
-    choiceScarfIsMoreUsed: false,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [
-      { type: "usage", speed: 72, percentile: 20, percentage: 20, speedSp: 0, nature: "Sassy" },
-      { type: "usage", speed: 80, percentile: 85, percentage: 65, speedSp: 0, nature: "Bold" }
-    ]
-  },
-  Kangaskhan: {
-    referenceDate: "2026-10",
-    baseSpeed: 90,
-    minSpeed: 110,
-    maxSpeed: 142,
-    minSpeedWithIvZero: 85,
-    minSpeedWithNegativeNature: 99,
-    maxSpeedWithNature: 156,
-    choiceScarfPercentage: 0,
-    choiceScarfIsMoreUsed: false,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [
-      { type: "usage", speed: 99, percentile: 32, percentage: 32, speedSp: 0, nature: "Brave" },
-      { type: "usage", speed: 110, percentile: 69, percentage: 37, speedSp: 0, nature: "Adamant" }
-    ]
-  },
-  "Greninja-Mega": {
-    referenceDate: "2026-10",
-    baseSpeed: 142,
-    minSpeed: 162,
-    maxSpeed: 194,
-    minSpeedWithIvZero: 132,
-    minSpeedWithNegativeNature: 145,
-    maxSpeedWithNature: 213,
-    choiceScarfPercentage: 0,
-    choiceScarfIsMoreUsed: false,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [
-      { type: "usage", speed: 194, percentile: 40, percentage: 32, speedSp: 32, nature: "Modest" },
-      { type: "usage", speed: 206, percentile: 62, percentage: 11, speedSp: 26, nature: "Timid" },
-      { type: "usage", speed: 213, percentile: 100, percentage: 36, speedSp: 32, nature: "Timid" }
-    ]
-  },
-  Baxcalibur: {
-    referenceDate: "2026-10",
-    baseSpeed: 87,
-    minSpeed: 107,
-    maxSpeed: 139,
-    minSpeedWithIvZero: 82,
-    minSpeedWithNegativeNature: 96,
-    maxSpeedWithNature: 152,
-    choiceScarfPercentage: 2,
-    choiceScarfIsMoreUsed: false,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [
-      { type: "usage", speed: 107, percentile: 30, percentage: 26, speedSp: 0, nature: "Adamant" },
-      { type: "usage", speed: 139, percentile: 85, percentage: 13, speedSp: 32, nature: "Adamant" },
-      { type: "usage", speed: 152, percentile: 100, percentage: 12, speedSp: 32, nature: "Jolly" }
-    ]
-  },
-  "Drampa-Mega": {
-    referenceDate: "2026-10",
-    baseSpeed: 36,
-    minSpeed: 56,
-    maxSpeed: 88,
-    minSpeedWithIvZero: 36,
-    minSpeedWithNegativeNature: 50,
-    maxSpeedWithNature: 96,
-    choiceScarfPercentage: 0,
-    choiceScarfIsMoreUsed: false,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [
-      { type: "usage", speed: 50, percentile: 68, percentage: 68, speedSp: 0, nature: "Quiet" },
-      { type: "usage", speed: 56, percentile: 97, percentage: 29, speedSp: 0, nature: "Modest" }
-    ]
-  },
-  Pincurchin: {
-    referenceDate: "2026-10",
-    baseSpeed: 15,
-    minSpeed: 35,
-    maxSpeed: 67,
-    minSpeedWithIvZero: 18,
-    minSpeedWithNegativeNature: 31,
-    maxSpeedWithNature: 73,
-    choiceScarfPercentage: 0,
-    choiceScarfIsMoreUsed: false,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [
-      { type: "usage", speed: 31, percentile: 71, percentage: 71, speedSp: 0, nature: "Quiet" },
-      { type: "usage", speed: 35, percentile: 99, percentage: 28, speedSp: 0, nature: "Bold" }
+      { type: "usage", speed: 55, percentile: 35, percentage: 35, speedSp: 0, nature: "Brave" },
+      { type: "usage", speed: 62, percentile: 96, percentage: 61, speedSp: 0, nature: "Adamant" }
     ]
   },
   Raichu: {
-    referenceDate: "2026-10",
+    referenceDate: "2026-11",
     baseSpeed: 110,
     minSpeed: 130,
     maxSpeed: 162,
@@ -2042,2473 +1852,63 @@ export const SPEED_STATISTICS_REG_MC: Record<string, SpeedData> = {
     boosterEnergyPercentage: 0,
     boosterEnergyIsMoreUsed: false,
     statistics: [
-      { type: "usage", speed: 168, percentile: 32, percentage: 27, speedSp: 23, nature: "Timid" },
-      { type: "usage", speed: 178, percentile: 100, percentage: 38, speedSp: 32, nature: "Jolly" }
+      { type: "usage", speed: 168, percentile: 32, percentage: 24, speedSp: 23, nature: "Timid" },
+      { type: "usage", speed: 178, percentile: 100, percentage: 33, speedSp: 32, nature: "Jolly" }
+    ]
+  },
+  "Charizard-Mega-X": {
+    referenceDate: "2026-11",
+    baseSpeed: 100,
+    minSpeed: 120,
+    maxSpeed: 152,
+    minSpeedWithIvZero: 94,
+    minSpeedWithNegativeNature: 108,
+    maxSpeedWithNature: 167,
+    choiceScarfPercentage: 0,
+    choiceScarfIsMoreUsed: false,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [
+      { type: "usage", speed: 152, percentile: 82, percentage: 25, speedSp: 32, nature: "Adamant" },
+      { type: "usage", speed: 167, percentile: 100, percentage: 14, speedSp: 32, nature: "Jolly" }
+    ]
+  },
+  Klefki: {
+    referenceDate: "2026-11",
+    baseSpeed: 75,
+    minSpeed: 95,
+    maxSpeed: 127,
+    minSpeedWithIvZero: 72,
+    minSpeedWithNegativeNature: 85,
+    maxSpeedWithNature: 139,
+    choiceScarfPercentage: 2,
+    choiceScarfIsMoreUsed: false,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [
+      { type: "usage", speed: 85, percentile: 13, percentage: 13, speedSp: 0, nature: "Sassy" },
+      { type: "usage", speed: 95, percentile: 95, percentage: 80, speedSp: 0, nature: "Bold" }
+    ]
+  },
+  "Gyarados-Mega": {
+    referenceDate: "2026-11",
+    baseSpeed: 81,
+    minSpeed: 101,
+    maxSpeed: 133,
+    minSpeedWithIvZero: 77,
+    minSpeedWithNegativeNature: 90,
+    maxSpeedWithNature: 146,
+    choiceScarfPercentage: 0,
+    choiceScarfIsMoreUsed: false,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [
+      { type: "usage", speed: 133, percentile: 56, percentage: 20, speedSp: 32, nature: "Adamant" },
+      { type: "usage", speed: 146, percentile: 100, percentage: 21, speedSp: 32, nature: "Jolly" }
     ]
   },
   "Slowking-Galar": {
-    referenceDate: "2026-10",
-    baseSpeed: 30,
-    minSpeed: 50,
-    maxSpeed: 82,
-    minSpeedWithIvZero: 31,
-    minSpeedWithNegativeNature: 45,
-    maxSpeedWithNature: 90,
-    choiceScarfPercentage: 0,
-    choiceScarfIsMoreUsed: false,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [
-      { type: "usage", speed: 45, percentile: 56, percentage: 56, speedSp: 0, nature: "Sassy" },
-      { type: "usage", speed: 50, percentile: 99, percentage: 43, speedSp: 0, nature: "Modest" }
-    ]
-  },
-  Toxtricity: {
-    referenceDate: "2026-10",
-    baseSpeed: 75,
-    minSpeed: 95,
-    maxSpeed: 127,
-    minSpeedWithIvZero: 72,
-    minSpeedWithNegativeNature: 85,
-    maxSpeedWithNature: 139,
-    choiceScarfPercentage: 26,
-    choiceScarfIsMoreUsed: false,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [
-      { type: "usage", speed: 95, percentile: 20, percentage: 14, speedSp: 0, nature: "Modest" },
-      { type: "usage", speed: 127, percentile: 62, percentage: 24, speedSp: 32, nature: "Modest" },
-      { type: "usage", speed: 139, percentile: 100, percentage: 35, speedSp: 32, nature: "Timid" },
-      { type: "scarf", speed: 208, percentile: 100, percentage: 26, speedSp: 32, nature: "" }
-    ]
-  },
-  "Samurott-Hisui": {
-    referenceDate: "2026-10",
-    baseSpeed: 85,
-    minSpeed: 105,
-    maxSpeed: 137,
-    minSpeedWithIvZero: 81,
-    minSpeedWithNegativeNature: 94,
-    maxSpeedWithNature: 150,
-    choiceScarfPercentage: 27,
-    choiceScarfIsMoreUsed: false,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [
-      { type: "usage", speed: 137, percentile: 61, percentage: 31, speedSp: 32, nature: "Adamant" },
-      { type: "usage", speed: 150, percentile: 100, percentage: 39, speedSp: 32, nature: "Jolly" },
-      { type: "scarf", speed: 225, percentile: 100, percentage: 27, speedSp: 32, nature: "" }
-    ]
-  },
-  "Manectric-Mega": {
-    referenceDate: "2026-10",
-    baseSpeed: 135,
-    minSpeed: 155,
-    maxSpeed: 187,
-    minSpeedWithIvZero: 126,
-    minSpeedWithNegativeNature: 139,
-    maxSpeedWithNature: 205,
-    choiceScarfPercentage: 0,
-    choiceScarfIsMoreUsed: false,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [{ type: "usage", speed: 205, percentile: 100, percentage: 76, speedSp: 32, nature: "Timid" }]
-  },
-  "Gyarados-Mega": {
-    referenceDate: "2026-10",
-    baseSpeed: 81,
-    minSpeed: 101,
-    maxSpeed: 133,
-    minSpeedWithIvZero: 77,
-    minSpeedWithNegativeNature: 90,
-    maxSpeedWithNature: 146,
-    choiceScarfPercentage: 0,
-    choiceScarfIsMoreUsed: false,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [
-      { type: "usage", speed: 133, percentile: 64, percentage: 22, speedSp: 32, nature: "Adamant" },
-      { type: "usage", speed: 146, percentile: 100, percentage: 16, speedSp: 32, nature: "Jolly" }
-    ]
-  },
-  "Sirfetch’d": {
-    referenceDate: "2026-10",
-    baseSpeed: 65,
-    minSpeed: 85,
-    maxSpeed: 117,
-    minSpeedWithIvZero: 63,
-    minSpeedWithNegativeNature: 76,
-    maxSpeedWithNature: 128,
-    choiceScarfPercentage: 3,
-    choiceScarfIsMoreUsed: false,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [
-      { type: "usage", speed: 76, percentile: 27, percentage: 27, speedSp: 0, nature: "Brave" },
-      { type: "usage", speed: 85, percentile: 59, percentage: 32, speedSp: 0, nature: "Adamant" }
-    ]
-  },
-  "Scizor-Mega": {
-    referenceDate: "2026-10",
-    baseSpeed: 75,
-    minSpeed: 95,
-    maxSpeed: 127,
-    minSpeedWithIvZero: 72,
-    minSpeedWithNegativeNature: 85,
-    maxSpeedWithNature: 139,
-    choiceScarfPercentage: 0,
-    choiceScarfIsMoreUsed: false,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [{ type: "usage", speed: 95, percentile: 76, percentage: 72, speedSp: 0, nature: "Adamant" }]
-  },
-  Oranguru: {
-    referenceDate: "2026-10",
-    baseSpeed: 60,
-    minSpeed: 80,
-    maxSpeed: 112,
-    minSpeedWithIvZero: 58,
-    minSpeedWithNegativeNature: 72,
-    maxSpeedWithNature: 123,
-    choiceScarfPercentage: 1,
-    choiceScarfIsMoreUsed: false,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [
-      { type: "usage", speed: 72, percentile: 68, percentage: 68, speedSp: 0, nature: "Relaxed" },
-      { type: "usage", speed: 80, percentile: 94, percentage: 23, speedSp: 0, nature: "Bold" }
-    ]
-  },
-  Vanilluxe: {
-    referenceDate: "2026-10",
-    baseSpeed: 79,
-    minSpeed: 99,
-    maxSpeed: 131,
-    minSpeedWithIvZero: 75,
-    minSpeedWithNegativeNature: 89,
-    maxSpeedWithNature: 144,
-    choiceScarfPercentage: 56,
-    choiceScarfIsMoreUsed: true,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [
-      { type: "usage", speed: 89, percentile: 29, percentage: 29, speedSp: 0, nature: "Quiet" },
-      { type: "usage", speed: 144, percentile: 100, percentage: 43, speedSp: 32, nature: "Timid" },
-      { type: "scarf", speed: 216, percentile: 100, percentage: 56, speedSp: 32, nature: "" }
-    ]
-  },
-  Altaria: {
-    referenceDate: "2026-10",
-    baseSpeed: 80,
-    minSpeed: 100,
-    maxSpeed: 132,
-    minSpeedWithIvZero: 76,
-    minSpeedWithNegativeNature: 90,
-    maxSpeedWithNature: 145,
-    choiceScarfPercentage: 0,
-    choiceScarfIsMoreUsed: false,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [
-      { type: "usage", speed: 100, percentile: 36, percentage: 33, speedSp: 0, nature: "Calm" },
-      { type: "usage", speed: 141, percentile: 94, percentage: 12, speedSp: 29, nature: "Timid" }
-    ]
-  },
-  Staraptor: {
-    referenceDate: "2026-10",
-    baseSpeed: 100,
-    minSpeed: 120,
-    maxSpeed: 152,
-    minSpeedWithIvZero: 94,
-    minSpeedWithNegativeNature: 108,
-    maxSpeedWithNature: 167,
-    choiceScarfPercentage: 2,
-    choiceScarfIsMoreUsed: true,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [{ type: "usage", speed: 167, percentile: 100, percentage: 74, speedSp: 32, nature: "Jolly" }]
-  },
-  Azumarill: {
-    referenceDate: "2026-10",
-    baseSpeed: 50,
-    minSpeed: 70,
-    maxSpeed: 102,
-    minSpeedWithIvZero: 49,
-    minSpeedWithNegativeNature: 63,
-    maxSpeedWithNature: 112,
-    choiceScarfPercentage: 1,
-    choiceScarfIsMoreUsed: false,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [
-      { type: "usage", speed: 63, percentile: 20, percentage: 20, speedSp: 0, nature: "Brave" },
-      { type: "usage", speed: 70, percentile: 58, percentage: 38, speedSp: 0, nature: "Adamant" }
-    ]
-  },
-  "Golurk-Mega": {
-    referenceDate: "2026-10",
-    baseSpeed: 55,
-    minSpeed: 75,
-    maxSpeed: 107,
-    minSpeedWithIvZero: 54,
-    minSpeedWithNegativeNature: 67,
-    maxSpeedWithNature: 117,
-    choiceScarfPercentage: 0,
-    choiceScarfIsMoreUsed: false,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [
-      { type: "usage", speed: 67, percentile: 51, percentage: 51, speedSp: 0, nature: "Brave" },
-      { type: "usage", speed: 75, percentile: 83, percentage: 31, speedSp: 0, nature: "Adamant" }
-    ]
-  },
-  Inteleon: {
-    referenceDate: "2026-10",
-    baseSpeed: 120,
-    minSpeed: 140,
-    maxSpeed: 172,
-    minSpeedWithIvZero: 112,
-    minSpeedWithNegativeNature: 126,
-    maxSpeedWithNature: 189,
-    choiceScarfPercentage: 2,
-    choiceScarfIsMoreUsed: false,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [
-      { type: "usage", speed: 172, percentile: 30, percentage: 17, speedSp: 32, nature: "Modest" },
-      { type: "usage", speed: 189, percentile: 100, percentage: 69, speedSp: 32, nature: "Timid" }
-    ]
-  },
-  "Chandelure-Mega": {
-    referenceDate: "2026-10",
-    baseSpeed: 90,
-    minSpeed: 110,
-    maxSpeed: 142,
-    minSpeedWithIvZero: 85,
-    minSpeedWithNegativeNature: 99,
-    maxSpeedWithNature: 156,
-    choiceScarfPercentage: 0,
-    choiceScarfIsMoreUsed: false,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [
-      { type: "usage", speed: 110, percentile: 33, percentage: 18, speedSp: 0, nature: "Modest" },
-      { type: "usage", speed: 113, percentile: 50, percentage: 15, speedSp: 3, nature: "Modest" },
-      { type: "usage", speed: 156, percentile: 100, percentage: 15, speedSp: 32, nature: "Timid" }
-    ]
-  },
-  "Hawlucha-Mega": {
-    referenceDate: "2026-10",
-    baseSpeed: 118,
-    minSpeed: 138,
-    maxSpeed: 170,
-    minSpeedWithIvZero: 110,
-    minSpeedWithNegativeNature: 124,
-    maxSpeedWithNature: 187,
-    choiceScarfPercentage: 0,
-    choiceScarfIsMoreUsed: false,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [
-      { type: "usage", speed: 170, percentile: 14, percentage: 11, speedSp: 32, nature: "Adamant" },
-      { type: "usage", speed: 187, percentile: 100, percentage: 74, speedSp: 32, nature: "Jolly" }
-    ]
-  },
-  "Lucario-Mega": {
-    referenceDate: "2026-10",
-    baseSpeed: 112,
-    minSpeed: 132,
-    maxSpeed: 164,
-    minSpeedWithIvZero: 105,
-    minSpeedWithNegativeNature: 118,
-    maxSpeedWithNature: 180,
-    choiceScarfPercentage: 0,
-    choiceScarfIsMoreUsed: false,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [
-      { type: "usage", speed: 164, percentile: 20, percentage: 12, speedSp: 32, nature: "Adamant" },
-      { type: "usage", speed: 180, percentile: 100, percentage: 71, speedSp: 32, nature: "Jolly" }
-    ]
-  },
-  "Gallade-Mega": {
-    referenceDate: "2026-10",
-    baseSpeed: 110,
-    minSpeed: 130,
-    maxSpeed: 162,
-    minSpeedWithIvZero: 103,
-    minSpeedWithNegativeNature: 117,
-    maxSpeedWithNature: 178,
-    choiceScarfPercentage: 0,
-    choiceScarfIsMoreUsed: false,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [
-      { type: "usage", speed: 173, percentile: 63, percentage: 19, speedSp: 28, nature: "Jolly" },
-      { type: "usage", speed: 178, percentile: 100, percentage: 31, speedSp: 32, nature: "Jolly" }
-    ]
-  },
-  Tinkaton: {
-    referenceDate: "2026-10",
-    baseSpeed: 94,
-    minSpeed: 114,
-    maxSpeed: 146,
-    minSpeedWithIvZero: 89,
-    minSpeedWithNegativeNature: 102,
-    maxSpeedWithNature: 160,
-    choiceScarfPercentage: 1,
-    choiceScarfIsMoreUsed: false,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [
-      { type: "usage", speed: 114, percentile: 25, percentage: 23, speedSp: 0, nature: "Adamant" },
-      { type: "usage", speed: 160, percentile: 100, percentage: 22, speedSp: 32, nature: "Jolly" }
-    ]
-  },
-  "Dragalge-Mega": {
-    referenceDate: "2026-10",
-    baseSpeed: 44,
-    minSpeed: 64,
-    maxSpeed: 96,
-    minSpeedWithIvZero: 44,
-    minSpeedWithNegativeNature: 57,
-    maxSpeedWithNature: 105,
-    choiceScarfPercentage: 0,
-    choiceScarfIsMoreUsed: false,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [
-      { type: "usage", speed: 57, percentile: 56, percentage: 56, speedSp: 0, nature: "Quiet" },
-      { type: "usage", speed: 64, percentile: 98, percentage: 42, speedSp: 0, nature: "Modest" }
-    ]
-  },
-  Cinderace: {
-    referenceDate: "2026-10",
-    baseSpeed: 119,
-    minSpeed: 139,
-    maxSpeed: 171,
-    minSpeedWithIvZero: 111,
-    minSpeedWithNegativeNature: 125,
-    maxSpeedWithNature: 188,
-    choiceScarfPercentage: 17,
-    choiceScarfIsMoreUsed: false,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [
-      { type: "usage", speed: 171, percentile: 31, percentage: 19, speedSp: 32, nature: "Adamant" },
-      { type: "usage", speed: 179, percentile: 51, percentage: 18, speedSp: 24, nature: "Jolly" },
-      { type: "usage", speed: 188, percentile: 100, percentage: 46, speedSp: 32, nature: "Jolly" },
-      { type: "scarf", speed: 282, percentile: 100, percentage: 17, speedSp: 32, nature: "" }
-    ]
-  },
-  Bellibolt: {
-    referenceDate: "2026-10",
-    baseSpeed: 45,
-    minSpeed: 65,
-    maxSpeed: 97,
-    minSpeedWithIvZero: 45,
-    minSpeedWithNegativeNature: 58,
-    maxSpeedWithNature: 106,
-    choiceScarfPercentage: 0,
-    choiceScarfIsMoreUsed: false,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [
-      { type: "usage", speed: 58, percentile: 26, percentage: 26, speedSp: 0, nature: "Quiet" },
-      { type: "usage", speed: 65, percentile: 94, percentage: 68, speedSp: 0, nature: "Modest" }
-    ]
-  },
-  "Excadrill-Mega": {
-    referenceDate: "2026-10",
-    baseSpeed: 103,
-    minSpeed: 123,
-    maxSpeed: 155,
-    minSpeedWithIvZero: 97,
-    minSpeedWithNegativeNature: 110,
-    maxSpeedWithNature: 170,
-    choiceScarfPercentage: 0,
-    choiceScarfIsMoreUsed: false,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [
-      { type: "usage", speed: 155, percentile: 47, percentage: 24, speedSp: 32, nature: "Adamant" },
-      { type: "usage", speed: 170, percentile: 100, percentage: 48, speedSp: 32, nature: "Jolly" }
-    ]
-  },
-  Mudsdale: {
-    referenceDate: "2026-10",
-    baseSpeed: 35,
-    minSpeed: 55,
-    maxSpeed: 87,
-    minSpeedWithIvZero: 36,
-    minSpeedWithNegativeNature: 49,
-    maxSpeedWithNature: 95,
-    choiceScarfPercentage: 0,
-    choiceScarfIsMoreUsed: false,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [
-      { type: "usage", speed: 49, percentile: 68, percentage: 68, speedSp: 0, nature: "Brave" },
-      { type: "usage", speed: 55, percentile: 88, percentage: 20, speedSp: 0, nature: "Adamant" }
-    ]
-  },
-  "Skarmory-Mega": {
-    referenceDate: "2026-10",
-    baseSpeed: 110,
-    minSpeed: 130,
-    maxSpeed: 162,
-    minSpeedWithIvZero: 103,
-    minSpeedWithNegativeNature: 117,
-    maxSpeedWithNature: 178,
-    choiceScarfPercentage: 0,
-    choiceScarfIsMoreUsed: false,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [
-      { type: "usage", speed: 162, percentile: 45, percentage: 18, speedSp: 32, nature: "Adamant" },
-      { type: "usage", speed: 178, percentile: 100, percentage: 48, speedSp: 32, nature: "Jolly" }
-    ]
-  },
-  Salamence: {
-    referenceDate: "2026-10",
-    baseSpeed: 100,
-    minSpeed: 120,
-    maxSpeed: 152,
-    minSpeedWithIvZero: 94,
-    minSpeedWithNegativeNature: 108,
-    maxSpeedWithNature: 167,
-    choiceScarfPercentage: 0,
-    choiceScarfIsMoreUsed: false,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [
-      { type: "usage", speed: 152, percentile: 35, percentage: 11, speedSp: 32, nature: "Modest" },
-      { type: "usage", speed: 167, percentile: 100, percentage: 59, speedSp: 32, nature: "Timid" }
-    ]
-  },
-  Umbreon: {
-    referenceDate: "2026-10",
-    baseSpeed: 65,
-    minSpeed: 85,
-    maxSpeed: 117,
-    minSpeedWithIvZero: 63,
-    minSpeedWithNegativeNature: 76,
-    maxSpeedWithNature: 128,
-    choiceScarfPercentage: 0,
-    choiceScarfIsMoreUsed: false,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [{ type: "usage", speed: 85, percentile: 88, percentage: 83, speedSp: 0, nature: "Calm" }]
-  },
-  "Ampharos-Mega": {
-    referenceDate: "2026-10",
-    baseSpeed: 45,
-    minSpeed: 65,
-    maxSpeed: 97,
-    minSpeedWithIvZero: 45,
-    minSpeedWithNegativeNature: 58,
-    maxSpeedWithNature: 106,
-    choiceScarfPercentage: 0,
-    choiceScarfIsMoreUsed: false,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [
-      { type: "usage", speed: 58, percentile: 57, percentage: 57, speedSp: 0, nature: "Quiet" },
-      { type: "usage", speed: 65, percentile: 87, percentage: 31, speedSp: 0, nature: "Modest" }
-    ]
-  },
-  "Aggron-Mega": {
-    referenceDate: "2026-10",
-    baseSpeed: 50,
-    minSpeed: 70,
-    maxSpeed: 102,
-    minSpeedWithIvZero: 49,
-    minSpeedWithNegativeNature: 63,
-    maxSpeedWithNature: 112,
-    choiceScarfPercentage: 0,
-    choiceScarfIsMoreUsed: false,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [
-      { type: "usage", speed: 63, percentile: 51, percentage: 51, speedSp: 0, nature: "Sassy" },
-      { type: "usage", speed: 70, percentile: 98, percentage: 47, speedSp: 0, nature: "Careful" }
-    ]
-  },
-  "Crabominable-Mega": {
-    referenceDate: "2026-10",
-    baseSpeed: 33,
-    minSpeed: 53,
-    maxSpeed: 85,
-    minSpeedWithIvZero: 34,
-    minSpeedWithNegativeNature: 47,
-    maxSpeedWithNature: 93,
-    choiceScarfPercentage: 0,
-    choiceScarfIsMoreUsed: false,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [
-      { type: "usage", speed: 47, percentile: 73, percentage: 73, speedSp: 0, nature: "Brave" },
-      { type: "usage", speed: 53, percentile: 99, percentage: 27, speedSp: 0, nature: "Adamant" }
-    ]
-  },
-  Krookodile: {
-    referenceDate: "2026-10",
-    baseSpeed: 92,
-    minSpeed: 112,
-    maxSpeed: 144,
-    minSpeedWithIvZero: 87,
-    minSpeedWithNegativeNature: 100,
-    maxSpeedWithNature: 158,
-    choiceScarfPercentage: 29,
-    choiceScarfIsMoreUsed: true,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [
-      { type: "usage", speed: 144, percentile: 58, percentage: 35, speedSp: 32, nature: "Adamant" },
-      { type: "usage", speed: 158, percentile: 100, percentage: 40, speedSp: 32, nature: "Jolly" },
-      { type: "scarf", speed: 237, percentile: 100, percentage: 29, speedSp: 32, nature: "" }
-    ]
-  },
-  Rhyperior: {
-    referenceDate: "2026-10",
-    baseSpeed: 40,
-    minSpeed: 60,
-    maxSpeed: 92,
-    minSpeedWithIvZero: 40,
-    minSpeedWithNegativeNature: 54,
-    maxSpeedWithNature: 101,
-    choiceScarfPercentage: 0,
-    choiceScarfIsMoreUsed: false,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [
-      { type: "usage", speed: 54, percentile: 63, percentage: 63, speedSp: 0, nature: "Brave" },
-      { type: "usage", speed: 60, percentile: 93, percentage: 29, speedSp: 0, nature: "Adamant" }
-    ]
-  },
-  Scizor: {
-    referenceDate: "2026-10",
-    baseSpeed: 65,
-    minSpeed: 85,
-    maxSpeed: 117,
-    minSpeedWithIvZero: 63,
-    minSpeedWithNegativeNature: 76,
-    maxSpeedWithNature: 128,
-    choiceScarfPercentage: 0,
-    choiceScarfIsMoreUsed: false,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [{ type: "usage", speed: 85, percentile: 72, percentage: 69, speedSp: 0, nature: "Adamant" }]
-  },
-  "Eelektross-Mega": {
-    referenceDate: "2026-10",
-    baseSpeed: 80,
-    minSpeed: 100,
-    maxSpeed: 132,
-    minSpeedWithIvZero: 76,
-    minSpeedWithNegativeNature: 90,
-    maxSpeedWithNature: 145,
-    choiceScarfPercentage: 0,
-    choiceScarfIsMoreUsed: false,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [
-      { type: "usage", speed: 90, percentile: 16, percentage: 16, speedSp: 0, nature: "Quiet" },
-      { type: "usage", speed: 100, percentile: 34, percentage: 18, speedSp: 0, nature: "Modest" },
-      { type: "usage", speed: 145, percentile: 100, percentage: 23, speedSp: 32, nature: "Timid" }
-    ]
-  },
-  Heliolisk: {
-    referenceDate: "2026-10",
-    baseSpeed: 109,
-    minSpeed: 129,
-    maxSpeed: 161,
-    minSpeedWithIvZero: 102,
-    minSpeedWithNegativeNature: 116,
-    maxSpeedWithNature: 177,
-    choiceScarfPercentage: 30,
-    choiceScarfIsMoreUsed: true,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [
-      { type: "usage", speed: 161, percentile: 37, percentage: 22, speedSp: 32, nature: "Modest" },
-      { type: "usage", speed: 177, percentile: 100, percentage: 61, speedSp: 32, nature: "Timid" },
-      { type: "scarf", speed: 265, percentile: 100, percentage: 30, speedSp: 32, nature: "" }
-    ]
-  },
-  "Abomasnow-Mega": {
-    referenceDate: "2026-10",
-    baseSpeed: 30,
-    minSpeed: 50,
-    maxSpeed: 82,
-    minSpeedWithIvZero: 31,
-    minSpeedWithNegativeNature: 45,
-    maxSpeedWithNature: 90,
-    choiceScarfPercentage: 0,
-    choiceScarfIsMoreUsed: false,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [
-      { type: "usage", speed: 45, percentile: 88, percentage: 88, speedSp: 0, nature: "Quiet" },
-      { type: "usage", speed: 50, percentile: 99, percentage: 11, speedSp: 0, nature: "Modest" }
-    ]
-  },
-  Houndstone: {
-    referenceDate: "2026-10",
-    baseSpeed: 68,
-    minSpeed: 88,
-    maxSpeed: 120,
-    minSpeedWithIvZero: 65,
-    minSpeedWithNegativeNature: 79,
-    maxSpeedWithNature: 132,
-    choiceScarfPercentage: 1,
-    choiceScarfIsMoreUsed: false,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [
-      { type: "usage", speed: 112, percentile: 42, percentage: 15, speedSp: 24, nature: "Adamant" },
-      { type: "usage", speed: 120, percentile: 84, percentage: 27, speedSp: 32, nature: "Adamant" },
-      { type: "usage", speed: 132, percentile: 100, percentage: 12, speedSp: 32, nature: "Jolly" }
-    ]
-  },
-  "Raichu-Alola": {
-    referenceDate: "2026-10",
-    baseSpeed: 110,
-    minSpeed: 130,
-    maxSpeed: 162,
-    minSpeedWithIvZero: 103,
-    minSpeedWithNegativeNature: 117,
-    maxSpeedWithNature: 178,
-    choiceScarfPercentage: 1,
-    choiceScarfIsMoreUsed: false,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [
-      { type: "usage", speed: 162, percentile: 34, percentage: 26, speedSp: 32, nature: "Modest" },
-      { type: "usage", speed: 178, percentile: 100, percentage: 65, speedSp: 32, nature: "Timid" }
-    ]
-  },
-  "Malamar-Mega": {
-    referenceDate: "2026-10",
-    baseSpeed: 88,
-    minSpeed: 108,
-    maxSpeed: 140,
-    minSpeedWithIvZero: 83,
-    minSpeedWithNegativeNature: 97,
-    maxSpeedWithNature: 154,
-    choiceScarfPercentage: 0,
-    choiceScarfIsMoreUsed: false,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [
-      { type: "usage", speed: 97, percentile: 50, percentage: 50, speedSp: 0, nature: "Brave" },
-      { type: "usage", speed: 108, percentile: 71, percentage: 19, speedSp: 0, nature: "Adamant" }
-    ]
-  },
-  "Steelix-Mega": {
-    referenceDate: "2026-10",
-    baseSpeed: 30,
-    minSpeed: 50,
-    maxSpeed: 82,
-    minSpeedWithIvZero: 31,
-    minSpeedWithNegativeNature: 45,
-    maxSpeedWithNature: 90,
-    choiceScarfPercentage: 0,
-    choiceScarfIsMoreUsed: false,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [
-      { type: "usage", speed: 45, percentile: 45, percentage: 45, speedSp: 0, nature: "Brave" },
-      { type: "usage", speed: 50, percentile: 99, percentage: 53, speedSp: 0, nature: "Adamant" }
-    ]
-  },
-  Malamar: {
-    referenceDate: "2026-10",
-    baseSpeed: 73,
-    minSpeed: 93,
-    maxSpeed: 125,
-    minSpeedWithIvZero: 70,
-    minSpeedWithNegativeNature: 83,
-    maxSpeedWithNature: 137,
-    choiceScarfPercentage: 17,
-    choiceScarfIsMoreUsed: true,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [
-      { type: "usage", speed: 83, percentile: 32, percentage: 32, speedSp: 0, nature: "Brave" },
-      { type: "usage", speed: 93, percentile: 55, percentage: 23, speedSp: 0, nature: "Adamant" },
-      { type: "usage", speed: 137, percentile: 100, percentage: 24, speedSp: 32, nature: "Jolly" },
-      { type: "scarf", speed: 205, percentile: 100, percentage: 17, speedSp: 32, nature: "" }
-    ]
-  },
-  Scrafty: {
-    referenceDate: "2026-10",
-    baseSpeed: 58,
-    minSpeed: 78,
-    maxSpeed: 110,
-    minSpeedWithIvZero: 56,
-    minSpeedWithNegativeNature: 70,
-    maxSpeedWithNature: 121,
-    choiceScarfPercentage: 0,
-    choiceScarfIsMoreUsed: false,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [
-      { type: "usage", speed: 70, percentile: 29, percentage: 29, speedSp: 0, nature: "Brave" },
-      { type: "usage", speed: 78, percentile: 84, percentage: 55, speedSp: 0, nature: "Adamant" }
-    ]
-  },
-  Gyarados: {
-    referenceDate: "2026-10",
-    baseSpeed: 81,
-    minSpeed: 101,
-    maxSpeed: 133,
-    minSpeedWithIvZero: 77,
-    minSpeedWithNegativeNature: 90,
-    maxSpeedWithNature: 146,
-    choiceScarfPercentage: 1,
-    choiceScarfIsMoreUsed: false,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [
-      { type: "usage", speed: 101, percentile: 13, percentage: 11, speedSp: 0, nature: "Adamant" },
-      { type: "usage", speed: 133, percentile: 69, percentage: 17, speedSp: 32, nature: "Adamant" },
-      { type: "usage", speed: 146, percentile: 100, percentage: 15, speedSp: 32, nature: "Jolly" }
-    ]
-  },
-  "Houndoom-Mega": {
-    referenceDate: "2026-10",
-    baseSpeed: 115,
-    minSpeed: 135,
-    maxSpeed: 167,
-    minSpeedWithIvZero: 108,
-    minSpeedWithNegativeNature: 121,
-    maxSpeedWithNature: 183,
-    choiceScarfPercentage: 0,
-    choiceScarfIsMoreUsed: false,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [
-      { type: "usage", speed: 167, percentile: 23, percentage: 14, speedSp: 32, nature: "Modest" },
-      { type: "usage", speed: 183, percentile: 100, percentage: 62, speedSp: 32, nature: "Timid" }
-    ]
-  },
-  "Barbaracle-Mega": {
-    referenceDate: "2026-10",
-    baseSpeed: 88,
-    minSpeed: 108,
-    maxSpeed: 140,
-    minSpeedWithIvZero: 83,
-    minSpeedWithNegativeNature: 97,
-    maxSpeedWithNature: 154,
-    choiceScarfPercentage: 0,
-    choiceScarfIsMoreUsed: false,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [
-      { type: "usage", speed: 116, percentile: 57, percentage: 33, speedSp: 8, nature: "Adamant" },
-      { type: "usage", speed: 140, percentile: 94, percentage: 20, speedSp: 32, nature: "Adamant" }
-    ]
-  },
-  Skeledirge: {
-    referenceDate: "2026-10",
-    baseSpeed: 66,
-    minSpeed: 86,
-    maxSpeed: 118,
-    minSpeedWithIvZero: 63,
-    minSpeedWithNegativeNature: 77,
-    maxSpeedWithNature: 129,
-    choiceScarfPercentage: 3,
-    choiceScarfIsMoreUsed: false,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [
-      { type: "usage", speed: 77, percentile: 16, percentage: 16, speedSp: 0, nature: "Quiet" },
-      { type: "usage", speed: 86, percentile: 76, percentage: 60, speedSp: 0, nature: "Modest" }
-    ]
-  },
-  "Slowbro-Mega": {
-    referenceDate: "2026-10",
-    baseSpeed: 30,
-    minSpeed: 50,
-    maxSpeed: 82,
-    minSpeedWithIvZero: 31,
-    minSpeedWithNegativeNature: 45,
-    maxSpeedWithNature: 90,
-    choiceScarfPercentage: 0,
-    choiceScarfIsMoreUsed: false,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [
-      { type: "usage", speed: 45, percentile: 59, percentage: 59, speedSp: 0, nature: "Quiet" },
-      { type: "usage", speed: 50, percentile: 95, percentage: 36, speedSp: 0, nature: "Bold" }
-    ]
-  },
-  "Beedrill-Mega": {
-    referenceDate: "2026-10",
-    baseSpeed: 145,
-    minSpeed: 165,
-    maxSpeed: 197,
-    minSpeedWithIvZero: 135,
-    minSpeedWithNegativeNature: 148,
-    maxSpeedWithNature: 216,
-    choiceScarfPercentage: 0,
-    choiceScarfIsMoreUsed: false,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [
-      { type: "usage", speed: 197, percentile: 19, percentage: 15, speedSp: 32, nature: "Adamant" },
-      { type: "usage", speed: 216, percentile: 100, percentage: 60, speedSp: 32, nature: "Jolly" }
-    ]
-  },
-  Jolteon: {
-    referenceDate: "2026-10",
-    baseSpeed: 130,
-    minSpeed: 150,
-    maxSpeed: 182,
-    minSpeedWithIvZero: 121,
-    minSpeedWithNegativeNature: 135,
-    maxSpeedWithNature: 200,
-    choiceScarfPercentage: 19,
-    choiceScarfIsMoreUsed: false,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [
-      { type: "usage", speed: 200, percentile: 100, percentage: 84, speedSp: 32, nature: "Timid" },
-      { type: "scarf", speed: 300, percentile: 100, percentage: 19, speedSp: 32, nature: "" }
-    ]
-  },
-  Cofagrigus: {
-    referenceDate: "2026-10",
-    baseSpeed: 30,
-    minSpeed: 50,
-    maxSpeed: 82,
-    minSpeedWithIvZero: 31,
-    minSpeedWithNegativeNature: 45,
-    maxSpeedWithNature: 90,
-    choiceScarfPercentage: 0,
-    choiceScarfIsMoreUsed: false,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [
-      { type: "usage", speed: 45, percentile: 67, percentage: 67, speedSp: 0, nature: "Sassy" },
-      { type: "usage", speed: 50, percentile: 100, percentage: 33, speedSp: 0, nature: "Bold" }
-    ]
-  },
-  "Tauros-Paldea-Aqua": {
-    referenceDate: "2026-10",
-    baseSpeed: 100,
-    minSpeed: 120,
-    maxSpeed: 152,
-    minSpeedWithIvZero: 94,
-    minSpeedWithNegativeNature: 108,
-    maxSpeedWithNature: 167,
-    choiceScarfPercentage: 5,
-    choiceScarfIsMoreUsed: false,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [
-      { type: "usage", speed: 152, percentile: 53, percentage: 41, speedSp: 32, nature: "Adamant" },
-      { type: "usage", speed: 167, percentile: 100, percentage: 45, speedSp: 32, nature: "Jolly" },
-      { type: "scarf", speed: 250, percentile: 100, percentage: 5, speedSp: 32, nature: "" }
-    ]
-  },
-  "Clefable-Mega": {
-    referenceDate: "2026-10",
-    baseSpeed: 70,
-    minSpeed: 90,
-    maxSpeed: 122,
-    minSpeedWithIvZero: 67,
-    minSpeedWithNegativeNature: 81,
-    maxSpeedWithNature: 134,
-    choiceScarfPercentage: 0,
-    choiceScarfIsMoreUsed: false,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [
-      { type: "usage", speed: 81, percentile: 14, percentage: 14, speedSp: 0, nature: "Quiet" },
-      { type: "usage", speed: 90, percentile: 84, percentage: 70, speedSp: 0, nature: "Bold" }
-    ]
-  },
-  Meowstic: {
-    referenceDate: "2026-10",
-    baseSpeed: 104,
-    minSpeed: 124,
-    maxSpeed: 156,
-    minSpeedWithIvZero: 98,
-    minSpeedWithNegativeNature: 111,
-    maxSpeedWithNature: 171,
-    choiceScarfPercentage: 0,
-    choiceScarfIsMoreUsed: false,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [
-      { type: "usage", speed: 124, percentile: 72, percentage: 68, speedSp: 0, nature: "Calm" },
-      { type: "usage", speed: 171, percentile: 100, percentage: 11, speedSp: 32, nature: "Timid" }
-    ]
-  },
-  Alakazam: {
-    referenceDate: "2026-10",
-    baseSpeed: 120,
-    minSpeed: 140,
-    maxSpeed: 172,
-    minSpeedWithIvZero: 112,
-    minSpeedWithNegativeNature: 126,
-    maxSpeedWithNature: 189,
-    choiceScarfPercentage: 6,
-    choiceScarfIsMoreUsed: false,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [
-      { type: "usage", speed: 172, percentile: 33, percentage: 26, speedSp: 32, nature: "Modest" },
-      { type: "usage", speed: 189, percentile: 100, percentage: 61, speedSp: 32, nature: "Timid" },
-      { type: "scarf", speed: 283, percentile: 100, percentage: 6, speedSp: 32, nature: "" }
-    ]
-  },
-  Metagross: {
-    referenceDate: "2026-10",
-    baseSpeed: 70,
-    minSpeed: 90,
-    maxSpeed: 122,
-    minSpeedWithIvZero: 67,
-    minSpeedWithNegativeNature: 81,
-    maxSpeedWithNature: 134,
-    choiceScarfPercentage: 0,
-    choiceScarfIsMoreUsed: false,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [
-      { type: "usage", speed: 117, percentile: 36, percentage: 13, speedSp: 27, nature: "Adamant" },
-      { type: "usage", speed: 134, percentile: 100, percentage: 32, speedSp: 32, nature: "Jolly" }
-    ]
-  },
-  Vileplume: {
-    referenceDate: "2026-10",
-    baseSpeed: 50,
-    minSpeed: 70,
-    maxSpeed: 102,
-    minSpeedWithIvZero: 49,
-    minSpeedWithNegativeNature: 63,
-    maxSpeedWithNature: 112,
-    choiceScarfPercentage: 0,
-    choiceScarfIsMoreUsed: false,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [
-      { type: "usage", speed: 102, percentile: 38, percentage: 30, speedSp: 32, nature: "Modest" },
-      { type: "usage", speed: 112, percentile: 100, percentage: 59, speedSp: 32, nature: "Timid" }
-    ]
-  },
-  "Banette-Mega": {
-    referenceDate: "2026-10",
-    baseSpeed: 75,
-    minSpeed: 95,
-    maxSpeed: 127,
-    minSpeedWithIvZero: 72,
-    minSpeedWithNegativeNature: 85,
-    maxSpeedWithNature: 139,
-    choiceScarfPercentage: 0,
-    choiceScarfIsMoreUsed: false,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [
-      { type: "usage", speed: 85, percentile: 17, percentage: 17, speedSp: 0, nature: "Brave" },
-      { type: "usage", speed: 95, percentile: 51, percentage: 35, speedSp: 0, nature: "Adamant" },
-      { type: "usage", speed: 127, percentile: 100, percentage: 35, speedSp: 32, nature: "Adamant" }
-    ]
-  },
-  "Feraligatr-Mega": {
-    referenceDate: "2026-10",
-    baseSpeed: 78,
-    minSpeed: 98,
-    maxSpeed: 130,
-    minSpeedWithIvZero: 74,
-    minSpeedWithNegativeNature: 88,
-    maxSpeedWithNature: 143,
-    choiceScarfPercentage: 0,
-    choiceScarfIsMoreUsed: false,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [
-      { type: "usage", speed: 88, percentile: 15, percentage: 15, speedSp: 0, nature: "Brave" },
-      { type: "usage", speed: 98, percentile: 33, percentage: 18, speedSp: 0, nature: "Adamant" },
-      { type: "usage", speed: 130, percentile: 83, percentage: 19, speedSp: 32, nature: "Adamant" }
-    ]
-  },
-  Hawlucha: {
-    referenceDate: "2026-10",
-    baseSpeed: 118,
-    minSpeed: 138,
-    maxSpeed: 170,
-    minSpeedWithIvZero: 110,
-    minSpeedWithNegativeNature: 124,
-    maxSpeedWithNature: 187,
-    choiceScarfPercentage: 0,
-    choiceScarfIsMoreUsed: false,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [
-      { type: "usage", speed: 170, percentile: 34, percentage: 23, speedSp: 32, nature: "Adamant" },
-      { type: "usage", speed: 187, percentile: 100, percentage: 55, speedSp: 32, nature: "Jolly" }
-    ]
-  },
-  Noivern: {
-    referenceDate: "2026-10",
-    baseSpeed: 123,
-    minSpeed: 143,
-    maxSpeed: 175,
-    minSpeedWithIvZero: 115,
-    minSpeedWithNegativeNature: 128,
-    maxSpeedWithNature: 192,
-    choiceScarfPercentage: 3,
-    choiceScarfIsMoreUsed: false,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [{ type: "usage", speed: 192, percentile: 100, percentage: 82, speedSp: 32, nature: "Timid" }]
-  },
-  Spiritomb: {
-    referenceDate: "2026-10",
-    baseSpeed: 35,
-    minSpeed: 55,
-    maxSpeed: 87,
-    minSpeedWithIvZero: 36,
-    minSpeedWithNegativeNature: 49,
-    maxSpeedWithNature: 95,
-    choiceScarfPercentage: 0,
-    choiceScarfIsMoreUsed: false,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [
-      { type: "usage", speed: 49, percentile: 82, percentage: 82, speedSp: 0, nature: "Quiet" },
-      { type: "usage", speed: 55, percentile: 100, percentage: 17, speedSp: 0, nature: "Calm" }
-    ]
-  },
-  Quaquaval: {
-    referenceDate: "2026-10",
-    baseSpeed: 85,
-    minSpeed: 105,
-    maxSpeed: 137,
-    minSpeedWithIvZero: 81,
-    minSpeedWithNegativeNature: 94,
-    maxSpeedWithNature: 150,
-    choiceScarfPercentage: 14,
-    choiceScarfIsMoreUsed: false,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [
-      { type: "usage", speed: 137, percentile: 48, percentage: 30, speedSp: 32, nature: "Adamant" },
-      { type: "usage", speed: 144, percentile: 61, percentage: 12, speedSp: 26, nature: "Jolly" },
-      { type: "usage", speed: 150, percentile: 100, percentage: 38, speedSp: 32, nature: "Jolly" },
-      { type: "scarf", speed: 225, percentile: 100, percentage: 14, speedSp: 32, nature: "" }
-    ]
-  },
-  "Heracross-Mega": {
-    referenceDate: "2026-10",
-    baseSpeed: 75,
-    minSpeed: 95,
-    maxSpeed: 127,
-    minSpeedWithIvZero: 72,
-    minSpeedWithNegativeNature: 85,
-    maxSpeedWithNature: 139,
-    choiceScarfPercentage: 0,
-    choiceScarfIsMoreUsed: false,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [
-      { type: "usage", speed: 95, percentile: 44, percentage: 34, speedSp: 0, nature: "Adamant" },
-      { type: "usage", speed: 139, percentile: 100, percentage: 18, speedSp: 32, nature: "Jolly" }
-    ]
-  },
-  Glaceon: {
-    referenceDate: "2026-10",
-    baseSpeed: 65,
-    minSpeed: 85,
-    maxSpeed: 117,
-    minSpeedWithIvZero: 63,
-    minSpeedWithNegativeNature: 76,
-    maxSpeedWithNature: 128,
-    choiceScarfPercentage: 3,
-    choiceScarfIsMoreUsed: false,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [
-      { type: "usage", speed: 85, percentile: 50, percentage: 46, speedSp: 0, nature: "Modest" },
-      { type: "usage", speed: 95, percentile: 91, percentage: 38, speedSp: 10, nature: "Modest" }
-    ]
-  },
-  Gardevoir: {
-    referenceDate: "2026-10",
-    baseSpeed: 80,
-    minSpeed: 100,
-    maxSpeed: 132,
-    minSpeedWithIvZero: 76,
-    minSpeedWithNegativeNature: 90,
-    maxSpeedWithNature: 145,
-    choiceScarfPercentage: 1,
-    choiceScarfIsMoreUsed: true,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [
-      { type: "usage", speed: 100, percentile: 19, percentage: 14, speedSp: 0, nature: "Modest" },
-      { type: "usage", speed: 132, percentile: 72, percentage: 14, speedSp: 32, nature: "Modest" },
-      { type: "usage", speed: 145, percentile: 100, percentage: 20, speedSp: 32, nature: "Timid" }
-    ]
-  },
-  "Decidueye-Hisui": {
-    referenceDate: "2026-10",
-    baseSpeed: 60,
-    minSpeed: 80,
-    maxSpeed: 112,
-    minSpeedWithIvZero: 58,
-    minSpeedWithNegativeNature: 72,
-    maxSpeedWithNature: 123,
-    choiceScarfPercentage: 2,
-    choiceScarfIsMoreUsed: false,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [
-      { type: "usage", speed: 72, percentile: 34, percentage: 34, speedSp: 0, nature: "Brave" },
-      { type: "usage", speed: 80, percentile: 58, percentage: 24, speedSp: 0, nature: "Adamant" }
-    ]
-  },
-  Wyrdeer: {
-    referenceDate: "2026-10",
-    baseSpeed: 65,
-    minSpeed: 85,
-    maxSpeed: 117,
-    minSpeedWithIvZero: 63,
-    minSpeedWithNegativeNature: 76,
-    maxSpeedWithNature: 128,
-    choiceScarfPercentage: 2,
-    choiceScarfIsMoreUsed: false,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [
-      { type: "usage", speed: 76, percentile: 44, percentage: 44, speedSp: 0, nature: "Relaxed" },
-      { type: "usage", speed: 85, percentile: 75, percentage: 31, speedSp: 0, nature: "Modest" }
-    ]
-  },
-  Hydrapple: {
-    referenceDate: "2026-10",
-    baseSpeed: 44,
-    minSpeed: 64,
-    maxSpeed: 96,
-    minSpeedWithIvZero: 44,
-    minSpeedWithNegativeNature: 57,
-    maxSpeedWithNature: 105,
-    choiceScarfPercentage: 1,
-    choiceScarfIsMoreUsed: false,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [
-      { type: "usage", speed: 57, percentile: 54, percentage: 54, speedSp: 0, nature: "Quiet" },
-      { type: "usage", speed: 64, percentile: 91, percentage: 38, speedSp: 0, nature: "Modest" }
-    ]
-  },
-  "Chimecho-Mega": {
-    referenceDate: "2026-10",
-    baseSpeed: 65,
-    minSpeed: 85,
-    maxSpeed: 117,
-    minSpeedWithIvZero: 63,
-    minSpeedWithNegativeNature: 76,
-    maxSpeedWithNature: 128,
-    choiceScarfPercentage: 0,
-    choiceScarfIsMoreUsed: false,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [
-      { type: "usage", speed: 76, percentile: 29, percentage: 29, speedSp: 0, nature: "Quiet" },
-      { type: "usage", speed: 85, percentile: 91, percentage: 61, speedSp: 0, nature: "Modest" }
-    ]
-  },
-  "Pidgeot-Mega": {
-    referenceDate: "2026-10",
-    baseSpeed: 121,
-    minSpeed: 141,
-    maxSpeed: 173,
-    minSpeedWithIvZero: 113,
-    minSpeedWithNegativeNature: 126,
-    maxSpeedWithNature: 190,
-    choiceScarfPercentage: 0,
-    choiceScarfIsMoreUsed: false,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [
-      { type: "usage", speed: 181, percentile: 21, percentage: 13, speedSp: 24, nature: "Timid" },
-      { type: "usage", speed: 190, percentile: 100, percentage: 79, speedSp: 32, nature: "Timid" }
-    ]
-  },
-  Serperior: {
-    referenceDate: "2026-10",
-    baseSpeed: 113,
-    minSpeed: 133,
-    maxSpeed: 165,
-    minSpeedWithIvZero: 106,
-    minSpeedWithNegativeNature: 119,
-    maxSpeedWithNature: 181,
-    choiceScarfPercentage: 11,
-    choiceScarfIsMoreUsed: false,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [
-      { type: "usage", speed: 165, percentile: 33, percentage: 12, speedSp: 32, nature: "Modest" },
-      { type: "usage", speed: 181, percentile: 100, percentage: 55, speedSp: 32, nature: "Timid" },
-      { type: "scarf", speed: 271, percentile: 100, percentage: 11, speedSp: 32, nature: "" }
-    ]
-  },
-  Infernape: {
-    referenceDate: "2026-10",
-    baseSpeed: 108,
-    minSpeed: 128,
-    maxSpeed: 160,
-    minSpeedWithIvZero: 101,
-    minSpeedWithNegativeNature: 115,
-    maxSpeedWithNature: 176,
-    choiceScarfPercentage: 4,
-    choiceScarfIsMoreUsed: false,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [
-      { type: "usage", speed: 160, percentile: 32, percentage: 25, speedSp: 32, nature: "Modest" },
-      { type: "usage", speed: 176, percentile: 100, percentage: 64, speedSp: 32, nature: "Timid" }
-    ]
-  },
-  Orthworm: {
-    referenceDate: "2026-10",
-    baseSpeed: 65,
-    minSpeed: 85,
-    maxSpeed: 117,
-    minSpeedWithIvZero: 63,
-    minSpeedWithNegativeNature: 76,
-    maxSpeedWithNature: 128,
-    choiceScarfPercentage: 3,
-    choiceScarfIsMoreUsed: false,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [
-      { type: "usage", speed: 76, percentile: 25, percentage: 25, speedSp: 0, nature: "Relaxed" },
-      { type: "usage", speed: 85, percentile: 79, percentage: 54, speedSp: 0, nature: "Impish" },
-      { type: "usage", speed: 86, percentile: 89, percentage: 11, speedSp: 1, nature: "Impish" }
-    ]
-  },
-  Chandelure: {
-    referenceDate: "2026-10",
-    baseSpeed: 80,
-    minSpeed: 100,
-    maxSpeed: 132,
-    minSpeedWithIvZero: 76,
-    minSpeedWithNegativeNature: 90,
-    maxSpeedWithNature: 145,
-    choiceScarfPercentage: 8,
-    choiceScarfIsMoreUsed: false,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [
-      { type: "usage", speed: 90, percentile: 20, percentage: 20, speedSp: 0, nature: "Quiet" },
-      { type: "usage", speed: 100, percentile: 35, percentage: 15, speedSp: 0, nature: "Modest" },
-      { type: "usage", speed: 145, percentile: 100, percentage: 18, speedSp: 32, nature: "Timid" },
-      { type: "scarf", speed: 217, percentile: 100, percentage: 8, speedSp: 32, nature: "" }
-    ]
-  },
-  Bastiodon: {
-    referenceDate: "2026-10",
-    baseSpeed: 30,
-    minSpeed: 50,
-    maxSpeed: 82,
-    minSpeedWithIvZero: 31,
-    minSpeedWithNegativeNature: 45,
-    maxSpeedWithNature: 90,
-    choiceScarfPercentage: 0,
-    choiceScarfIsMoreUsed: false,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [
-      { type: "usage", speed: 45, percentile: 87, percentage: 87, speedSp: 0, nature: "Sassy" },
-      { type: "usage", speed: 50, percentile: 99, percentage: 12, speedSp: 0, nature: "Careful" }
-    ]
-  },
-  Greninja: {
-    referenceDate: "2026-10",
-    baseSpeed: 122,
-    minSpeed: 142,
-    maxSpeed: 174,
-    minSpeedWithIvZero: 114,
-    minSpeedWithNegativeNature: 127,
-    maxSpeedWithNature: 191,
-    choiceScarfPercentage: 6,
-    choiceScarfIsMoreUsed: false,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [
-      { type: "usage", speed: 174, percentile: 40, percentage: 27, speedSp: 32, nature: "Modest" },
-      { type: "usage", speed: 191, percentile: 100, percentage: 41, speedSp: 32, nature: "Timid" },
-      { type: "scarf", speed: 286, percentile: 100, percentage: 6, speedSp: 32, nature: "" }
-    ]
-  },
-  "Sableye-Mega": {
-    referenceDate: "2026-10",
-    baseSpeed: 20,
-    minSpeed: 40,
-    maxSpeed: 72,
-    minSpeedWithIvZero: 22,
-    minSpeedWithNegativeNature: 36,
-    maxSpeedWithNature: 79,
-    choiceScarfPercentage: 0,
-    choiceScarfIsMoreUsed: false,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [
-      { type: "usage", speed: 36, percentile: 43, percentage: 43, speedSp: 0, nature: "Sassy" },
-      { type: "usage", speed: 40, percentile: 98, percentage: 56, speedSp: 0, nature: "Bold" }
-    ]
-  },
-  "Medicham-Mega": {
-    referenceDate: "2026-10",
-    baseSpeed: 100,
-    minSpeed: 120,
-    maxSpeed: 152,
-    minSpeedWithIvZero: 94,
-    minSpeedWithNegativeNature: 108,
-    maxSpeedWithNature: 167,
-    choiceScarfPercentage: 0,
-    choiceScarfIsMoreUsed: false,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [
-      { type: "usage", speed: 120, percentile: 13, percentage: 12, speedSp: 0, nature: "Adamant" },
-      { type: "usage", speed: 152, percentile: 50, percentage: 31, speedSp: 32, nature: "Adamant" },
-      { type: "usage", speed: 167, percentile: 100, percentage: 47, speedSp: 32, nature: "Jolly" }
-    ]
-  },
-  Squawkabilly: {
-    referenceDate: "2026-10",
-    baseSpeed: 92,
-    minSpeed: 112,
-    maxSpeed: 144,
-    minSpeedWithIvZero: 87,
-    minSpeedWithNegativeNature: 100,
-    maxSpeedWithNature: 158,
-    choiceScarfPercentage: 71,
-    choiceScarfIsMoreUsed: true,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [
-      { type: "usage", speed: 158, percentile: 100, percentage: 89, speedSp: 32, nature: "Jolly" },
-      { type: "scarf", speed: 237, percentile: 100, percentage: 71, speedSp: 32, nature: "" }
-    ]
-  },
-  "Mr. Rime": {
-    referenceDate: "2026-10",
-    baseSpeed: 70,
-    minSpeed: 90,
-    maxSpeed: 122,
-    minSpeedWithIvZero: 67,
-    minSpeedWithNegativeNature: 81,
-    maxSpeedWithNature: 134,
-    choiceScarfPercentage: 1,
-    choiceScarfIsMoreUsed: false,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [
-      { type: "usage", speed: 81, percentile: 16, percentage: 16, speedSp: 0, nature: "Sassy" },
-      { type: "usage", speed: 90, percentile: 46, percentage: 30, speedSp: 0, nature: "Bold" },
-      { type: "usage", speed: 112, percentile: 76, percentage: 24, speedSp: 22, nature: "Bold" }
-    ]
-  },
-  Clawitzer: {
-    referenceDate: "2026-10",
-    baseSpeed: 59,
-    minSpeed: 79,
-    maxSpeed: 111,
-    minSpeedWithIvZero: 57,
-    minSpeedWithNegativeNature: 71,
-    maxSpeedWithNature: 122,
-    choiceScarfPercentage: 3,
-    choiceScarfIsMoreUsed: false,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [
-      { type: "usage", speed: 71, percentile: 44, percentage: 44, speedSp: 0, nature: "Quiet" },
-      { type: "usage", speed: 79, percentile: 77, percentage: 33, speedSp: 0, nature: "Modest" }
-    ]
-  },
-  Garganacl: {
-    referenceDate: "2026-10",
-    baseSpeed: 35,
-    minSpeed: 55,
-    maxSpeed: 87,
-    minSpeedWithIvZero: 36,
-    minSpeedWithNegativeNature: 49,
-    maxSpeedWithNature: 95,
-    choiceScarfPercentage: 0,
-    choiceScarfIsMoreUsed: false,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [
-      { type: "usage", speed: 49, percentile: 21, percentage: 21, speedSp: 0, nature: "Sassy" },
-      { type: "usage", speed: 55, percentile: 100, percentage: 79, speedSp: 0, nature: "Careful" }
-    ]
-  },
-  "Mr. Mime": {
-    referenceDate: "2026-10",
-    baseSpeed: 90,
-    minSpeed: 110,
-    maxSpeed: 142,
-    minSpeedWithIvZero: 85,
-    minSpeedWithNegativeNature: 99,
-    maxSpeedWithNature: 156,
-    choiceScarfPercentage: 1,
-    choiceScarfIsMoreUsed: false,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [
-      { type: "usage", speed: 110, percentile: 44, percentage: 37, speedSp: 0, nature: "Bold" },
-      { type: "usage", speed: 156, percentile: 100, percentage: 39, speedSp: 32, nature: "Timid" }
-    ]
-  },
-  Wigglytuff: {
-    referenceDate: "2026-10",
-    baseSpeed: 45,
-    minSpeed: 65,
-    maxSpeed: 97,
-    minSpeedWithIvZero: 45,
-    minSpeedWithNegativeNature: 58,
-    maxSpeedWithNature: 106,
-    choiceScarfPercentage: 0,
-    choiceScarfIsMoreUsed: false,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [
-      { type: "usage", speed: 58, percentile: 30, percentage: 30, speedSp: 0, nature: "Quiet" },
-      { type: "usage", speed: 65, percentile: 92, percentage: 62, speedSp: 0, nature: "Modest" }
-    ]
-  },
-  "Victreebel-Mega": {
-    referenceDate: "2026-10",
-    baseSpeed: 70,
-    minSpeed: 90,
-    maxSpeed: 122,
-    minSpeedWithIvZero: 67,
-    minSpeedWithNegativeNature: 81,
-    maxSpeedWithNature: 134,
-    choiceScarfPercentage: 0,
-    choiceScarfIsMoreUsed: false,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [{ type: "usage", speed: 81, percentile: 54, percentage: 54, speedSp: 0, nature: "Quiet" }]
-  },
-  Vaporeon: {
-    referenceDate: "2026-10",
-    baseSpeed: 65,
-    minSpeed: 85,
-    maxSpeed: 117,
-    minSpeedWithIvZero: 63,
-    minSpeedWithNegativeNature: 76,
-    maxSpeedWithNature: 128,
-    choiceScarfPercentage: 0,
-    choiceScarfIsMoreUsed: false,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [
-      { type: "usage", speed: 85, percentile: 69, percentage: 60, speedSp: 0, nature: "Bold" },
-      { type: "usage", speed: 92, percentile: 95, percentage: 16, speedSp: 7, nature: "Bold" }
-    ]
-  },
-  Torterra: {
-    referenceDate: "2026-10",
-    baseSpeed: 56,
-    minSpeed: 76,
-    maxSpeed: 108,
-    minSpeedWithIvZero: 54,
-    minSpeedWithNegativeNature: 68,
-    maxSpeedWithNature: 118,
-    choiceScarfPercentage: 0,
-    choiceScarfIsMoreUsed: false,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [
-      { type: "usage", speed: 68, percentile: 30, percentage: 30, speedSp: 0, nature: "Brave" },
-      { type: "usage", speed: 76, percentile: 62, percentage: 33, speedSp: 0, nature: "Impish" }
-    ]
-  },
-  Slowking: {
-    referenceDate: "2026-10",
-    baseSpeed: 30,
-    minSpeed: 50,
-    maxSpeed: 82,
-    minSpeedWithIvZero: 31,
-    minSpeedWithNegativeNature: 45,
-    maxSpeedWithNature: 90,
-    choiceScarfPercentage: 0,
-    choiceScarfIsMoreUsed: false,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [
-      { type: "usage", speed: 45, percentile: 84, percentage: 84, speedSp: 0, nature: "Quiet" },
-      { type: "usage", speed: 50, percentile: 100, percentage: 16, speedSp: 0, nature: "Bold" }
-    ]
-  },
-  Gengar: {
-    referenceDate: "2026-10",
-    baseSpeed: 110,
-    minSpeed: 130,
-    maxSpeed: 162,
-    minSpeedWithIvZero: 103,
-    minSpeedWithNegativeNature: 117,
-    maxSpeedWithNature: 178,
-    choiceScarfPercentage: 0,
-    choiceScarfIsMoreUsed: false,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [
-      { type: "usage", speed: 137, percentile: 21, percentage: 12, speedSp: 7, nature: "Modest" },
-      { type: "usage", speed: 178, percentile: 100, percentage: 23, speedSp: 32, nature: "Timid" }
-    ]
-  },
-  Espeon: {
-    referenceDate: "2026-10",
-    baseSpeed: 110,
-    minSpeed: 130,
-    maxSpeed: 162,
-    minSpeedWithIvZero: 103,
-    minSpeedWithNegativeNature: 117,
-    maxSpeedWithNature: 178,
-    choiceScarfPercentage: 12,
-    choiceScarfIsMoreUsed: false,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [
-      { type: "usage", speed: 162, percentile: 44, percentage: 22, speedSp: 32, nature: "Modest" },
-      { type: "usage", speed: 178, percentile: 100, percentage: 47, speedSp: 32, nature: "Timid" },
-      { type: "scarf", speed: 267, percentile: 100, percentage: 12, speedSp: 32, nature: "" }
-    ]
-  },
-  Arboliva: {
-    referenceDate: "2026-10",
-    baseSpeed: 39,
-    minSpeed: 59,
-    maxSpeed: 91,
-    minSpeedWithIvZero: 39,
-    minSpeedWithNegativeNature: 53,
-    maxSpeedWithNature: 100,
-    choiceScarfPercentage: 0,
-    choiceScarfIsMoreUsed: false,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [
-      { type: "usage", speed: 53, percentile: 28, percentage: 28, speedSp: 0, nature: "Quiet" },
-      { type: "usage", speed: 59, percentile: 100, percentage: 72, speedSp: 0, nature: "Calm" }
-    ]
-  },
-  "Meowstic-M-Mega": {
-    referenceDate: "2026-10",
-    baseSpeed: 124,
-    minSpeed: 144,
-    maxSpeed: 176,
-    minSpeedWithIvZero: 116,
-    minSpeedWithNegativeNature: 129,
-    maxSpeedWithNature: 193,
-    choiceScarfPercentage: 0,
-    choiceScarfIsMoreUsed: false,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [
-      { type: "usage", speed: 176, percentile: 25, percentage: 11, speedSp: 32, nature: "Modest" },
-      { type: "usage", speed: 193, percentile: 100, percentage: 66, speedSp: 32, nature: "Timid" }
-    ]
-  },
-  "Sharpedo-Mega": {
-    referenceDate: "2026-10",
-    baseSpeed: 105,
-    minSpeed: 125,
-    maxSpeed: 157,
-    minSpeedWithIvZero: 99,
-    minSpeedWithNegativeNature: 112,
-    maxSpeedWithNature: 172,
-    choiceScarfPercentage: 0,
-    choiceScarfIsMoreUsed: false,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [{ type: "usage", speed: 157, percentile: 85, percentage: 64, speedSp: 32, nature: "Adamant" }]
-  },
-  Chesnaught: {
-    referenceDate: "2026-10",
-    baseSpeed: 64,
-    minSpeed: 84,
-    maxSpeed: 116,
-    minSpeedWithIvZero: 62,
-    minSpeedWithNegativeNature: 75,
-    maxSpeedWithNature: 127,
-    choiceScarfPercentage: 0,
-    choiceScarfIsMoreUsed: false,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [
-      { type: "usage", speed: 75, percentile: 30, percentage: 30, speedSp: 0, nature: "Relaxed" },
-      { type: "usage", speed: 84, percentile: 89, percentage: 59, speedSp: 0, nature: "Adamant" }
-    ]
-  },
-  "Scolipede-Mega": {
-    referenceDate: "2026-10",
-    baseSpeed: 62,
-    minSpeed: 82,
-    maxSpeed: 114,
-    minSpeedWithIvZero: 60,
-    minSpeedWithNegativeNature: 73,
-    maxSpeedWithNature: 125,
-    choiceScarfPercentage: 0,
-    choiceScarfIsMoreUsed: false,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [
-      { type: "usage", speed: 82, percentile: 27, percentage: 26, speedSp: 0, nature: "Careful" },
-      { type: "usage", speed: 114, percentile: 91, percentage: 22, speedSp: 32, nature: "Adamant" }
-    ]
-  },
-  "Falinks-Mega": {
-    referenceDate: "2026-10",
-    baseSpeed: 100,
-    minSpeed: 120,
-    maxSpeed: 152,
-    minSpeedWithIvZero: 94,
-    minSpeedWithNegativeNature: 108,
-    maxSpeedWithNature: 167,
-    choiceScarfPercentage: 0,
-    choiceScarfIsMoreUsed: false,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [
-      { type: "usage", speed: 152, percentile: 53, percentage: 24, speedSp: 32, nature: "Adamant" },
-      { type: "usage", speed: 167, percentile: 100, percentage: 47, speedSp: 32, nature: "Jolly" }
-    ]
-  },
-  Salazzle: {
-    referenceDate: "2026-10",
-    baseSpeed: 117,
-    minSpeed: 137,
-    maxSpeed: 169,
-    minSpeedWithIvZero: 109,
-    minSpeedWithNegativeNature: 123,
-    maxSpeedWithNature: 185,
-    choiceScarfPercentage: 1,
-    choiceScarfIsMoreUsed: false,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [{ type: "usage", speed: 185, percentile: 100, percentage: 87, speedSp: 32, nature: "Timid" }]
-  },
-  Arcanine: {
-    referenceDate: "2026-10",
-    baseSpeed: 95,
-    minSpeed: 115,
-    maxSpeed: 147,
-    minSpeedWithIvZero: 90,
-    minSpeedWithNegativeNature: 103,
-    maxSpeedWithNature: 161,
-    choiceScarfPercentage: 0,
-    choiceScarfIsMoreUsed: false,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [
-      { type: "usage", speed: 115, percentile: 30, percentage: 29, speedSp: 0, nature: "Calm" },
-      { type: "usage", speed: 161, percentile: 100, percentage: 36, speedSp: 32, nature: "Jolly" }
-    ]
-  },
-  Golurk: {
-    referenceDate: "2026-10",
-    baseSpeed: 55,
-    minSpeed: 75,
-    maxSpeed: 107,
-    minSpeedWithIvZero: 54,
-    minSpeedWithNegativeNature: 67,
-    maxSpeedWithNature: 117,
-    choiceScarfPercentage: 1,
-    choiceScarfIsMoreUsed: false,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [
-      { type: "usage", speed: 67, percentile: 48, percentage: 48, speedSp: 0, nature: "Brave" },
-      { type: "usage", speed: 75, percentile: 76, percentage: 28, speedSp: 0, nature: "Adamant" }
-    ]
-  },
-  "Audino-Mega": {
-    referenceDate: "2026-10",
-    baseSpeed: 50,
-    minSpeed: 70,
-    maxSpeed: 102,
-    minSpeedWithIvZero: 49,
-    minSpeedWithNegativeNature: 63,
-    maxSpeedWithNature: 112,
-    choiceScarfPercentage: 0,
-    choiceScarfIsMoreUsed: false,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [
-      { type: "usage", speed: 63, percentile: 51, percentage: 51, speedSp: 0, nature: "Relaxed" },
-      { type: "usage", speed: 70, percentile: 96, percentage: 45, speedSp: 0, nature: "Bold" }
-    ]
-  },
-  Perrserker: {
-    referenceDate: "2026-10",
-    baseSpeed: 50,
-    minSpeed: 70,
-    maxSpeed: 102,
-    minSpeedWithIvZero: 49,
-    minSpeedWithNegativeNature: 63,
-    maxSpeedWithNature: 112,
-    choiceScarfPercentage: 1,
-    choiceScarfIsMoreUsed: false,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [
-      { type: "usage", speed: 63, percentile: 37, percentage: 37, speedSp: 0, nature: "Brave" },
-      { type: "usage", speed: 70, percentile: 88, percentage: 51, speedSp: 0, nature: "Adamant" }
-    ]
-  },
-  "Tauros-Paldea-Blaze": {
-    referenceDate: "2026-10",
-    baseSpeed: 100,
-    minSpeed: 120,
-    maxSpeed: 152,
-    minSpeedWithIvZero: 94,
-    minSpeedWithNegativeNature: 108,
-    maxSpeedWithNature: 167,
-    choiceScarfPercentage: 6,
-    choiceScarfIsMoreUsed: false,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [
-      { type: "usage", speed: 120, percentile: 14, percentage: 14, speedSp: 0, nature: "Careful" },
-      { type: "usage", speed: 152, percentile: 48, percentage: 13, speedSp: 32, nature: "Adamant" },
-      { type: "usage", speed: 167, percentile: 100, percentage: 49, speedSp: 32, nature: "Jolly" },
-      { type: "scarf", speed: 250, percentile: 100, percentage: 6, speedSp: 32, nature: "" }
-    ]
-  },
-  "Persian-Alola": {
-    referenceDate: "2026-10",
-    baseSpeed: 115,
-    minSpeed: 135,
-    maxSpeed: 167,
-    minSpeedWithIvZero: 108,
-    minSpeedWithNegativeNature: 121,
-    maxSpeedWithNature: 183,
-    choiceScarfPercentage: 1,
-    choiceScarfIsMoreUsed: false,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [{ type: "usage", speed: 183, percentile: 100, percentage: 54, speedSp: 32, nature: "Timid" }]
-  },
-  Reuniclus: {
-    referenceDate: "2026-10",
-    baseSpeed: 30,
-    minSpeed: 50,
-    maxSpeed: 82,
-    minSpeedWithIvZero: 31,
-    minSpeedWithNegativeNature: 45,
-    maxSpeedWithNature: 90,
-    choiceScarfPercentage: 0,
-    choiceScarfIsMoreUsed: false,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [
-      { type: "usage", speed: 45, percentile: 66, percentage: 66, speedSp: 0, nature: "Quiet" },
-      { type: "usage", speed: 50, percentile: 86, percentage: 20, speedSp: 0, nature: "Bold" }
-    ]
-  },
-  Aurorus: {
-    referenceDate: "2026-10",
-    baseSpeed: 58,
-    minSpeed: 78,
-    maxSpeed: 110,
-    minSpeedWithIvZero: 56,
-    minSpeedWithNegativeNature: 70,
-    maxSpeedWithNature: 121,
-    choiceScarfPercentage: 1,
-    choiceScarfIsMoreUsed: false,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [
-      { type: "usage", speed: 70, percentile: 55, percentage: 55, speedSp: 0, nature: "Quiet" },
-      { type: "usage", speed: 78, percentile: 85, percentage: 30, speedSp: 0, nature: "Modest" }
-    ]
-  },
-  Runerigus: {
-    referenceDate: "2026-10",
-    baseSpeed: 30,
-    minSpeed: 50,
-    maxSpeed: 82,
-    minSpeedWithIvZero: 31,
-    minSpeedWithNegativeNature: 45,
-    maxSpeedWithNature: 90,
-    choiceScarfPercentage: 0,
-    choiceScarfIsMoreUsed: false,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [
-      { type: "usage", speed: 45, percentile: 80, percentage: 80, speedSp: 0, nature: "Sassy" },
-      { type: "usage", speed: 50, percentile: 99, percentage: 19, speedSp: 0, nature: "Careful" }
-    ]
-  },
-  Conkeldurr: {
-    referenceDate: "2026-10",
-    baseSpeed: 45,
-    minSpeed: 65,
-    maxSpeed: 97,
-    minSpeedWithIvZero: 45,
-    minSpeedWithNegativeNature: 58,
-    maxSpeedWithNature: 106,
-    choiceScarfPercentage: 0,
-    choiceScarfIsMoreUsed: false,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [
-      { type: "usage", speed: 58, percentile: 62, percentage: 62, speedSp: 0, nature: "Brave" },
-      { type: "usage", speed: 65, percentile: 95, percentage: 33, speedSp: 0, nature: "Adamant" }
-    ]
-  },
-  Liepard: {
-    referenceDate: "2026-10",
-    baseSpeed: 106,
-    minSpeed: 126,
-    maxSpeed: 158,
-    minSpeedWithIvZero: 99,
-    minSpeedWithNegativeNature: 113,
-    maxSpeedWithNature: 173,
-    choiceScarfPercentage: 0,
-    choiceScarfIsMoreUsed: false,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [
-      { type: "usage", speed: 126, percentile: 25, percentage: 21, speedSp: 0, nature: "Rash" },
-      { type: "usage", speed: 158, percentile: 49, percentage: 17, speedSp: 32, nature: "Modest" },
-      { type: "usage", speed: 173, percentile: 100, percentage: 49, speedSp: 32, nature: "Naive" }
-    ]
-  },
-  "Rotom-Frost": {
-    referenceDate: "2026-10",
-    baseSpeed: 86,
-    minSpeed: 106,
-    maxSpeed: 138,
-    minSpeedWithIvZero: 81,
-    minSpeedWithNegativeNature: 95,
-    maxSpeedWithNature: 151,
-    choiceScarfPercentage: 65,
-    choiceScarfIsMoreUsed: true,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [
-      { type: "usage", speed: 138, percentile: 52, percentage: 22, speedSp: 32, nature: "Modest" },
-      { type: "usage", speed: 151, percentile: 100, percentage: 33, speedSp: 32, nature: "Timid" },
-      { type: "scarf", speed: 226, percentile: 100, percentage: 65, speedSp: 32, nature: "" }
-    ]
-  },
-  Blastoise: {
-    referenceDate: "2026-10",
-    baseSpeed: 78,
-    minSpeed: 98,
-    maxSpeed: 130,
-    minSpeedWithIvZero: 74,
-    minSpeedWithNegativeNature: 88,
-    maxSpeedWithNature: 143,
-    choiceScarfPercentage: 0,
-    choiceScarfIsMoreUsed: false,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [{ type: "usage", speed: 130, percentile: 95, percentage: 32, speedSp: 32, nature: "Modest" }]
-  },
-  Scolipede: {
-    referenceDate: "2026-10",
-    baseSpeed: 112,
-    minSpeed: 132,
-    maxSpeed: 164,
-    minSpeedWithIvZero: 105,
-    minSpeedWithNegativeNature: 118,
-    maxSpeedWithNature: 180,
-    choiceScarfPercentage: 0,
-    choiceScarfIsMoreUsed: false,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [
-      { type: "usage", speed: 132, percentile: 17, percentage: 16, speedSp: 0, nature: "Careful" },
-      { type: "usage", speed: 164, percentile: 81, percentage: 30, speedSp: 32, nature: "Adamant" },
-      { type: "usage", speed: 180, percentile: 100, percentage: 18, speedSp: 32, nature: "Jolly" }
-    ]
-  },
-  "Glalie-Mega": {
-    referenceDate: "2026-10",
-    baseSpeed: 100,
-    minSpeed: 120,
-    maxSpeed: 152,
-    minSpeedWithIvZero: 94,
-    minSpeedWithNegativeNature: 108,
-    maxSpeedWithNature: 167,
-    choiceScarfPercentage: 0,
-    choiceScarfIsMoreUsed: false,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [
-      { type: "usage", speed: 152, percentile: 61, percentage: 39, speedSp: 32, nature: "Adamant" },
-      { type: "usage", speed: 167, percentile: 100, percentage: 39, speedSp: 32, nature: "Jolly" }
-    ]
-  },
-  Audino: {
-    referenceDate: "2026-10",
-    baseSpeed: 50,
-    minSpeed: 70,
-    maxSpeed: 102,
-    minSpeedWithIvZero: 49,
-    minSpeedWithNegativeNature: 63,
-    maxSpeedWithNature: 112,
-    choiceScarfPercentage: 1,
-    choiceScarfIsMoreUsed: false,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [
-      { type: "usage", speed: 63, percentile: 53, percentage: 53, speedSp: 0, nature: "Relaxed" },
-      { type: "usage", speed: 70, percentile: 94, percentage: 40, speedSp: 0, nature: "Bold" }
-    ]
-  },
-  Pikachu: {
-    referenceDate: "2026-10",
-    baseSpeed: 90,
-    minSpeed: 110,
-    maxSpeed: 142,
-    minSpeedWithIvZero: 85,
-    minSpeedWithNegativeNature: 99,
-    maxSpeedWithNature: 156,
-    choiceScarfPercentage: 0,
-    choiceScarfIsMoreUsed: false,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [
-      { type: "usage", speed: 142, percentile: 28, percentage: 16, speedSp: 32, nature: "Lonely" },
-      { type: "usage", speed: 156, percentile: 100, percentage: 69, speedSp: 32, nature: "Hasty" }
-    ]
-  },
-  "Floette-Eternal": {
-    referenceDate: "2026-10",
-    baseSpeed: 92,
-    minSpeed: 112,
-    maxSpeed: 144,
-    minSpeedWithIvZero: 87,
-    minSpeedWithNegativeNature: 100,
-    maxSpeedWithNature: 158,
-    choiceScarfPercentage: 66,
-    choiceScarfIsMoreUsed: true,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [
-      { type: "usage", speed: 144, percentile: 71, percentage: 43, speedSp: 32, nature: "Modest" },
-      { type: "usage", speed: 158, percentile: 100, percentage: 16, speedSp: 32, nature: "Timid" },
-      { type: "scarf", speed: 237, percentile: 100, percentage: 66, speedSp: 32, nature: "" }
-    ]
-  },
-  Delphox: {
-    referenceDate: "2026-10",
-    baseSpeed: 104,
-    minSpeed: 124,
-    maxSpeed: 156,
-    minSpeedWithIvZero: 98,
-    minSpeedWithNegativeNature: 111,
-    maxSpeedWithNature: 171,
-    choiceScarfPercentage: 0,
-    choiceScarfIsMoreUsed: false,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [{ type: "usage", speed: 171, percentile: 100, percentage: 87, speedSp: 32, nature: "Timid" }]
-  },
-  Florges: {
-    referenceDate: "2026-10",
-    baseSpeed: 75,
-    minSpeed: 95,
-    maxSpeed: 127,
-    minSpeedWithIvZero: 72,
-    minSpeedWithNegativeNature: 85,
-    maxSpeedWithNature: 139,
-    choiceScarfPercentage: 4,
-    choiceScarfIsMoreUsed: false,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [{ type: "usage", speed: 95, percentile: 85, percentage: 78, speedSp: 0, nature: "Modest" }]
-  },
-  Toxicroak: {
-    referenceDate: "2026-10",
-    baseSpeed: 85,
-    minSpeed: 105,
-    maxSpeed: 137,
-    minSpeedWithIvZero: 81,
-    minSpeedWithNegativeNature: 94,
-    maxSpeedWithNature: 150,
-    choiceScarfPercentage: 1,
-    choiceScarfIsMoreUsed: false,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [
-      { type: "usage", speed: 105, percentile: 31, percentage: 25, speedSp: 0, nature: "Adamant" },
-      { type: "usage", speed: 137, percentile: 77, percentage: 35, speedSp: 32, nature: "Adamant" },
-      { type: "usage", speed: 150, percentile: 100, percentage: 23, speedSp: 32, nature: "Jolly" }
-    ]
-  },
-  Trevenant: {
-    referenceDate: "2026-10",
-    baseSpeed: 56,
-    minSpeed: 76,
-    maxSpeed: 108,
-    minSpeedWithIvZero: 54,
-    minSpeedWithNegativeNature: 68,
-    maxSpeedWithNature: 118,
-    choiceScarfPercentage: 0,
-    choiceScarfIsMoreUsed: false,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [
-      { type: "usage", speed: 68, percentile: 76, percentage: 76, speedSp: 0, nature: "Sassy" },
-      { type: "usage", speed: 76, percentile: 98, percentage: 22, speedSp: 0, nature: "Calm" }
-    ]
-  },
-  Lucario: {
-    referenceDate: "2026-10",
-    baseSpeed: 90,
-    minSpeed: 110,
-    maxSpeed: 142,
-    minSpeedWithIvZero: 85,
-    minSpeedWithNegativeNature: 99,
-    maxSpeedWithNature: 156,
-    choiceScarfPercentage: 1,
-    choiceScarfIsMoreUsed: false,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [
-      { type: "usage", speed: 142, percentile: 56, percentage: 22, speedSp: 32, nature: "Modest" },
-      { type: "usage", speed: 156, percentile: 100, percentage: 39, speedSp: 32, nature: "Timid" }
-    ]
-  },
-  Lycanroc: {
-    referenceDate: "2026-10",
-    baseSpeed: 112,
-    minSpeed: 132,
-    maxSpeed: 164,
-    minSpeedWithIvZero: 105,
-    minSpeedWithNegativeNature: 118,
-    maxSpeedWithNature: 180,
-    choiceScarfPercentage: 6,
-    choiceScarfIsMoreUsed: false,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [
-      { type: "usage", speed: 164, percentile: 50, percentage: 48, speedSp: 32, nature: "Adamant" },
-      { type: "usage", speed: 180, percentile: 100, percentage: 50, speedSp: 32, nature: "Jolly" },
-      { type: "scarf", speed: 270, percentile: 100, percentage: 6, speedSp: 32, nature: "" }
-    ]
-  },
-  "Rotom-Mow": {
-    referenceDate: "2026-10",
-    baseSpeed: 86,
-    minSpeed: 106,
-    maxSpeed: 138,
-    minSpeedWithIvZero: 81,
-    minSpeedWithNegativeNature: 95,
-    maxSpeedWithNature: 151,
-    choiceScarfPercentage: 31,
-    choiceScarfIsMoreUsed: true,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [
-      { type: "usage", speed: 106, percentile: 36, percentage: 35, speedSp: 0, nature: "Modest" },
-      { type: "usage", speed: 138, percentile: 74, percentage: 25, speedSp: 32, nature: "Modest" },
-      { type: "usage", speed: 151, percentile: 100, percentage: 26, speedSp: 32, nature: "Timid" },
-      { type: "scarf", speed: 226, percentile: 100, percentage: 31, speedSp: 32, nature: "" }
-    ]
-  },
-  Medicham: {
-    referenceDate: "2026-10",
-    baseSpeed: 80,
-    minSpeed: 100,
-    maxSpeed: 132,
-    minSpeedWithIvZero: 76,
-    minSpeedWithNegativeNature: 90,
-    maxSpeedWithNature: 145,
-    choiceScarfPercentage: 7,
-    choiceScarfIsMoreUsed: false,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [
-      { type: "usage", speed: 100, percentile: 17, percentage: 13, speedSp: 0, nature: "Adamant" },
-      { type: "usage", speed: 132, percentile: 45, percentage: 22, speedSp: 32, nature: "Adamant" },
-      { type: "usage", speed: 145, percentile: 100, percentage: 54, speedSp: 32, nature: "Jolly" },
-      { type: "scarf", speed: 217, percentile: 100, percentage: 7, speedSp: 32, nature: "" }
-    ]
-  },
-  Charizard: {
-    referenceDate: "2026-10",
-    baseSpeed: 100,
-    minSpeed: 120,
-    maxSpeed: 152,
-    minSpeedWithIvZero: 94,
-    minSpeedWithNegativeNature: 108,
-    maxSpeedWithNature: 167,
-    choiceScarfPercentage: 0,
-    choiceScarfIsMoreUsed: true,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [
-      { type: "usage", speed: 133, percentile: 29, percentage: 11, speedSp: 13, nature: "Modest" },
-      { type: "usage", speed: 167, percentile: 100, percentage: 13, speedSp: 32, nature: "Timid" }
-    ]
-  },
-  Roserade: {
-    referenceDate: "2026-10",
-    baseSpeed: 90,
-    minSpeed: 110,
-    maxSpeed: 142,
-    minSpeedWithIvZero: 85,
-    minSpeedWithNegativeNature: 99,
-    maxSpeedWithNature: 156,
-    choiceScarfPercentage: 58,
-    choiceScarfIsMoreUsed: true,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [
-      { type: "usage", speed: 142, percentile: 67, percentage: 56, speedSp: 32, nature: "Modest" },
-      { type: "usage", speed: 156, percentile: 100, percentage: 33, speedSp: 32, nature: "Timid" },
-      { type: "scarf", speed: 234, percentile: 100, percentage: 58, speedSp: 32, nature: "" }
-    ]
-  },
-  Typhlosion: {
-    referenceDate: "2026-10",
-    baseSpeed: 100,
-    minSpeed: 120,
-    maxSpeed: 152,
-    minSpeedWithIvZero: 94,
-    minSpeedWithNegativeNature: 108,
-    maxSpeedWithNature: 167,
-    choiceScarfPercentage: 64,
-    choiceScarfIsMoreUsed: true,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [
-      { type: "usage", speed: 151, percentile: 18, percentage: 15, speedSp: 31, nature: "Modest" },
-      { type: "usage", speed: 152, percentile: 66, percentage: 48, speedSp: 32, nature: "Modest" },
-      { type: "usage", speed: 167, percentile: 100, percentage: 33, speedSp: 32, nature: "Timid" },
-      { type: "scarf", speed: 250, percentile: 100, percentage: 64, speedSp: 32, nature: "" }
-    ]
-  },
-  Rampardos: {
-    referenceDate: "2026-10",
-    baseSpeed: 58,
-    minSpeed: 78,
-    maxSpeed: 110,
-    minSpeedWithIvZero: 56,
-    minSpeedWithNegativeNature: 70,
-    maxSpeedWithNature: 121,
-    choiceScarfPercentage: 34,
-    choiceScarfIsMoreUsed: false,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [
-      { type: "usage", speed: 70, percentile: 23, percentage: 23, speedSp: 0, nature: "Brave" },
-      { type: "usage", speed: 78, percentile: 58, percentage: 35, speedSp: 0, nature: "Adamant" },
-      { type: "usage", speed: 121, percentile: 100, percentage: 34, speedSp: 32, nature: "Jolly" },
-      { type: "scarf", speed: 181, percentile: 100, percentage: 34, speedSp: 32, nature: "" }
-    ]
-  },
-  "Slowbro-Galar": {
-    referenceDate: "2026-10",
-    baseSpeed: 30,
-    minSpeed: 50,
-    maxSpeed: 82,
-    minSpeedWithIvZero: 31,
-    minSpeedWithNegativeNature: 45,
-    maxSpeedWithNature: 90,
-    choiceScarfPercentage: 0,
-    choiceScarfIsMoreUsed: false,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [
-      { type: "usage", speed: 45, percentile: 44, percentage: 44, speedSp: 0, nature: "Quiet" },
-      { type: "usage", speed: 50, percentile: 100, percentage: 56, speedSp: 0, nature: "Modest" }
-    ]
-  },
-  Slurpuff: {
-    referenceDate: "2026-10",
-    baseSpeed: 72,
-    minSpeed: 92,
-    maxSpeed: 124,
-    minSpeedWithIvZero: 69,
-    minSpeedWithNegativeNature: 82,
-    maxSpeedWithNature: 136,
-    choiceScarfPercentage: 0,
-    choiceScarfIsMoreUsed: false,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [
-      { type: "usage", speed: 112, percentile: 44, percentage: 11, speedSp: 10, nature: "Timid" },
-      { type: "usage", speed: 124, percentile: 68, percentage: 17, speedSp: 32, nature: "Modest" },
-      { type: "usage", speed: 136, percentile: 100, percentage: 20, speedSp: 32, nature: "Timid" }
-    ]
-  },
-  Pangoro: {
-    referenceDate: "2026-10",
-    baseSpeed: 58,
-    minSpeed: 78,
-    maxSpeed: 110,
-    minSpeedWithIvZero: 56,
-    minSpeedWithNegativeNature: 70,
-    maxSpeedWithNature: 121,
-    choiceScarfPercentage: 1,
-    choiceScarfIsMoreUsed: false,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [
-      { type: "usage", speed: 70, percentile: 34, percentage: 34, speedSp: 0, nature: "Relaxed" },
-      { type: "usage", speed: 78, percentile: 56, percentage: 22, speedSp: 0, nature: "Adamant" },
-      { type: "usage", speed: 101, percentile: 78, percentage: 17, speedSp: 23, nature: "Adamant" }
-    ]
-  },
-  Rotom: {
-    referenceDate: "2026-10",
-    baseSpeed: 91,
-    minSpeed: 111,
-    maxSpeed: 143,
-    minSpeedWithIvZero: 86,
-    minSpeedWithNegativeNature: 99,
-    maxSpeedWithNature: 157,
-    choiceScarfPercentage: 92,
-    choiceScarfIsMoreUsed: true,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [
-      { type: "usage", speed: 157, percentile: 100, percentage: 73, speedSp: 32, nature: "Timid" },
-      { type: "scarf", speed: 235, percentile: 100, percentage: 92, speedSp: 32, nature: "" }
-    ]
-  },
-  Leafeon: {
-    referenceDate: "2026-10",
-    baseSpeed: 95,
-    minSpeed: 115,
-    maxSpeed: 147,
-    minSpeedWithIvZero: 90,
-    minSpeedWithNegativeNature: 103,
-    maxSpeedWithNature: 161,
-    choiceScarfPercentage: 0,
-    choiceScarfIsMoreUsed: false,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [
-      { type: "usage", speed: 115, percentile: 24, percentage: 24, speedSp: 0, nature: "Impish" },
-      { type: "usage", speed: 125, percentile: 46, percentage: 11, speedSp: 10, nature: "Adamant" },
-      { type: "usage", speed: 147, percentile: 91, percentage: 33, speedSp: 32, nature: "Adamant" }
-    ]
-  },
-  Dedenne: {
-    referenceDate: "2026-10",
-    baseSpeed: 101,
-    minSpeed: 121,
-    maxSpeed: 153,
-    minSpeedWithIvZero: 95,
-    minSpeedWithNegativeNature: 108,
-    maxSpeedWithNature: 168,
-    choiceScarfPercentage: 59,
-    choiceScarfIsMoreUsed: true,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [
-      { type: "usage", speed: 150, percentile: 42, percentage: 22, speedSp: 29, nature: "Modest" },
-      { type: "usage", speed: 153, percentile: 58, percentage: 16, speedSp: 32, nature: "Modest" },
-      { type: "usage", speed: 168, percentile: 100, percentage: 39, speedSp: 32, nature: "Timid" },
-      { type: "scarf", speed: 252, percentile: 100, percentage: 59, speedSp: 32, nature: "" }
-    ]
-  },
-  Scovillain: {
-    referenceDate: "2026-10",
-    baseSpeed: 75,
-    minSpeed: 95,
-    maxSpeed: 127,
-    minSpeedWithIvZero: 72,
-    minSpeedWithNegativeNature: 85,
-    maxSpeedWithNature: 139,
-    choiceScarfPercentage: 0,
-    choiceScarfIsMoreUsed: false,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [{ type: "usage", speed: 95, percentile: 75, percentage: 71, speedSp: 0, nature: "Calm" }]
-  },
-  "Emboar-Mega": {
-    referenceDate: "2026-10",
-    baseSpeed: 75,
-    minSpeed: 95,
-    maxSpeed: 127,
-    minSpeedWithIvZero: 72,
-    minSpeedWithNegativeNature: 85,
-    maxSpeedWithNature: 139,
-    choiceScarfPercentage: 0,
-    choiceScarfIsMoreUsed: false,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [
-      { type: "usage", speed: 85, percentile: 24, percentage: 24, speedSp: 0, nature: "Brave" },
-      { type: "usage", speed: 95, percentile: 79, percentage: 54, speedSp: 0, nature: "Adamant" }
-    ]
-  },
-  Golisopod: {
-    referenceDate: "2026-10",
-    baseSpeed: 40,
-    minSpeed: 60,
-    maxSpeed: 92,
-    minSpeedWithIvZero: 40,
-    minSpeedWithNegativeNature: 54,
-    maxSpeedWithNature: 101,
-    choiceScarfPercentage: 0,
-    choiceScarfIsMoreUsed: false,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [
-      { type: "usage", speed: 54, percentile: 16, percentage: 16, speedSp: 0, nature: "Brave" },
-      { type: "usage", speed: 60, percentile: 74, percentage: 58, speedSp: 0, nature: "Adamant" },
-      { type: "usage", speed: 61, percentile: 86, percentage: 11, speedSp: 1, nature: "Adamant" }
-    ]
-  },
-  Beartic: {
-    referenceDate: "2026-10",
-    baseSpeed: 50,
-    minSpeed: 70,
-    maxSpeed: 102,
-    minSpeedWithIvZero: 49,
-    minSpeedWithNegativeNature: 63,
-    maxSpeedWithNature: 112,
-    choiceScarfPercentage: 6,
-    choiceScarfIsMoreUsed: false,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [
-      { type: "usage", speed: 102, percentile: 63, percentage: 31, speedSp: 32, nature: "Adamant" },
-      { type: "usage", speed: 112, percentile: 100, percentage: 31, speedSp: 32, nature: "Jolly" },
-      { type: "scarf", speed: 168, percentile: 100, percentage: 6, speedSp: 32, nature: "" }
-    ]
-  },
-  Sceptile: {
-    referenceDate: "2026-10",
-    baseSpeed: 120,
-    minSpeed: 140,
-    maxSpeed: 172,
-    minSpeedWithIvZero: 112,
-    minSpeedWithNegativeNature: 126,
-    maxSpeedWithNature: 189,
-    choiceScarfPercentage: 0,
-    choiceScarfIsMoreUsed: false,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [
-      { type: "usage", speed: 172, percentile: 17, percentage: 11, speedSp: 32, nature: "Modest" },
-      { type: "usage", speed: 189, percentile: 100, percentage: 66, speedSp: 32, nature: "Timid" }
-    ]
-  },
-  Tyrantrum: {
-    referenceDate: "2026-10",
-    baseSpeed: 71,
-    minSpeed: 91,
-    maxSpeed: 123,
-    minSpeedWithIvZero: 68,
-    minSpeedWithNegativeNature: 81,
-    maxSpeedWithNature: 135,
-    choiceScarfPercentage: 20,
-    choiceScarfIsMoreUsed: false,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [
-      { type: "usage", speed: 81, percentile: 19, percentage: 19, speedSp: 0, nature: "Brave" },
-      { type: "usage", speed: 91, percentile: 60, percentage: 41, speedSp: 0, nature: "Adamant" },
-      { type: "usage", speed: 123, percentile: 82, percentage: 19, speedSp: 32, nature: "Adamant" },
-      { type: "scarf", speed: 202, percentile: 100, percentage: 20, speedSp: 32, nature: "" }
-    ]
-  },
-  "Pinsir-Mega": {
-    referenceDate: "2026-10",
-    baseSpeed: 105,
-    minSpeed: 125,
-    maxSpeed: 157,
-    minSpeedWithIvZero: 99,
-    minSpeedWithNegativeNature: 112,
-    maxSpeedWithNature: 172,
-    choiceScarfPercentage: 0,
-    choiceScarfIsMoreUsed: false,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [
-      { type: "usage", speed: 157, percentile: 39, percentage: 13, speedSp: 32, nature: "Adamant" },
-      { type: "usage", speed: 172, percentile: 100, percentage: 58, speedSp: 32, nature: "Jolly" }
-    ]
-  },
-  Feraligatr: {
-    referenceDate: "2026-10",
-    baseSpeed: 78,
-    minSpeed: 98,
-    maxSpeed: 130,
-    minSpeedWithIvZero: 74,
-    minSpeedWithNegativeNature: 88,
-    maxSpeedWithNature: 143,
-    choiceScarfPercentage: 0,
-    choiceScarfIsMoreUsed: false,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [
-      { type: "usage", speed: 88, percentile: 12, percentage: 12, speedSp: 0, nature: "Brave" },
-      { type: "usage", speed: 98, percentile: 36, percentage: 24, speedSp: 0, nature: "Adamant" },
-      { type: "usage", speed: 130, percentile: 85, percentage: 16, speedSp: 32, nature: "Adamant" }
-    ]
-  },
-  Gogoat: {
-    referenceDate: "2026-10",
-    baseSpeed: 68,
-    minSpeed: 88,
-    maxSpeed: 120,
-    minSpeedWithIvZero: 65,
-    minSpeedWithNegativeNature: 79,
-    maxSpeedWithNature: 132,
-    choiceScarfPercentage: 0,
-    choiceScarfIsMoreUsed: false,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [{ type: "usage", speed: 88, percentile: 90, percentage: 88, speedSp: 0, nature: "Adamant" }]
-  },
-  Thievul: {
-    referenceDate: "2026-10",
-    baseSpeed: 90,
-    minSpeed: 110,
-    maxSpeed: 142,
-    minSpeedWithIvZero: 85,
-    minSpeedWithNegativeNature: 99,
-    maxSpeedWithNature: 156,
-    choiceScarfPercentage: 1,
-    choiceScarfIsMoreUsed: false,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [
-      { type: "usage", speed: 112, percentile: 16, percentage: 12, speedSp: 2, nature: "Bold" },
-      { type: "usage", speed: 121, percentile: 44, percentage: 24, speedSp: 0, nature: "Timid" },
-      { type: "usage", speed: 156, percentile: 100, percentage: 27, speedSp: 32, nature: "Timid" }
-    ]
-  },
-  Polteageist: {
-    referenceDate: "2026-10",
-    baseSpeed: 70,
-    minSpeed: 90,
-    maxSpeed: 122,
-    minSpeedWithIvZero: 67,
-    minSpeedWithNegativeNature: 81,
-    maxSpeedWithNature: 134,
-    choiceScarfPercentage: 1,
-    choiceScarfIsMoreUsed: false,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [
-      { type: "usage", speed: 90, percentile: 39, percentage: 34, speedSp: 0, nature: "Bold" },
-      { type: "usage", speed: 122, percentile: 84, percentage: 40, speedSp: 32, nature: "Modest" },
-      { type: "usage", speed: 134, percentile: 100, percentage: 16, speedSp: 32, nature: "Timid" }
-    ]
-  },
-  Slowbro: {
-    referenceDate: "2026-10",
+    referenceDate: "2026-11",
     baseSpeed: 30,
     minSpeed: 50,
     maxSpeed: 82,
@@ -4521,411 +1921,99 @@ export const SPEED_STATISTICS_REG_MC: Record<string, SpeedData> = {
     boosterEnergyIsMoreUsed: false,
     statistics: [
       { type: "usage", speed: 45, percentile: 60, percentage: 60, speedSp: 0, nature: "Quiet" },
-      { type: "usage", speed: 50, percentile: 95, percentage: 35, speedSp: 0, nature: "Bold" }
+      { type: "usage", speed: 50, percentile: 99, percentage: 39, speedSp: 0, nature: "Modest" }
     ]
   },
-  Watchog: {
-    referenceDate: "2026-10",
-    baseSpeed: 77,
-    minSpeed: 97,
-    maxSpeed: 129,
-    minSpeedWithIvZero: 73,
-    minSpeedWithNegativeNature: 87,
-    maxSpeedWithNature: 141,
-    choiceScarfPercentage: 7,
-    choiceScarfIsMoreUsed: false,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [
-      { type: "usage", speed: 97, percentile: 99, percentage: 98, speedSp: 0, nature: "Impish" },
-      { type: "scarf", speed: 211, percentile: 100, percentage: 7, speedSp: 32, nature: "" }
-    ]
-  },
-  "Farfetch’d": {
-    referenceDate: "2026-10",
+  Swampert: {
+    referenceDate: "2026-11",
     baseSpeed: 60,
     minSpeed: 80,
     maxSpeed: 112,
     minSpeedWithIvZero: 58,
     minSpeedWithNegativeNature: 72,
     maxSpeedWithNature: 123,
-    choiceScarfPercentage: 32,
-    choiceScarfIsMoreUsed: false,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [
-      { type: "usage", speed: 80, percentile: 31, percentage: 25, speedSp: 0, nature: "Adamant" },
-      { type: "usage", speed: 123, percentile: 100, percentage: 54, speedSp: 32, nature: "Jolly" },
-      { type: "scarf", speed: 184, percentile: 100, percentage: 32, speedSp: 32, nature: "" }
-    ]
-  },
-  Steelix: {
-    referenceDate: "2026-10",
-    baseSpeed: 30,
-    minSpeed: 50,
-    maxSpeed: 82,
-    minSpeedWithIvZero: 31,
-    minSpeedWithNegativeNature: 45,
-    maxSpeedWithNature: 90,
     choiceScarfPercentage: 0,
     choiceScarfIsMoreUsed: false,
     boosterEnergyPercentage: 0,
     boosterEnergyIsMoreUsed: false,
     statistics: [
-      { type: "usage", speed: 45, percentile: 47, percentage: 47, speedSp: 0, nature: "Brave" },
-      { type: "usage", speed: 50, percentile: 99, percentage: 52, speedSp: 0, nature: "Adamant" }
+      { type: "usage", speed: 102, percentile: 59, percentage: 13, speedSp: 22, nature: "Adamant" },
+      { type: "usage", speed: 112, percentile: 98, percentage: 22, speedSp: 32, nature: "Adamant" }
     ]
   },
-  Machamp: {
-    referenceDate: "2026-10",
-    baseSpeed: 55,
-    minSpeed: 75,
-    maxSpeed: 107,
-    minSpeedWithIvZero: 54,
-    minSpeedWithNegativeNature: 67,
-    maxSpeedWithNature: 117,
-    choiceScarfPercentage: 0,
-    choiceScarfIsMoreUsed: false,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [
-      { type: "usage", speed: 67, percentile: 31, percentage: 31, speedSp: 0, nature: "Brave" },
-      { type: "usage", speed: 75, percentile: 60, percentage: 29, speedSp: 0, nature: "Adamant" },
-      { type: "usage", speed: 107, percentile: 98, percentage: 17, speedSp: 32, nature: "Adamant" }
-    ]
-  },
-  "Avalugg-Hisui": {
-    referenceDate: "2026-10",
-    baseSpeed: 38,
-    minSpeed: 58,
-    maxSpeed: 90,
-    minSpeedWithIvZero: 38,
-    minSpeedWithNegativeNature: 52,
-    maxSpeedWithNature: 99,
-    choiceScarfPercentage: 0,
-    choiceScarfIsMoreUsed: false,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [
-      { type: "usage", speed: 52, percentile: 65, percentage: 65, speedSp: 0, nature: "Brave" },
-      { type: "usage", speed: 58, percentile: 96, percentage: 31, speedSp: 0, nature: "Adamant" }
-    ]
-  },
-  Toucannon: {
-    referenceDate: "2026-10",
-    baseSpeed: 60,
-    minSpeed: 80,
-    maxSpeed: 112,
-    minSpeedWithIvZero: 58,
-    minSpeedWithNegativeNature: 72,
-    maxSpeedWithNature: 123,
-    choiceScarfPercentage: 9,
-    choiceScarfIsMoreUsed: false,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [
-      { type: "usage", speed: 72, percentile: 34, percentage: 34, speedSp: 0, nature: "Brave" },
-      { type: "usage", speed: 80, percentile: 63, percentage: 29, speedSp: 0, nature: "Adamant" },
-      { type: "usage", speed: 112, percentile: 87, percentage: 15, speedSp: 32, nature: "Adamant" },
-      { type: "scarf", speed: 184, percentile: 100, percentage: 9, speedSp: 32, nature: "" }
-    ]
-  },
-  Goodra: {
-    referenceDate: "2026-10",
-    baseSpeed: 80,
-    minSpeed: 100,
-    maxSpeed: 132,
-    minSpeedWithIvZero: 76,
-    minSpeedWithNegativeNature: 90,
-    maxSpeedWithNature: 145,
-    choiceScarfPercentage: 2,
-    choiceScarfIsMoreUsed: false,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [{ type: "usage", speed: 100, percentile: 64, percentage: 57, speedSp: 0, nature: "Modest" }]
-  },
-  Zoroark: {
-    referenceDate: "2026-10",
-    baseSpeed: 105,
-    minSpeed: 125,
-    maxSpeed: 157,
-    minSpeedWithIvZero: 99,
-    minSpeedWithNegativeNature: 112,
-    maxSpeedWithNature: 172,
-    choiceScarfPercentage: 23,
-    choiceScarfIsMoreUsed: false,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [
-      { type: "usage", speed: 150, percentile: 21, percentage: 15, speedSp: 25, nature: "Modest" },
-      { type: "usage", speed: 157, percentile: 34, percentage: 13, speedSp: 32, nature: "Modest" },
-      { type: "usage", speed: 172, percentile: 100, percentage: 66, speedSp: 32, nature: "Naive" },
-      { type: "scarf", speed: 258, percentile: 100, percentage: 23, speedSp: 32, nature: "" }
-    ]
-  },
-  Ariados: {
-    referenceDate: "2026-10",
+  Rhyperior: {
+    referenceDate: "2026-11",
     baseSpeed: 40,
     minSpeed: 60,
     maxSpeed: 92,
     minSpeedWithIvZero: 40,
     minSpeedWithNegativeNature: 54,
     maxSpeedWithNature: 101,
-    choiceScarfPercentage: 0,
-    choiceScarfIsMoreUsed: false,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [{ type: "usage", speed: 60, percentile: 84, percentage: 75, speedSp: 0, nature: "Impish" }]
-  },
-  Aromatisse: {
-    referenceDate: "2026-10",
-    baseSpeed: 29,
-    minSpeed: 49,
-    maxSpeed: 81,
-    minSpeedWithIvZero: 30,
-    minSpeedWithNegativeNature: 44,
-    maxSpeedWithNature: 89,
-    choiceScarfPercentage: 0,
-    choiceScarfIsMoreUsed: false,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [
-      { type: "usage", speed: 44, percentile: 84, percentage: 84, speedSp: 0, nature: "Sassy" },
-      { type: "usage", speed: 49, percentile: 100, percentage: 12, speedSp: 0, nature: "Hardy" }
-    ]
-  },
-  "Rotom-Fan": {
-    referenceDate: "2026-10",
-    baseSpeed: 86,
-    minSpeed: 106,
-    maxSpeed: 138,
-    minSpeedWithIvZero: 81,
-    minSpeedWithNegativeNature: 95,
-    maxSpeedWithNature: 151,
-    choiceScarfPercentage: 13,
-    choiceScarfIsMoreUsed: false,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [
-      { type: "usage", speed: 106, percentile: 78, percentage: 69, speedSp: 0, nature: "Bold" },
-      { type: "scarf", speed: 226, percentile: 100, percentage: 13, speedSp: 32, nature: "" }
-    ]
-  },
-  Sandaconda: {
-    referenceDate: "2026-10",
-    baseSpeed: 71,
-    minSpeed: 91,
-    maxSpeed: 123,
-    minSpeedWithIvZero: 68,
-    minSpeedWithNegativeNature: 81,
-    maxSpeedWithNature: 135,
-    choiceScarfPercentage: 0,
-    choiceScarfIsMoreUsed: false,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [
-      { type: "usage", speed: 81, percentile: 14, percentage: 14, speedSp: 0, nature: "Relaxed" },
-      { type: "usage", speed: 91, percentile: 96, percentage: 82, speedSp: 0, nature: "Adamant" }
-    ]
-  },
-  Diggersby: {
-    referenceDate: "2026-10",
-    baseSpeed: 78,
-    minSpeed: 98,
-    maxSpeed: 130,
-    minSpeedWithIvZero: 74,
-    minSpeedWithNegativeNature: 88,
-    maxSpeedWithNature: 143,
-    choiceScarfPercentage: 10,
-    choiceScarfIsMoreUsed: false,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [
-      { type: "usage", speed: 88, percentile: 15, percentage: 15, speedSp: 0, nature: "Brave" },
-      { type: "usage", speed: 98, percentile: 34, percentage: 19, speedSp: 0, nature: "Adamant" },
-      { type: "usage", speed: 130, percentile: 89, percentage: 25, speedSp: 32, nature: "Adamant" },
-      { type: "scarf", speed: 214, percentile: 100, percentage: 10, speedSp: 32, nature: "" }
-    ]
-  },
-  Morpeko: {
-    referenceDate: "2026-10",
-    baseSpeed: 97,
-    minSpeed: 117,
-    maxSpeed: 149,
-    minSpeedWithIvZero: 91,
-    minSpeedWithNegativeNature: 105,
-    maxSpeedWithNature: 163,
-    choiceScarfPercentage: 2,
-    choiceScarfIsMoreUsed: false,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [
-      { type: "usage", speed: 137, percentile: 15, percentage: 15, speedSp: 20, nature: "Adamant" },
-      { type: "usage", speed: 149, percentile: 37, percentage: 18, speedSp: 32, nature: "Adamant" },
-      { type: "usage", speed: 163, percentile: 100, percentage: 62, speedSp: 32, nature: "Jolly" }
-    ]
-  },
-  Luxray: {
-    referenceDate: "2026-10",
-    baseSpeed: 70,
-    minSpeed: 90,
-    maxSpeed: 122,
-    minSpeedWithIvZero: 67,
-    minSpeedWithNegativeNature: 81,
-    maxSpeedWithNature: 134,
-    choiceScarfPercentage: 3,
-    choiceScarfIsMoreUsed: false,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [
-      { type: "usage", speed: 90, percentile: 35, percentage: 24, speedSp: 0, nature: "Adamant" },
-      { type: "usage", speed: 122, percentile: 77, percentage: 18, speedSp: 32, nature: "Adamant" },
-      { type: "usage", speed: 134, percentile: 100, percentage: 23, speedSp: 32, nature: "Jolly" }
-    ]
-  },
-  Swalot: {
-    referenceDate: "2026-10",
-    baseSpeed: 55,
-    minSpeed: 75,
-    maxSpeed: 107,
-    minSpeedWithIvZero: 54,
-    minSpeedWithNegativeNature: 67,
-    maxSpeedWithNature: 117,
-    choiceScarfPercentage: 0,
-    choiceScarfIsMoreUsed: false,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [
-      { type: "usage", speed: 67, percentile: 46, percentage: 46, speedSp: 0, nature: "Relaxed" },
-      { type: "usage", speed: 75, percentile: 94, percentage: 48, speedSp: 0, nature: "Calm" }
-    ]
-  },
-  Flapple: {
-    referenceDate: "2026-10",
-    baseSpeed: 70,
-    minSpeed: 90,
-    maxSpeed: 122,
-    minSpeedWithIvZero: 67,
-    minSpeedWithNegativeNature: 81,
-    maxSpeedWithNature: 134,
-    choiceScarfPercentage: 15,
-    choiceScarfIsMoreUsed: false,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [
-      { type: "usage", speed: 90, percentile: 31, percentage: 21, speedSp: 0, nature: "Adamant" },
-      { type: "usage", speed: 122, percentile: 60, percentage: 26, speedSp: 32, nature: "Adamant" },
-      { type: "usage", speed: 134, percentile: 100, percentage: 40, speedSp: 32, nature: "Jolly" },
-      { type: "scarf", speed: 201, percentile: 100, percentage: 15, speedSp: 32, nature: "" }
-    ]
-  },
-  Abomasnow: {
-    referenceDate: "2026-10",
-    baseSpeed: 60,
-    minSpeed: 80,
-    maxSpeed: 112,
-    minSpeedWithIvZero: 58,
-    minSpeedWithNegativeNature: 72,
-    maxSpeedWithNature: 123,
-    choiceScarfPercentage: 0,
-    choiceScarfIsMoreUsed: false,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [
-      { type: "usage", speed: 72, percentile: 84, percentage: 84, speedSp: 0, nature: "Quiet" },
-      { type: "usage", speed: 80, percentile: 95, percentage: 12, speedSp: 0, nature: "Modest" }
-    ]
-  },
-  Starmie: {
-    referenceDate: "2026-10",
-    baseSpeed: 115,
-    minSpeed: 135,
-    maxSpeed: 167,
-    minSpeedWithIvZero: 108,
-    minSpeedWithNegativeNature: 121,
-    maxSpeedWithNature: 183,
-    choiceScarfPercentage: 1,
-    choiceScarfIsMoreUsed: true,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [
-      { type: "usage", speed: 167, percentile: 24, percentage: 14, speedSp: 32, nature: "Adamant" },
-      { type: "usage", speed: 168, percentile: 38, percentage: 14, speedSp: 18, nature: "Hasty" },
-      { type: "usage", speed: 183, percentile: 100, percentage: 45, speedSp: 32, nature: "Jolly" }
-    ]
-  },
-  Appletun: {
-    referenceDate: "2026-10",
-    baseSpeed: 30,
-    minSpeed: 50,
-    maxSpeed: 82,
-    minSpeedWithIvZero: 31,
-    minSpeedWithNegativeNature: 45,
-    maxSpeedWithNature: 90,
-    choiceScarfPercentage: 0,
-    choiceScarfIsMoreUsed: false,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [
-      { type: "usage", speed: 45, percentile: 56, percentage: 56, speedSp: 0, nature: "Sassy" },
-      { type: "usage", speed: 50, percentile: 100, percentage: 44, speedSp: 0, nature: "Careful" }
-    ]
-  },
-  Musharna: {
-    referenceDate: "2026-10",
-    baseSpeed: 29,
-    minSpeed: 49,
-    maxSpeed: 81,
-    minSpeedWithIvZero: 30,
-    minSpeedWithNegativeNature: 44,
-    maxSpeedWithNature: 89,
-    choiceScarfPercentage: 0,
-    choiceScarfIsMoreUsed: false,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [
-      { type: "usage", speed: 44, percentile: 74, percentage: 74, speedSp: 0, nature: "Sassy" },
-      { type: "usage", speed: 49, percentile: 100, percentage: 26, speedSp: 0, nature: "Calm" }
-    ]
-  },
-  Eelektross: {
-    referenceDate: "2026-10",
-    baseSpeed: 50,
-    minSpeed: 70,
-    maxSpeed: 102,
-    minSpeedWithIvZero: 49,
-    minSpeedWithNegativeNature: 63,
-    maxSpeedWithNature: 112,
     choiceScarfPercentage: 1,
     choiceScarfIsMoreUsed: false,
     boosterEnergyPercentage: 0,
     boosterEnergyIsMoreUsed: false,
     statistics: [
-      { type: "usage", speed: 63, percentile: 18, percentage: 18, speedSp: 0, nature: "Brave" },
-      { type: "usage", speed: 70, percentile: 37, percentage: 19, speedSp: 0, nature: "Modest" },
-      { type: "usage", speed: 112, percentile: 100, percentage: 23, speedSp: 32, nature: "Timid" }
+      { type: "usage", speed: 54, percentile: 56, percentage: 56, speedSp: 0, nature: "Brave" },
+      { type: "usage", speed: 60, percentile: 82, percentage: 25, speedSp: 0, nature: "Adamant" }
     ]
   },
-  Skarmory: {
-    referenceDate: "2026-10",
-    baseSpeed: 70,
-    minSpeed: 90,
-    maxSpeed: 122,
-    minSpeedWithIvZero: 67,
-    minSpeedWithNegativeNature: 81,
-    maxSpeedWithNature: 134,
+  Mudsdale: {
+    referenceDate: "2026-11",
+    baseSpeed: 35,
+    minSpeed: 55,
+    maxSpeed: 87,
+    minSpeedWithIvZero: 36,
+    minSpeedWithNegativeNature: 49,
+    maxSpeedWithNature: 95,
     choiceScarfPercentage: 0,
     choiceScarfIsMoreUsed: false,
     boosterEnergyPercentage: 0,
     boosterEnergyIsMoreUsed: false,
     statistics: [
-      { type: "usage", speed: 90, percentile: 12, percentage: 11, speedSp: 0, nature: "Impish" },
-      { type: "usage", speed: 122, percentile: 49, percentage: 17, speedSp: 32, nature: "Adamant" },
-      { type: "usage", speed: 134, percentile: 100, percentage: 45, speedSp: 32, nature: "Jolly" }
+      { type: "usage", speed: 49, percentile: 49, percentage: 49, speedSp: 0, nature: "Brave" },
+      { type: "usage", speed: 55, percentile: 74, percentage: 24, speedSp: 0, nature: "Adamant" },
+      { type: "usage", speed: 87, percentile: 100, percentage: 16, speedSp: 32, nature: "Adamant" }
     ]
   },
-  Dragalge: {
-    referenceDate: "2026-10",
+  "Altaria-Mega": {
+    referenceDate: "2026-11",
+    baseSpeed: 80,
+    minSpeed: 100,
+    maxSpeed: 132,
+    minSpeedWithIvZero: 76,
+    minSpeedWithNegativeNature: 90,
+    maxSpeedWithNature: 145,
+    choiceScarfPercentage: 0,
+    choiceScarfIsMoreUsed: false,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [
+      { type: "usage", speed: 90, percentile: 13, percentage: 13, speedSp: 0, nature: "Quiet" },
+      { type: "usage", speed: 100, percentile: 32, percentage: 20, speedSp: 0, nature: "Modest" },
+      { type: "usage", speed: 145, percentile: 100, percentage: 13, speedSp: 32, nature: "Timid" }
+    ]
+  },
+  "Chandelure-Mega": {
+    referenceDate: "2026-11",
+    baseSpeed: 90,
+    minSpeed: 110,
+    maxSpeed: 142,
+    minSpeedWithIvZero: 85,
+    minSpeedWithNegativeNature: 99,
+    maxSpeedWithNature: 156,
+    choiceScarfPercentage: 0,
+    choiceScarfIsMoreUsed: false,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [
+      { type: "usage", speed: 110, percentile: 23, percentage: 13, speedSp: 0, nature: "Modest" },
+      { type: "usage", speed: 112, percentile: 35, percentage: 12, speedSp: 2, nature: "Modest" },
+      { type: "usage", speed: 156, percentile: 100, percentage: 18, speedSp: 32, nature: "Timid" }
+    ]
+  },
+  "Chesnaught-Mega": {
+    referenceDate: "2026-11",
     baseSpeed: 44,
     minSpeed: 64,
     maxSpeed: 96,
@@ -4937,12 +2025,337 @@ export const SPEED_STATISTICS_REG_MC: Record<string, SpeedData> = {
     boosterEnergyPercentage: 0,
     boosterEnergyIsMoreUsed: false,
     statistics: [
-      { type: "usage", speed: 57, percentile: 53, percentage: 53, speedSp: 0, nature: "Quiet" },
-      { type: "usage", speed: 64, percentile: 97, percentage: 44, speedSp: 0, nature: "Modest" }
+      { type: "usage", speed: 57, percentile: 36, percentage: 36, speedSp: 0, nature: "Relaxed" },
+      { type: "usage", speed: 64, percentile: 93, percentage: 57, speedSp: 0, nature: "Impish" }
     ]
   },
-  Froslass: {
-    referenceDate: "2026-10",
+  "Samurott-Hisui": {
+    referenceDate: "2026-11",
+    baseSpeed: 85,
+    minSpeed: 105,
+    maxSpeed: 137,
+    minSpeedWithIvZero: 81,
+    minSpeedWithNegativeNature: 94,
+    maxSpeedWithNature: 150,
+    choiceScarfPercentage: 14,
+    choiceScarfIsMoreUsed: false,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [
+      { type: "usage", speed: 132, percentile: 43, percentage: 16, speedSp: 27, nature: "Adamant" },
+      { type: "usage", speed: 137, percentile: 68, percentage: 23, speedSp: 32, nature: "Adamant" },
+      { type: "usage", speed: 150, percentile: 100, percentage: 32, speedSp: 32, nature: "Jolly" },
+      { type: "scarf", speed: 225, percentile: 100, percentage: 14, speedSp: 32, nature: "" }
+    ]
+  },
+  "Dragalge-Mega": {
+    referenceDate: "2026-11",
+    baseSpeed: 44,
+    minSpeed: 64,
+    maxSpeed: 96,
+    minSpeedWithIvZero: 44,
+    minSpeedWithNegativeNature: 57,
+    maxSpeedWithNature: 105,
+    choiceScarfPercentage: 0,
+    choiceScarfIsMoreUsed: false,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [
+      { type: "usage", speed: 57, percentile: 57, percentage: 57, speedSp: 0, nature: "Quiet" },
+      { type: "usage", speed: 64, percentile: 98, percentage: 40, speedSp: 0, nature: "Modest" }
+    ]
+  },
+  "Beedrill-Mega": {
+    referenceDate: "2026-11",
+    baseSpeed: 145,
+    minSpeed: 165,
+    maxSpeed: 197,
+    minSpeedWithIvZero: 135,
+    minSpeedWithNegativeNature: 148,
+    maxSpeedWithNature: 216,
+    choiceScarfPercentage: 0,
+    choiceScarfIsMoreUsed: false,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [
+      { type: "usage", speed: 206, percentile: 39, percentage: 21, speedSp: 23, nature: "Jolly" },
+      { type: "usage", speed: 209, percentile: 50, percentage: 11, speedSp: 25, nature: "Jolly" },
+      { type: "usage", speed: 216, percentile: 100, percentage: 48, speedSp: 32, nature: "Jolly" }
+    ]
+  },
+  "Scizor-Mega": {
+    referenceDate: "2026-11",
+    baseSpeed: 75,
+    minSpeed: 95,
+    maxSpeed: 127,
+    minSpeedWithIvZero: 72,
+    minSpeedWithNegativeNature: 85,
+    maxSpeedWithNature: 139,
+    choiceScarfPercentage: 0,
+    choiceScarfIsMoreUsed: false,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [{ type: "usage", speed: 95, percentile: 76, percentage: 70, speedSp: 0, nature: "Adamant" }]
+  },
+  "Eelektross-Mega": {
+    referenceDate: "2026-11",
+    baseSpeed: 80,
+    minSpeed: 100,
+    maxSpeed: 132,
+    minSpeedWithIvZero: 76,
+    minSpeedWithNegativeNature: 90,
+    maxSpeedWithNature: 145,
+    choiceScarfPercentage: 0,
+    choiceScarfIsMoreUsed: false,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [
+      { type: "usage", speed: 90, percentile: 15, percentage: 15, speedSp: 0, nature: "Quiet" },
+      { type: "usage", speed: 100, percentile: 45, percentage: 30, speedSp: 0, nature: "Modest" },
+      { type: "usage", speed: 145, percentile: 100, percentage: 21, speedSp: 32, nature: "Timid" }
+    ]
+  },
+  Overqwil: {
+    referenceDate: "2026-11",
+    baseSpeed: 85,
+    minSpeed: 105,
+    maxSpeed: 137,
+    minSpeedWithIvZero: 81,
+    minSpeedWithNegativeNature: 94,
+    maxSpeedWithNature: 150,
+    choiceScarfPercentage: 1,
+    choiceScarfIsMoreUsed: false,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [
+      { type: "usage", speed: 94, percentile: 11, percentage: 11, speedSp: 0, nature: "Brave" },
+      { type: "usage", speed: 105, percentile: 35, percentage: 24, speedSp: 0, nature: "Impish" },
+      { type: "usage", speed: 137, percentile: 93, percentage: 42, speedSp: 32, nature: "Adamant" }
+    ]
+  },
+  Ninetales: {
+    referenceDate: "2026-11",
+    baseSpeed: 100,
+    minSpeed: 120,
+    maxSpeed: 152,
+    minSpeedWithIvZero: 94,
+    minSpeedWithNegativeNature: 108,
+    maxSpeedWithNature: 167,
+    choiceScarfPercentage: 43,
+    choiceScarfIsMoreUsed: true,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [
+      { type: "usage", speed: 152, percentile: 52, percentage: 37, speedSp: 32, nature: "Modest" },
+      { type: "usage", speed: 167, percentile: 100, percentage: 44, speedSp: 32, nature: "Timid" },
+      { type: "scarf", speed: 250, percentile: 100, percentage: 43, speedSp: 32, nature: "" }
+    ]
+  },
+  "Aggron-Mega": {
+    referenceDate: "2026-11",
+    baseSpeed: 50,
+    minSpeed: 70,
+    maxSpeed: 102,
+    minSpeedWithIvZero: 49,
+    minSpeedWithNegativeNature: 63,
+    maxSpeedWithNature: 112,
+    choiceScarfPercentage: 0,
+    choiceScarfIsMoreUsed: false,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [
+      { type: "usage", speed: 63, percentile: 31, percentage: 31, speedSp: 0, nature: "Sassy" },
+      { type: "usage", speed: 70, percentile: 92, percentage: 60, speedSp: 0, nature: "Careful" }
+    ]
+  },
+  "Goodra-Hisui": {
+    referenceDate: "2026-11",
+    baseSpeed: 60,
+    minSpeed: 80,
+    maxSpeed: 112,
+    minSpeedWithIvZero: 58,
+    minSpeedWithNegativeNature: 72,
+    maxSpeedWithNature: 123,
+    choiceScarfPercentage: 0,
+    choiceScarfIsMoreUsed: false,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [
+      { type: "usage", speed: 72, percentile: 26, percentage: 26, speedSp: 0, nature: "Sassy" },
+      { type: "usage", speed: 80, percentile: 94, percentage: 68, speedSp: 0, nature: "Modest" }
+    ]
+  },
+  "Greninja-Mega": {
+    referenceDate: "2026-11",
+    baseSpeed: 142,
+    minSpeed: 162,
+    maxSpeed: 194,
+    minSpeedWithIvZero: 132,
+    minSpeedWithNegativeNature: 145,
+    maxSpeedWithNature: 213,
+    choiceScarfPercentage: 0,
+    choiceScarfIsMoreUsed: false,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [
+      { type: "usage", speed: 194, percentile: 24, percentage: 19, speedSp: 32, nature: "Modest" },
+      { type: "usage", speed: 213, percentile: 100, percentage: 59, speedSp: 32, nature: "Timid" }
+    ]
+  },
+  Toxtricity: {
+    referenceDate: "2026-11",
+    baseSpeed: 75,
+    minSpeed: 95,
+    maxSpeed: 127,
+    minSpeedWithIvZero: 72,
+    minSpeedWithNegativeNature: 85,
+    maxSpeedWithNature: 139,
+    choiceScarfPercentage: 19,
+    choiceScarfIsMoreUsed: false,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [
+      { type: "usage", speed: 95, percentile: 32, percentage: 21, speedSp: 0, nature: "Modest" },
+      { type: "usage", speed: 127, percentile: 73, percentage: 30, speedSp: 32, nature: "Modest" },
+      { type: "usage", speed: 139, percentile: 100, percentage: 25, speedSp: 32, nature: "Timid" },
+      { type: "scarf", speed: 208, percentile: 100, percentage: 19, speedSp: 32, nature: "" }
+    ]
+  },
+  Altaria: {
+    referenceDate: "2026-11",
+    baseSpeed: 80,
+    minSpeed: 100,
+    maxSpeed: 132,
+    minSpeedWithIvZero: 76,
+    minSpeedWithNegativeNature: 90,
+    maxSpeedWithNature: 145,
+    choiceScarfPercentage: 0,
+    choiceScarfIsMoreUsed: false,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [{ type: "usage", speed: 100, percentile: 37, percentage: 29, speedSp: 0, nature: "Calm" }]
+  },
+  Heliolisk: {
+    referenceDate: "2026-11",
+    baseSpeed: 109,
+    minSpeed: 129,
+    maxSpeed: 161,
+    minSpeedWithIvZero: 102,
+    minSpeedWithNegativeNature: 116,
+    maxSpeedWithNature: 177,
+    choiceScarfPercentage: 25,
+    choiceScarfIsMoreUsed: false,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [
+      { type: "usage", speed: 161, percentile: 35, percentage: 27, speedSp: 32, nature: "Modest" },
+      { type: "usage", speed: 177, percentile: 100, percentage: 62, speedSp: 32, nature: "Timid" },
+      { type: "scarf", speed: 265, percentile: 100, percentage: 25, speedSp: 32, nature: "" }
+    ]
+  },
+  "Barbaracle-Mega": {
+    referenceDate: "2026-11",
+    baseSpeed: 88,
+    minSpeed: 108,
+    maxSpeed: 140,
+    minSpeedWithIvZero: 83,
+    minSpeedWithNegativeNature: 97,
+    maxSpeedWithNature: 154,
+    choiceScarfPercentage: 0,
+    choiceScarfIsMoreUsed: false,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [
+      { type: "usage", speed: 116, percentile: 66, percentage: 56, speedSp: 8, nature: "Adamant" },
+      { type: "usage", speed: 140, percentile: 94, percentage: 13, speedSp: 32, nature: "Adamant" }
+    ]
+  },
+  "Ampharos-Mega": {
+    referenceDate: "2026-11",
+    baseSpeed: 45,
+    minSpeed: 65,
+    maxSpeed: 97,
+    minSpeedWithIvZero: 45,
+    minSpeedWithNegativeNature: 58,
+    maxSpeedWithNature: 106,
+    choiceScarfPercentage: 0,
+    choiceScarfIsMoreUsed: false,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [
+      { type: "usage", speed: 58, percentile: 59, percentage: 59, speedSp: 0, nature: "Quiet" },
+      { type: "usage", speed: 65, percentile: 95, percentage: 36, speedSp: 0, nature: "Modest" }
+    ]
+  },
+  Alcremie: {
+    referenceDate: "2026-11",
+    baseSpeed: 64,
+    minSpeed: 84,
+    maxSpeed: 116,
+    minSpeedWithIvZero: 62,
+    minSpeedWithNegativeNature: 75,
+    maxSpeedWithNature: 127,
+    choiceScarfPercentage: 4,
+    choiceScarfIsMoreUsed: false,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [{ type: "usage", speed: 84, percentile: 78, percentage: 69, speedSp: 0, nature: "Bold" }]
+  },
+  Kangaskhan: {
+    referenceDate: "2026-11",
+    baseSpeed: 90,
+    minSpeed: 110,
+    maxSpeed: 142,
+    minSpeedWithIvZero: 85,
+    minSpeedWithNegativeNature: 99,
+    maxSpeedWithNature: 156,
+    choiceScarfPercentage: 0,
+    choiceScarfIsMoreUsed: false,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [
+      { type: "usage", speed: 99, percentile: 19, percentage: 19, speedSp: 0, nature: "Brave" },
+      { type: "usage", speed: 110, percentile: 66, percentage: 46, speedSp: 0, nature: "Adamant" }
+    ]
+  },
+  Pincurchin: {
+    referenceDate: "2026-11",
+    baseSpeed: 15,
+    minSpeed: 35,
+    maxSpeed: 67,
+    minSpeedWithIvZero: 18,
+    minSpeedWithNegativeNature: 31,
+    maxSpeedWithNature: 73,
+    choiceScarfPercentage: 0,
+    choiceScarfIsMoreUsed: false,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [
+      { type: "usage", speed: 31, percentile: 65, percentage: 65, speedSp: 0, nature: "Quiet" },
+      { type: "usage", speed: 35, percentile: 98, percentage: 33, speedSp: 0, nature: "Modest" }
+    ]
+  },
+  Chandelure: {
+    referenceDate: "2026-11",
+    baseSpeed: 80,
+    minSpeed: 100,
+    maxSpeed: 132,
+    minSpeedWithIvZero: 76,
+    minSpeedWithNegativeNature: 90,
+    maxSpeedWithNature: 145,
+    choiceScarfPercentage: 7,
+    choiceScarfIsMoreUsed: false,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [
+      { type: "usage", speed: 90, percentile: 15, percentage: 15, speedSp: 0, nature: "Quiet" },
+      { type: "usage", speed: 119, percentile: 63, percentage: 12, speedSp: 19, nature: "Modest" },
+      { type: "usage", speed: 145, percentile: 100, percentage: 18, speedSp: 32, nature: "Timid" },
+      { type: "scarf", speed: 217, percentile: 100, percentage: 7, speedSp: 32, nature: "" }
+    ]
+  },
+  "Skarmory-Mega": {
+    referenceDate: "2026-11",
     baseSpeed: 110,
     minSpeed: 130,
     maxSpeed: 162,
@@ -4953,130 +2366,369 @@ export const SPEED_STATISTICS_REG_MC: Record<string, SpeedData> = {
     choiceScarfIsMoreUsed: false,
     boosterEnergyPercentage: 0,
     boosterEnergyIsMoreUsed: false,
-    statistics: [{ type: "usage", speed: 178, percentile: 100, percentage: 52, speedSp: 32, nature: "Timid" }]
-  },
-  Emolga: {
-    referenceDate: "2026-10",
-    baseSpeed: 103,
-    minSpeed: 123,
-    maxSpeed: 155,
-    minSpeedWithIvZero: 97,
-    minSpeedWithNegativeNature: 110,
-    maxSpeedWithNature: 170,
-    choiceScarfPercentage: 8,
-    choiceScarfIsMoreUsed: false,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
     statistics: [
-      { type: "usage", speed: 123, percentile: 14, percentage: 13, speedSp: 0, nature: "Hardy" },
-      { type: "usage", speed: 155, percentile: 45, percentage: 31, speedSp: 32, nature: "Impish" },
-      { type: "usage", speed: 170, percentile: 100, percentage: 55, speedSp: 32, nature: "Timid" },
-      { type: "scarf", speed: 255, percentile: 100, percentage: 8, speedSp: 32, nature: "" }
+      { type: "usage", speed: 130, percentile: 14, percentage: 14, speedSp: 0, nature: "Adamant" },
+      { type: "usage", speed: 162, percentile: 56, percentage: 18, speedSp: 32, nature: "Adamant" },
+      { type: "usage", speed: 178, percentile: 100, percentage: 32, speedSp: 32, nature: "Jolly" }
     ]
   },
-  Avalugg: {
-    referenceDate: "2026-10",
-    baseSpeed: 28,
-    minSpeed: 48,
-    maxSpeed: 80,
-    minSpeedWithIvZero: 29,
-    minSpeedWithNegativeNature: 43,
-    maxSpeedWithNature: 88,
+  Scrafty: {
+    referenceDate: "2026-11",
+    baseSpeed: 58,
+    minSpeed: 78,
+    maxSpeed: 110,
+    minSpeedWithIvZero: 56,
+    minSpeedWithNegativeNature: 70,
+    maxSpeedWithNature: 121,
     choiceScarfPercentage: 0,
     choiceScarfIsMoreUsed: false,
     boosterEnergyPercentage: 0,
     boosterEnergyIsMoreUsed: false,
     statistics: [
-      { type: "usage", speed: 43, percentile: 50, percentage: 50, speedSp: 0, nature: "Sassy" },
-      { type: "usage", speed: 48, percentile: 100, percentage: 50, speedSp: 0, nature: "Impish" }
+      { type: "usage", speed: 70, percentile: 28, percentage: 28, speedSp: 0, nature: "Brave" },
+      { type: "usage", speed: 78, percentile: 64, percentage: 36, speedSp: 0, nature: "Adamant" },
+      { type: "usage", speed: 104, percentile: 97, percentage: 18, speedSp: 26, nature: "Careful" }
     ]
   },
-  Manectric: {
-    referenceDate: "2026-10",
-    baseSpeed: 105,
-    minSpeed: 125,
-    maxSpeed: 157,
-    minSpeedWithIvZero: 99,
-    minSpeedWithNegativeNature: 112,
-    maxSpeedWithNature: 172,
-    choiceScarfPercentage: 0,
-    choiceScarfIsMoreUsed: false,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [{ type: "usage", speed: 172, percentile: 100, percentage: 74, speedSp: 32, nature: "Timid" }]
-  },
-  "Lycanroc-Midnight": {
-    referenceDate: "2026-10",
-    baseSpeed: 82,
-    minSpeed: 102,
-    maxSpeed: 134,
-    minSpeedWithIvZero: 78,
-    minSpeedWithNegativeNature: 91,
-    maxSpeedWithNature: 147,
-    choiceScarfPercentage: 49,
+  Ditto: {
+    referenceDate: "2026-11",
+    baseSpeed: 48,
+    minSpeed: 68,
+    maxSpeed: 100,
+    minSpeedWithIvZero: 47,
+    minSpeedWithNegativeNature: 61,
+    maxSpeedWithNature: 110,
+    choiceScarfPercentage: 35,
     choiceScarfIsMoreUsed: true,
     boosterEnergyPercentage: 0,
     boosterEnergyIsMoreUsed: false,
     statistics: [
-      { type: "usage", speed: 102, percentile: 30, percentage: 20, speedSp: 0, nature: "Adamant" },
-      { type: "usage", speed: 134, percentile: 70, percentage: 30, speedSp: 32, nature: "Adamant" },
-      { type: "usage", speed: 147, percentile: 100, percentage: 28, speedSp: 32, nature: "Jolly" },
-      { type: "scarf", speed: 220, percentile: 100, percentage: 49, speedSp: 32, nature: "" }
+      { type: "usage", speed: 68, percentile: 34, percentage: 30, speedSp: 0, nature: "Bold" },
+      { type: "usage", speed: 100, percentile: 51, percentage: 14, speedSp: 32, nature: "Hardy" },
+      { type: "usage", speed: 110, percentile: 100, percentage: 49, speedSp: 32, nature: "Hasty" },
+      { type: "scarf", speed: 165, percentile: 100, percentage: 35, speedSp: 32, nature: "" }
     ]
   },
-  Arbok: {
-    referenceDate: "2026-10",
-    baseSpeed: 80,
-    minSpeed: 100,
-    maxSpeed: 132,
-    minSpeedWithIvZero: 76,
-    minSpeedWithNegativeNature: 90,
-    maxSpeedWithNature: 145,
-    choiceScarfPercentage: 20,
+  Arcanine: {
+    referenceDate: "2026-11",
+    baseSpeed: 95,
+    minSpeed: 115,
+    maxSpeed: 147,
+    minSpeedWithIvZero: 90,
+    minSpeedWithNegativeNature: 103,
+    maxSpeedWithNature: 161,
+    choiceScarfPercentage: 2,
     choiceScarfIsMoreUsed: false,
     boosterEnergyPercentage: 0,
     boosterEnergyIsMoreUsed: false,
     statistics: [
-      { type: "usage", speed: 100, percentile: 42, percentage: 39, speedSp: 0, nature: "Adamant" },
-      { type: "usage", speed: 145, percentile: 100, percentage: 47, speedSp: 32, nature: "Jolly" },
-      { type: "scarf", speed: 217, percentile: 100, percentage: 20, speedSp: 32, nature: "" }
+      { type: "usage", speed: 115, percentile: 16, percentage: 16, speedSp: 0, nature: "Impish" },
+      { type: "usage", speed: 146, percentile: 65, percentage: 24, speedSp: 18, nature: "Jolly" },
+      { type: "usage", speed: 161, percentile: 100, percentage: 18, speedSp: 32, nature: "Jolly" }
     ]
   },
-  Lopunny: {
-    referenceDate: "2026-10",
-    baseSpeed: 105,
-    minSpeed: 125,
-    maxSpeed: 157,
-    minSpeedWithIvZero: 99,
-    minSpeedWithNegativeNature: 112,
-    maxSpeedWithNature: 172,
-    choiceScarfPercentage: 0,
-    choiceScarfIsMoreUsed: false,
-    boosterEnergyPercentage: 0,
-    boosterEnergyIsMoreUsed: false,
-    statistics: [{ type: "usage", speed: 172, percentile: 100, percentage: 88, speedSp: 32, nature: "Jolly" }]
-  },
-  Mabosstiff: {
-    referenceDate: "2026-10",
-    baseSpeed: 85,
-    minSpeed: 105,
-    maxSpeed: 137,
-    minSpeedWithIvZero: 81,
-    minSpeedWithNegativeNature: 94,
-    maxSpeedWithNature: 150,
-    choiceScarfPercentage: 27,
+  Vanilluxe: {
+    referenceDate: "2026-11",
+    baseSpeed: 79,
+    minSpeed: 99,
+    maxSpeed: 131,
+    minSpeedWithIvZero: 75,
+    minSpeedWithNegativeNature: 89,
+    maxSpeedWithNature: 144,
+    choiceScarfPercentage: 41,
     choiceScarfIsMoreUsed: true,
     boosterEnergyPercentage: 0,
     boosterEnergyIsMoreUsed: false,
     statistics: [
-      { type: "usage", speed: 94, percentile: 11, percentage: 11, speedSp: 0, nature: "Brave" },
-      { type: "usage", speed: 105, percentile: 29, percentage: 17, speedSp: 0, nature: "Adamant" },
-      { type: "usage", speed: 150, percentile: 100, percentage: 66, speedSp: 32, nature: "Jolly" },
-      { type: "scarf", speed: 225, percentile: 100, percentage: 27, speedSp: 32, nature: "" }
+      { type: "usage", speed: 89, percentile: 11, percentage: 11, speedSp: 0, nature: "Quiet" },
+      { type: "usage", speed: 99, percentile: 41, percentage: 30, speedSp: 0, nature: "Calm" },
+      { type: "usage", speed: 144, percentile: 100, percentage: 28, speedSp: 32, nature: "Timid" },
+      { type: "scarf", speed: 216, percentile: 100, percentage: 41, speedSp: 32, nature: "" }
     ]
   },
-  "Meowstic-F": {
-    referenceDate: "2026-10",
+  "Hawlucha-Mega": {
+    referenceDate: "2026-11",
+    baseSpeed: 118,
+    minSpeed: 138,
+    maxSpeed: 170,
+    minSpeedWithIvZero: 110,
+    minSpeedWithNegativeNature: 124,
+    maxSpeedWithNature: 187,
+    choiceScarfPercentage: 0,
+    choiceScarfIsMoreUsed: false,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [{ type: "usage", speed: 187, percentile: 100, percentage: 66, speedSp: 32, nature: "Jolly" }]
+  },
+  "Crabominable-Mega": {
+    referenceDate: "2026-11",
+    baseSpeed: 33,
+    minSpeed: 53,
+    maxSpeed: 85,
+    minSpeedWithIvZero: 34,
+    minSpeedWithNegativeNature: 47,
+    maxSpeedWithNature: 93,
+    choiceScarfPercentage: 0,
+    choiceScarfIsMoreUsed: false,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [
+      { type: "usage", speed: 47, percentile: 53, percentage: 53, speedSp: 0, nature: "Brave" },
+      { type: "usage", speed: 53, percentile: 99, percentage: 46, speedSp: 0, nature: "Adamant" }
+    ]
+  },
+  "Abomasnow-Mega": {
+    referenceDate: "2026-11",
+    baseSpeed: 30,
+    minSpeed: 50,
+    maxSpeed: 82,
+    minSpeedWithIvZero: 31,
+    minSpeedWithNegativeNature: 45,
+    maxSpeedWithNature: 90,
+    choiceScarfPercentage: 0,
+    choiceScarfIsMoreUsed: false,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [
+      { type: "usage", speed: 45, percentile: 63, percentage: 63, speedSp: 0, nature: "Quiet" },
+      { type: "usage", speed: 50, percentile: 99, percentage: 36, speedSp: 0, nature: "Modest" }
+    ]
+  },
+  Tinkaton: {
+    referenceDate: "2026-11",
+    baseSpeed: 94,
+    minSpeed: 114,
+    maxSpeed: 146,
+    minSpeedWithIvZero: 89,
+    minSpeedWithNegativeNature: 102,
+    maxSpeedWithNature: 160,
+    choiceScarfPercentage: 1,
+    choiceScarfIsMoreUsed: false,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [
+      { type: "usage", speed: 114, percentile: 35, percentage: 33, speedSp: 0, nature: "Hardy" },
+      { type: "usage", speed: 146, percentile: 64, percentage: 11, speedSp: 32, nature: "Adamant" },
+      { type: "usage", speed: 160, percentile: 100, percentage: 33, speedSp: 32, nature: "Jolly" }
+    ]
+  },
+  "Sirfetch’d": {
+    referenceDate: "2026-11",
+    baseSpeed: 65,
+    minSpeed: 85,
+    maxSpeed: 117,
+    minSpeedWithIvZero: 63,
+    minSpeedWithNegativeNature: 76,
+    maxSpeedWithNature: 128,
+    choiceScarfPercentage: 6,
+    choiceScarfIsMoreUsed: false,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [
+      { type: "usage", speed: 76, percentile: 27, percentage: 27, speedSp: 0, nature: "Brave" },
+      { type: "usage", speed: 85, percentile: 71, percentage: 43, speedSp: 0, nature: "Adamant" },
+      { type: "scarf", speed: 192, percentile: 100, percentage: 6, speedSp: 32, nature: "" }
+    ]
+  },
+  "Heracross-Mega": {
+    referenceDate: "2026-11",
+    baseSpeed: 75,
+    minSpeed: 95,
+    maxSpeed: 127,
+    minSpeedWithIvZero: 72,
+    minSpeedWithNegativeNature: 85,
+    maxSpeedWithNature: 139,
+    choiceScarfPercentage: 0,
+    choiceScarfIsMoreUsed: false,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [
+      { type: "usage", speed: 85, percentile: 15, percentage: 15, speedSp: 0, nature: "Brave" },
+      { type: "usage", speed: 95, percentile: 32, percentage: 17, speedSp: 0, nature: "Adamant" },
+      { type: "usage", speed: 139, percentile: 100, percentage: 41, speedSp: 32, nature: "Jolly" }
+    ]
+  },
+  Staraptor: {
+    referenceDate: "2026-11",
+    baseSpeed: 100,
+    minSpeed: 120,
+    maxSpeed: 152,
+    minSpeedWithIvZero: 94,
+    minSpeedWithNegativeNature: 108,
+    maxSpeedWithNature: 167,
+    choiceScarfPercentage: 1,
+    choiceScarfIsMoreUsed: true,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [{ type: "usage", speed: 167, percentile: 100, percentage: 78, speedSp: 32, nature: "Jolly" }]
+  },
+  Umbreon: {
+    referenceDate: "2026-11",
+    baseSpeed: 65,
+    minSpeed: 85,
+    maxSpeed: 117,
+    minSpeedWithIvZero: 63,
+    minSpeedWithNegativeNature: 76,
+    maxSpeedWithNature: 128,
+    choiceScarfPercentage: 3,
+    choiceScarfIsMoreUsed: false,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [{ type: "usage", speed: 85, percentile: 87, percentage: 78, speedSp: 0, nature: "Bold" }]
+  },
+  Inteleon: {
+    referenceDate: "2026-11",
+    baseSpeed: 120,
+    minSpeed: 140,
+    maxSpeed: 172,
+    minSpeedWithIvZero: 112,
+    minSpeedWithNegativeNature: 126,
+    maxSpeedWithNature: 189,
+    choiceScarfPercentage: 5,
+    choiceScarfIsMoreUsed: false,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [
+      { type: "usage", speed: 172, percentile: 25, percentage: 19, speedSp: 32, nature: "Modest" },
+      { type: "usage", speed: 189, percentile: 100, percentage: 75, speedSp: 32, nature: "Timid" },
+      { type: "scarf", speed: 283, percentile: 100, percentage: 5, speedSp: 32, nature: "" }
+    ]
+  },
+  Scizor: {
+    referenceDate: "2026-11",
+    baseSpeed: 65,
+    minSpeed: 85,
+    maxSpeed: 117,
+    minSpeedWithIvZero: 63,
+    minSpeedWithNegativeNature: 76,
+    maxSpeedWithNature: 128,
+    choiceScarfPercentage: 0,
+    choiceScarfIsMoreUsed: false,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [{ type: "usage", speed: 85, percentile: 71, percentage: 68, speedSp: 0, nature: "Adamant" }]
+  },
+  "Golurk-Mega": {
+    referenceDate: "2026-11",
+    baseSpeed: 55,
+    minSpeed: 75,
+    maxSpeed: 107,
+    minSpeedWithIvZero: 54,
+    minSpeedWithNegativeNature: 67,
+    maxSpeedWithNature: 117,
+    choiceScarfPercentage: 0,
+    choiceScarfIsMoreUsed: false,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [
+      { type: "usage", speed: 67, percentile: 52, percentage: 52, speedSp: 0, nature: "Brave" },
+      { type: "usage", speed: 75, percentile: 93, percentage: 41, speedSp: 0, nature: "Adamant" }
+    ]
+  },
+  Cinderace: {
+    referenceDate: "2026-11",
+    baseSpeed: 119,
+    minSpeed: 139,
+    maxSpeed: 171,
+    minSpeedWithIvZero: 111,
+    minSpeedWithNegativeNature: 125,
+    maxSpeedWithNature: 188,
+    choiceScarfPercentage: 7,
+    choiceScarfIsMoreUsed: false,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [
+      { type: "usage", speed: 171, percentile: 25, percentage: 19, speedSp: 32, nature: "Adamant" },
+      { type: "usage", speed: 179, percentile: 62, percentage: 37, speedSp: 24, nature: "Jolly" },
+      { type: "usage", speed: 188, percentile: 100, percentage: 37, speedSp: 32, nature: "Jolly" },
+      { type: "scarf", speed: 282, percentile: 100, percentage: 7, speedSp: 32, nature: "" }
+    ]
+  },
+  "Slowbro-Mega": {
+    referenceDate: "2026-11",
+    baseSpeed: 30,
+    minSpeed: 50,
+    maxSpeed: 82,
+    minSpeedWithIvZero: 31,
+    minSpeedWithNegativeNature: 45,
+    maxSpeedWithNature: 90,
+    choiceScarfPercentage: 0,
+    choiceScarfIsMoreUsed: false,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [
+      { type: "usage", speed: 45, percentile: 61, percentage: 61, speedSp: 0, nature: "Sassy" },
+      { type: "usage", speed: 50, percentile: 95, percentage: 35, speedSp: 0, nature: "Modest" }
+    ]
+  },
+  "Manectric-Mega": {
+    referenceDate: "2026-11",
+    baseSpeed: 135,
+    minSpeed: 155,
+    maxSpeed: 187,
+    minSpeedWithIvZero: 126,
+    minSpeedWithNegativeNature: 139,
+    maxSpeedWithNature: 205,
+    choiceScarfPercentage: 0,
+    choiceScarfIsMoreUsed: false,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [{ type: "usage", speed: 205, percentile: 100, percentage: 76, speedSp: 32, nature: "Timid" }]
+  },
+  Oranguru: {
+    referenceDate: "2026-11",
+    baseSpeed: 60,
+    minSpeed: 80,
+    maxSpeed: 112,
+    minSpeedWithIvZero: 58,
+    minSpeedWithNegativeNature: 72,
+    maxSpeedWithNature: 123,
+    choiceScarfPercentage: 2,
+    choiceScarfIsMoreUsed: false,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [
+      { type: "usage", speed: 72, percentile: 63, percentage: 63, speedSp: 0, nature: "Sassy" },
+      { type: "usage", speed: 80, percentile: 92, percentage: 26, speedSp: 0, nature: "Calm" }
+    ]
+  },
+  Krookodile: {
+    referenceDate: "2026-11",
+    baseSpeed: 92,
+    minSpeed: 112,
+    maxSpeed: 144,
+    minSpeedWithIvZero: 87,
+    minSpeedWithNegativeNature: 100,
+    maxSpeedWithNature: 158,
+    choiceScarfPercentage: 48,
+    choiceScarfIsMoreUsed: true,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [
+      { type: "usage", speed: 144, percentile: 57, percentage: 34, speedSp: 32, nature: "Adamant" },
+      { type: "usage", speed: 158, percentile: 100, percentage: 41, speedSp: 32, nature: "Jolly" },
+      { type: "scarf", speed: 237, percentile: 100, percentage: 48, speedSp: 32, nature: "" }
+    ]
+  },
+  Salamence: {
+    referenceDate: "2026-11",
+    baseSpeed: 100,
+    minSpeed: 120,
+    maxSpeed: 152,
+    minSpeedWithIvZero: 94,
+    minSpeedWithNegativeNature: 108,
+    maxSpeedWithNature: 167,
+    choiceScarfPercentage: 0,
+    choiceScarfIsMoreUsed: false,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [
+      { type: "usage", speed: 152, percentile: 51, percentage: 26, speedSp: 32, nature: "Modest" },
+      { type: "usage", speed: 167, percentile: 100, percentage: 44, speedSp: 32, nature: "Timid" }
+    ]
+  },
+  Meowstic: {
+    referenceDate: "2026-11",
     baseSpeed: 104,
     minSpeed: 124,
     maxSpeed: 156,
@@ -5088,8 +2740,2486 @@ export const SPEED_STATISTICS_REG_MC: Record<string, SpeedData> = {
     boosterEnergyPercentage: 0,
     boosterEnergyIsMoreUsed: false,
     statistics: [
-      { type: "usage", speed: 124, percentile: 72, percentage: 68, speedSp: 0, nature: "Calm" },
-      { type: "usage", speed: 171, percentile: 100, percentage: 11, speedSp: 32, nature: "Timid" }
+      { type: "usage", speed: 111, percentile: 27, percentage: 27, speedSp: 0, nature: "Sassy" },
+      { type: "usage", speed: 124, percentile: 81, percentage: 54, speedSp: 0, nature: "Bold" }
+    ]
+  },
+  "Malamar-Mega": {
+    referenceDate: "2026-11",
+    baseSpeed: 88,
+    minSpeed: 108,
+    maxSpeed: 140,
+    minSpeedWithIvZero: 83,
+    minSpeedWithNegativeNature: 97,
+    maxSpeedWithNature: 154,
+    choiceScarfPercentage: 0,
+    choiceScarfIsMoreUsed: false,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [
+      { type: "usage", speed: 97, percentile: 31, percentage: 31, speedSp: 0, nature: "Brave" },
+      { type: "usage", speed: 108, percentile: 60, percentage: 29, speedSp: 0, nature: "Adamant" }
+    ]
+  },
+  Hawlucha: {
+    referenceDate: "2026-11",
+    baseSpeed: 118,
+    minSpeed: 138,
+    maxSpeed: 170,
+    minSpeedWithIvZero: 110,
+    minSpeedWithNegativeNature: 124,
+    maxSpeedWithNature: 187,
+    choiceScarfPercentage: 0,
+    choiceScarfIsMoreUsed: false,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [
+      { type: "usage", speed: 138, percentile: 12, percentage: 12, speedSp: 0, nature: "Adamant" },
+      { type: "usage", speed: 170, percentile: 49, percentage: 26, speedSp: 32, nature: "Adamant" },
+      { type: "usage", speed: 187, percentile: 100, percentage: 44, speedSp: 32, nature: "Jolly" }
+    ]
+  },
+  "Steelix-Mega": {
+    referenceDate: "2026-11",
+    baseSpeed: 30,
+    minSpeed: 50,
+    maxSpeed: 82,
+    minSpeedWithIvZero: 31,
+    minSpeedWithNegativeNature: 45,
+    maxSpeedWithNature: 90,
+    choiceScarfPercentage: 0,
+    choiceScarfIsMoreUsed: false,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [
+      { type: "usage", speed: 45, percentile: 50, percentage: 50, speedSp: 0, nature: "Brave" },
+      { type: "usage", speed: 50, percentile: 99, percentage: 49, speedSp: 0, nature: "Impish" }
+    ]
+  },
+  Azumarill: {
+    referenceDate: "2026-11",
+    baseSpeed: 50,
+    minSpeed: 70,
+    maxSpeed: 102,
+    minSpeedWithIvZero: 49,
+    minSpeedWithNegativeNature: 63,
+    maxSpeedWithNature: 112,
+    choiceScarfPercentage: 6,
+    choiceScarfIsMoreUsed: false,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [
+      { type: "usage", speed: 63, percentile: 19, percentage: 19, speedSp: 0, nature: "Brave" },
+      { type: "usage", speed: 70, percentile: 69, percentage: 50, speedSp: 0, nature: "Adamant" },
+      { type: "usage", speed: 72, percentile: 82, percentage: 12, speedSp: 2, nature: "Impish" },
+      { type: "scarf", speed: 168, percentile: 100, percentage: 6, speedSp: 32, nature: "" }
+    ]
+  },
+  Gyarados: {
+    referenceDate: "2026-11",
+    baseSpeed: 81,
+    minSpeed: 101,
+    maxSpeed: 133,
+    minSpeedWithIvZero: 77,
+    minSpeedWithNegativeNature: 90,
+    maxSpeedWithNature: 146,
+    choiceScarfPercentage: 1,
+    choiceScarfIsMoreUsed: false,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [
+      { type: "usage", speed: 101, percentile: 15, percentage: 12, speedSp: 0, nature: "Bold" },
+      { type: "usage", speed: 133, percentile: 68, percentage: 20, speedSp: 32, nature: "Adamant" },
+      { type: "usage", speed: 146, percentile: 100, percentage: 17, speedSp: 32, nature: "Jolly" }
+    ]
+  },
+  "Clefable-Mega": {
+    referenceDate: "2026-11",
+    baseSpeed: 70,
+    minSpeed: 90,
+    maxSpeed: 122,
+    minSpeedWithIvZero: 67,
+    minSpeedWithNegativeNature: 81,
+    maxSpeedWithNature: 134,
+    choiceScarfPercentage: 0,
+    choiceScarfIsMoreUsed: false,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [
+      { type: "usage", speed: 90, percentile: 79, percentage: 73, speedSp: 0, nature: "Bold" },
+      { type: "usage", speed: 91, percentile: 90, percentage: 11, speedSp: 1, nature: "Calm" }
+    ]
+  },
+  "Excadrill-Mega": {
+    referenceDate: "2026-11",
+    baseSpeed: 103,
+    minSpeed: 123,
+    maxSpeed: 155,
+    minSpeedWithIvZero: 97,
+    minSpeedWithNegativeNature: 110,
+    maxSpeedWithNature: 170,
+    choiceScarfPercentage: 0,
+    choiceScarfIsMoreUsed: false,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [
+      { type: "usage", speed: 155, percentile: 59, percentage: 37, speedSp: 32, nature: "Adamant" },
+      { type: "usage", speed: 170, percentile: 100, percentage: 39, speedSp: 32, nature: "Jolly" }
+    ]
+  },
+  "Raichu-Alola": {
+    referenceDate: "2026-11",
+    baseSpeed: 110,
+    minSpeed: 130,
+    maxSpeed: 162,
+    minSpeedWithIvZero: 103,
+    minSpeedWithNegativeNature: 117,
+    maxSpeedWithNature: 178,
+    choiceScarfPercentage: 0,
+    choiceScarfIsMoreUsed: false,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [
+      { type: "usage", speed: 162, percentile: 19, percentage: 16, speedSp: 32, nature: "Modest" },
+      { type: "usage", speed: 178, percentile: 100, percentage: 80, speedSp: 32, nature: "Timid" }
+    ]
+  },
+  Serperior: {
+    referenceDate: "2026-11",
+    baseSpeed: 113,
+    minSpeed: 133,
+    maxSpeed: 165,
+    minSpeedWithIvZero: 106,
+    minSpeedWithNegativeNature: 119,
+    maxSpeedWithNature: 181,
+    choiceScarfPercentage: 6,
+    choiceScarfIsMoreUsed: false,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [
+      { type: "usage", speed: 133, percentile: 16, percentage: 15, speedSp: 0, nature: "Modest" },
+      { type: "usage", speed: 181, percentile: 100, percentage: 57, speedSp: 32, nature: "Timid" },
+      { type: "scarf", speed: 271, percentile: 100, percentage: 6, speedSp: 32, nature: "" }
+    ]
+  },
+  Wyrdeer: {
+    referenceDate: "2026-11",
+    baseSpeed: 65,
+    minSpeed: 85,
+    maxSpeed: 117,
+    minSpeedWithIvZero: 63,
+    minSpeedWithNegativeNature: 76,
+    maxSpeedWithNature: 128,
+    choiceScarfPercentage: 1,
+    choiceScarfIsMoreUsed: false,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [
+      { type: "usage", speed: 76, percentile: 53, percentage: 53, speedSp: 0, nature: "Relaxed" },
+      { type: "usage", speed: 85, percentile: 80, percentage: 27, speedSp: 0, nature: "Calm" }
+    ]
+  },
+  "Feraligatr-Mega": {
+    referenceDate: "2026-11",
+    baseSpeed: 78,
+    minSpeed: 98,
+    maxSpeed: 130,
+    minSpeedWithIvZero: 74,
+    minSpeedWithNegativeNature: 88,
+    maxSpeedWithNature: 143,
+    choiceScarfPercentage: 0,
+    choiceScarfIsMoreUsed: false,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [
+      { type: "usage", speed: 98, percentile: 43, percentage: 31, speedSp: 0, nature: "Adamant" },
+      { type: "usage", speed: 130, percentile: 85, percentage: 25, speedSp: 32, nature: "Adamant" },
+      { type: "usage", speed: 143, percentile: 100, percentage: 13, speedSp: 32, nature: "Jolly" }
+    ]
+  },
+  Spiritomb: {
+    referenceDate: "2026-11",
+    baseSpeed: 35,
+    minSpeed: 55,
+    maxSpeed: 87,
+    minSpeedWithIvZero: 36,
+    minSpeedWithNegativeNature: 49,
+    maxSpeedWithNature: 95,
+    choiceScarfPercentage: 0,
+    choiceScarfIsMoreUsed: false,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [
+      { type: "usage", speed: 49, percentile: 85, percentage: 85, speedSp: 0, nature: "Sassy" },
+      { type: "usage", speed: 55, percentile: 99, percentage: 14, speedSp: 0, nature: "Hardy" }
+    ]
+  },
+  Noivern: {
+    referenceDate: "2026-11",
+    baseSpeed: 123,
+    minSpeed: 143,
+    maxSpeed: 175,
+    minSpeedWithIvZero: 115,
+    minSpeedWithNegativeNature: 128,
+    maxSpeedWithNature: 192,
+    choiceScarfPercentage: 1,
+    choiceScarfIsMoreUsed: false,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [{ type: "usage", speed: 192, percentile: 100, percentage: 78, speedSp: 32, nature: "Timid" }]
+  },
+  Alakazam: {
+    referenceDate: "2026-11",
+    baseSpeed: 120,
+    minSpeed: 140,
+    maxSpeed: 172,
+    minSpeedWithIvZero: 112,
+    minSpeedWithNegativeNature: 126,
+    maxSpeedWithNature: 189,
+    choiceScarfPercentage: 3,
+    choiceScarfIsMoreUsed: false,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [
+      { type: "usage", speed: 172, percentile: 51, percentage: 42, speedSp: 32, nature: "Modest" },
+      { type: "usage", speed: 189, percentile: 100, percentage: 44, speedSp: 32, nature: "Timid" }
+    ]
+  },
+  Skeledirge: {
+    referenceDate: "2026-11",
+    baseSpeed: 66,
+    minSpeed: 86,
+    maxSpeed: 118,
+    minSpeedWithIvZero: 63,
+    minSpeedWithNegativeNature: 77,
+    maxSpeedWithNature: 129,
+    choiceScarfPercentage: 1,
+    choiceScarfIsMoreUsed: false,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [{ type: "usage", speed: 86, percentile: 81, percentage: 72, speedSp: 0, nature: "Modest" }]
+  },
+  "Lucario-Mega": {
+    referenceDate: "2026-11",
+    baseSpeed: 112,
+    minSpeed: 132,
+    maxSpeed: 164,
+    minSpeedWithIvZero: 105,
+    minSpeedWithNegativeNature: 118,
+    maxSpeedWithNature: 180,
+    choiceScarfPercentage: 0,
+    choiceScarfIsMoreUsed: false,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [
+      { type: "usage", speed: 164, percentile: 31, percentage: 16, speedSp: 32, nature: "Adamant" },
+      { type: "usage", speed: 180, percentile: 100, percentage: 62, speedSp: 32, nature: "Jolly" }
+    ]
+  },
+  Orthworm: {
+    referenceDate: "2026-11",
+    baseSpeed: 65,
+    minSpeed: 85,
+    maxSpeed: 117,
+    minSpeedWithIvZero: 63,
+    minSpeedWithNegativeNature: 76,
+    maxSpeedWithNature: 128,
+    choiceScarfPercentage: 3,
+    choiceScarfIsMoreUsed: false,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [
+      { type: "usage", speed: 76, percentile: 14, percentage: 14, speedSp: 0, nature: "Sassy" },
+      { type: "usage", speed: 85, percentile: 76, percentage: 63, speedSp: 0, nature: "Bold" }
+    ]
+  },
+  Vileplume: {
+    referenceDate: "2026-11",
+    baseSpeed: 50,
+    minSpeed: 70,
+    maxSpeed: 102,
+    minSpeedWithIvZero: 49,
+    minSpeedWithNegativeNature: 63,
+    maxSpeedWithNature: 112,
+    choiceScarfPercentage: 4,
+    choiceScarfIsMoreUsed: false,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [{ type: "usage", speed: 112, percentile: 100, percentage: 68, speedSp: 32, nature: "Timid" }]
+  },
+  "Tauros-Paldea-Blaze": {
+    referenceDate: "2026-11",
+    baseSpeed: 100,
+    minSpeed: 120,
+    maxSpeed: 152,
+    minSpeedWithIvZero: 94,
+    minSpeedWithNegativeNature: 108,
+    maxSpeedWithNature: 167,
+    choiceScarfPercentage: 10,
+    choiceScarfIsMoreUsed: false,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [
+      { type: "usage", speed: 150, percentile: 43, percentage: 13, speedSp: 30, nature: "Adamant" },
+      { type: "usage", speed: 152, percentile: 59, percentage: 16, speedSp: 32, nature: "Adamant" },
+      { type: "usage", speed: 167, percentile: 100, percentage: 41, speedSp: 32, nature: "Jolly" },
+      { type: "scarf", speed: 250, percentile: 100, percentage: 10, speedSp: 32, nature: "" }
+    ]
+  },
+  Metagross: {
+    referenceDate: "2026-11",
+    baseSpeed: 70,
+    minSpeed: 90,
+    maxSpeed: 122,
+    minSpeedWithIvZero: 67,
+    minSpeedWithNegativeNature: 81,
+    maxSpeedWithNature: 134,
+    choiceScarfPercentage: 1,
+    choiceScarfIsMoreUsed: false,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [{ type: "usage", speed: 134, percentile: 100, percentage: 38, speedSp: 32, nature: "Jolly" }]
+  },
+  Hydrapple: {
+    referenceDate: "2026-11",
+    baseSpeed: 44,
+    minSpeed: 64,
+    maxSpeed: 96,
+    minSpeedWithIvZero: 44,
+    minSpeedWithNegativeNature: 57,
+    maxSpeedWithNature: 105,
+    choiceScarfPercentage: 0,
+    choiceScarfIsMoreUsed: false,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [
+      { type: "usage", speed: 57, percentile: 37, percentage: 37, speedSp: 0, nature: "Quiet" },
+      { type: "usage", speed: 64, percentile: 91, percentage: 53, speedSp: 0, nature: "Modest" }
+    ]
+  },
+  Arboliva: {
+    referenceDate: "2026-11",
+    baseSpeed: 39,
+    minSpeed: 59,
+    maxSpeed: 91,
+    minSpeedWithIvZero: 39,
+    minSpeedWithNegativeNature: 53,
+    maxSpeedWithNature: 100,
+    choiceScarfPercentage: 0,
+    choiceScarfIsMoreUsed: false,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [
+      { type: "usage", speed: 53, percentile: 48, percentage: 48, speedSp: 0, nature: "Relaxed" },
+      { type: "usage", speed: 59, percentile: 97, percentage: 49, speedSp: 0, nature: "Modest" }
+    ]
+  },
+  Glaceon: {
+    referenceDate: "2026-11",
+    baseSpeed: 65,
+    minSpeed: 85,
+    maxSpeed: 117,
+    minSpeedWithIvZero: 63,
+    minSpeedWithNegativeNature: 76,
+    maxSpeedWithNature: 128,
+    choiceScarfPercentage: 3,
+    choiceScarfIsMoreUsed: false,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [
+      { type: "usage", speed: 85, percentile: 39, percentage: 31, speedSp: 0, nature: "Modest" },
+      { type: "usage", speed: 95, percentile: 85, percentage: 35, speedSp: 10, nature: "Modest" }
+    ]
+  },
+  Bellibolt: {
+    referenceDate: "2026-11",
+    baseSpeed: 45,
+    minSpeed: 65,
+    maxSpeed: 97,
+    minSpeedWithIvZero: 45,
+    minSpeedWithNegativeNature: 58,
+    maxSpeedWithNature: 106,
+    choiceScarfPercentage: 0,
+    choiceScarfIsMoreUsed: false,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [
+      { type: "usage", speed: 58, percentile: 36, percentage: 36, speedSp: 0, nature: "Quiet" },
+      { type: "usage", speed: 65, percentile: 82, percentage: 46, speedSp: 0, nature: "Modest" }
+    ]
+  },
+  Greninja: {
+    referenceDate: "2026-11",
+    baseSpeed: 122,
+    minSpeed: 142,
+    maxSpeed: 174,
+    minSpeedWithIvZero: 114,
+    minSpeedWithNegativeNature: 127,
+    maxSpeedWithNature: 191,
+    choiceScarfPercentage: 13,
+    choiceScarfIsMoreUsed: true,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [
+      { type: "usage", speed: 174, percentile: 33, percentage: 18, speedSp: 32, nature: "Modest" },
+      { type: "usage", speed: 191, percentile: 100, percentage: 52, speedSp: 32, nature: "Timid" },
+      { type: "scarf", speed: 286, percentile: 100, percentage: 13, speedSp: 32, nature: "" }
+    ]
+  },
+  "Decidueye-Hisui": {
+    referenceDate: "2026-11",
+    baseSpeed: 60,
+    minSpeed: 80,
+    maxSpeed: 112,
+    minSpeedWithIvZero: 58,
+    minSpeedWithNegativeNature: 72,
+    maxSpeedWithNature: 123,
+    choiceScarfPercentage: 7,
+    choiceScarfIsMoreUsed: false,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [
+      { type: "usage", speed: 72, percentile: 27, percentage: 27, speedSp: 0, nature: "Brave" },
+      { type: "usage", speed: 80, percentile: 63, percentage: 24, speedSp: 0, nature: "Adamant" },
+      { type: "usage", speed: 112, percentile: 92, percentage: 20, speedSp: 32, nature: "Adamant" },
+      { type: "scarf", speed: 184, percentile: 100, percentage: 7, speedSp: 32, nature: "" }
+    ]
+  },
+  "Gallade-Mega": {
+    referenceDate: "2026-11",
+    baseSpeed: 110,
+    minSpeed: 130,
+    maxSpeed: 162,
+    minSpeedWithIvZero: 103,
+    minSpeedWithNegativeNature: 117,
+    maxSpeedWithNature: 178,
+    choiceScarfPercentage: 0,
+    choiceScarfIsMoreUsed: false,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [
+      { type: "usage", speed: 117, percentile: 12, percentage: 12, speedSp: 0, nature: "Brave" },
+      { type: "usage", speed: 130, percentile: 24, percentage: 12, speedSp: 0, nature: "Impish" },
+      { type: "usage", speed: 178, percentile: 100, percentage: 35, speedSp: 32, nature: "Jolly" }
+    ]
+  },
+  "Houndoom-Mega": {
+    referenceDate: "2026-11",
+    baseSpeed: 115,
+    minSpeed: 135,
+    maxSpeed: 167,
+    minSpeedWithIvZero: 108,
+    minSpeedWithNegativeNature: 121,
+    maxSpeedWithNature: 183,
+    choiceScarfPercentage: 0,
+    choiceScarfIsMoreUsed: false,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [
+      { type: "usage", speed: 167, percentile: 27, percentage: 13, speedSp: 32, nature: "Modest" },
+      { type: "usage", speed: 183, percentile: 100, percentage: 51, speedSp: 32, nature: "Timid" }
+    ]
+  },
+  Jolteon: {
+    referenceDate: "2026-11",
+    baseSpeed: 130,
+    minSpeed: 150,
+    maxSpeed: 182,
+    minSpeedWithIvZero: 121,
+    minSpeedWithNegativeNature: 135,
+    maxSpeedWithNature: 200,
+    choiceScarfPercentage: 21,
+    choiceScarfIsMoreUsed: false,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [
+      { type: "usage", speed: 200, percentile: 100, percentage: 85, speedSp: 32, nature: "Timid" },
+      { type: "scarf", speed: 300, percentile: 100, percentage: 21, speedSp: 32, nature: "" }
+    ]
+  },
+  Squawkabilly: {
+    referenceDate: "2026-11",
+    baseSpeed: 92,
+    minSpeed: 112,
+    maxSpeed: 144,
+    minSpeedWithIvZero: 87,
+    minSpeedWithNegativeNature: 100,
+    maxSpeedWithNature: 158,
+    choiceScarfPercentage: 66,
+    choiceScarfIsMoreUsed: true,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [
+      { type: "usage", speed: 112, percentile: 12, percentage: 12, speedSp: 0, nature: "Careful" },
+      { type: "usage", speed: 158, percentile: 100, percentage: 78, speedSp: 32, nature: "Jolly" },
+      { type: "scarf", speed: 237, percentile: 100, percentage: 66, speedSp: 32, nature: "" }
+    ]
+  },
+  Malamar: {
+    referenceDate: "2026-11",
+    baseSpeed: 73,
+    minSpeed: 93,
+    maxSpeed: 125,
+    minSpeedWithIvZero: 70,
+    minSpeedWithNegativeNature: 83,
+    maxSpeedWithNature: 137,
+    choiceScarfPercentage: 4,
+    choiceScarfIsMoreUsed: false,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [
+      { type: "usage", speed: 83, percentile: 28, percentage: 28, speedSp: 0, nature: "Brave" },
+      { type: "usage", speed: 93, percentile: 58, percentage: 30, speedSp: 0, nature: "Adamant" },
+      { type: "usage", speed: 137, percentile: 100, percentage: 18, speedSp: 32, nature: "Jolly" }
+    ]
+  },
+  Conkeldurr: {
+    referenceDate: "2026-11",
+    baseSpeed: 45,
+    minSpeed: 65,
+    maxSpeed: 97,
+    minSpeedWithIvZero: 45,
+    minSpeedWithNegativeNature: 58,
+    maxSpeedWithNature: 106,
+    choiceScarfPercentage: 0,
+    choiceScarfIsMoreUsed: false,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [
+      { type: "usage", speed: 58, percentile: 59, percentage: 59, speedSp: 0, nature: "Brave" },
+      { type: "usage", speed: 65, percentile: 98, percentage: 39, speedSp: 0, nature: "Adamant" }
+    ]
+  },
+  "Tauros-Paldea-Aqua": {
+    referenceDate: "2026-11",
+    baseSpeed: 100,
+    minSpeed: 120,
+    maxSpeed: 152,
+    minSpeedWithIvZero: 94,
+    minSpeedWithNegativeNature: 108,
+    maxSpeedWithNature: 167,
+    choiceScarfPercentage: 12,
+    choiceScarfIsMoreUsed: false,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [
+      { type: "usage", speed: 152, percentile: 47, percentage: 34, speedSp: 32, nature: "Adamant" },
+      { type: "usage", speed: 167, percentile: 100, percentage: 51, speedSp: 32, nature: "Jolly" },
+      { type: "scarf", speed: 250, percentile: 100, percentage: 12, speedSp: 32, nature: "" }
+    ]
+  },
+  Cofagrigus: {
+    referenceDate: "2026-11",
+    baseSpeed: 30,
+    minSpeed: 50,
+    maxSpeed: 82,
+    minSpeedWithIvZero: 31,
+    minSpeedWithNegativeNature: 45,
+    maxSpeedWithNature: 90,
+    choiceScarfPercentage: 1,
+    choiceScarfIsMoreUsed: false,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [
+      { type: "usage", speed: 45, percentile: 58, percentage: 58, speedSp: 0, nature: "Relaxed" },
+      { type: "usage", speed: 50, percentile: 99, percentage: 41, speedSp: 0, nature: "Calm" }
+    ]
+  },
+  Golurk: {
+    referenceDate: "2026-11",
+    baseSpeed: 55,
+    minSpeed: 75,
+    maxSpeed: 107,
+    minSpeedWithIvZero: 54,
+    minSpeedWithNegativeNature: 67,
+    maxSpeedWithNature: 117,
+    choiceScarfPercentage: 0,
+    choiceScarfIsMoreUsed: false,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [
+      { type: "usage", speed: 67, percentile: 48, percentage: 48, speedSp: 0, nature: "Brave" },
+      { type: "usage", speed: 75, percentile: 85, percentage: 36, speedSp: 0, nature: "Adamant" }
+    ]
+  },
+  Vaporeon: {
+    referenceDate: "2026-11",
+    baseSpeed: 65,
+    minSpeed: 85,
+    maxSpeed: 117,
+    minSpeedWithIvZero: 63,
+    minSpeedWithNegativeNature: 76,
+    maxSpeedWithNature: 128,
+    choiceScarfPercentage: 1,
+    choiceScarfIsMoreUsed: false,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [{ type: "usage", speed: 85, percentile: 88, percentage: 78, speedSp: 0, nature: "Bold" }]
+  },
+  Gengar: {
+    referenceDate: "2026-11",
+    baseSpeed: 110,
+    minSpeed: 130,
+    maxSpeed: 162,
+    minSpeedWithIvZero: 103,
+    minSpeedWithNegativeNature: 117,
+    maxSpeedWithNature: 178,
+    choiceScarfPercentage: 0,
+    choiceScarfIsMoreUsed: false,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [
+      { type: "usage", speed: 137, percentile: 23, percentage: 11, speedSp: 7, nature: "Modest" },
+      { type: "usage", speed: 138, percentile: 43, percentage: 20, speedSp: 8, nature: "Modest" },
+      { type: "usage", speed: 178, percentile: 100, percentage: 22, speedSp: 32, nature: "Timid" }
+    ]
+  },
+  "Pidgeot-Mega": {
+    referenceDate: "2026-11",
+    baseSpeed: 121,
+    minSpeed: 141,
+    maxSpeed: 173,
+    minSpeedWithIvZero: 113,
+    minSpeedWithNegativeNature: 126,
+    maxSpeedWithNature: 190,
+    choiceScarfPercentage: 0,
+    choiceScarfIsMoreUsed: false,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [{ type: "usage", speed: 190, percentile: 100, percentage: 87, speedSp: 32, nature: "Timid" }]
+  },
+  Clawitzer: {
+    referenceDate: "2026-11",
+    baseSpeed: 59,
+    minSpeed: 79,
+    maxSpeed: 111,
+    minSpeedWithIvZero: 57,
+    minSpeedWithNegativeNature: 71,
+    maxSpeedWithNature: 122,
+    choiceScarfPercentage: 9,
+    choiceScarfIsMoreUsed: false,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [
+      { type: "usage", speed: 71, percentile: 38, percentage: 38, speedSp: 0, nature: "Quiet" },
+      { type: "usage", speed: 79, percentile: 84, percentage: 46, speedSp: 0, nature: "Modest" },
+      { type: "scarf", speed: 183, percentile: 100, percentage: 9, speedSp: 32, nature: "" }
+    ]
+  },
+  Blastoise: {
+    referenceDate: "2026-11",
+    baseSpeed: 78,
+    minSpeed: 98,
+    maxSpeed: 130,
+    minSpeedWithIvZero: 74,
+    minSpeedWithNegativeNature: 88,
+    maxSpeedWithNature: 143,
+    choiceScarfPercentage: 0,
+    choiceScarfIsMoreUsed: false,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [
+      { type: "usage", speed: 130, percentile: 84, percentage: 34, speedSp: 32, nature: "Modest" },
+      { type: "usage", speed: 143, percentile: 100, percentage: 14, speedSp: 32, nature: "Timid" }
+    ]
+  },
+  Garganacl: {
+    referenceDate: "2026-11",
+    baseSpeed: 35,
+    minSpeed: 55,
+    maxSpeed: 87,
+    minSpeedWithIvZero: 36,
+    minSpeedWithNegativeNature: 49,
+    maxSpeedWithNature: 95,
+    choiceScarfPercentage: 0,
+    choiceScarfIsMoreUsed: false,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [
+      { type: "usage", speed: 49, percentile: 24, percentage: 24, speedSp: 0, nature: "Relaxed" },
+      { type: "usage", speed: 55, percentile: 100, percentage: 76, speedSp: 0, nature: "Careful" }
+    ]
+  },
+  Reuniclus: {
+    referenceDate: "2026-11",
+    baseSpeed: 30,
+    minSpeed: 50,
+    maxSpeed: 82,
+    minSpeedWithIvZero: 31,
+    minSpeedWithNegativeNature: 45,
+    maxSpeedWithNature: 90,
+    choiceScarfPercentage: 0,
+    choiceScarfIsMoreUsed: false,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [
+      { type: "usage", speed: 45, percentile: 63, percentage: 63, speedSp: 0, nature: "Quiet" },
+      { type: "usage", speed: 50, percentile: 99, percentage: 35, speedSp: 0, nature: "Modest" }
+    ]
+  },
+  Slowking: {
+    referenceDate: "2026-11",
+    baseSpeed: 30,
+    minSpeed: 50,
+    maxSpeed: 82,
+    minSpeedWithIvZero: 31,
+    minSpeedWithNegativeNature: 45,
+    maxSpeedWithNature: 90,
+    choiceScarfPercentage: 2,
+    choiceScarfIsMoreUsed: false,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [
+      { type: "usage", speed: 45, percentile: 80, percentage: 80, speedSp: 0, nature: "Sassy" },
+      { type: "usage", speed: 50, percentile: 97, percentage: 17, speedSp: 0, nature: "Bold" }
+    ]
+  },
+  "Banette-Mega": {
+    referenceDate: "2026-11",
+    baseSpeed: 75,
+    minSpeed: 95,
+    maxSpeed: 127,
+    minSpeedWithIvZero: 72,
+    minSpeedWithNegativeNature: 85,
+    maxSpeedWithNature: 139,
+    choiceScarfPercentage: 0,
+    choiceScarfIsMoreUsed: false,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [
+      { type: "usage", speed: 85, percentile: 30, percentage: 30, speedSp: 0, nature: "Brave" },
+      { type: "usage", speed: 95, percentile: 80, percentage: 50, speedSp: 0, nature: "Adamant" },
+      { type: "usage", speed: 97, percentile: 91, percentage: 11, speedSp: 2, nature: "Adamant" }
+    ]
+  },
+  Pikachu: {
+    referenceDate: "2026-11",
+    baseSpeed: 90,
+    minSpeed: 110,
+    maxSpeed: 142,
+    minSpeedWithIvZero: 85,
+    minSpeedWithNegativeNature: 99,
+    maxSpeedWithNature: 156,
+    choiceScarfPercentage: 0,
+    choiceScarfIsMoreUsed: false,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [{ type: "usage", speed: 156, percentile: 100, percentage: 89, speedSp: 32, nature: "Timid" }]
+  },
+  Wigglytuff: {
+    referenceDate: "2026-11",
+    baseSpeed: 45,
+    minSpeed: 65,
+    maxSpeed: 97,
+    minSpeedWithIvZero: 45,
+    minSpeedWithNegativeNature: 58,
+    maxSpeedWithNature: 106,
+    choiceScarfPercentage: 0,
+    choiceScarfIsMoreUsed: false,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [
+      { type: "usage", speed: 58, percentile: 28, percentage: 28, speedSp: 0, nature: "Quiet" },
+      { type: "usage", speed: 65, percentile: 95, percentage: 67, speedSp: 0, nature: "Modest" }
+    ]
+  },
+  "Scolipede-Mega": {
+    referenceDate: "2026-11",
+    baseSpeed: 62,
+    minSpeed: 82,
+    maxSpeed: 114,
+    minSpeedWithIvZero: 60,
+    minSpeedWithNegativeNature: 73,
+    maxSpeedWithNature: 125,
+    choiceScarfPercentage: 0,
+    choiceScarfIsMoreUsed: false,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [
+      { type: "usage", speed: 82, percentile: 18, percentage: 12, speedSp: 0, nature: "Adamant" },
+      { type: "usage", speed: 108, percentile: 75, percentage: 16, speedSp: 26, nature: "Adamant" },
+      { type: "usage", speed: 114, percentile: 96, percentage: 21, speedSp: 32, nature: "Adamant" }
+    ]
+  },
+  "Victreebel-Mega": {
+    referenceDate: "2026-11",
+    baseSpeed: 70,
+    minSpeed: 90,
+    maxSpeed: 122,
+    minSpeedWithIvZero: 67,
+    minSpeedWithNegativeNature: 81,
+    maxSpeedWithNature: 134,
+    choiceScarfPercentage: 0,
+    choiceScarfIsMoreUsed: false,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [
+      { type: "usage", speed: 81, percentile: 20, percentage: 20, speedSp: 0, nature: "Quiet" },
+      { type: "usage", speed: 90, percentile: 33, percentage: 13, speedSp: 0, nature: "Modest" },
+      { type: "usage", speed: 134, percentile: 100, percentage: 23, speedSp: 32, nature: "Naive" }
+    ]
+  },
+  Gardevoir: {
+    referenceDate: "2026-11",
+    baseSpeed: 80,
+    minSpeed: 100,
+    maxSpeed: 132,
+    minSpeedWithIvZero: 76,
+    minSpeedWithNegativeNature: 90,
+    maxSpeedWithNature: 145,
+    choiceScarfPercentage: 1,
+    choiceScarfIsMoreUsed: true,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [
+      { type: "usage", speed: 132, percentile: 66, percentage: 16, speedSp: 32, nature: "Modest" },
+      { type: "usage", speed: 145, percentile: 100, percentage: 29, speedSp: 32, nature: "Timid" }
+    ]
+  },
+  "Mr. Mime": {
+    referenceDate: "2026-11",
+    baseSpeed: 90,
+    minSpeed: 110,
+    maxSpeed: 142,
+    minSpeedWithIvZero: 85,
+    minSpeedWithNegativeNature: 99,
+    maxSpeedWithNature: 156,
+    choiceScarfPercentage: 0,
+    choiceScarfIsMoreUsed: false,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [
+      { type: "usage", speed: 110, percentile: 60, percentage: 53, speedSp: 0, nature: "Bold" },
+      { type: "usage", speed: 156, percentile: 100, percentage: 28, speedSp: 32, nature: "Timid" }
+    ]
+  },
+  "Falinks-Mega": {
+    referenceDate: "2026-11",
+    baseSpeed: 100,
+    minSpeed: 120,
+    maxSpeed: 152,
+    minSpeedWithIvZero: 94,
+    minSpeedWithNegativeNature: 108,
+    maxSpeedWithNature: 167,
+    choiceScarfPercentage: 0,
+    choiceScarfIsMoreUsed: false,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [
+      { type: "usage", speed: 120, percentile: 21, percentage: 19, speedSp: 0, nature: "Adamant" },
+      { type: "usage", speed: 152, percentile: 52, percentage: 17, speedSp: 32, nature: "Adamant" },
+      { type: "usage", speed: 167, percentile: 100, percentage: 46, speedSp: 32, nature: "Jolly" }
+    ]
+  },
+  "Mr. Rime": {
+    referenceDate: "2026-11",
+    baseSpeed: 70,
+    minSpeed: 90,
+    maxSpeed: 122,
+    minSpeedWithIvZero: 67,
+    minSpeedWithNegativeNature: 81,
+    maxSpeedWithNature: 134,
+    choiceScarfPercentage: 3,
+    choiceScarfIsMoreUsed: false,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [
+      { type: "usage", speed: 81, percentile: 26, percentage: 26, speedSp: 0, nature: "Quiet" },
+      { type: "usage", speed: 90, percentile: 60, percentage: 34, speedSp: 0, nature: "Bold" },
+      { type: "usage", speed: 134, percentile: 100, percentage: 14, speedSp: 32, nature: "Timid" }
+    ]
+  },
+  Dedenne: {
+    referenceDate: "2026-11",
+    baseSpeed: 101,
+    minSpeed: 121,
+    maxSpeed: 153,
+    minSpeedWithIvZero: 95,
+    minSpeedWithNegativeNature: 108,
+    maxSpeedWithNature: 168,
+    choiceScarfPercentage: 78,
+    choiceScarfIsMoreUsed: true,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [
+      { type: "usage", speed: 150, percentile: 58, percentage: 54, speedSp: 29, nature: "Modest" },
+      { type: "usage", speed: 168, percentile: 100, percentage: 35, speedSp: 32, nature: "Timid" },
+      { type: "scarf", speed: 252, percentile: 100, percentage: 78, speedSp: 32, nature: "" }
+    ]
+  },
+  Salazzle: {
+    referenceDate: "2026-11",
+    baseSpeed: 117,
+    minSpeed: 137,
+    maxSpeed: 169,
+    minSpeedWithIvZero: 109,
+    minSpeedWithNegativeNature: 123,
+    maxSpeedWithNature: 185,
+    choiceScarfPercentage: 3,
+    choiceScarfIsMoreUsed: false,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [{ type: "usage", speed: 185, percentile: 100, percentage: 76, speedSp: 32, nature: "Timid" }]
+  },
+  Infernape: {
+    referenceDate: "2026-11",
+    baseSpeed: 108,
+    minSpeed: 128,
+    maxSpeed: 160,
+    minSpeedWithIvZero: 101,
+    minSpeedWithNegativeNature: 115,
+    maxSpeedWithNature: 176,
+    choiceScarfPercentage: 1,
+    choiceScarfIsMoreUsed: false,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [
+      { type: "usage", speed: 160, percentile: 26, percentage: 21, speedSp: 32, nature: "Adamant" },
+      { type: "usage", speed: 168, percentile: 37, percentage: 11, speedSp: 25, nature: "Jolly" },
+      { type: "usage", speed: 176, percentile: 100, percentage: 60, speedSp: 32, nature: "Jolly" }
+    ]
+  },
+  Toxicroak: {
+    referenceDate: "2026-11",
+    baseSpeed: 85,
+    minSpeed: 105,
+    maxSpeed: 137,
+    minSpeedWithIvZero: 81,
+    minSpeedWithNegativeNature: 94,
+    maxSpeedWithNature: 150,
+    choiceScarfPercentage: 1,
+    choiceScarfIsMoreUsed: false,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [
+      { type: "usage", speed: 94, percentile: 13, percentage: 13, speedSp: 0, nature: "Brave" },
+      { type: "usage", speed: 105, percentile: 35, percentage: 22, speedSp: 0, nature: "Adamant" },
+      { type: "usage", speed: 150, percentile: 100, percentage: 37, speedSp: 32, nature: "Jolly" }
+    ]
+  },
+  Beartic: {
+    referenceDate: "2026-11",
+    baseSpeed: 50,
+    minSpeed: 70,
+    maxSpeed: 102,
+    minSpeedWithIvZero: 49,
+    minSpeedWithNegativeNature: 63,
+    maxSpeedWithNature: 112,
+    choiceScarfPercentage: 7,
+    choiceScarfIsMoreUsed: false,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [
+      { type: "usage", speed: 102, percentile: 69, percentage: 43, speedSp: 32, nature: "Adamant" },
+      { type: "usage", speed: 112, percentile: 100, percentage: 31, speedSp: 32, nature: "Jolly" },
+      { type: "scarf", speed: 168, percentile: 100, percentage: 7, speedSp: 32, nature: "" }
+    ]
+  },
+  "Audino-Mega": {
+    referenceDate: "2026-11",
+    baseSpeed: 50,
+    minSpeed: 70,
+    maxSpeed: 102,
+    minSpeedWithIvZero: 49,
+    minSpeedWithNegativeNature: 63,
+    maxSpeedWithNature: 112,
+    choiceScarfPercentage: 0,
+    choiceScarfIsMoreUsed: false,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [
+      { type: "usage", speed: 63, percentile: 66, percentage: 66, speedSp: 0, nature: "Quiet" },
+      { type: "usage", speed: 70, percentile: 93, percentage: 27, speedSp: 0, nature: "Calm" }
+    ]
+  },
+  "Medicham-Mega": {
+    referenceDate: "2026-11",
+    baseSpeed: 100,
+    minSpeed: 120,
+    maxSpeed: 152,
+    minSpeedWithIvZero: 94,
+    minSpeedWithNegativeNature: 108,
+    maxSpeedWithNature: 167,
+    choiceScarfPercentage: 0,
+    choiceScarfIsMoreUsed: false,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [
+      { type: "usage", speed: 152, percentile: 33, percentage: 11, speedSp: 32, nature: "Adamant" },
+      { type: "usage", speed: 167, percentile: 100, percentage: 61, speedSp: 32, nature: "Jolly" }
+    ]
+  },
+  "Emboar-Mega": {
+    referenceDate: "2026-11",
+    baseSpeed: 75,
+    minSpeed: 95,
+    maxSpeed: 127,
+    minSpeedWithIvZero: 72,
+    minSpeedWithNegativeNature: 85,
+    maxSpeedWithNature: 139,
+    choiceScarfPercentage: 0,
+    choiceScarfIsMoreUsed: false,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [
+      { type: "usage", speed: 85, percentile: 20, percentage: 20, speedSp: 0, nature: "Brave" },
+      { type: "usage", speed: 95, percentile: 66, percentage: 47, speedSp: 0, nature: "Impish" }
+    ]
+  },
+  Quaquaval: {
+    referenceDate: "2026-11",
+    baseSpeed: 85,
+    minSpeed: 105,
+    maxSpeed: 137,
+    minSpeedWithIvZero: 81,
+    minSpeedWithNegativeNature: 94,
+    maxSpeedWithNature: 150,
+    choiceScarfPercentage: 8,
+    choiceScarfIsMoreUsed: false,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [
+      { type: "usage", speed: 137, percentile: 58, percentage: 42, speedSp: 32, nature: "Adamant" },
+      { type: "usage", speed: 150, percentile: 100, percentage: 42, speedSp: 32, nature: "Jolly" },
+      { type: "scarf", speed: 225, percentile: 100, percentage: 8, speedSp: 32, nature: "" }
+    ]
+  },
+  "Chimecho-Mega": {
+    referenceDate: "2026-11",
+    baseSpeed: 65,
+    minSpeed: 85,
+    maxSpeed: 117,
+    minSpeedWithIvZero: 63,
+    minSpeedWithNegativeNature: 76,
+    maxSpeedWithNature: 128,
+    choiceScarfPercentage: 0,
+    choiceScarfIsMoreUsed: false,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [
+      { type: "usage", speed: 76, percentile: 34, percentage: 34, speedSp: 0, nature: "Quiet" },
+      { type: "usage", speed: 85, percentile: 93, percentage: 59, speedSp: 0, nature: "Calm" }
+    ]
+  },
+  Leafeon: {
+    referenceDate: "2026-11",
+    baseSpeed: 95,
+    minSpeed: 115,
+    maxSpeed: 147,
+    minSpeedWithIvZero: 90,
+    minSpeedWithNegativeNature: 103,
+    maxSpeedWithNature: 161,
+    choiceScarfPercentage: 0,
+    choiceScarfIsMoreUsed: false,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [
+      { type: "usage", speed: 115, percentile: 22, percentage: 22, speedSp: 0, nature: "Adamant" },
+      { type: "usage", speed: 120, percentile: 40, percentage: 16, speedSp: 5, nature: "Adamant" },
+      { type: "usage", speed: 147, percentile: 96, percentage: 40, speedSp: 32, nature: "Adamant" }
+    ]
+  },
+  Goodra: {
+    referenceDate: "2026-11",
+    baseSpeed: 80,
+    minSpeed: 100,
+    maxSpeed: 132,
+    minSpeedWithIvZero: 76,
+    minSpeedWithNegativeNature: 90,
+    maxSpeedWithNature: 145,
+    choiceScarfPercentage: 0,
+    choiceScarfIsMoreUsed: false,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [
+      { type: "usage", speed: 90, percentile: 40, percentage: 40, speedSp: 0, nature: "Quiet" },
+      { type: "usage", speed: 100, percentile: 77, percentage: 37, speedSp: 0, nature: "Hardy" }
+    ]
+  },
+  "Sharpedo-Mega": {
+    referenceDate: "2026-11",
+    baseSpeed: 105,
+    minSpeed: 125,
+    maxSpeed: 157,
+    minSpeedWithIvZero: 99,
+    minSpeedWithNegativeNature: 112,
+    maxSpeedWithNature: 172,
+    choiceScarfPercentage: 0,
+    choiceScarfIsMoreUsed: false,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [{ type: "usage", speed: 157, percentile: 87, percentage: 76, speedSp: 32, nature: "Adamant" }]
+  },
+  Aurorus: {
+    referenceDate: "2026-11",
+    baseSpeed: 58,
+    minSpeed: 78,
+    maxSpeed: 110,
+    minSpeedWithIvZero: 56,
+    minSpeedWithNegativeNature: 70,
+    maxSpeedWithNature: 121,
+    choiceScarfPercentage: 2,
+    choiceScarfIsMoreUsed: false,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [
+      { type: "usage", speed: 70, percentile: 16, percentage: 16, speedSp: 0, nature: "Sassy" },
+      { type: "usage", speed: 78, percentile: 78, percentage: 61, speedSp: 0, nature: "Modest" }
+    ]
+  },
+  "Floette-Eternal": {
+    referenceDate: "2026-11",
+    baseSpeed: 92,
+    minSpeed: 112,
+    maxSpeed: 144,
+    minSpeedWithIvZero: 87,
+    minSpeedWithNegativeNature: 100,
+    maxSpeedWithNature: 158,
+    choiceScarfPercentage: 64,
+    choiceScarfIsMoreUsed: true,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [
+      { type: "usage", speed: 144, percentile: 64, percentage: 32, speedSp: 32, nature: "Modest" },
+      { type: "usage", speed: 158, percentile: 100, percentage: 29, speedSp: 32, nature: "Timid" },
+      { type: "scarf", speed: 237, percentile: 100, percentage: 64, speedSp: 32, nature: "" }
+    ]
+  },
+  "Pinsir-Mega": {
+    referenceDate: "2026-11",
+    baseSpeed: 105,
+    minSpeed: 125,
+    maxSpeed: 157,
+    minSpeedWithIvZero: 99,
+    minSpeedWithNegativeNature: 112,
+    maxSpeedWithNature: 172,
+    choiceScarfPercentage: 0,
+    choiceScarfIsMoreUsed: false,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [
+      { type: "usage", speed: 125, percentile: 11, percentage: 11, speedSp: 0, nature: "Adamant" },
+      { type: "usage", speed: 160, percentile: 37, percentage: 12, speedSp: 21, nature: "Jolly" },
+      { type: "usage", speed: 172, percentile: 100, percentage: 60, speedSp: 32, nature: "Jolly" }
+    ]
+  },
+  Trevenant: {
+    referenceDate: "2026-11",
+    baseSpeed: 56,
+    minSpeed: 76,
+    maxSpeed: 108,
+    minSpeedWithIvZero: 54,
+    minSpeedWithNegativeNature: 68,
+    maxSpeedWithNature: 118,
+    choiceScarfPercentage: 2,
+    choiceScarfIsMoreUsed: false,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [
+      { type: "usage", speed: 68, percentile: 49, percentage: 49, speedSp: 0, nature: "Relaxed" },
+      { type: "usage", speed: 76, percentile: 97, percentage: 48, speedSp: 0, nature: "Calm" }
+    ]
+  },
+  "Sableye-Mega": {
+    referenceDate: "2026-11",
+    baseSpeed: 20,
+    minSpeed: 40,
+    maxSpeed: 72,
+    minSpeedWithIvZero: 22,
+    minSpeedWithNegativeNature: 36,
+    maxSpeedWithNature: 79,
+    choiceScarfPercentage: 0,
+    choiceScarfIsMoreUsed: false,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [
+      { type: "usage", speed: 36, percentile: 36, percentage: 36, speedSp: 0, nature: "Sassy" },
+      { type: "usage", speed: 40, percentile: 96, percentage: 61, speedSp: 0, nature: "Impish" }
+    ]
+  },
+  Audino: {
+    referenceDate: "2026-11",
+    baseSpeed: 50,
+    minSpeed: 70,
+    maxSpeed: 102,
+    minSpeedWithIvZero: 49,
+    minSpeedWithNegativeNature: 63,
+    maxSpeedWithNature: 112,
+    choiceScarfPercentage: 0,
+    choiceScarfIsMoreUsed: false,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [
+      { type: "usage", speed: 63, percentile: 63, percentage: 63, speedSp: 0, nature: "Quiet" },
+      { type: "usage", speed: 70, percentile: 94, percentage: 31, speedSp: 0, nature: "Calm" }
+    ]
+  },
+  "Persian-Alola": {
+    referenceDate: "2026-11",
+    baseSpeed: 115,
+    minSpeed: 135,
+    maxSpeed: 167,
+    minSpeedWithIvZero: 108,
+    minSpeedWithNegativeNature: 121,
+    maxSpeedWithNature: 183,
+    choiceScarfPercentage: 0,
+    choiceScarfIsMoreUsed: false,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [{ type: "usage", speed: 183, percentile: 100, percentage: 59, speedSp: 32, nature: "Hasty" }]
+  },
+  Espeon: {
+    referenceDate: "2026-11",
+    baseSpeed: 110,
+    minSpeed: 130,
+    maxSpeed: 162,
+    minSpeedWithIvZero: 103,
+    minSpeedWithNegativeNature: 117,
+    maxSpeedWithNature: 178,
+    choiceScarfPercentage: 27,
+    choiceScarfIsMoreUsed: false,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [
+      { type: "usage", speed: 165, percentile: 28, percentage: 12, speedSp: 20, nature: "Timid" },
+      { type: "usage", speed: 178, percentile: 100, percentage: 64, speedSp: 32, nature: "Timid" },
+      { type: "scarf", speed: 267, percentile: 100, percentage: 27, speedSp: 32, nature: "" }
+    ]
+  },
+  Toucannon: {
+    referenceDate: "2026-11",
+    baseSpeed: 60,
+    minSpeed: 80,
+    maxSpeed: 112,
+    minSpeedWithIvZero: 58,
+    minSpeedWithNegativeNature: 72,
+    maxSpeedWithNature: 123,
+    choiceScarfPercentage: 0,
+    choiceScarfIsMoreUsed: false,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [
+      { type: "usage", speed: 72, percentile: 33, percentage: 33, speedSp: 0, nature: "Brave" },
+      { type: "usage", speed: 80, percentile: 92, percentage: 58, speedSp: 0, nature: "Adamant" }
+    ]
+  },
+  Lycanroc: {
+    referenceDate: "2026-11",
+    baseSpeed: 112,
+    minSpeed: 132,
+    maxSpeed: 164,
+    minSpeedWithIvZero: 105,
+    minSpeedWithNegativeNature: 118,
+    maxSpeedWithNature: 180,
+    choiceScarfPercentage: 0,
+    choiceScarfIsMoreUsed: false,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [
+      { type: "usage", speed: 164, percentile: 57, percentage: 39, speedSp: 32, nature: "Adamant" },
+      { type: "usage", speed: 180, percentile: 100, percentage: 43, speedSp: 32, nature: "Jolly" }
+    ]
+  },
+  Liepard: {
+    referenceDate: "2026-11",
+    baseSpeed: 106,
+    minSpeed: 126,
+    maxSpeed: 158,
+    minSpeedWithIvZero: 99,
+    minSpeedWithNegativeNature: 113,
+    maxSpeedWithNature: 173,
+    choiceScarfPercentage: 1,
+    choiceScarfIsMoreUsed: false,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [
+      { type: "usage", speed: 126, percentile: 36, percentage: 34, speedSp: 0, nature: "Impish" },
+      { type: "usage", speed: 173, percentile: 100, percentage: 53, speedSp: 32, nature: "Jolly" }
+    ]
+  },
+  Rotom: {
+    referenceDate: "2026-11",
+    baseSpeed: 91,
+    minSpeed: 111,
+    maxSpeed: 143,
+    minSpeedWithIvZero: 86,
+    minSpeedWithNegativeNature: 99,
+    maxSpeedWithNature: 157,
+    choiceScarfPercentage: 94,
+    choiceScarfIsMoreUsed: true,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [
+      { type: "usage", speed: 146, percentile: 19, percentage: 16, speedSp: 22, nature: "Timid" },
+      { type: "usage", speed: 157, percentile: 100, percentage: 81, speedSp: 32, nature: "Timid" },
+      { type: "scarf", speed: 235, percentile: 100, percentage: 94, speedSp: 32, nature: "" }
+    ]
+  },
+  Abomasnow: {
+    referenceDate: "2026-11",
+    baseSpeed: 60,
+    minSpeed: 80,
+    maxSpeed: 112,
+    minSpeedWithIvZero: 58,
+    minSpeedWithNegativeNature: 72,
+    maxSpeedWithNature: 123,
+    choiceScarfPercentage: 0,
+    choiceScarfIsMoreUsed: false,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [
+      { type: "usage", speed: 72, percentile: 66, percentage: 66, speedSp: 0, nature: "Quiet" },
+      { type: "usage", speed: 80, percentile: 99, percentage: 33, speedSp: 0, nature: "Modest" }
+    ]
+  },
+  "Glalie-Mega": {
+    referenceDate: "2026-11",
+    baseSpeed: 100,
+    minSpeed: 120,
+    maxSpeed: 152,
+    minSpeedWithIvZero: 94,
+    minSpeedWithNegativeNature: 108,
+    maxSpeedWithNature: 167,
+    choiceScarfPercentage: 0,
+    choiceScarfIsMoreUsed: false,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [
+      { type: "usage", speed: 152, percentile: 47, percentage: 30, speedSp: 32, nature: "Adamant" },
+      { type: "usage", speed: 167, percentile: 100, percentage: 41, speedSp: 32, nature: "Jolly" }
+    ]
+  },
+  Torterra: {
+    referenceDate: "2026-11",
+    baseSpeed: 56,
+    minSpeed: 76,
+    maxSpeed: 108,
+    minSpeedWithIvZero: 54,
+    minSpeedWithNegativeNature: 68,
+    maxSpeedWithNature: 118,
+    choiceScarfPercentage: 0,
+    choiceScarfIsMoreUsed: false,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [
+      { type: "usage", speed: 68, percentile: 20, percentage: 20, speedSp: 0, nature: "Brave" },
+      { type: "usage", speed: 76, percentile: 53, percentage: 33, speedSp: 0, nature: "Careful" },
+      { type: "usage", speed: 108, percentile: 90, percentage: 24, speedSp: 32, nature: "Adamant" }
+    ]
+  },
+  "Rotom-Mow": {
+    referenceDate: "2026-11",
+    baseSpeed: 86,
+    minSpeed: 106,
+    maxSpeed: 138,
+    minSpeedWithIvZero: 81,
+    minSpeedWithNegativeNature: 95,
+    maxSpeedWithNature: 151,
+    choiceScarfPercentage: 42,
+    choiceScarfIsMoreUsed: true,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [
+      { type: "usage", speed: 106, percentile: 31, percentage: 31, speedSp: 0, nature: "Bold" },
+      { type: "usage", speed: 138, percentile: 65, percentage: 16, speedSp: 32, nature: "Modest" },
+      { type: "usage", speed: 151, percentile: 100, percentage: 32, speedSp: 32, nature: "Timid" },
+      { type: "scarf", speed: 226, percentile: 100, percentage: 42, speedSp: 32, nature: "" }
+    ]
+  },
+  Lucario: {
+    referenceDate: "2026-11",
+    baseSpeed: 90,
+    minSpeed: 110,
+    maxSpeed: 142,
+    minSpeedWithIvZero: 85,
+    minSpeedWithNegativeNature: 99,
+    maxSpeedWithNature: 156,
+    choiceScarfPercentage: 1,
+    choiceScarfIsMoreUsed: false,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [
+      { type: "usage", speed: 142, percentile: 54, percentage: 22, speedSp: 32, nature: "Modest" },
+      { type: "usage", speed: 156, percentile: 100, percentage: 41, speedSp: 32, nature: "Timid" }
+    ]
+  },
+  Perrserker: {
+    referenceDate: "2026-11",
+    baseSpeed: 50,
+    minSpeed: 70,
+    maxSpeed: 102,
+    minSpeedWithIvZero: 49,
+    minSpeedWithNegativeNature: 63,
+    maxSpeedWithNature: 112,
+    choiceScarfPercentage: 0,
+    choiceScarfIsMoreUsed: false,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [
+      { type: "usage", speed: 63, percentile: 28, percentage: 28, speedSp: 0, nature: "Brave" },
+      { type: "usage", speed: 70, percentile: 78, percentage: 50, speedSp: 0, nature: "Adamant" },
+      { type: "usage", speed: 112, percentile: 100, percentage: 12, speedSp: 32, nature: "Jolly" }
+    ]
+  },
+  Golisopod: {
+    referenceDate: "2026-11",
+    baseSpeed: 40,
+    minSpeed: 60,
+    maxSpeed: 92,
+    minSpeedWithIvZero: 40,
+    minSpeedWithNegativeNature: 54,
+    maxSpeedWithNature: 101,
+    choiceScarfPercentage: 0,
+    choiceScarfIsMoreUsed: false,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [
+      { type: "usage", speed: 54, percentile: 17, percentage: 17, speedSp: 0, nature: "Brave" },
+      { type: "usage", speed: 60, percentile: 66, percentage: 49, speedSp: 0, nature: "Adamant" },
+      { type: "usage", speed: 62, percentile: 84, percentage: 11, speedSp: 2, nature: "Adamant" }
+    ]
+  },
+  Scolipede: {
+    referenceDate: "2026-11",
+    baseSpeed: 112,
+    minSpeed: 132,
+    maxSpeed: 164,
+    minSpeedWithIvZero: 105,
+    minSpeedWithNegativeNature: 118,
+    maxSpeedWithNature: 180,
+    choiceScarfPercentage: 0,
+    choiceScarfIsMoreUsed: false,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [
+      { type: "usage", speed: 132, percentile: 15, percentage: 11, speedSp: 0, nature: "Adamant" },
+      { type: "usage", speed: 164, percentile: 87, percentage: 20, speedSp: 32, nature: "Adamant" },
+      { type: "usage", speed: 180, percentile: 100, percentage: 12, speedSp: 32, nature: "Jolly" }
+    ]
+  },
+  Slowbro: {
+    referenceDate: "2026-11",
+    baseSpeed: 30,
+    minSpeed: 50,
+    maxSpeed: 82,
+    minSpeedWithIvZero: 31,
+    minSpeedWithNegativeNature: 45,
+    maxSpeedWithNature: 90,
+    choiceScarfPercentage: 0,
+    choiceScarfIsMoreUsed: false,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [
+      { type: "usage", speed: 45, percentile: 58, percentage: 58, speedSp: 0, nature: "Quiet" },
+      { type: "usage", speed: 50, percentile: 96, percentage: 38, speedSp: 0, nature: "Modest" }
+    ]
+  },
+  Flapple: {
+    referenceDate: "2026-11",
+    baseSpeed: 70,
+    minSpeed: 90,
+    maxSpeed: 122,
+    minSpeedWithIvZero: 67,
+    minSpeedWithNegativeNature: 81,
+    maxSpeedWithNature: 134,
+    choiceScarfPercentage: 20,
+    choiceScarfIsMoreUsed: false,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [
+      { type: "usage", speed: 81, percentile: 26, percentage: 26, speedSp: 0, nature: "Brave" },
+      { type: "usage", speed: 122, percentile: 68, percentage: 27, speedSp: 32, nature: "Adamant" },
+      { type: "usage", speed: 134, percentile: 100, percentage: 31, speedSp: 32, nature: "Jolly" },
+      { type: "scarf", speed: 201, percentile: 100, percentage: 20, speedSp: 32, nature: "" }
+    ]
+  },
+  Musharna: {
+    referenceDate: "2026-11",
+    baseSpeed: 29,
+    minSpeed: 49,
+    maxSpeed: 81,
+    minSpeedWithIvZero: 30,
+    minSpeedWithNegativeNature: 44,
+    maxSpeedWithNature: 89,
+    choiceScarfPercentage: 2,
+    choiceScarfIsMoreUsed: false,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [
+      { type: "usage", speed: 44, percentile: 70, percentage: 70, speedSp: 0, nature: "Quiet" },
+      { type: "usage", speed: 49, percentile: 99, percentage: 29, speedSp: 0, nature: "Modest" }
+    ]
+  },
+  Typhlosion: {
+    referenceDate: "2026-11",
+    baseSpeed: 100,
+    minSpeed: 120,
+    maxSpeed: 152,
+    minSpeedWithIvZero: 94,
+    minSpeedWithNegativeNature: 108,
+    maxSpeedWithNature: 167,
+    choiceScarfPercentage: 81,
+    choiceScarfIsMoreUsed: true,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [
+      { type: "usage", speed: 152, percentile: 71, percentage: 71, speedSp: 32, nature: "Modest" },
+      { type: "usage", speed: 167, percentile: 100, percentage: 27, speedSp: 32, nature: "Timid" },
+      { type: "scarf", speed: 250, percentile: 100, percentage: 81, speedSp: 32, nature: "" }
+    ]
+  },
+  "Slowbro-Galar": {
+    referenceDate: "2026-11",
+    baseSpeed: 30,
+    minSpeed: 50,
+    maxSpeed: 82,
+    minSpeedWithIvZero: 31,
+    minSpeedWithNegativeNature: 45,
+    maxSpeedWithNature: 90,
+    choiceScarfPercentage: 0,
+    choiceScarfIsMoreUsed: false,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [
+      { type: "usage", speed: 45, percentile: 60, percentage: 60, speedSp: 0, nature: "Quiet" },
+      { type: "usage", speed: 50, percentile: 99, percentage: 40, speedSp: 0, nature: "Modest" }
+    ]
+  },
+  Chesnaught: {
+    referenceDate: "2026-11",
+    baseSpeed: 64,
+    minSpeed: 84,
+    maxSpeed: 116,
+    minSpeedWithIvZero: 62,
+    minSpeedWithNegativeNature: 75,
+    maxSpeedWithNature: 127,
+    choiceScarfPercentage: 0,
+    choiceScarfIsMoreUsed: false,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [
+      { type: "usage", speed: 75, percentile: 34, percentage: 34, speedSp: 0, nature: "Relaxed" },
+      { type: "usage", speed: 84, percentile: 91, percentage: 57, speedSp: 0, nature: "Impish" }
+    ]
+  },
+  Rampardos: {
+    referenceDate: "2026-11",
+    baseSpeed: 58,
+    minSpeed: 78,
+    maxSpeed: 110,
+    minSpeedWithIvZero: 56,
+    minSpeedWithNegativeNature: 70,
+    maxSpeedWithNature: 121,
+    choiceScarfPercentage: 23,
+    choiceScarfIsMoreUsed: false,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [
+      { type: "usage", speed: 70, percentile: 47, percentage: 47, speedSp: 0, nature: "Brave" },
+      { type: "usage", speed: 78, percentile: 74, percentage: 26, speedSp: 0, nature: "Adamant" },
+      { type: "scarf", speed: 181, percentile: 100, percentage: 23, speedSp: 32, nature: "" }
+    ]
+  },
+  "Meowstic-M-Mega": {
+    referenceDate: "2026-11",
+    baseSpeed: 124,
+    minSpeed: 144,
+    maxSpeed: 176,
+    minSpeedWithIvZero: 116,
+    minSpeedWithNegativeNature: 129,
+    maxSpeedWithNature: 193,
+    choiceScarfPercentage: 0,
+    choiceScarfIsMoreUsed: false,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [{ type: "usage", speed: 193, percentile: 100, percentage: 73, speedSp: 32, nature: "Timid" }]
+  },
+  Zoroark: {
+    referenceDate: "2026-11",
+    baseSpeed: 105,
+    minSpeed: 125,
+    maxSpeed: 157,
+    minSpeedWithIvZero: 99,
+    minSpeedWithNegativeNature: 112,
+    maxSpeedWithNature: 172,
+    choiceScarfPercentage: 6,
+    choiceScarfIsMoreUsed: false,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [
+      { type: "usage", speed: 170, percentile: 22, percentage: 12, speedSp: 30, nature: "Timid" },
+      { type: "usage", speed: 172, percentile: 100, percentage: 78, speedSp: 32, nature: "Timid" },
+      { type: "scarf", speed: 258, percentile: 100, percentage: 6, speedSp: 32, nature: "" }
+    ]
+  },
+  Roserade: {
+    referenceDate: "2026-11",
+    baseSpeed: 90,
+    minSpeed: 110,
+    maxSpeed: 142,
+    minSpeedWithIvZero: 85,
+    minSpeedWithNegativeNature: 99,
+    maxSpeedWithNature: 156,
+    choiceScarfPercentage: 19,
+    choiceScarfIsMoreUsed: false,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [
+      { type: "usage", speed: 142, percentile: 31, percentage: 18, speedSp: 32, nature: "Modest" },
+      { type: "usage", speed: 156, percentile: 100, percentage: 67, speedSp: 32, nature: "Timid" },
+      { type: "scarf", speed: 234, percentile: 100, percentage: 19, speedSp: 32, nature: "" }
+    ]
+  },
+  Machamp: {
+    referenceDate: "2026-11",
+    baseSpeed: 55,
+    minSpeed: 75,
+    maxSpeed: 107,
+    minSpeedWithIvZero: 54,
+    minSpeedWithNegativeNature: 67,
+    maxSpeedWithNature: 117,
+    choiceScarfPercentage: 1,
+    choiceScarfIsMoreUsed: false,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [
+      { type: "usage", speed: 67, percentile: 26, percentage: 26, speedSp: 0, nature: "Brave" },
+      { type: "usage", speed: 75, percentile: 83, percentage: 57, speedSp: 0, nature: "Adamant" },
+      { type: "usage", speed: 77, percentile: 95, percentage: 11, speedSp: 2, nature: "Adamant" }
+    ]
+  },
+  Medicham: {
+    referenceDate: "2026-11",
+    baseSpeed: 80,
+    minSpeed: 100,
+    maxSpeed: 132,
+    minSpeedWithIvZero: 76,
+    minSpeedWithNegativeNature: 90,
+    maxSpeedWithNature: 145,
+    choiceScarfPercentage: 3,
+    choiceScarfIsMoreUsed: false,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [
+      { type: "usage", speed: 100, percentile: 20, percentage: 11, speedSp: 0, nature: "Careful" },
+      { type: "usage", speed: 132, percentile: 40, percentage: 15, speedSp: 32, nature: "Adamant" },
+      { type: "usage", speed: 145, percentile: 100, percentage: 55, speedSp: 32, nature: "Jolly" }
+    ]
+  },
+  Aromatisse: {
+    referenceDate: "2026-11",
+    baseSpeed: 29,
+    minSpeed: 49,
+    maxSpeed: 81,
+    minSpeedWithIvZero: 30,
+    minSpeedWithNegativeNature: 44,
+    maxSpeedWithNature: 89,
+    choiceScarfPercentage: 0,
+    choiceScarfIsMoreUsed: false,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [
+      { type: "usage", speed: 44, percentile: 79, percentage: 79, speedSp: 0, nature: "Sassy" },
+      { type: "usage", speed: 49, percentile: 100, percentage: 21, speedSp: 0, nature: "Calm" }
+    ]
+  },
+  Sandaconda: {
+    referenceDate: "2026-11",
+    baseSpeed: 71,
+    minSpeed: 91,
+    maxSpeed: 123,
+    minSpeedWithIvZero: 68,
+    minSpeedWithNegativeNature: 81,
+    maxSpeedWithNature: 135,
+    choiceScarfPercentage: 1,
+    choiceScarfIsMoreUsed: false,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [
+      { type: "usage", speed: 91, percentile: 77, percentage: 73, speedSp: 0, nature: "Adamant" },
+      { type: "usage", speed: 96, percentile: 94, percentage: 12, speedSp: 5, nature: "Adamant" }
+    ]
+  },
+  Pangoro: {
+    referenceDate: "2026-11",
+    baseSpeed: 58,
+    minSpeed: 78,
+    maxSpeed: 110,
+    minSpeedWithIvZero: 56,
+    minSpeedWithNegativeNature: 70,
+    maxSpeedWithNature: 121,
+    choiceScarfPercentage: 6,
+    choiceScarfIsMoreUsed: false,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [
+      { type: "usage", speed: 70, percentile: 19, percentage: 19, speedSp: 0, nature: "Brave" },
+      { type: "usage", speed: 78, percentile: 48, percentage: 29, speedSp: 0, nature: "Adamant" },
+      { type: "usage", speed: 91, percentile: 72, percentage: 13, speedSp: 13, nature: "Adamant" },
+      { type: "scarf", speed: 181, percentile: 100, percentage: 6, speedSp: 32, nature: "" }
+    ]
+  },
+  Ariados: {
+    referenceDate: "2026-11",
+    baseSpeed: 40,
+    minSpeed: 60,
+    maxSpeed: 92,
+    minSpeedWithIvZero: 40,
+    minSpeedWithNegativeNature: 54,
+    maxSpeedWithNature: 101,
+    choiceScarfPercentage: 1,
+    choiceScarfIsMoreUsed: false,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [
+      { type: "usage", speed: 54, percentile: 46, percentage: 46, speedSp: 0, nature: "Brave" },
+      { type: "usage", speed: 60, percentile: 93, percentage: 47, speedSp: 0, nature: "Impish" }
+    ]
+  },
+  Sceptile: {
+    referenceDate: "2026-11",
+    baseSpeed: 120,
+    minSpeed: 140,
+    maxSpeed: 172,
+    minSpeedWithIvZero: 112,
+    minSpeedWithNegativeNature: 126,
+    maxSpeedWithNature: 189,
+    choiceScarfPercentage: 0,
+    choiceScarfIsMoreUsed: false,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [
+      { type: "usage", speed: 172, percentile: 23, percentage: 16, speedSp: 32, nature: "Modest" },
+      { type: "usage", speed: 189, percentile: 100, percentage: 62, speedSp: 32, nature: "Timid" }
+    ]
+  },
+  Florges: {
+    referenceDate: "2026-11",
+    baseSpeed: 75,
+    minSpeed: 95,
+    maxSpeed: 127,
+    minSpeedWithIvZero: 72,
+    minSpeedWithNegativeNature: 85,
+    maxSpeedWithNature: 139,
+    choiceScarfPercentage: 3,
+    choiceScarfIsMoreUsed: false,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [{ type: "usage", speed: 95, percentile: 97, percentage: 91, speedSp: 0, nature: "Modest" }]
+  },
+  "Rotom-Frost": {
+    referenceDate: "2026-11",
+    baseSpeed: 86,
+    minSpeed: 106,
+    maxSpeed: 138,
+    minSpeedWithIvZero: 81,
+    minSpeedWithNegativeNature: 95,
+    maxSpeedWithNature: 151,
+    choiceScarfPercentage: 59,
+    choiceScarfIsMoreUsed: true,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [
+      { type: "usage", speed: 106, percentile: 23, percentage: 23, speedSp: 0, nature: "Bold" },
+      { type: "usage", speed: 138, percentile: 46, percentage: 16, speedSp: 32, nature: "Modest" },
+      { type: "usage", speed: 151, percentile: 100, percentage: 50, speedSp: 32, nature: "Timid" },
+      { type: "scarf", speed: 226, percentile: 100, percentage: 59, speedSp: 32, nature: "" }
+    ]
+  },
+  Flareon: {
+    referenceDate: "2026-11",
+    baseSpeed: 65,
+    minSpeed: 85,
+    maxSpeed: 117,
+    minSpeedWithIvZero: 63,
+    minSpeedWithNegativeNature: 76,
+    maxSpeedWithNature: 128,
+    choiceScarfPercentage: 4,
+    choiceScarfIsMoreUsed: false,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [
+      { type: "usage", speed: 76, percentile: 32, percentage: 32, speedSp: 0, nature: "Brave" },
+      { type: "usage", speed: 85, percentile: 64, percentage: 32, speedSp: 0, nature: "Adamant" },
+      { type: "usage", speed: 116, percentile: 86, percentage: 11, speedSp: 31, nature: "Adamant" }
+    ]
+  },
+  "Avalugg-Hisui": {
+    referenceDate: "2026-11",
+    baseSpeed: 38,
+    minSpeed: 58,
+    maxSpeed: 90,
+    minSpeedWithIvZero: 38,
+    minSpeedWithNegativeNature: 52,
+    maxSpeedWithNature: 99,
+    choiceScarfPercentage: 0,
+    choiceScarfIsMoreUsed: false,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [
+      { type: "usage", speed: 52, percentile: 83, percentage: 83, speedSp: 0, nature: "Brave" },
+      { type: "usage", speed: 58, percentile: 99, percentage: 16, speedSp: 0, nature: "Impish" }
+    ]
+  },
+  Feraligatr: {
+    referenceDate: "2026-11",
+    baseSpeed: 78,
+    minSpeed: 98,
+    maxSpeed: 130,
+    minSpeedWithIvZero: 74,
+    minSpeedWithNegativeNature: 88,
+    maxSpeedWithNature: 143,
+    choiceScarfPercentage: 0,
+    choiceScarfIsMoreUsed: false,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [
+      { type: "usage", speed: 98, percentile: 44, percentage: 34, speedSp: 0, nature: "Adamant" },
+      { type: "usage", speed: 130, percentile: 83, percentage: 22, speedSp: 32, nature: "Adamant" },
+      { type: "usage", speed: 143, percentile: 100, percentage: 15, speedSp: 32, nature: "Jolly" }
+    ]
+  },
+  Luxray: {
+    referenceDate: "2026-11",
+    baseSpeed: 70,
+    minSpeed: 90,
+    maxSpeed: 122,
+    minSpeedWithIvZero: 67,
+    minSpeedWithNegativeNature: 81,
+    maxSpeedWithNature: 134,
+    choiceScarfPercentage: 39,
+    choiceScarfIsMoreUsed: true,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [
+      { type: "usage", speed: 81, percentile: 15, percentage: 15, speedSp: 0, nature: "Sassy" },
+      { type: "usage", speed: 90, percentile: 43, percentage: 28, speedSp: 0, nature: "Adamant" },
+      { type: "usage", speed: 134, percentile: 100, percentage: 40, speedSp: 32, nature: "Timid" },
+      { type: "scarf", speed: 201, percentile: 100, percentage: 39, speedSp: 32, nature: "" }
+    ]
+  },
+  Tyrantrum: {
+    referenceDate: "2026-11",
+    baseSpeed: 71,
+    minSpeed: 91,
+    maxSpeed: 123,
+    minSpeedWithIvZero: 68,
+    minSpeedWithNegativeNature: 81,
+    maxSpeedWithNature: 135,
+    choiceScarfPercentage: 31,
+    choiceScarfIsMoreUsed: true,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [
+      { type: "usage", speed: 81, percentile: 21, percentage: 21, speedSp: 0, nature: "Brave" },
+      { type: "usage", speed: 91, percentile: 42, percentage: 21, speedSp: 0, nature: "Adamant" },
+      { type: "usage", speed: 135, percentile: 100, percentage: 38, speedSp: 32, nature: "Jolly" },
+      { type: "scarf", speed: 202, percentile: 100, percentage: 31, speedSp: 32, nature: "" }
+    ]
+  },
+  Polteageist: {
+    referenceDate: "2026-11",
+    baseSpeed: 70,
+    minSpeed: 90,
+    maxSpeed: 122,
+    minSpeedWithIvZero: 67,
+    minSpeedWithNegativeNature: 81,
+    maxSpeedWithNature: 134,
+    choiceScarfPercentage: 0,
+    choiceScarfIsMoreUsed: false,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [
+      { type: "usage", speed: 81, percentile: 19, percentage: 19, speedSp: 0, nature: "Sassy" },
+      { type: "usage", speed: 122, percentile: 79, percentage: 47, speedSp: 32, nature: "Modest" },
+      { type: "usage", speed: 134, percentile: 100, percentage: 21, speedSp: 32, nature: "Timid" }
+    ]
+  },
+  Steelix: {
+    referenceDate: "2026-11",
+    baseSpeed: 30,
+    minSpeed: 50,
+    maxSpeed: 82,
+    minSpeedWithIvZero: 31,
+    minSpeedWithNegativeNature: 45,
+    maxSpeedWithNature: 90,
+    choiceScarfPercentage: 0,
+    choiceScarfIsMoreUsed: false,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [
+      { type: "usage", speed: 45, percentile: 51, percentage: 51, speedSp: 0, nature: "Brave" },
+      { type: "usage", speed: 50, percentile: 99, percentage: 48, speedSp: 0, nature: "Adamant" }
+    ]
+  },
+  Camerupt: {
+    referenceDate: "2026-11",
+    baseSpeed: 40,
+    minSpeed: 60,
+    maxSpeed: 92,
+    minSpeedWithIvZero: 40,
+    minSpeedWithNegativeNature: 54,
+    maxSpeedWithNature: 101,
+    choiceScarfPercentage: 0,
+    choiceScarfIsMoreUsed: false,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [{ type: "usage", speed: 54, percentile: 84, percentage: 84, speedSp: 0, nature: "Quiet" }]
+  },
+  Dragalge: {
+    referenceDate: "2026-11",
+    baseSpeed: 44,
+    minSpeed: 64,
+    maxSpeed: 96,
+    minSpeedWithIvZero: 44,
+    minSpeedWithNegativeNature: 57,
+    maxSpeedWithNature: 105,
+    choiceScarfPercentage: 0,
+    choiceScarfIsMoreUsed: false,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [
+      { type: "usage", speed: 57, percentile: 56, percentage: 56, speedSp: 0, nature: "Quiet" },
+      { type: "usage", speed: 64, percentile: 97, percentage: 41, speedSp: 0, nature: "Modest" }
+    ]
+  },
+  Delphox: {
+    referenceDate: "2026-11",
+    baseSpeed: 104,
+    minSpeed: 124,
+    maxSpeed: 156,
+    minSpeedWithIvZero: 98,
+    minSpeedWithNegativeNature: 111,
+    maxSpeedWithNature: 171,
+    choiceScarfPercentage: 0,
+    choiceScarfIsMoreUsed: false,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [{ type: "usage", speed: 171, percentile: 100, percentage: 85, speedSp: 32, nature: "Timid" }]
+  },
+  Appletun: {
+    referenceDate: "2026-11",
+    baseSpeed: 30,
+    minSpeed: 50,
+    maxSpeed: 82,
+    minSpeedWithIvZero: 31,
+    minSpeedWithNegativeNature: 45,
+    maxSpeedWithNature: 90,
+    choiceScarfPercentage: 0,
+    choiceScarfIsMoreUsed: false,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [
+      { type: "usage", speed: 45, percentile: 47, percentage: 47, speedSp: 0, nature: "Quiet" },
+      { type: "usage", speed: 50, percentile: 95, percentage: 49, speedSp: 0, nature: "Bold" }
+    ]
+  },
+  Emolga: {
+    referenceDate: "2026-11",
+    baseSpeed: 103,
+    minSpeed: 123,
+    maxSpeed: 155,
+    minSpeedWithIvZero: 97,
+    minSpeedWithNegativeNature: 110,
+    maxSpeedWithNature: 170,
+    choiceScarfPercentage: 8,
+    choiceScarfIsMoreUsed: false,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [
+      { type: "usage", speed: 155, percentile: 17, percentage: 12, speedSp: 32, nature: "Bold" },
+      { type: "usage", speed: 170, percentile: 100, percentage: 83, speedSp: 32, nature: "Timid" },
+      { type: "scarf", speed: 255, percentile: 100, percentage: 8, speedSp: 32, nature: "" }
+    ]
+  },
+  Diggersby: {
+    referenceDate: "2026-11",
+    baseSpeed: 78,
+    minSpeed: 98,
+    maxSpeed: 130,
+    minSpeedWithIvZero: 74,
+    minSpeedWithNegativeNature: 88,
+    maxSpeedWithNature: 143,
+    choiceScarfPercentage: 11,
+    choiceScarfIsMoreUsed: false,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [
+      { type: "usage", speed: 88, percentile: 15, percentage: 15, speedSp: 0, nature: "Brave" },
+      { type: "usage", speed: 98, percentile: 32, percentage: 17, speedSp: 0, nature: "Adamant" },
+      { type: "usage", speed: 130, percentile: 85, percentage: 26, speedSp: 32, nature: "Adamant" },
+      { type: "scarf", speed: 214, percentile: 100, percentage: 11, speedSp: 32, nature: "" }
+    ]
+  },
+  Morpeko: {
+    referenceDate: "2026-11",
+    baseSpeed: 97,
+    minSpeed: 117,
+    maxSpeed: 149,
+    minSpeedWithIvZero: 91,
+    minSpeedWithNegativeNature: 105,
+    maxSpeedWithNature: 163,
+    choiceScarfPercentage: 1,
+    choiceScarfIsMoreUsed: false,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [
+      { type: "usage", speed: 137, percentile: 35, percentage: 32, speedSp: 20, nature: "Adamant" },
+      { type: "usage", speed: 163, percentile: 100, percentage: 57, speedSp: 32, nature: "Jolly" }
+    ]
+  },
+  Skarmory: {
+    referenceDate: "2026-11",
+    baseSpeed: 70,
+    minSpeed: 90,
+    maxSpeed: 122,
+    minSpeedWithIvZero: 67,
+    minSpeedWithNegativeNature: 81,
+    maxSpeedWithNature: 134,
+    choiceScarfPercentage: 3,
+    choiceScarfIsMoreUsed: true,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [
+      { type: "usage", speed: 90, percentile: 17, percentage: 17, speedSp: 0, nature: "Adamant" },
+      { type: "usage", speed: 122, percentile: 60, percentage: 17, speedSp: 32, nature: "Adamant" },
+      { type: "usage", speed: 134, percentile: 100, percentage: 30, speedSp: 32, nature: "Jolly" }
+    ]
+  },
+  Scovillain: {
+    referenceDate: "2026-11",
+    baseSpeed: 75,
+    minSpeed: 95,
+    maxSpeed: 127,
+    minSpeedWithIvZero: 72,
+    minSpeedWithNegativeNature: 85,
+    maxSpeedWithNature: 139,
+    choiceScarfPercentage: 0,
+    choiceScarfIsMoreUsed: false,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [
+      { type: "usage", speed: 95, percentile: 66, percentage: 63, speedSp: 0, nature: "Calm" },
+      { type: "usage", speed: 100, percentile: 93, percentage: 12, speedSp: 5, nature: "Bold" }
+    ]
+  },
+  Sharpedo: {
+    referenceDate: "2026-11",
+    baseSpeed: 95,
+    minSpeed: 115,
+    maxSpeed: 147,
+    minSpeedWithIvZero: 90,
+    minSpeedWithNegativeNature: 103,
+    maxSpeedWithNature: 161,
+    choiceScarfPercentage: 0,
+    choiceScarfIsMoreUsed: false,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [
+      { type: "usage", speed: 147, percentile: 83, percentage: 72, speedSp: 32, nature: "Adamant" },
+      { type: "usage", speed: 161, percentile: 100, percentage: 12, speedSp: 32, nature: "Jolly" }
+    ]
+  },
+  "Farfetch’d": {
+    referenceDate: "2026-11",
+    baseSpeed: 60,
+    minSpeed: 80,
+    maxSpeed: 112,
+    minSpeedWithIvZero: 58,
+    minSpeedWithNegativeNature: 72,
+    maxSpeedWithNature: 123,
+    choiceScarfPercentage: 22,
+    choiceScarfIsMoreUsed: false,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [
+      { type: "usage", speed: 80, percentile: 49, percentage: 40, speedSp: 0, nature: "Adamant" },
+      { type: "usage", speed: 112, percentile: 62, percentage: 11, speedSp: 32, nature: "Adamant" },
+      { type: "usage", speed: 123, percentile: 100, percentage: 37, speedSp: 32, nature: "Jolly" },
+      { type: "scarf", speed: 184, percentile: 100, percentage: 22, speedSp: 32, nature: "" }
+    ]
+  },
+  "Lycanroc-Midnight": {
+    referenceDate: "2026-11",
+    baseSpeed: 82,
+    minSpeed: 102,
+    maxSpeed: 134,
+    minSpeedWithIvZero: 78,
+    minSpeedWithNegativeNature: 91,
+    maxSpeedWithNature: 147,
+    choiceScarfPercentage: 42,
+    choiceScarfIsMoreUsed: true,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [
+      { type: "usage", speed: 134, percentile: 73, percentage: 57, speedSp: 32, nature: "Adamant" },
+      { type: "usage", speed: 147, percentile: 100, percentage: 27, speedSp: 32, nature: "Jolly" },
+      { type: "scarf", speed: 220, percentile: 100, percentage: 42, speedSp: 32, nature: "" }
+    ]
+  },
+  Slurpuff: {
+    referenceDate: "2026-11",
+    baseSpeed: 72,
+    minSpeed: 92,
+    maxSpeed: 124,
+    minSpeedWithIvZero: 69,
+    minSpeedWithNegativeNature: 82,
+    maxSpeedWithNature: 136,
+    choiceScarfPercentage: 8,
+    choiceScarfIsMoreUsed: false,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [
+      { type: "usage", speed: 92, percentile: 13, percentage: 13, speedSp: 0, nature: "Careful" },
+      { type: "usage", speed: 124, percentile: 65, percentage: 32, speedSp: 32, nature: "Modest" },
+      { type: "usage", speed: 136, percentile: 100, percentage: 33, speedSp: 32, nature: "Timid" },
+      { type: "scarf", speed: 204, percentile: 100, percentage: 8, speedSp: 32, nature: "" }
+    ]
+  },
+  Castform: {
+    referenceDate: "2026-11",
+    baseSpeed: 70,
+    minSpeed: 90,
+    maxSpeed: 122,
+    minSpeedWithIvZero: 67,
+    minSpeedWithNegativeNature: 81,
+    maxSpeedWithNature: 134,
+    choiceScarfPercentage: 63,
+    choiceScarfIsMoreUsed: true,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [
+      { type: "usage", speed: 122, percentile: 68, percentage: 61, speedSp: 32, nature: "Modest" },
+      { type: "usage", speed: 134, percentile: 100, percentage: 32, speedSp: 32, nature: "Timid" },
+      { type: "scarf", speed: 201, percentile: 100, percentage: 63, speedSp: 32, nature: "" }
+    ]
+  },
+  Victreebel: {
+    referenceDate: "2026-11",
+    baseSpeed: 70,
+    minSpeed: 90,
+    maxSpeed: 122,
+    minSpeedWithIvZero: 67,
+    minSpeedWithNegativeNature: 81,
+    maxSpeedWithNature: 134,
+    choiceScarfPercentage: 0,
+    choiceScarfIsMoreUsed: false,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [
+      { type: "usage", speed: 81, percentile: 17, percentage: 17, speedSp: 0, nature: "Quiet" },
+      { type: "usage", speed: 122, percentile: 77, percentage: 18, speedSp: 32, nature: "Adamant" },
+      { type: "usage", speed: 134, percentile: 100, percentage: 21, speedSp: 32, nature: "Naive" }
+    ]
+  },
+  Avalugg: {
+    referenceDate: "2026-11",
+    baseSpeed: 28,
+    minSpeed: 48,
+    maxSpeed: 80,
+    minSpeedWithIvZero: 29,
+    minSpeedWithNegativeNature: 43,
+    maxSpeedWithNature: 88,
+    choiceScarfPercentage: 0,
+    choiceScarfIsMoreUsed: false,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [
+      { type: "usage", speed: 43, percentile: 16, percentage: 16, speedSp: 0, nature: "Relaxed" },
+      { type: "usage", speed: 48, percentile: 100, percentage: 83, speedSp: 0, nature: "Impish" }
+    ]
+  },
+  Charizard: {
+    referenceDate: "2026-11",
+    baseSpeed: 100,
+    minSpeed: 120,
+    maxSpeed: 152,
+    minSpeedWithIvZero: 94,
+    minSpeedWithNegativeNature: 108,
+    maxSpeedWithNature: 167,
+    choiceScarfPercentage: 0,
+    choiceScarfIsMoreUsed: false,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [
+      { type: "usage", speed: 133, percentile: 39, percentage: 13, speedSp: 13, nature: "Modest" },
+      { type: "usage", speed: 167, percentile: 100, percentage: 12, speedSp: 32, nature: "Timid" }
+    ]
+  },
+  Mabosstiff: {
+    referenceDate: "2026-11",
+    baseSpeed: 85,
+    minSpeed: 105,
+    maxSpeed: 137,
+    minSpeedWithIvZero: 81,
+    minSpeedWithNegativeNature: 94,
+    maxSpeedWithNature: 150,
+    choiceScarfPercentage: 24,
+    choiceScarfIsMoreUsed: false,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [
+      { type: "usage", speed: 105, percentile: 31, percentage: 25, speedSp: 0, nature: "Adamant" },
+      { type: "usage", speed: 150, percentile: 100, percentage: 55, speedSp: 32, nature: "Jolly" },
+      { type: "scarf", speed: 225, percentile: 100, percentage: 24, speedSp: 32, nature: "" }
+    ]
+  },
+  Swalot: {
+    referenceDate: "2026-11",
+    baseSpeed: 55,
+    minSpeed: 75,
+    maxSpeed: 107,
+    minSpeedWithIvZero: 54,
+    minSpeedWithNegativeNature: 67,
+    maxSpeedWithNature: 117,
+    choiceScarfPercentage: 0,
+    choiceScarfIsMoreUsed: false,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [
+      { type: "usage", speed: 67, percentile: 33, percentage: 33, speedSp: 0, nature: "Sassy" },
+      { type: "usage", speed: 75, percentile: 100, percentage: 67, speedSp: 0, nature: "Modest" }
+    ]
+  },
+  Forretress: {
+    referenceDate: "2026-11",
+    baseSpeed: 40,
+    minSpeed: 60,
+    maxSpeed: 92,
+    minSpeedWithIvZero: 40,
+    minSpeedWithNegativeNature: 54,
+    maxSpeedWithNature: 101,
+    choiceScarfPercentage: 0,
+    choiceScarfIsMoreUsed: false,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [
+      { type: "usage", speed: 54, percentile: 63, percentage: 63, speedSp: 0, nature: "Relaxed" },
+      { type: "usage", speed: 60, percentile: 100, percentage: 38, speedSp: 0, nature: "Bold" }
+    ]
+  },
+  Falinks: {
+    referenceDate: "2026-11",
+    baseSpeed: 75,
+    minSpeed: 95,
+    maxSpeed: 127,
+    minSpeedWithIvZero: 72,
+    minSpeedWithNegativeNature: 85,
+    maxSpeedWithNature: 139,
+    choiceScarfPercentage: 2,
+    choiceScarfIsMoreUsed: false,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [
+      { type: "usage", speed: 95, percentile: 24, percentage: 22, speedSp: 0, nature: "Adamant" },
+      { type: "usage", speed: 127, percentile: 59, percentage: 14, speedSp: 32, nature: "Adamant" },
+      { type: "usage", speed: 139, percentile: 100, percentage: 40, speedSp: 32, nature: "Jolly" }
+    ]
+  },
+  Eelektross: {
+    referenceDate: "2026-11",
+    baseSpeed: 50,
+    minSpeed: 70,
+    maxSpeed: 102,
+    minSpeedWithIvZero: 49,
+    minSpeedWithNegativeNature: 63,
+    maxSpeedWithNature: 112,
+    choiceScarfPercentage: 1,
+    choiceScarfIsMoreUsed: false,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [
+      { type: "usage", speed: 63, percentile: 15, percentage: 15, speedSp: 0, nature: "Quiet" },
+      { type: "usage", speed: 70, percentile: 47, percentage: 31, speedSp: 0, nature: "Modest" },
+      { type: "usage", speed: 112, percentile: 100, percentage: 20, speedSp: 32, nature: "Timid" }
+    ]
+  },
+  Aggron: {
+    referenceDate: "2026-11",
+    baseSpeed: 50,
+    minSpeed: 70,
+    maxSpeed: 102,
+    minSpeedWithIvZero: 49,
+    minSpeedWithNegativeNature: 63,
+    maxSpeedWithNature: 112,
+    choiceScarfPercentage: 0,
+    choiceScarfIsMoreUsed: false,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [
+      { type: "usage", speed: 63, percentile: 31, percentage: 31, speedSp: 0, nature: "Sassy" },
+      { type: "usage", speed: 70, percentile: 92, percentage: 61, speedSp: 0, nature: "Careful" }
+    ]
+  },
+  Heracross: {
+    referenceDate: "2026-11",
+    baseSpeed: 85,
+    minSpeed: 105,
+    maxSpeed: 137,
+    minSpeedWithIvZero: 81,
+    minSpeedWithNegativeNature: 94,
+    maxSpeedWithNature: 150,
+    choiceScarfPercentage: 3,
+    choiceScarfIsMoreUsed: true,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [
+      { type: "usage", speed: 94, percentile: 14, percentage: 14, speedSp: 0, nature: "Brave" },
+      { type: "usage", speed: 105, percentile: 30, percentage: 17, speedSp: 0, nature: "Adamant" },
+      { type: "usage", speed: 150, percentile: 100, percentage: 42, speedSp: 32, nature: "Jolly" }
+    ]
+  },
+  Starmie: {
+    referenceDate: "2026-11",
+    baseSpeed: 115,
+    minSpeed: 135,
+    maxSpeed: 167,
+    minSpeedWithIvZero: 108,
+    minSpeedWithNegativeNature: 121,
+    maxSpeedWithNature: 183,
+    choiceScarfPercentage: 1,
+    choiceScarfIsMoreUsed: true,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [
+      { type: "usage", speed: 168, percentile: 38, percentage: 18, speedSp: 18, nature: "Hasty" },
+      { type: "usage", speed: 183, percentile: 100, percentage: 43, speedSp: 32, nature: "Jolly" }
+    ]
+  },
+  Froslass: {
+    referenceDate: "2026-11",
+    baseSpeed: 110,
+    minSpeed: 130,
+    maxSpeed: 162,
+    minSpeedWithIvZero: 103,
+    minSpeedWithNegativeNature: 117,
+    maxSpeedWithNature: 178,
+    choiceScarfPercentage: 0,
+    choiceScarfIsMoreUsed: false,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [
+      { type: "usage", speed: 162, percentile: 34, percentage: 11, speedSp: 32, nature: "Modest" },
+      { type: "usage", speed: 178, percentile: 100, percentage: 46, speedSp: 32, nature: "Timid" }
+    ]
+  },
+  Gourgeist: {
+    referenceDate: "2026-11",
+    baseSpeed: 84,
+    minSpeed: 104,
+    maxSpeed: 136,
+    minSpeedWithIvZero: 80,
+    minSpeedWithNegativeNature: 93,
+    maxSpeedWithNature: 149,
+    choiceScarfPercentage: 0,
+    choiceScarfIsMoreUsed: false,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [
+      { type: "usage", speed: 93, percentile: 40, percentage: 40, speedSp: 0, nature: "Sassy" },
+      { type: "usage", speed: 104, percentile: 65, percentage: 25, speedSp: 0, nature: "Calm" },
+      { type: "usage", speed: 149, percentile: 100, percentage: 35, speedSp: 32, nature: "Naive" }
+    ]
+  },
+  Thievul: {
+    referenceDate: "2026-11",
+    baseSpeed: 90,
+    minSpeed: 110,
+    maxSpeed: 142,
+    minSpeedWithIvZero: 85,
+    minSpeedWithNegativeNature: 99,
+    maxSpeedWithNature: 156,
+    choiceScarfPercentage: 0,
+    choiceScarfIsMoreUsed: false,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [
+      { type: "usage", speed: 142, percentile: 57, percentage: 38, speedSp: 32, nature: "Bold" },
+      { type: "usage", speed: 151, percentile: 77, percentage: 21, speedSp: 28, nature: "Timid" },
+      { type: "usage", speed: 156, percentile: 100, percentage: 23, speedSp: 32, nature: "Jolly" }
+    ]
+  },
+  Gogoat: {
+    referenceDate: "2026-11",
+    baseSpeed: 68,
+    minSpeed: 88,
+    maxSpeed: 120,
+    minSpeedWithIvZero: 65,
+    minSpeedWithNegativeNature: 79,
+    maxSpeedWithNature: 132,
+    choiceScarfPercentage: 2,
+    choiceScarfIsMoreUsed: false,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [
+      { type: "usage", speed: 88, percentile: 65, percentage: 65, speedSp: 0, nature: "Adamant" },
+      { type: "usage", speed: 112, percentile: 88, percentage: 15, speedSp: 24, nature: "Adamant" }
+    ]
+  },
+  Stunfisk: {
+    referenceDate: "2026-11",
+    baseSpeed: 32,
+    minSpeed: 52,
+    maxSpeed: 84,
+    minSpeedWithIvZero: 33,
+    minSpeedWithNegativeNature: 46,
+    maxSpeedWithNature: 92,
+    choiceScarfPercentage: 0,
+    choiceScarfIsMoreUsed: false,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [
+      { type: "usage", speed: 46, percentile: 25, percentage: 25, speedSp: 0, nature: "Quiet" },
+      { type: "usage", speed: 52, percentile: 100, percentage: 75, speedSp: 0, nature: "Bold" }
+    ]
+  },
+  Manectric: {
+    referenceDate: "2026-11",
+    baseSpeed: 105,
+    minSpeed: 125,
+    maxSpeed: 157,
+    minSpeedWithIvZero: 99,
+    minSpeedWithNegativeNature: 112,
+    maxSpeedWithNature: 172,
+    choiceScarfPercentage: 3,
+    choiceScarfIsMoreUsed: true,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [{ type: "usage", speed: 172, percentile: 100, percentage: 75, speedSp: 32, nature: "Timid" }]
+  },
+  "Absol-Mega": {
+    referenceDate: "2026-11",
+    baseSpeed: 115,
+    minSpeed: 135,
+    maxSpeed: 167,
+    minSpeedWithIvZero: 108,
+    minSpeedWithNegativeNature: 121,
+    maxSpeedWithNature: 183,
+    choiceScarfPercentage: 0,
+    choiceScarfIsMoreUsed: false,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [
+      { type: "usage", speed: 135, percentile: 12, percentage: 12, speedSp: 0, nature: "Hardy" },
+      { type: "usage", speed: 148, percentile: 34, percentage: 20, speedSp: 0, nature: "Jolly" },
+      { type: "usage", speed: 183, percentile: 100, percentage: 50, speedSp: 32, nature: "Jolly" }
+    ]
+  },
+  "Meowstic-F": {
+    referenceDate: "2026-11",
+    baseSpeed: 104,
+    minSpeed: 124,
+    maxSpeed: 156,
+    minSpeedWithIvZero: 98,
+    minSpeedWithNegativeNature: 111,
+    maxSpeedWithNature: 171,
+    choiceScarfPercentage: 0,
+    choiceScarfIsMoreUsed: false,
+    boosterEnergyPercentage: 0,
+    boosterEnergyIsMoreUsed: false,
+    statistics: [
+      { type: "usage", speed: 111, percentile: 27, percentage: 27, speedSp: 0, nature: "Sassy" },
+      { type: "usage", speed: 124, percentile: 81, percentage: 54, speedSp: 0, nature: "Bold" }
     ]
   }
 }

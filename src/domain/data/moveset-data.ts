@@ -61,14 +61,14 @@ export const MOVESETS = {
     nature: "Modest",
     teraType: "Grass",
     sps: {
-      hp: 30,
+      hp: 29,
       atk: 0,
       def: 0,
-      spa: 18,
+      spa: 20,
       spd: 0,
-      spe: 18
+      spe: 17
     },
-    moves: ["Earth Power", "Sludge Bomb", "Giga Drain", "Protect"],
+    moves: ["Sludge Bomb", "Earth Power", "Giga Drain", "Sleep Powder"],
     items: ["Venusaurite"]
   },
   Charmander: {
@@ -103,15 +103,15 @@ export const MOVESETS = {
   },
   Charizard: {
     ability: "Solar Power",
-    nature: "Modest",
+    nature: "Timid",
     teraType: "Fire",
     sps: {
-      hp: 20,
+      hp: 8,
       atk: 0,
-      def: 32,
-      spa: 1,
+      def: 18,
+      spa: 8,
       spd: 0,
-      spe: 13
+      spe: 32
     },
     moves: ["Solar Beam", "Heat Wave", "Weather Ball", "Protect"],
     items: ["Charizardite Y"]
@@ -133,15 +133,15 @@ export const MOVESETS = {
   },
   "Charizard-Mega-Y": {
     ability: "Drought",
-    nature: "Modest",
+    nature: "Timid",
     teraType: "Fire",
     sps: {
-      hp: 20,
+      hp: 8,
       atk: 0,
-      def: 32,
-      spa: 1,
+      def: 18,
+      spa: 8,
       spd: 0,
-      spe: 13
+      spe: 32
     },
     moves: ["Solar Beam", "Heat Wave", "Weather Ball", "Protect"],
     items: ["Charizardite Y"]
@@ -178,30 +178,30 @@ export const MOVESETS = {
   },
   Blastoise: {
     ability: "Rain Dish",
-    nature: "Modest",
+    nature: "Timid",
     teraType: "Water",
     sps: {
-      hp: 30,
+      hp: 2,
       atk: 0,
-      def: 1,
-      spa: 15,
-      spd: 2,
-      spe: 18
+      def: 0,
+      spa: 32,
+      spd: 0,
+      spe: 32
     },
     moves: ["Water Spout", "Dark Pulse", "Protect", "Shell Smash"],
     items: ["Blastoisinite"]
   },
   "Blastoise-Mega": {
     ability: "Mega Launcher",
-    nature: "Modest",
+    nature: "Timid",
     teraType: "Water",
     sps: {
-      hp: 30,
+      hp: 2,
       atk: 0,
-      def: 1,
-      spa: 15,
-      spd: 2,
-      spe: 18
+      def: 0,
+      spa: 32,
+      spd: 0,
+      spe: 32
     },
     moves: ["Water Spout", "Dark Pulse", "Protect", "Shell Smash"],
     items: ["Blastoisinite"]
@@ -511,12 +511,12 @@ export const MOVESETS = {
     nature: "Timid",
     teraType: "Electric",
     sps: {
-      hp: 32,
+      hp: 28,
       atk: 0,
-      def: 11,
+      def: 14,
       spa: 0,
       spd: 0,
-      spe: 23
+      spe: 24
     },
     moves: ["Zap Cannon", "Focus Blast", "Fake Out", "Protect"],
     items: ["Raichunite Y"]
@@ -541,14 +541,14 @@ export const MOVESETS = {
     nature: "Jolly",
     teraType: "Electric",
     sps: {
-      hp: 32,
+      hp: 30,
       atk: 0,
-      def: 2,
+      def: 4,
       spa: 0,
       spd: 0,
       spe: 32
     },
-    moves: ["Volt Tackle", "Volt Switch", "Fake Out", "Protect"],
+    moves: ["Volt Tackle", "Volt Switch", "Fake Out", "Feint"],
     items: ["Raichunite X"]
   },
   "Raichu-Mega-Y": {
@@ -556,12 +556,12 @@ export const MOVESETS = {
     nature: "Timid",
     teraType: "Electric",
     sps: {
-      hp: 32,
+      hp: 28,
       atk: 0,
-      def: 11,
+      def: 14,
       spa: 0,
       spd: 0,
-      spe: 23
+      spe: 24
     },
     moves: ["Zap Cannon", "Focus Blast", "Fake Out", "Protect"],
     items: ["Raichunite Y"]
@@ -1231,11 +1231,11 @@ export const MOVESETS = {
     nature: "Jolly",
     teraType: "Fire",
     sps: {
-      hp: 2,
+      hp: 1,
       atk: 32,
       def: 0,
       spa: 0,
-      spd: 0,
+      spd: 1,
       spe: 32
     },
     moves: ["Head Smash", "Flare Blitz", "Extreme Speed", "Protect"],
@@ -1948,30 +1948,30 @@ export const MOVESETS = {
   },
   Gengar: {
     ability: "Cursed Body",
-    nature: "Timid",
+    nature: "Modest",
     teraType: "Ghost",
     sps: {
-      hp: 1,
+      hp: 32,
       atk: 0,
       def: 0,
-      spa: 29,
-      spd: 4,
-      spe: 32
+      spa: 0,
+      spd: 26,
+      spe: 8
     },
     moves: ["Sludge Bomb", "Shadow Ball", "Protect", "Perish Song"],
     items: ["Gengarite"]
   },
   "Gengar-Mega": {
     ability: "Shadow Tag",
-    nature: "Timid",
+    nature: "Modest",
     teraType: "Ghost",
     sps: {
-      hp: 1,
+      hp: 32,
       atk: 0,
       def: 0,
-      spa: 29,
-      spd: 4,
-      spe: 32
+      spa: 0,
+      spd: 26,
+      spe: 8
     },
     moves: ["Sludge Bomb", "Shadow Ball", "Protect", "Perish Song"],
     items: ["Gengarite"]
@@ -2898,11 +2898,11 @@ export const MOVESETS = {
     nature: "Jolly",
     teraType: "Rock",
     sps: {
-      hp: 2,
-      atk: 32,
-      def: 0,
+      hp: 4,
+      atk: 25,
+      def: 1,
       spa: 0,
-      spd: 0,
+      spd: 4,
       spe: 32
     },
     moves: ["Rock Slide", "Dual Wingbeat", "Tailwind", "Protect"],
@@ -2913,11 +2913,11 @@ export const MOVESETS = {
     nature: "Jolly",
     teraType: "Rock",
     sps: {
-      hp: 2,
-      atk: 32,
-      def: 0,
+      hp: 4,
+      atk: 25,
+      def: 1,
       spa: 0,
-      spd: 0,
+      spd: 4,
       spe: 32
     },
     moves: ["Rock Slide", "Dual Wingbeat", "Tailwind", "Protect"],
@@ -2928,14 +2928,14 @@ export const MOVESETS = {
     nature: "Relaxed",
     teraType: "Normal",
     sps: {
-      hp: 32,
+      hp: 21,
       atk: 0,
-      def: 32,
+      def: 30,
       spa: 0,
-      spd: 2,
+      spd: 15,
       spe: 0
     },
-    moves: ["Double-Edge", "Protect", "Yawn", "Fissure"],
+    moves: ["Double-Edge", "Protect", "Fissure", "Yawn"],
     items: ["Leftovers", "Sitrus Berry"]
   },
   Articuno: {
@@ -3060,18 +3060,18 @@ export const MOVESETS = {
   },
   Dragonite: {
     ability: "Inner Focus",
-    nature: "Modest",
+    nature: "Adamant",
     teraType: "Dragon",
     sps: {
-      hp: 2,
-      atk: 0,
+      hp: 29,
+      atk: 32,
       def: 0,
-      spa: 32,
+      spa: 0,
       spd: 0,
-      spe: 32
+      spe: 5
     },
-    moves: ["Heat Wave", "Dragon Pulse", "Protect", "Tailwind"],
-    items: ["Dragoninite"]
+    moves: ["Dragon Claw", "Extreme Speed", "Protect", "Low Kick"],
+    items: ["Life Orb"]
   },
   "Dragonite-Mega": {
     ability: "Multiscale",
@@ -3720,17 +3720,17 @@ export const MOVESETS = {
   },
   Politoed: {
     ability: "Drizzle",
-    nature: "Modest",
+    nature: "Calm",
     teraType: "Water",
     sps: {
       hp: 32,
       atk: 0,
-      def: 1,
-      spa: 32,
-      spd: 0,
-      spe: 1
+      def: 24,
+      spa: 0,
+      spd: 7,
+      spe: 3
     },
-    moves: ["Muddy Water", "Ice Beam", "Weather Ball", "Protect"],
+    moves: ["Weather Ball", "Protect", "Perish Song", "Encore"],
     items: ["Sitrus Berry", "Mystic Water"]
   },
   Hoppip: {
@@ -5028,14 +5028,14 @@ export const MOVESETS = {
     nature: "Adamant",
     teraType: "Water",
     sps: {
-      hp: 2,
-      atk: 32,
+      hp: 20,
+      atk: 20,
       def: 0,
       spa: 0,
       spd: 0,
-      spe: 32
+      spe: 26
     },
-    moves: ["Wave Crash", "Earthquake", "Ice Punch", "Protect"],
+    moves: ["Wave Crash", "High Horsepower", "Ice Punch", "Protect"],
     items: ["Swampertite"]
   },
   "Swampert-Mega": {
@@ -5043,14 +5043,14 @@ export const MOVESETS = {
     nature: "Adamant",
     teraType: "Water",
     sps: {
-      hp: 2,
-      atk: 32,
+      hp: 20,
+      atk: 20,
       def: 0,
       spa: 0,
       spd: 0,
-      spe: 32
+      spe: 26
     },
-    moves: ["Wave Crash", "Earthquake", "Ice Punch", "Protect"],
+    moves: ["Wave Crash", "High Horsepower", "Ice Punch", "Protect"],
     items: ["Swampertite"]
   },
   Poochyena: {
@@ -5355,18 +5355,18 @@ export const MOVESETS = {
   },
   Pelipper: {
     ability: "Drizzle",
-    nature: "Bold",
+    nature: "Modest",
     teraType: "Water",
     sps: {
-      hp: 32,
+      hp: 2,
       atk: 0,
-      def: 10,
-      spa: 9,
-      spd: 15,
-      spe: 0
+      def: 0,
+      spa: 32,
+      spd: 0,
+      spe: 32
     },
-    moves: ["Hurricane", "Weather Ball", "Wide Guard", "Helping Hand"],
-    items: ["Damp Rock", "Sitrus Berry", "Focus Sash"]
+    moves: ["Hurricane", "Weather Ball", "Tailwind", "Wide Guard"],
+    items: ["Sitrus Berry", "Focus Sash", "Damp Rock", "Choice Scarf"]
   },
   Ralts: {
     ability: "Trace",
@@ -5400,30 +5400,30 @@ export const MOVESETS = {
   },
   Gardevoir: {
     ability: "Telepathy",
-    nature: "Modest",
+    nature: "Timid",
     teraType: "Psychic",
     sps: {
-      hp: 16,
+      hp: 2,
       atk: 0,
       def: 0,
-      spa: 28,
-      spd: 3,
-      spe: 19
+      spa: 32,
+      spd: 0,
+      spe: 32
     },
     moves: ["Hyper Voice", "Thunderbolt", "Expanding Force", "Protect"],
     items: ["Gardevoirite"]
   },
   "Gardevoir-Mega": {
     ability: "Pixilate",
-    nature: "Modest",
+    nature: "Timid",
     teraType: "Psychic",
     sps: {
-      hp: 16,
+      hp: 2,
       atk: 0,
       def: 0,
-      spa: 28,
-      spd: 3,
-      spe: 19
+      spa: 32,
+      spd: 0,
+      spe: 32
     },
     moves: ["Hyper Voice", "Thunderbolt", "Expanding Force", "Protect"],
     items: ["Gardevoirite"]
@@ -6150,7 +6150,7 @@ export const MOVESETS = {
   },
   Torkoal: {
     ability: "Drought",
-    nature: "Quiet",
+    nature: "Modest",
     teraType: "Fire",
     sps: {
       hp: 32,
@@ -6160,7 +6160,7 @@ export const MOVESETS = {
       spd: 2,
       spe: 0
     },
-    moves: ["Eruption", "Earth Power", "Weather Ball", "Protect"],
+    moves: ["Eruption", "Heat Wave", "Weather Ball", "Protect"],
     items: ["Charcoal", "Life Orb"]
   },
   Spoink: {
@@ -6555,18 +6555,18 @@ export const MOVESETS = {
   },
   Milotic: {
     ability: "Competitive",
-    nature: "Calm",
+    nature: "Modest",
     teraType: "Water",
     sps: {
-      hp: 32,
+      hp: 27,
       atk: 0,
-      def: 17,
-      spa: 8,
+      def: 3,
+      spa: 13,
       spd: 5,
-      spe: 4
+      spe: 18
     },
     moves: ["Ice Beam", "Muddy Water", "Scald", "Protect"],
-    items: ["Sitrus Berry", "Leftovers"]
+    items: ["Leftovers", "Sitrus Berry", "Rindo Berry"]
   },
   Castform: {
     ability: "Forecast",
@@ -7020,14 +7020,14 @@ export const MOVESETS = {
   },
   Salamence: {
     ability: "Intimidate",
-    nature: "Timid",
+    nature: "Modest",
     teraType: "Steel",
     sps: {
-      hp: 2,
+      hp: 1,
       atk: 0,
       def: 0,
-      spa: 32,
-      spd: 0,
+      spa: 24,
+      spd: 9,
       spe: 32
     },
     moves: ["Draco Meteor", "Hyper Voice", "Protect", "Tailwind"],
@@ -7035,14 +7035,14 @@ export const MOVESETS = {
   },
   "Salamence-Mega": {
     ability: "Aerilate",
-    nature: "Timid",
+    nature: "Modest",
     teraType: "Steel",
     sps: {
-      hp: 2,
+      hp: 1,
       atk: 0,
       def: 0,
-      spa: 32,
-      spd: 0,
+      spa: 24,
+      spd: 9,
       spe: 32
     },
     moves: ["Draco Meteor", "Hyper Voice", "Protect", "Tailwind"],
@@ -7083,14 +7083,14 @@ export const MOVESETS = {
     nature: "Jolly",
     teraType: "Steel",
     sps: {
-      hp: 10,
-      atk: 26,
-      def: 2,
+      hp: 0,
+      atk: 20,
+      def: 14,
       spa: 0,
       spd: 0,
-      spe: 28
+      spe: 32
     },
-    moves: ["Steel Roller", "Psychic Fangs", "Stomping Tantrum", "Protect"],
+    moves: ["Psychic Fangs", "Body Press", "Stomping Tantrum", "Protect"],
     items: ["Metagrossite"]
   },
   "Metagross-Mega": {
@@ -7098,14 +7098,14 @@ export const MOVESETS = {
     nature: "Jolly",
     teraType: "Steel",
     sps: {
-      hp: 10,
-      atk: 26,
-      def: 2,
+      hp: 0,
+      atk: 20,
+      def: 14,
       spa: 0,
       spd: 0,
-      spe: 28
+      spe: 32
     },
-    moves: ["Steel Roller", "Psychic Fangs", "Stomping Tantrum", "Protect"],
+    moves: ["Psychic Fangs", "Body Press", "Stomping Tantrum", "Protect"],
     items: ["Metagrossite"]
   },
   Regirock: {
@@ -7548,11 +7548,11 @@ export const MOVESETS = {
     nature: "Jolly",
     teraType: "Normal",
     sps: {
-      hp: 19,
-      atk: 15,
+      hp: 29,
+      atk: 1,
       def: 0,
       spa: 0,
-      spd: 0,
+      spd: 4,
       spe: 32
     },
     moves: ["Close Combat", "Brave Bird", "Protect", "Tailwind"],
@@ -7563,11 +7563,11 @@ export const MOVESETS = {
     nature: "Jolly",
     teraType: "Fighting",
     sps: {
-      hp: 19,
-      atk: 15,
+      hp: 29,
+      atk: 1,
       def: 0,
       spa: 0,
-      spd: 0,
+      spd: 4,
       spe: 32
     },
     moves: ["Close Combat", "Brave Bird", "Protect", "Tailwind"],
@@ -8325,7 +8325,7 @@ export const MOVESETS = {
   },
   Garchomp: {
     ability: "Rough Skin",
-    nature: "Adamant",
+    nature: "Jolly",
     teraType: "Dragon",
     sps: {
       hp: 2,
@@ -8336,7 +8336,7 @@ export const MOVESETS = {
       spe: 32
     },
     moves: ["Earthquake", "Dragon Claw", "Rock Slide", "Stomping Tantrum"],
-    items: ["Choice Scarf", "Life Orb", "Sitrus Berry"]
+    items: ["Choice Scarf", "Life Orb", "Sitrus Berry", "Roseli Berry"]
   },
   "Garchomp-Mega": {
     ability: "Sand Force",
@@ -8347,10 +8347,10 @@ export const MOVESETS = {
       atk: 20,
       def: 0,
       spa: 0,
-      spd: 22,
-      spe: 15
+      spd: 20,
+      spe: 17
     },
-    moves: ["Stomping Tantrum", "Rock Slide", "Scale Shot", "Protect"],
+    moves: ["Rock Slide", "Stomping Tantrum", "Scale Shot", "Protect"],
     items: ["Garchompite"]
   },
   "Garchomp-Mega-Z": {
@@ -8910,30 +8910,30 @@ export const MOVESETS = {
   },
   Froslass: {
     ability: "Snow Cloak",
-    nature: "Modest",
+    nature: "Timid",
     teraType: "Ice",
     sps: {
-      hp: 20,
+      hp: 26,
       atk: 0,
       def: 0,
-      spa: 25,
-      spd: 3,
-      spe: 18
+      spa: 0,
+      spd: 16,
+      spe: 24
     },
     moves: ["Blizzard", "Shadow Ball", "Protect", "Aurora Veil"],
     items: ["Froslassite"]
   },
   "Froslass-Mega": {
     ability: "Snow Warning",
-    nature: "Modest",
+    nature: "Timid",
     teraType: "Ice",
     sps: {
-      hp: 20,
+      hp: 26,
       atk: 0,
       def: 0,
-      spa: 25,
-      spd: 3,
-      spe: 18
+      spa: 0,
+      spd: 16,
+      spe: 24
     },
     moves: ["Blizzard", "Shadow Ball", "Protect", "Aurora Veil"],
     items: ["Froslassite"]
@@ -9753,15 +9753,15 @@ export const MOVESETS = {
     nature: "Adamant",
     teraType: "Water",
     sps: {
-      hp: 6,
-      atk: 32,
-      def: 1,
+      hp: 17,
+      atk: 22,
+      def: 0,
       spa: 0,
       spd: 0,
       spe: 27
     },
-    moves: ["Ceaseless Edge", "Liquidation", "Swords Dance", "Flip Turn"],
-    items: ["Mystic Water"]
+    moves: ["Sacred Sword", "Night Slash", "Aqua Cutter", "Protect"],
+    items: ["Life Orb"]
   },
   Patrat: {
     ability: "Run Away",
@@ -10466,7 +10466,7 @@ export const MOVESETS = {
       spe: 32
     },
     moves: ["Moonblast", "Tailwind", "Encore", "Protect"],
-    items: ["Focus Sash", "Occa Berry", "Babiri Berry"]
+    items: ["Focus Sash", "Rocky Helmet", "Occa Berry", "King's Rock"]
   },
   Petilil: {
     ability: "Chlorophyll",
@@ -12045,18 +12045,18 @@ export const MOVESETS = {
   },
   Volcarona: {
     ability: "Flame Body",
-    nature: "Modest",
+    nature: "Timid",
     teraType: "Bug",
     sps: {
-      hp: 32,
+      hp: 29,
       atk: 0,
-      def: 11,
-      spa: 5,
-      spd: 1,
-      spe: 17
+      def: 1,
+      spa: 4,
+      spd: 0,
+      spe: 32
     },
     moves: ["Overheat", "Struggle Bug", "Protect", "Rage Powder"],
-    items: ["Grassy Seed", "Rocky Helmet", "Sitrus Berry", "Charti Berry", "Leftovers"]
+    items: ["Grassy Seed", "Focus Sash", "Leftovers", "Sitrus Berry", "Charti Berry", "Rocky Helmet"]
   },
   Cobalion: {
     ability: "Justified",
@@ -12498,10 +12498,10 @@ export const MOVESETS = {
     nature: "Timid",
     teraType: "Fire",
     sps: {
-      hp: 23,
+      hp: 10,
       atk: 0,
-      def: 0,
-      spa: 11,
+      def: 9,
+      spa: 15,
       spd: 0,
       spe: 32
     },
@@ -12513,10 +12513,10 @@ export const MOVESETS = {
     nature: "Timid",
     teraType: "Fire",
     sps: {
-      hp: 23,
+      hp: 10,
       atk: 0,
-      def: 0,
-      spa: 11,
+      def: 9,
+      spa: 15,
       spd: 0,
       spe: 32
     },
@@ -12568,21 +12568,6 @@ export const MOVESETS = {
     moves: ["Dark Pulse", "Blizzard", "Flip Turn", "Protect"],
     items: ["Greninjite"]
   },
-  "Greninja-Bond": {
-    ability: "Battle Bond",
-    nature: "Timid",
-    teraType: "Water",
-    sps: {
-      hp: 0,
-      atk: 0,
-      def: 2,
-      spa: 32,
-      spd: 0,
-      spe: 32
-    },
-    moves: ["Dark Pulse", "Blizzard", "Flip Turn", "Protect"],
-    items: ["Greninjite", "Focus Sash"]
-  },
   "Greninja-Ash": {
     ability: "Battle Bond",
     nature: "Timid",
@@ -12597,6 +12582,21 @@ export const MOVESETS = {
     },
     moves: ["Blizzard", "Bubble", "Hydro Cannon", "Protect"],
     items: ["Leftovers"]
+  },
+  "Greninja-Bond": {
+    ability: "Battle Bond",
+    nature: "Timid",
+    teraType: "Water",
+    sps: {
+      hp: 0,
+      atk: 0,
+      def: 2,
+      spa: 32,
+      spd: 0,
+      spe: 32
+    },
+    moves: ["Dark Pulse", "Blizzard", "Flip Turn", "Protect"],
+    items: ["Greninjite", "Focus Sash"]
   },
   "Greninja-Mega": {
     ability: "Protean",
@@ -12843,10 +12843,10 @@ export const MOVESETS = {
     nature: "Modest",
     teraType: "Fairy",
     sps: {
-      hp: 32,
+      hp: 28,
       atk: 0,
-      def: 20,
-      spa: 5,
+      def: 14,
+      spa: 15,
       spd: 0,
       spe: 9
     },
@@ -12858,10 +12858,10 @@ export const MOVESETS = {
     nature: "Modest",
     teraType: "Fairy",
     sps: {
-      hp: 32,
+      hp: 28,
       atk: 0,
-      def: 20,
-      spa: 5,
+      def: 14,
+      spa: 15,
       spd: 0,
       spe: 9
     },
@@ -13066,17 +13066,17 @@ export const MOVESETS = {
   Aegislash: {
     teraType: "Steel",
     ability: "Stance Change",
-    items: ["Focus Sash", "White Herb"],
+    items: ["Focus Sash", "Occa Berry"],
     nature: "Adamant",
     sps: {
-      hp: 2,
-      atk: 32,
-      def: 0,
+      hp: 12,
+      atk: 20,
+      def: 2,
       spa: 0,
       spd: 0,
       spe: 32
     },
-    moves: ["Close Combat", "Poltergeist", "Shadow Sneak", "Wide Guard"]
+    moves: ["Close Combat", "Poltergeist", "Shadow Sneak", "King's Shield"]
   },
   "Aegislash-Blade": {
     ability: "Stance Change",
@@ -13428,15 +13428,15 @@ export const MOVESETS = {
     nature: "Modest",
     teraType: "Fairy",
     sps: {
-      hp: 13,
+      hp: 31,
       atk: 0,
-      def: 32,
-      spa: 20,
+      def: 23,
+      spa: 10,
       spd: 0,
-      spe: 1
+      spe: 2
     },
     moves: ["Hyper Voice", "Quick Attack", "Detect", "Yawn"],
-    items: ["Fairy Feather"]
+    items: ["Fairy Feather", "Life Orb"]
   },
   Hawlucha: {
     ability: "Limber",
@@ -14073,15 +14073,15 @@ export const MOVESETS = {
     nature: "Careful",
     teraType: "Fire",
     sps: {
-      hp: 32,
-      atk: 1,
+      hp: 30,
+      atk: 0,
       def: 13,
       spa: 0,
-      spd: 20,
-      spe: 0
+      spd: 21,
+      spe: 2
     },
-    moves: ["Flare Blitz", "Darkest Lariat", "Fake Out", "Parting Shot"],
-    items: ["Sitrus Berry", "Chople Berry", "Passho Berry", "Leftovers", "White Herb"]
+    moves: ["Flare Blitz", "Throat Chop", "Fake Out", "Parting Shot"],
+    items: ["Sitrus Berry", "Chople Berry", "Charcoal", "White Herb"]
   },
   Popplio: {
     ability: "Liquid Voice",
@@ -14115,18 +14115,18 @@ export const MOVESETS = {
   },
   Primarina: {
     ability: "Liquid Voice",
-    nature: "Modest",
+    nature: "Quiet",
     teraType: "Water",
     sps: {
-      hp: 32,
+      hp: 29,
       atk: 0,
-      def: 0,
-      spa: 32,
-      spd: 2,
+      def: 13,
+      spa: 24,
+      spd: 0,
       spe: 0
     },
     moves: ["Moonblast", "Hyper Voice", "Protect", "Calm Mind"],
-    items: ["Leftovers", "Sitrus Berry", "Life Orb", "Grassy Seed"]
+    items: ["Leftovers", "Sitrus Berry", "Fairy Feather", "Life Orb", "Grassy Seed"]
   },
   Pikipek: {
     ability: "Skill Link",
@@ -14515,7 +14515,7 @@ export const MOVESETS = {
       spd: 16,
       spe: 0
     },
-    moves: ["Infestation", "Baneful Bunker", "Wide Guard", "Toxic"],
+    moves: ["Infestation", "Toxic", "Wide Guard", "Baneful Bunker"],
     items: ["Leftovers"]
   },
   Mudbray: {
@@ -15363,15 +15363,15 @@ export const MOVESETS = {
     nature: "Modest",
     teraType: "Dragon",
     sps: {
-      hp: 19,
+      hp: 2,
       atk: 0,
       def: 0,
       spa: 32,
-      spd: 1,
-      spe: 14
+      spd: 0,
+      spe: 32
     },
-    moves: ["Clanging Scales", "Aura Sphere", "Protect", "Clangorous Soul"],
-    items: ["Leftovers", "Life Orb"]
+    moves: ["Clanging Scales", "Flamethrower", "Aura Sphere", "Protect"],
+    items: ["Life Orb", "Leftovers"]
   },
   "Tapu Koko": {
     ability: "Electric Surge",
@@ -15888,11 +15888,11 @@ export const MOVESETS = {
     nature: "Adamant",
     teraType: "Water",
     sps: {
-      hp: 17,
-      atk: 31,
-      def: 0,
+      hp: 24,
+      atk: 32,
+      def: 1,
       spa: 0,
-      spd: 10,
+      spd: 1,
       spe: 8
     },
     moves: ["Wood Hammer", "High Horsepower", "Grassy Glide", "Fake Out"],
@@ -16665,17 +16665,17 @@ export const MOVESETS = {
   },
   Grimmsnarl: {
     ability: "Prankster",
-    nature: "Sassy",
+    nature: "Careful",
     teraType: "Dark",
     sps: {
-      hp: 29,
+      hp: 32,
       atk: 0,
-      def: 22,
+      def: 19,
       spa: 0,
       spd: 15,
       spe: 0
     },
-    moves: ["Spirit Break", "Parting Shot", "Light Screen", "Reflect"],
+    moves: ["Spirit Break", "Reflect", "Light Screen", "Parting Shot"],
     items: ["Light Clay"]
   },
   Obstagoon: {
@@ -16930,8 +16930,8 @@ export const MOVESETS = {
       spd: 0,
       spe: 32
     },
-    moves: ["Expanding Force", "Mystical Fire", "Protect", "Trick"],
-    items: ["Choice Scarf", "Focus Sash"]
+    moves: ["Expanding Force", "Protect", "Trick Room", "Imprison"],
+    items: ["Focus Sash", "Choice Scarf"]
   },
   "Indeedee-F": {
     ability: "Psychic Surge",
@@ -16946,7 +16946,7 @@ export const MOVESETS = {
       spe: 0
     },
     moves: ["Psychic", "Follow Me", "Helping Hand", "Trick Room"],
-    items: ["Rocky Helmet", "Sitrus Berry", "Psychic Seed", "Colbur Berry"]
+    items: ["Rocky Helmet", "Sitrus Berry", "Psychic Seed"]
   },
   Morpeko: {
     ability: "Hunger Switch",
@@ -17125,7 +17125,7 @@ export const MOVESETS = {
       spd: 0,
       spe: 32
     },
-    moves: ["Draco Meteor", "Shadow Ball", "Protect", "Will-O-Wisp"],
+    moves: ["Draco Meteor", "Shadow Ball", "Will-O-Wisp", "Protect"],
     items: ["Life Orb", "Focus Sash"]
   },
   Zacian: {
@@ -17460,18 +17460,18 @@ export const MOVESETS = {
   },
   Basculegion: {
     ability: "Adaptability",
-    nature: "Adamant",
+    nature: "Jolly",
     teraType: "Water",
     sps: {
-      hp: 0,
-      atk: 18,
-      def: 28,
+      hp: 1,
+      atk: 20,
+      def: 13,
       spa: 0,
       spd: 0,
-      spe: 20
+      spe: 32
     },
     moves: ["Wave Crash", "Last Respects", "Aqua Jet", "Protect"],
-    items: ["Choice Scarf", "Mystic Water", "Life Orb", "Focus Sash", "Colbur Berry", "Rindo Berry"]
+    items: ["Life Orb", "Choice Scarf", "Mystic Water", "Focus Sash", "Colbur Berry"]
   },
   "Basculegion-F": {
     ability: "Swift Swim",
@@ -17501,7 +17501,7 @@ export const MOVESETS = {
       spe: 32
     },
     moves: ["Close Combat", "Dire Claw", "Fake Out", "Protect"],
-    items: ["White Herb", "Focus Sash", "Psychic Seed", "Electric Seed"]
+    items: ["White Herb", "Focus Sash", "Psychic Seed", "Grassy Seed"]
   },
   Overqwil: {
     ability: "Poison Point",
@@ -18074,8 +18074,8 @@ export const MOVESETS = {
     items: ["Eviolite", "Focus Sash", "Flame Plate", "Leftovers", "Charcoal", "Aguav Berry", "Safety Goggles", "Choice Scarf", "Expert Belt", "Choice Specs", "Heavy-Duty Boots", "White Herb", "Life Orb", "Eject Pack", "Rocky Helmet", "Choice Band"]
   },
   Armarouge: {
-    ability: "Flash Fire",
-    nature: "Timid",
+    ability: "Weak Armor",
+    nature: "Modest",
     teraType: "Fire",
     sps: {
       hp: 2,
@@ -18086,7 +18086,7 @@ export const MOVESETS = {
       spe: 32
     },
     moves: ["Armor Cannon", "Expanding Force", "Wide Guard", "Protect"],
-    items: ["Focus Sash", "Life Orb", "Psychic Seed", "Sitrus Berry", "Twisted Spoon"]
+    items: ["Focus Sash", "Life Orb", "Psychic Seed"]
   },
   Ceruledge: {
     ability: "Flash Fire",
@@ -18094,14 +18094,14 @@ export const MOVESETS = {
     teraType: "Fire",
     sps: {
       hp: 31,
-      atk: 7,
-      def: 24,
+      atk: 32,
+      def: 3,
       spa: 0,
-      spd: 3,
-      spe: 1
+      spd: 0,
+      spe: 0
     },
     moves: ["Bitter Blade", "Shadow Sneak", "Protect", "Swords Dance"],
-    items: ["Grassy Seed", "Colbur Berry"]
+    items: ["Grassy Seed", "Colbur Berry", "Focus Sash"]
   },
   Tadbulb: {
     ability: "Own Tempo",
@@ -18390,18 +18390,18 @@ export const MOVESETS = {
   },
   Espathra: {
     ability: "Speed Boost",
-    nature: "Modest",
+    nature: "Timid",
     teraType: "Psychic",
     sps: {
-      hp: 2,
+      hp: 28,
       atk: 0,
-      def: 0,
-      spa: 32,
-      spd: 0,
-      spe: 32
+      def: 30,
+      spa: 0,
+      spd: 8,
+      spe: 0
     },
-    moves: ["Lumina Crash", "Expanding Force", "Protect", "Low Kick"],
-    items: ["Life Orb", "Electric Seed", "Grassy Seed", "Focus Sash", "Twisted Spoon"]
+    moves: ["Lumina Crash", "Protect", "Hypnosis", "Feather Dance"],
+    items: ["Psychic Seed", "Grassy Seed", "Electric Seed", "Twisted Spoon"]
   },
   Tinkatink: {
     ability: "Pickpocket",
@@ -18618,15 +18618,15 @@ export const MOVESETS = {
     nature: "Modest",
     teraType: "Rock",
     sps: {
-      hp: 2,
+      hp: 15,
       atk: 0,
       def: 0,
-      spa: 32,
-      spd: 0,
-      spe: 32
+      spa: 30,
+      spd: 8,
+      spe: 13
     },
-    moves: ["Sludge Bomb", "Earth Power", "Power Gem", "Spiky Shield"],
-    items: ["Focus Sash", "Life Orb"]
+    moves: ["Earth Power", "Sludge Bomb", "Power Gem", "Spiky Shield"],
+    items: ["Life Orb", "Focus Sash"]
   },
   "Glimmora-Mega": {
     ability: "Adaptability",
@@ -18640,7 +18640,7 @@ export const MOVESETS = {
       spd: 0,
       spe: 32
     },
-    moves: ["Earth Power", "Sludge Bomb", "Power Gem", "Spiky Shield"],
+    moves: ["Sludge Bomb", "Earth Power", "Power Gem", "Spiky Shield"],
     items: ["Glimmoranite"]
   },
   Greavard: {
@@ -18826,17 +18826,17 @@ export const MOVESETS = {
   Annihilape: {
     teraType: "Fighting",
     ability: "Defiant",
-    items: ["Choice Scarf", "Leftovers", "Focus Sash", "Life Orb"],
-    nature: "Adamant",
+    items: ["Choice Scarf", "Spell Tag", "Muscle Band", "Psychic Seed", "Focus Sash", "Sitrus Berry"],
+    nature: "Jolly",
     sps: {
-      hp: 2,
+      hp: 1,
       atk: 32,
-      def: 3,
+      def: 1,
       spa: 0,
       spd: 0,
-      spe: 29
+      spe: 32
     },
-    moves: ["Close Combat", "Phantom Force", "Ice Punch", "U-turn"]
+    moves: ["Close Combat", "Phantom Force", "U-turn", "Protect"]
   },
   Clodsire: {
     ability: "Unaware",
@@ -18855,18 +18855,18 @@ export const MOVESETS = {
   },
   Farigiraf: {
     ability: "Armor Tail",
-    nature: "Sassy",
+    nature: "Relaxed",
     teraType: "Normal",
     sps: {
-      hp: 29,
+      hp: 31,
       atk: 0,
-      def: 16,
+      def: 24,
       spa: 0,
-      spd: 21,
+      spd: 11,
       spe: 0
     },
-    moves: ["Psychic", "Trick Room", "Protect", "Helping Hand"],
-    items: ["Sitrus Berry", "Rocky Helmet"]
+    moves: ["Psychic", "Thunderbolt", "Trick Room", "Helping Hand"],
+    items: ["Sitrus Berry"]
   },
   Dudunsparce: {
     ability: "Serene Grace",
@@ -18888,15 +18888,15 @@ export const MOVESETS = {
     nature: "Adamant",
     teraType: "Dark",
     sps: {
-      hp: 32,
+      hp: 2,
       atk: 32,
       def: 0,
       spa: 0,
-      spd: 2,
-      spe: 0
+      spd: 0,
+      spe: 32
     },
     moves: ["Kowtow Cleave", "Iron Head", "Sucker Punch", "Protect"],
-    items: ["Life Orb", "Chople Berry", "Black Glasses", "Focus Sash"]
+    items: ["Chople Berry", "Life Orb", "Focus Sash", "Black Glasses", "Occa Berry"]
   },
   "Great Tusk": {
     ability: "Protosynthesis",
@@ -19173,15 +19173,15 @@ export const MOVESETS = {
     nature: "Modest",
     teraType: "Steel",
     sps: {
-      hp: 17,
+      hp: 28,
       atk: 0,
       def: 0,
-      spa: 17,
-      spd: 0,
-      spe: 32
+      spa: 7,
+      spd: 4,
+      spe: 27
     },
     moves: ["Make It Rain", "Shadow Ball", "Protect", "Nasty Plot"],
-    items: ["Life Orb", "Grassy Seed"]
+    items: ["Life Orb", "Metal Coat"]
   },
   "Wo-Chien": {
     ability: "Tablets of Ruin",
@@ -19383,15 +19383,15 @@ export const MOVESETS = {
     nature: "Bold",
     teraType: "Grass",
     sps: {
-      hp: 32,
+      hp: 29,
       atk: 0,
       def: 14,
       spa: 0,
-      spd: 20,
+      spd: 23,
       spe: 0
     },
-    moves: ["Matcha Gotcha", "Rage Powder", "Protect", "Trick Room"],
-    items: ["Rocky Helmet", "Colbur Berry", "Occa Berry", "Kasib Berry", "Eject Button", "Sitrus Berry"]
+    moves: ["Matcha Gotcha", "Rage Powder", "Protect", "Strength Sap"],
+    items: ["Rocky Helmet", "Colbur Berry", "Occa Berry", "Coba Berry", "Kasib Berry"]
   },
   "Sinistcha-Masterpiece": {
     ability: "Hospitality",
@@ -19515,18 +19515,18 @@ export const MOVESETS = {
   },
   Archaludon: {
     ability: "Stamina",
-    nature: "Bold",
+    nature: "Calm",
     teraType: "Steel",
     sps: {
       hp: 32,
       atk: 0,
-      def: 1,
+      def: 8,
       spa: 1,
-      spd: 32,
+      spd: 25,
       spe: 0
     },
     moves: ["Electro Shot", "Dragon Pulse", "Snarl", "Protect"],
-    items: ["Leftovers", "Sitrus Berry"]
+    items: ["Leftovers"]
   },
   Hydrapple: {
     ability: "Regenerator",

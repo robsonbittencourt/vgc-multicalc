@@ -33,6 +33,43 @@ const GARCHOMP_STATISTICS: SpeedData = {
   ]
 }
 
+const TYRANITAR_MEGA_STATISTICS: SpeedData = {
+  referenceDate: "2026-10",
+  baseSpeed: 71,
+  minSpeed: 91,
+  maxSpeed: 123,
+  minSpeedWithIvZero: 68,
+  minSpeedWithNegativeNature: 81,
+  maxSpeedWithNature: 135,
+  choiceScarfPercentage: 0,
+  choiceScarfIsMoreUsed: false,
+  boosterEnergyPercentage: 0,
+  boosterEnergyIsMoreUsed: false,
+  statistics: [
+    { type: "usage", speed: 91, percentile: 15, percentage: 13, speedSp: 0, nature: "Adamant" },
+    { type: "usage", speed: 135, percentile: 100, percentage: 44, speedSp: 32, nature: "Jolly" }
+  ]
+}
+
+const SNEASLER_STATISTICS: SpeedData = {
+  referenceDate: "2026-10",
+  baseSpeed: 120,
+  minSpeed: 140,
+  maxSpeed: 172,
+  minSpeedWithIvZero: 112,
+  minSpeedWithNegativeNature: 126,
+  maxSpeedWithNature: 189,
+  choiceScarfPercentage: 0,
+  choiceScarfIsMoreUsed: false,
+  boosterEnergyPercentage: 0,
+  boosterEnergyIsMoreUsed: false,
+  statistics: [
+    { type: "usage", speed: 170, percentile: 32, percentage: 14, speedSp: 30, nature: "Adamant" },
+    { type: "usage", speed: 172, percentile: 73, percentage: 40, speedSp: 32, nature: "Adamant" },
+    { type: "usage", speed: 189, percentile: 100, percentage: 24, speedSp: 32, nature: "Jolly" }
+  ]
+}
+
 const MIN = "Min"
 const MAX = "Max"
 const ACTUAL = "Actual"
@@ -1041,8 +1078,9 @@ describe("SpeedCalc", () => {
       const pokemon = new Pokemon("Tyranitar-Mega")
       const field = new Field()
       const regulation = "MC"
+      const serviceWithStatistics = new SpeedCalc({ MC: { "Tyranitar-Mega": TYRANITAR_MEGA_STATISTICS } })
 
-      const speedDefinition = service.statistics(pokemon, field, regulation)
+      const speedDefinition = serviceWithStatistics.statistics(pokemon, field, regulation)
 
       expect(speedDefinition[0].pokemonName).toEqual("Tyranitar-Mega")
       expect(speedDefinition[0].value).toEqual(91)
@@ -1080,8 +1118,9 @@ describe("SpeedCalc", () => {
     it("should apply the speed SPs of each usage spread from Regulation MC", () => {
       const pokemon = new Pokemon("Sneasler")
       const field = new Field()
+      const serviceWithStatistics = new SpeedCalc({ MC: { Sneasler: SNEASLER_STATISTICS } })
 
-      const speedDefinitions = service.statistics(pokemon, field, "MC")
+      const speedDefinitions = serviceWithStatistics.statistics(pokemon, field, "MC")
 
       expect(speedDefinitions.map(s => s.value)).toEqual([170, 172, 189])
       expect(speedDefinitions.map(s => s.pokemon!.sps.spe)).toEqual([30, 32, 32])

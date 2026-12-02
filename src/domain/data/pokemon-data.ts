@@ -533,7 +533,7 @@ export const POKEMON_DATA = {
     },
     weightKg: 30,
     abilities: ["Static", "Lightning Rod"],
-    group: "Low usage"
+    group: "Regular"
   },
   raichualola: {
     name: "Raichu-Alola",
@@ -548,7 +548,7 @@ export const POKEMON_DATA = {
     },
     weightKg: 21,
     abilities: ["Surge Surfer"],
-    group: "Regular"
+    group: "Low usage"
   },
   raichumegax: {
     name: "Raichu-Mega-X",
@@ -1270,7 +1270,7 @@ export const POKEMON_DATA = {
     },
     weightKg: 155,
     abilities: ["Intimidate", "Flash Fire", "Justified"],
-    group: "Regular"
+    group: "Low usage"
   },
   arcaninehisui: {
     name: "Arcanine-Hisui",
@@ -2460,7 +2460,7 @@ export const POKEMON_DATA = {
     weightKg: 80,
     gender: "F",
     abilities: ["Early Bird", "Scrappy", "Inner Focus"],
-    group: "Low usage"
+    group: "Regular"
   },
   kangaskhanmega: {
     name: "Kangaskhan-Mega",
@@ -2476,7 +2476,7 @@ export const POKEMON_DATA = {
     weightKg: 100,
     gender: "F",
     abilities: ["Parental Bond"],
-    group: "Low usage"
+    group: "Meta"
   },
   horsea: {
     name: "Horsea",
@@ -2854,7 +2854,7 @@ export const POKEMON_DATA = {
     weightKg: 4,
     gender: "N",
     abilities: ["Limber", "Imposter"],
-    group: "Low usage"
+    group: "Regular"
   },
   eevee: {
     name: "Eevee",
@@ -3790,7 +3790,7 @@ export const POKEMON_DATA = {
     },
     weightKg: 61.5,
     abilities: ["Mold Breaker"],
-    group: "Regular"
+    group: "Low usage"
   },
   bellossom: {
     name: "Bellossom",
@@ -4347,7 +4347,7 @@ export const POKEMON_DATA = {
     },
     weightKg: 125,
     abilities: ["Technician"],
-    group: "Low usage"
+    group: "Regular"
   },
   shuckle: {
     name: "Shuckle",
@@ -4641,7 +4641,7 @@ export const POKEMON_DATA = {
     },
     weightKg: 40.4,
     abilities: ["Stalwart"],
-    group: "Low usage"
+    group: "Regular"
   },
   houndour: {
     name: "Houndour",
@@ -5239,7 +5239,7 @@ export const POKEMON_DATA = {
     },
     weightKg: 102,
     abilities: ["Swift Swim"],
-    group: "Low usage"
+    group: "Meta"
   },
   poochyena: {
     name: "Poochyena",
@@ -6094,7 +6094,7 @@ export const POKEMON_DATA = {
     },
     weightKg: 31.5,
     abilities: ["Pure Power"],
-    group: "Low usage"
+    group: "Regular"
   },
   electrike: {
     name: "Electrike",
@@ -6140,7 +6140,7 @@ export const POKEMON_DATA = {
     },
     weightKg: 44,
     abilities: ["Intimidate"],
-    group: "Low usage"
+    group: "Regular"
   },
   plusle: {
     name: "Plusle",
@@ -7363,7 +7363,7 @@ export const POKEMON_DATA = {
     weightKg: 942.9,
     gender: "N",
     abilities: ["Tough Claws"],
-    group: "Meta"
+    group: "Low usage"
   },
   regirock: {
     name: "Regirock",
@@ -7839,7 +7839,7 @@ export const POKEMON_DATA = {
     },
     weightKg: 24.9,
     abilities: ["Intimidate", "Reckless"],
-    group: "Regular"
+    group: "Low usage"
   },
   staraptormega: {
     name: "Staraptor-Mega",
@@ -8788,7 +8788,7 @@ export const POKEMON_DATA = {
     },
     weightKg: 300,
     abilities: ["Sand Stream", "Sand Force"],
-    group: "Meta"
+    group: "Low usage"
   },
   skorupi: {
     name: "Skorupi",
@@ -8958,7 +8958,7 @@ export const POKEMON_DATA = {
     },
     weightKg: 185,
     abilities: ["Snow Warning"],
-    group: "Low usage"
+    group: "Regular"
   },
   weavile: {
     name: "Weavile",
@@ -8973,7 +8973,7 @@ export const POKEMON_DATA = {
     },
     weightKg: 34,
     abilities: ["Pressure", "Pickpocket"],
-    group: "Regular"
+    group: "Low usage"
   },
   magnezone: {
     name: "Magnezone",
@@ -10169,7 +10169,7 @@ export const POKEMON_DATA = {
     },
     weightKg: 27,
     abilities: ["Illuminate", "Keen Eye", "Analytic"],
-    group: "Low usage"
+    group: "Regular"
   },
   lillipup: {
     name: "Lillipup",
@@ -11011,7 +11011,7 @@ export const POKEMON_DATA = {
     },
     weightKg: 96.3,
     abilities: ["Intimidate", "Moxie", "Anger Point"],
-    group: "Low usage"
+    group: "Regular"
   },
   darumaka: {
     name: "Darumaka",
@@ -11180,7 +11180,7 @@ export const POKEMON_DATA = {
     },
     weightKg: 30,
     abilities: ["Shed Skin", "Moxie", "Intimidate"],
-    group: "Regular"
+    group: "Low usage"
   },
   scraftymega: {
     name: "Scrafty-Mega",
@@ -11412,7 +11412,7 @@ export const POKEMON_DATA = {
     },
     weightKg: 73,
     abilities: ["Illusion"],
-    group: "Regular"
+    group: "Low usage"
   },
   minccino: {
     name: "Minccino",
@@ -11615,7 +11615,7 @@ export const POKEMON_DATA = {
     },
     weightKg: 57.5,
     abilities: ["Ice Body", "Snow Warning", "Weak Armor"],
-    group: "Low usage"
+    group: "Regular"
   },
   deerling: {
     name: "Deerling",
@@ -12021,7 +12021,7 @@ export const POKEMON_DATA = {
     },
     weightKg: 34.3,
     abilities: ["Flash Fire", "Flame Body", "Infiltrator"],
-    group: "Regular"
+    group: "Low usage"
   },
   chandeluremega: {
     name: "Chandelure-Mega",
@@ -12036,7 +12036,7 @@ export const POKEMON_DATA = {
     },
     weightKg: 69.6,
     abilities: ["Infiltrator"],
-    group: "Regular"
+    group: "Low usage"
   },
   axew: {
     name: "Axew",
@@ -12938,7 +12938,7 @@ export const POKEMON_DATA = {
     },
     weightKg: 90,
     abilities: ["Overgrow", "Bulletproof"],
-    group: "Low usage"
+    group: "Regular"
   },
   chesnaughtmega: {
     name: "Chesnaught-Mega",
@@ -12953,7 +12953,7 @@ export const POKEMON_DATA = {
     },
     weightKg: 90,
     abilities: ["Bulletproof"],
-    group: "Low usage"
+    group: "Regular"
   },
   fennekin: {
     name: "Fennekin",
@@ -13866,7 +13866,7 @@ export const POKEMON_DATA = {
     },
     weightKg: 53,
     abilities: ["Stance Change"],
-    group: "Low usage"
+    group: "Meta"
   },
   spritzee: {
     name: "Spritzee",
@@ -14020,7 +14020,7 @@ export const POKEMON_DATA = {
     },
     weightKg: 100,
     abilities: ["Tough Claws"],
-    group: "Low usage"
+    group: "Meta"
   },
   skrelp: {
     name: "Skrelp",
@@ -14128,7 +14128,7 @@ export const POKEMON_DATA = {
     },
     weightKg: 21,
     abilities: ["Dry Skin", "Sand Veil", "Solar Power"],
-    group: "Regular"
+    group: "Low usage"
   },
   tyrunt: {
     name: "Tyrunt",
@@ -14235,7 +14235,7 @@ export const POKEMON_DATA = {
     },
     weightKg: 25,
     abilities: ["No Guard"],
-    group: "Regular"
+    group: "Low usage"
   },
   dedenne: {
     name: "Dedenne",
@@ -14359,7 +14359,7 @@ export const POKEMON_DATA = {
     },
     weightKg: 3,
     abilities: ["Prankster", "Magician"],
-    group: "Regular"
+    group: "Low usage"
   },
   phantump: {
     name: "Phantump",
@@ -15355,7 +15355,7 @@ export const POKEMON_DATA = {
     },
     weightKg: 920,
     abilities: ["Own Tempo", "Stamina", "Inner Focus"],
-    group: "Regular"
+    group: "Low usage"
   },
   dewpider: {
     name: "Dewpider",
@@ -16095,7 +16095,7 @@ export const POKEMON_DATA = {
     },
     weightKg: 0.7,
     abilities: ["Disguise"],
-    group: "Low usage"
+    group: "Regular"
   },
   mimikyubusted: {
     name: "Mimikyu-Busted",
@@ -16155,7 +16155,7 @@ export const POKEMON_DATA = {
     },
     weightKg: 240.5,
     abilities: ["Berserk"],
-    group: "Regular"
+    group: "Low usage"
   },
   dhelmise: {
     name: "Dhelmise",
@@ -17435,7 +17435,7 @@ export const POKEMON_DATA = {
     },
     weightKg: 39,
     abilities: ["Limber", "Technician"],
-    group: "Low usage"
+    group: "Regular"
   },
   sinistea: {
     name: "Sinistea",
@@ -17691,7 +17691,7 @@ export const POKEMON_DATA = {
     },
     weightKg: 66.6,
     abilities: ["Wandering Spirit"],
-    group: "Regular"
+    group: "Low usage"
   },
   milcery: {
     name: "Milcery",
@@ -17771,7 +17771,7 @@ export const POKEMON_DATA = {
     },
     weightKg: 1,
     abilities: ["Lightning Rod", "Electric Surge"],
-    group: "Regular"
+    group: "Low usage"
   },
   snom: {
     name: "Snom",
@@ -18446,7 +18446,7 @@ export const POKEMON_DATA = {
     weightKg: 110,
     gender: "F",
     abilities: ["Swift Swim", "Adaptability", "Mold Breaker"],
-    group: "Meta"
+    group: "Low usage"
   },
   sneasler: {
     name: "Sneasler",
@@ -18555,7 +18555,7 @@ export const POKEMON_DATA = {
     },
     weightKg: 31.2,
     abilities: ["Overgrow", "Protean"],
-    group: "Regular"
+    group: "Low usage"
   },
   fuecoco: {
     name: "Fuecoco",
@@ -18602,7 +18602,7 @@ export const POKEMON_DATA = {
     },
     weightKg: 326.5,
     abilities: ["Blaze", "Unaware"],
-    group: "Low usage"
+    group: "Regular"
   },
   quaxly: {
     name: "Quaxly",
@@ -19522,7 +19522,7 @@ export const POKEMON_DATA = {
     },
     weightKg: 60.2,
     abilities: ["Zero to Hero"],
-    group: "Low usage"
+    group: "Regular"
   },
   palafinhero: {
     name: "Palafin-Hero",
@@ -19629,7 +19629,7 @@ export const POKEMON_DATA = {
     },
     weightKg: 45,
     abilities: ["Toxic Debris", "Corrosion"],
-    group: "Low usage"
+    group: "Meta"
   },
   glimmoramega: {
     name: "Glimmora-Mega",
@@ -19644,7 +19644,7 @@ export const POKEMON_DATA = {
     },
     weightKg: 77,
     abilities: ["Adaptability"],
-    group: "Meta"
+    group: "Low usage"
   },
   greavard: {
     name: "Greavard",
@@ -19856,7 +19856,7 @@ export const POKEMON_DATA = {
     },
     weightKg: 56,
     abilities: ["Vital Spirit", "Inner Focus", "Defiant"],
-    group: "Meta"
+    group: "Low usage"
   },
   clodsire: {
     name: "Clodsire",
