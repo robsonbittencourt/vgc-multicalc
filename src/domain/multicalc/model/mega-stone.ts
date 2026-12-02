@@ -10,8 +10,14 @@ export function isMega(pokemonName: string): boolean {
   return pokemonName.includes("-Mega-") || pokemonName.endsWith("-Mega")
 }
 
-export function getBaseName(megaName: string): string {
-  return MEGA_FORM_REVERSE_MAPPING[megaName] ?? megaName.replace(/-Mega-[A-Z]$/, "").replace(/-Mega$/, "")
+export function getBaseName(megaName: string, baseFormAbility?: string): string {
+  const baseName = MEGA_FORM_REVERSE_MAPPING[megaName] ?? megaName.replace(/-Mega-[A-Z]$/, "").replace(/-Mega$/, "")
+
+  if (!baseFormAbility) return baseName
+
+  const formWithAbility = Object.keys(MEGA_FORM_MAPPING).find(form => MEGA_FORM_MAPPING[form] === megaName && getPokemonData(form)!.abilities!.some(ability => ability === baseFormAbility))
+
+  return formWithAbility ?? baseName
 }
 
 export function extractMegaStoneLetter(item: string): string | null {

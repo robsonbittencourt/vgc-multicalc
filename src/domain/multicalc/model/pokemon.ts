@@ -29,6 +29,7 @@ export class Pokemon {
   readonly teraType: string
   readonly hpPercentage: number
   readonly commanderActive: boolean
+  readonly battleBondActive: boolean
   readonly staminaOff: boolean
   readonly fireBoost: boolean
   readonly higherStat: StatIDExceptHP
@@ -50,6 +51,7 @@ export class Pokemon {
     this.teraType = options.teraType || this.calcPokemon.types[0]
     this.hpPercentage = options.hpPercentage ?? 100
     this.commanderActive = options.commanderActive ?? false
+    this.battleBondActive = options.battleBondActive ?? false
     this.staminaOff = options.staminaOff ?? false
     this.fireBoost = options.fireBoost ?? false
     this.higherStat = options.higherStat ?? higherStat(this.calcPokemon)
@@ -316,6 +318,10 @@ export class Pokemon {
     return getPokemonData(getBaseName(this.name))!.abilities!.includes("Flash Fire")
   }
 
+  get canHaveBattleBond(): boolean {
+    return this.name === "Greninja-Bond" || this.name === "Greninja-Mega"
+  }
+
   get isParadoxAbility(): boolean {
     return this.isCalcParadoxAbility(this.calcPokemon)
   }
@@ -397,6 +403,7 @@ export class Pokemon {
       baseFormAbility: options.baseFormAbility ?? this.baseFormAbility,
       staminaOff: options.staminaOff ?? this.staminaOff,
       fireBoost: options.fireBoost ?? this.fireBoost,
+      battleBondActive: options.battleBondActive ?? this.battleBondActive,
       addedType: options.addedType ?? this.calcPokemon.addedType,
       typeAddingMove: options.typeAddingMove ?? this.typeAddingMove,
       addedTypeOn: options.addedTypeOn ?? this.addedTypeOn

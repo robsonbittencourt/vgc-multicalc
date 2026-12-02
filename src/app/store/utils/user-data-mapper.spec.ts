@@ -698,6 +698,24 @@ describe("User Data Mapper", () => {
     })
   })
 
+  describe("Battle Bond", () => {
+    it("should save the Battle Bond in user data", () => {
+      const greninja: PokemonState = { ...pikachuState, name: "Greninja-Bond", ability: "Battle Bond", battleBondActive: true }
+
+      const result = buildUserData(greninja, greninja, [], [], "MC", "high", "medium", "low", "high")
+
+      expect(result.leftPokemon.battleBondActive).toBe(true)
+    })
+
+    it("should restore the Battle Bond from user data", () => {
+      const greninja = { ...pikachuUserData, name: "Greninja-Bond", ability: "Battle Bond", battleBondActive: true }
+
+      const result = buildState({ leftPokemon: greninja, rightPokemon: greninja, teams: [], targets: [] }) as CalcState
+
+      expect(result.leftPokemonState.battleBondActive).toBe(true)
+    })
+  })
+
   describe("type overrides", () => {
     it("should persist overrideTypes in user data", () => {
       const leftPokemon = { ...pikachuState, overrideTypes: ["Ghost", "Steel"] }

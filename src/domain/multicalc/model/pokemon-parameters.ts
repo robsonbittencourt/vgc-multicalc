@@ -25,6 +25,7 @@ export type PokemonParameters = {
   ivs?: Partial<Stats>
   hpPercentage?: number
   commanderActive?: boolean
+  battleBondActive?: boolean
   staminaOff?: boolean
   fireBoost?: boolean
   isAttacker?: boolean

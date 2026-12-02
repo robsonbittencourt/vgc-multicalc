@@ -103,6 +103,20 @@ describe("State Mapper", () => {
     })
   })
 
+  describe("Battle Bond", () => {
+    it("should carry the Battle Bond from state to Pokémon", () => {
+      const greninjaState: PokemonState = { ...pikachuState, name: "Greninja-Bond", ability: "Battle Bond", battleBondActive: true }
+
+      expect(stateToPokemon(greninjaState).battleBondActive).toBe(true)
+    })
+
+    it("should carry the Battle Bond from Pokémon to state", () => {
+      const greninja = new Pokemon("Greninja-Bond", { id: "456", battleBondActive: true })
+
+      expect(pokemonToState(greninja).battleBondActive).toBe(true)
+    })
+  })
+
   describe("base form ability", () => {
     it("should carry the base form ability from state to Pokémon", () => {
       const megaState: PokemonState = { ...pikachuState, name: "Salamence-Mega", ability: "Aerilate", baseFormAbility: "Moxie" }

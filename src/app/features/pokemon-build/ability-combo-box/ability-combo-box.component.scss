@@ -24,7 +24,8 @@
   width: 3.5em;
 }
 
-app-fire-boost-button {
+app-fire-boost-button,
+app-battle-bond-button {
   flex: 0 0 auto;
   margin-bottom: var(--space-2xs);
 }
@@ -50,7 +51,8 @@ app-fire-boost-button {
     margin-left: var(--space-sm);
   }
 
-  app-fire-boost-button {
+  app-fire-boost-button,
+  app-battle-bond-button {
     height: var(--control-height);
     margin-bottom: 0;
   }

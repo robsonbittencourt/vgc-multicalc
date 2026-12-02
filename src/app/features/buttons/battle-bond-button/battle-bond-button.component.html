@@ -1,0 +1,9 @@
+@if (visible()) {
+  <div (click)="toggleBattleBond($event)" matTooltip="Battle Bond" [matTooltipShowDelay]="1000" data-cy="battle-bond">
+    @if (pokemon().battleBondActive) {
+      <img class="icon-battle-bond" src="assets/icons/battle-bond.png" width="60" height="60" loading="lazy" data-cy="battle-bond-activated" alt="" />
+    } @else {
+      <img class="icon-battle-bond" src="assets/icons/battle-bond-gray.png" width="60" height="60" loading="lazy" data-cy="battle-bond-deactivated" alt="" />
+    }
+  </div>
+}

@@ -358,6 +358,43 @@ describe("Calc Store", () => {
         expect(store.team().activePokemon()!.boosts).toEqual({ atk: 0, def: 0, spa: 0, spd: 0, spe: 0 })
       })
 
+      it("should do nothing when try to apply Battle Bond but Pokémon cannot have it", () => {
+        store.name(defaultId, "Greninja")
+
+        store.toggleBattleBondActive(defaultId)
+
+        expect(store.team().activePokemon()!.battleBondActive).toBe(false)
+        expect(store.team().activePokemon()!.boosts).toEqual({ atk: 0, def: 0, spa: 0, spd: 0, spe: 0 })
+      })
+
+      it("should turn Pokémon Battle Bond to true when it is false and apply +1 Atk, SpA and Spe", () => {
+        store.name(defaultId, "Greninja-Bond")
+
+        store.toggleBattleBondActive(defaultId)
+
+        expect(store.team().activePokemon()!.battleBondActive).toBe(true)
+        expect(store.team().activePokemon()!.boosts).toEqual({ atk: 1, def: 0, spa: 1, spd: 0, spe: 1 })
+      })
+
+      it("should turn Pokémon Battle Bond to false when it is true and remove any boosts", () => {
+        store.name(defaultId, "Greninja-Mega")
+        store.toggleBattleBondActive(defaultId)
+        expect(store.team().activePokemon()!.battleBondActive).toBe(true)
+
+        store.toggleBattleBondActive(defaultId)
+        expect(store.team().activePokemon()!.battleBondActive).toBe(false)
+        expect(store.team().activePokemon()!.boosts).toEqual({ atk: 0, def: 0, spa: 0, spd: 0, spe: 0 })
+      })
+
+      it("should turn off the Battle Bond when loading another Pokémon", () => {
+        store.name(defaultId, "Greninja-Bond")
+        store.toggleBattleBondActive(defaultId)
+
+        store.loadPokemonInfo(defaultId, "Greninja-Bond")
+
+        expect(store.team().activePokemon()!.battleBondActive).toBe(false)
+      })
+
       it("should update Pokémon Tera Type", () => {
         store.teraType(defaultId, "Fire")
 

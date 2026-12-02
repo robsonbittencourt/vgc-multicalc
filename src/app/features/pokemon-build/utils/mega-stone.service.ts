@@ -41,12 +41,17 @@ export class MegaStoneService {
     const currentAbility = pokemon.ability.name
 
     if (isMega(currentName)) {
-      const baseName = getBaseName(currentName)
       const previousAbility = pokemon.baseFormAbility
+      const baseName = getBaseName(currentName, previousAbility)
       this.store.name(pokemonId, baseName)
       this.store.baseFormAbility(pokemonId, undefined)
 
       if (currentAbility === SPECIAL_ORDER) {
+        this.store.boosts(pokemonId, { atk: 0, def: 0, spa: 0, spd: 0, spe: 0 })
+      }
+
+      if (pokemon.battleBondActive && !this.store.findPokemonById(pokemonId).canHaveBattleBond) {
+        this.store.battleBond(pokemonId, false)
         this.store.boosts(pokemonId, { atk: 0, def: 0, spa: 0, spd: 0, spe: 0 })
       }
 

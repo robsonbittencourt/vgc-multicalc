@@ -52,6 +52,14 @@ describe("getBaseName", () => {
   it("returns the name unchanged when it is not a mega form", () => {
     expect(getBaseName("Garchomp")).toBe("Garchomp")
   })
+
+  it("returns the form that has the base form ability when it also leads to the mega", () => {
+    expect(getBaseName("Greninja-Mega", "Battle Bond")).toBe("Greninja-Bond")
+  })
+
+  it("returns the regular base form when the base form ability belongs to it", () => {
+    expect(getBaseName("Greninja-Mega", "Protean")).toBe("Greninja")
+  })
 })
 
 describe("extractMegaStoneLetter", () => {

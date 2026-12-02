@@ -48,6 +48,7 @@ export type PokemonState = {
   staminaOff?: boolean
   fireBoost?: boolean
   commanderActive: boolean
+  battleBondActive?: boolean
   teraType: string
   teraTypeActive: boolean
   activeMove: number
@@ -576,6 +577,20 @@ export class CalcStore extends signalStore(
     const commanderActive = !pokemon.commanderActive
     const boosts = commanderActive ? { atk: 2, def: 2, spa: 2, spd: 2, spe: 2 } : { atk: 0, def: 0, spa: 0, spd: 0, spe: 0 }
     this.updatePokemonById(pokemonId, () => ({ commanderActive, boosts }))
+  }
+
+  battleBond(pokemonId: string, battleBondActive: boolean) {
+    this.updatePokemonById(pokemonId, () => ({ battleBondActive }))
+  }
+
+  toggleBattleBondActive(pokemonId: string) {
+    const pokemon = this.findPokemonById(pokemonId)
+
+    if (!pokemon.canHaveBattleBond) return
+
+    const battleBondActive = !pokemon.battleBondActive
+    const boosts = battleBondActive ? { atk: 1, def: 0, spa: 1, spd: 0, spe: 1 } : { atk: 0, def: 0, spa: 0, spd: 0, spe: 0 }
+    this.updatePokemonById(pokemonId, () => ({ battleBondActive, boosts }))
   }
 
   teraType(pokemonId: string, teraType: string) {
@@ -1184,6 +1199,7 @@ export class CalcStore extends signalStore(
 
     this.higherStat(pokemonId, undefined)
     this.commander(pokemonId, false)
+    this.battleBond(pokemonId, false)
     this.hpPercentage(pokemonId, 100)
     this.adjustBoosts(pokemonId, pokemonName)
   }

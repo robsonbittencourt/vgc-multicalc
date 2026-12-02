@@ -10,12 +10,13 @@ import { FormToggleButtonComponent } from "@features/buttons/form-toggle-button/
 import { AEGISLASH_FORMS, MORPEKO_FORMS, PALAFIN_FORMS } from "@features/buttons/form-toggle-button/form-toggle-forms"
 import { TatsugiriButtonComponent } from "@features/buttons/tatsugiri-button/tatsugiri-button.component"
 import { FireBoostButtonComponent } from "@features/buttons/fire-boost-button/fire-boost-button.component"
+import { BattleBondButtonComponent } from "@features/buttons/battle-bond-button/battle-bond-button.component"
 
 @Component({
   selector: "app-ability-combo-box",
   templateUrl: "./ability-combo-box.component.html",
   styleUrls: ["./ability-combo-box.component.scss"],
-  imports: [FormsModule, MatCheckbox, InputComponent, InputSelectComponent, TatsugiriButtonComponent, FireBoostButtonComponent, FormToggleButtonComponent]
+  imports: [FormsModule, MatCheckbox, InputComponent, InputSelectComponent, TatsugiriButtonComponent, FireBoostButtonComponent, BattleBondButtonComponent, FormToggleButtonComponent]
 })
 export class AbilityComboBoxComponent {
   readonly aegislashForms = AEGISLASH_FORMS

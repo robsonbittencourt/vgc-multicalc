@@ -583,6 +583,31 @@ describe("Pokemon", () => {
       })
     })
 
+    describe("Battle Bond", () => {
+      it("should not have the Battle Bond active by default", () => {
+        expect(new Pokemon("Greninja-Bond").battleBondActive).toBe(false)
+      })
+
+      it("should allow the Battle Bond on Greninja-Bond", () => {
+        expect(new Pokemon("Greninja-Bond").canHaveBattleBond).toBe(true)
+      })
+
+      it("should allow the Battle Bond on Greninja-Mega", () => {
+        expect(new Pokemon("Greninja-Mega").canHaveBattleBond).toBe(true)
+      })
+
+      it("should not allow the Battle Bond on the regular Greninja", () => {
+        expect(new Pokemon("Greninja").canHaveBattleBond).toBe(false)
+      })
+
+      it("should keep the Battle Bond when cloned", () => {
+        const pokemon = new Pokemon("Greninja-Bond", { battleBondActive: true })
+
+        expect(pokemon.clone().battleBondActive).toBe(true)
+        expect(pokemon.clone({ battleBondActive: false }).battleBondActive).toBe(false)
+      })
+    })
+
     describe("Stats", () => {
       it("should return the hp", () => {
         const pokemon = new Pokemon("Pikachu")

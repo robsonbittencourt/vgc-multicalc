@@ -256,6 +256,46 @@ describe("MegaStoneService", () => {
       expect(result.boosts).toEqual({ atk: 0, def: 0, spa: 0, spd: 0, spe: 0 })
     })
 
+    it("should keep the Battle Bond and its boosts when mega evolving Greninja-Bond", () => {
+      const pokemonId = store.addPokemonToTeam("Greninja-Bond")
+      store.item(pokemonId, "Greninjite")
+      store.toggleBattleBondActive(pokemonId)
+
+      service.toggleMega(pokemonId, "Greninja-Bond", "Greninjite")
+
+      const result = store.findPokemonById(pokemonId)
+      expect(result.name).toBe("Greninja-Mega")
+      expect(result.battleBondActive).toBe(true)
+      expect(result.boosts).toEqual({ atk: 1, def: 0, spa: 1, spd: 0, spe: 1 })
+    })
+
+    it("should revert to Greninja-Bond keeping the Battle Bond when the mega came from it", () => {
+      const pokemonId = store.addPokemonToTeam("Greninja-Bond")
+      store.item(pokemonId, "Greninjite")
+      service.toggleMega(pokemonId, "Greninja-Bond", "Greninjite")
+      store.toggleBattleBondActive(pokemonId)
+
+      service.toggleMega(pokemonId, "Greninja-Mega", "Greninjite")
+
+      const result = store.findPokemonById(pokemonId)
+      expect(result.name).toBe("Greninja-Bond")
+      expect(result.ability.name).toBe("Battle Bond")
+      expect(result.battleBondActive).toBe(true)
+      expect(result.boosts).toEqual({ atk: 1, def: 0, spa: 1, spd: 0, spe: 1 })
+    })
+
+    it("should turn off the Battle Bond and reset the boosts when reverting a Greninja-Mega chosen directly", () => {
+      const pokemonId = store.addPokemonToTeam("Greninja-Mega")
+      store.toggleBattleBondActive(pokemonId)
+
+      service.toggleMega(pokemonId, "Greninja-Mega", "Greninjite")
+
+      const result = store.findPokemonById(pokemonId)
+      expect(result.name).toBe("Greninja")
+      expect(result.battleBondActive).toBe(false)
+      expect(result.boosts).toEqual({ atk: 0, def: 0, spa: 0, spd: 0, spe: 0 })
+    })
+
     it("should keep the boosts when mega evolving into another ability", () => {
       const pokemonId = store.addPokemonToTeam("Kangaskhan")
       store.item(pokemonId, "Kangaskhanite")
