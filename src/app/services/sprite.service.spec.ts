@@ -29,8 +29,8 @@ describe("SpriteService", () => {
     expect(service.homePath("Type: Null")).toBe("assets/sprites/pokemon-home/Type-Null.webp")
   })
 
-  it("should use the Ash-Greninja sprite for Greninja-Bond", () => {
-    expect(service.path("Greninja-Bond")).toBe("assets/sprites/pokemon-champions/Greninja-Ash.webp")
+  it("should use the Greninja sprite for Greninja-Bond", () => {
+    expect(service.path("Greninja-Bond")).toBe("assets/sprites/pokemon-champions/Greninja.webp")
   })
 
   it("should encode characters that are not safe in a URL", () => {

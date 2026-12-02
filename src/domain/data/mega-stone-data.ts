@@ -97,6 +97,7 @@ export const MEGA_STONE_TO_POKEMON_NAME: Record<string, string> = {
 
 export const MEGA_FORM_MAPPING: Record<string, string> = {
   "Floette-Eternal": "Floette-Mega",
+  "Greninja-Bond": "Greninja-Mega",
   Meowstic: "Meowstic-M-Mega",
   "Meowstic-F": "Meowstic-F-Mega",
   "Zygarde-Complete": "Zygarde-Mega"

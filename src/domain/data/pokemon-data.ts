@@ -13069,11 +13069,11 @@ export const POKEMON_DATA = {
     types: ["Water", "Dark"],
     baseStats: {
       hp: 72,
-      atk: 145,
+      atk: 95,
       def: 67,
-      spa: 153,
+      spa: 103,
       spd: 71,
-      spe: 132
+      spe: 122
     },
     weightKg: 40,
     gender: "M",

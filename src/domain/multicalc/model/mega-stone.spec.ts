@@ -80,6 +80,10 @@ describe("getMegaFormName", () => {
   it("uses the special mapping for Meowstic instead of the generic suffix", () => {
     expect(getMegaFormName("Meowstic", "Meowsticite")).toBe("Meowstic-M-Mega")
   })
+
+  it("uses the special mapping for Greninja-Bond instead of the generic suffix", () => {
+    expect(getMegaFormName("Greninja-Bond", "Greninjite")).toBe("Greninja-Mega")
+  })
 })
 
 describe("isMegaStoneCompatible", () => {
@@ -136,7 +140,11 @@ describe("isMegaStoneCompatible", () => {
   })
 
   it("returns false for a form whose mega evolution does not exist", () => {
-    expect(isMegaStoneCompatible("Greninja-Bond", "Greninjite")).toBe(false)
+    expect(isMegaStoneCompatible("Slowbro-Galar", "Slowbronite")).toBe(false)
+  })
+
+  it("returns true for Greninja-Bond using the special mega form mapping", () => {
+    expect(isMegaStoneCompatible("Greninja-Bond", "Greninjite")).toBe(true)
   })
 
   it("accepts a mega stone written in upper case", () => {

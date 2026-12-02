@@ -6640,7 +6640,7 @@ export const MOVESETS = {
       spd: 0,
       spe: 32
     },
-    moves: ["Aerial Ace", "Giga Impact", "Body Slam", "Protect"],
+    moves: ["Aerial Ace", "Sucker Punch", "Body Slam", "Protect"],
     items: ["Leftovers"]
   },
   Shuppet: {
@@ -7135,7 +7135,7 @@ export const MOVESETS = {
       spd: 0,
       spe: 1
     },
-    moves: ["Ice Beam", "Thunderbolt", "Tera Blast", "Protect"],
+    moves: ["Ice Beam", "Thunderbolt", "Focus Blast", "Protect"],
     items: ["Life Orb", "Assault Vest", "Leftovers", "Choice Specs", "Weakness Policy", "Sitrus Berry", "Rocky Helmet"]
   },
   Registeel: {
@@ -8845,7 +8845,7 @@ export const MOVESETS = {
       spd: 1,
       spe: 32
     },
-    moves: ["Agility", "Tera Blast", "Ice Beam", "Thunderbolt"],
+    moves: ["Agility", "Tri Attack", "Ice Beam", "Thunderbolt"],
     items: ["Heavy-Duty Boots"]
   },
   Gallade: {
@@ -12581,7 +12581,7 @@ export const MOVESETS = {
       spe: 32
     },
     moves: ["Dark Pulse", "Blizzard", "Flip Turn", "Protect"],
-    items: ["Focus Sash"]
+    items: ["Greninjite", "Focus Sash"]
   },
   "Greninja-Ash": {
     ability: "Battle Bond",

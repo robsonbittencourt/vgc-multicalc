@@ -154,6 +154,7 @@ export const AVAILABLE_POKEMON: PokemonId[] = [
   "grafaiai",
   "grapploct",
   "greninja",
+  "greninjabond",
   "greninjamega",
   "grimmsnarl",
   "grumpig",
