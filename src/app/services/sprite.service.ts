@@ -2,7 +2,7 @@ import { Injectable } from "@angular/core"
 
 const SPRITE_FILE_NAME_OVERRIDES: Record<string, string> = {
   "Type: Null": "Type-Null",
-  "Greninja-Bond": "Greninja-Ash"
+  "Greninja-Bond": "Greninja"
 }
 
 @Injectable({ providedIn: "root" })
