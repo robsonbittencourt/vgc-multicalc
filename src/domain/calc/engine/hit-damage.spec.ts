@@ -8,7 +8,7 @@ describe("computeAttack — Power Trick on the attacker's side", () => {
   it("swaps Atk and Def for a regular physical move", () => {
     const result = calculate(garchomp(), blissey(), new Move("Earthquake"), powerTrickField())
 
-    expect(result.description()).toEqual("32 Atk (Def) Garchomp with Power Trick Earthquake vs. 32 HP / 0 Def Blissey: 276-325 (76.2 - 89.7%) -- guaranteed 2HKO")
+    expect(result.description()).toEqual("32 Atk (Def) Garchomp with Power Trick Earthquake (Single Target) vs. 32 HP / 0 Def Blissey: 276-325 (76.2 - 89.7%) -- guaranteed 2HKO")
   })
 
   it("swaps Atk and Def for Body Press, which attacks with Def", () => {

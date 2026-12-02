@@ -19,7 +19,7 @@ describe("checkForecast — Castform type change", () => {
   it("should become Ice-type and gain STAB on Powder Snow during Snow", () => {
     const result = calculate(castform(), defender(), new Move("Powder Snow"), new Field({ weather: "Snow" }))
 
-    expect(result.description()).toEqual("32+ SpA Castform Powder Snow vs. 32 HP / 0 SpD Blissey: 21-25 (5.8 - 6.9%)")
+    expect(result.description()).toEqual("32+ SpA Castform Powder Snow (Single Target) vs. 32 HP / 0 SpD Blissey: 21-25 (5.8 - 6.9%)")
   })
 
   it("should stay Normal-type without weather", () => {
@@ -471,7 +471,7 @@ describe("applyDefensiveBerryBoost — Kee Berry defence boost", () => {
 
     const result = calculate(machamp(), defender, rockSlideTwice(), new Field())
 
-    expect(result.description()).toEqual("32+ Atk Machamp Rock Slide over 2 turns vs. 32 HP / 0 Def Kee Berry Spinda: 119-141 (71.2 - 84.4%) -- not a KO")
+    expect(result.description()).toEqual("32+ Atk Machamp Rock Slide (Single Target) over 2 turns vs. 32 HP / 0 Def Kee Berry Spinda: 119-141 (71.2 - 84.4%) -- not a KO")
   })
 
   it("should lower the defender's Def instead of raising it with Contrary", () => {
@@ -479,7 +479,7 @@ describe("applyDefensiveBerryBoost — Kee Berry defence boost", () => {
 
     const result = calculate(machamp(), defender, rockSlideTwice(), new Field())
 
-    expect(result.description()).toEqual("32+ Atk Machamp Rock Slide over 2 turns vs. 32 HP / 0 Def Kee Berry Contrary Spinda: 178-210 (106.5 - 125.7%) -- guaranteed KO in 2 turns")
+    expect(result.description()).toEqual("32+ Atk Machamp Rock Slide (Single Target) over 2 turns vs. 32 HP / 0 Def Kee Berry Contrary Spinda: 178-210 (106.5 - 125.7%) -- guaranteed KO in 2 turns")
   })
 
   it("should double the Def boost with Simple", () => {
@@ -487,7 +487,7 @@ describe("applyDefensiveBerryBoost — Kee Berry defence boost", () => {
 
     const result = calculate(machamp(), defender, rockSlideTwice(), new Field())
 
-    expect(result.description()).toEqual("32+ Atk Machamp Rock Slide over 2 turns vs. 32 HP / 0 Def Kee Berry Simple Spinda: 107-127 (64 - 76%) -- not a KO")
+    expect(result.description()).toEqual("32+ Atk Machamp Rock Slide (Single Target) over 2 turns vs. 32 HP / 0 Def Kee Berry Simple Spinda: 107-127 (64 - 76%) -- not a KO")
   })
 
   it("should ignore the Kee Berry boost when the attacker has Unaware", () => {
@@ -496,7 +496,7 @@ describe("applyDefensiveBerryBoost — Kee Berry defence boost", () => {
 
     const result = calculate(attacker, defender, rockSlideTwice(), new Field())
 
-    expect(result.description()).toEqual("32+ Atk Unaware Machamp Rock Slide over 2 turns vs. 32 HP / 0 Def Spinda: 142-168 (85 - 100.5%) -- 1.2% chance to KO in 2 turns")
+    expect(result.description()).toEqual("32+ Atk Unaware Machamp Rock Slide (Single Target) over 2 turns vs. 32 HP / 0 Def Spinda: 142-168 (85 - 100.5%) -- 1.2% chance to KO in 2 turns")
   })
 })
 
@@ -509,7 +509,7 @@ describe("applyContactDefenseBoost — Weak Armor", () => {
 
     const result = calculate(attacker, defender, rockSlideTwice(), new Field())
 
-    expect(result.description()).toEqual("32+ Atk Machamp Rock Slide over 2 turns vs. 32 HP / 0 Def Weak Armor Skarmory: 90-107 (52.3 - 62.2%) -- not a KO")
+    expect(result.description()).toEqual("32+ Atk Machamp Rock Slide (Single Target) over 2 turns vs. 32 HP / 0 Def Weak Armor Skarmory: 90-107 (52.3 - 62.2%) -- not a KO")
   })
 
   it("should ignore the Weak Armor Def drop when the attacker has Unaware", () => {
@@ -518,7 +518,7 @@ describe("applyContactDefenseBoost — Weak Armor", () => {
 
     const result = calculate(attacker, defender, rockSlideTwice(), new Field())
 
-    expect(result.description()).toEqual("32+ Atk Unaware Machamp Rock Slide over 2 turns vs. 32 HP / 0 Def Skarmory: 72-86 (41.8 - 50%) -- not a KO")
+    expect(result.description()).toEqual("32+ Atk Unaware Machamp Rock Slide (Single Target) over 2 turns vs. 32 HP / 0 Def Skarmory: 72-86 (41.8 - 50%) -- not a KO")
   })
 })
 

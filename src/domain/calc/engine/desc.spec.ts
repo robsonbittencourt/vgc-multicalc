@@ -622,7 +622,7 @@ describe("Internal Result/MultiResult/desc (gen 0)", () => {
     it("labels the move with the number of turns used", () => {
       const description = calculateDamage(chomp(), lax(), new Move("Earthquake", { timesUsed: 2 }), new Field()).description()
 
-      expect(description).toContain("Earthquake over 2 turns")
+      expect(description).toContain("Earthquake (Single Target) over 2 turns")
     })
 
     it("reports 'not a KO' when two turns are not enough", () => {

@@ -84,7 +84,7 @@ describe("Damage — description flags", () => {
 
     const result = calculate(attacker, defender, new Move("Earthquake"), field)
 
-    expect(result.description()).toEqual("32 Atk Garchomp Earthquake vs. 0 HP / 0 Def (Atk) Shuckle with Power Trick: 340-402 (357.8 - 423.1%) -- guaranteed OHKO")
+    expect(result.description()).toEqual("32 Atk Garchomp Earthquake (Single Target) vs. 0 HP / 0 Def (Atk) Shuckle with Power Trick: 340-402 (357.8 - 423.1%) -- guaranteed OHKO")
   })
 
   it("Power Trick on the defending side does not affect a Special move", () => {
@@ -140,24 +140,24 @@ describe("Damage — description flags", () => {
       expect(result.description()).toEqual("32+ Atk Garchomp Earthquake vs. 32 HP / 0 Def Dondozo: 63-75 (24.5 - 29.1%) -- 99.8% chance to 4HKO")
     })
 
-    it("a move that hits every adjacent Pokemon deals full damage to a commanding Dondozo with Single Target on the field, without the Commander note", () => {
+    it("a move that hits every adjacent Pokemon deals full damage to a commanding Dondozo with Single Target on the field and is noted as Single Target", () => {
       const attacker = new Pokemon("Garchomp", { sps: { atk: 32 }, nature: "Adamant" })
       const defender = new Pokemon("Dondozo", { sps: { hp: 32 }, commanderActive: true })
       const move = new Move("Earthquake")
 
       const result = calculate(attacker, defender, move, new Field({ gameType: "Singles" }))
 
-      expect(result.description()).toEqual("32+ Atk Garchomp Earthquake vs. 32 HP / 0 Def Dondozo: 84-100 (32.6 - 38.9%) -- 99.3% chance to 3HKO")
+      expect(result.description()).toEqual("32+ Atk Garchomp Earthquake (Single Target) vs. 32 HP / 0 Def Dondozo: 84-100 (32.6 - 38.9%) -- 99.3% chance to 3HKO")
     })
 
-    it("Single Target on the field is not noted again against a commanding Dondozo", () => {
+    it("Single Target on the field is noted only once against a commanding Dondozo", () => {
       const attacker = new Pokemon("Chi-Yu", { sps: { spa: 32 }, nature: "Modest" })
       const defender = new Pokemon("Dondozo", { sps: { hp: 32 }, commanderActive: true })
       const move = new Move("Heat Wave")
 
       const result = calculate(attacker, defender, move, new Field({ gameType: "Singles" }))
 
-      expect(result.description()).toEqual("32+ SpA Beads of Ruin Chi-Yu Heat Wave vs. 32 HP / 0 SpD Dondozo: 85-101 (33 - 39.2%) -- 99.9% chance to 3HKO")
+      expect(result.description()).toEqual("32+ SpA Beads of Ruin Chi-Yu Heat Wave (Single Target) vs. 32 HP / 0 SpD Dondozo: 85-101 (33 - 39.2%) -- 99.9% chance to 3HKO")
     })
   })
 })

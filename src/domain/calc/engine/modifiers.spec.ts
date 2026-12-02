@@ -366,7 +366,7 @@ describe("Attack-boosting abilities and items", () => {
 
     const result = calculate(attacker, blissey(), new Move("Earthquake", { timesUsedWithMetronome: 3 } as never), new Field())
 
-    expect(result.description()).toEqual("32 Atk Metronome Garchomp Earthquake vs. 32 HP / 0 Def Blissey: 544-643 (150.2 - 177.6%) -- guaranteed OHKO")
+    expect(result.description()).toEqual("32 Atk Metronome Garchomp Earthquake (Single Target) vs. 32 HP / 0 Def Blissey: 544-643 (150.2 - 177.6%) -- guaranteed OHKO")
   })
 
   it("does not apply the Metronome boost when the move has no usage count", () => {
@@ -374,7 +374,7 @@ describe("Attack-boosting abilities and items", () => {
 
     const result = calculate(attacker, blissey(), new Move("Earthquake"), new Field())
 
-    expect(result.description()).toEqual("32 Atk Garchomp Earthquake vs. 32 HP / 0 Def Blissey: 340-402 (93.9 - 111%) -- 62.5% chance to OHKO")
+    expect(result.description()).toEqual("32 Atk Garchomp Earthquake (Single Target) vs. 32 HP / 0 Def Blissey: 340-402 (93.9 - 111%) -- 62.5% chance to OHKO")
   })
 
   it("does not apply the Metronome boost on the first use", () => {
@@ -382,7 +382,7 @@ describe("Attack-boosting abilities and items", () => {
 
     const result = calculate(attacker, blissey(), new Move("Earthquake", { timesUsedWithMetronome: 0 } as never), new Field())
 
-    expect(result.description()).toEqual("32 Atk Garchomp Earthquake vs. 32 HP / 0 Def Blissey: 340-402 (93.9 - 111%) -- 62.5% chance to OHKO")
+    expect(result.description()).toEqual("32 Atk Garchomp Earthquake (Single Target) vs. 32 HP / 0 Def Blissey: 340-402 (93.9 - 111%) -- 62.5% chance to OHKO")
   })
 })
 
@@ -395,7 +395,7 @@ describe("Defensive Quark Drive and Multiscale", () => {
 
     const result = calculate(attacker, ironTreads("def"), new Move("Earthquake"), electricTerrain())
 
-    expect(result.description()).toEqual("32 Atk Garchomp Earthquake vs. 32 HP / 0 Def Quark Drive Iron Treads: 116-138 (58.8 - 70%) -- guaranteed 2HKO")
+    expect(result.description()).toEqual("32 Atk Garchomp Earthquake (Single Target) vs. 32 HP / 0 Def Quark Drive Iron Treads: 116-138 (58.8 - 70%) -- guaranteed 2HKO")
   })
 
   it("boosts SpD against a special move when Quark Drive picked SpD", () => {
@@ -420,7 +420,7 @@ describe("Defensive Quark Drive and Multiscale", () => {
 
     const result = calculate(attacker, defender, new Move("Earthquake"), new Field())
 
-    expect(result.description()).toEqual("32 Atk Garchomp Earthquake vs. 32 HP / 0 Def Shadow Shield Lunala: 47-56 (19.2 - 22.9%) -- 96.7% chance to 3HKO")
+    expect(result.description()).toEqual("32 Atk Garchomp Earthquake (Single Target) vs. 32 HP / 0 Def Shadow Shield Lunala: 47-56 (19.2 - 22.9%) -- 96.7% chance to 3HKO")
   })
 })
 
@@ -460,7 +460,7 @@ describe("Pinch and teamwork abilities", () => {
   it("boosts a Water move with Torrent at low HP", () => {
     const result = calculate(inPinch("Blastoise", "Torrent"), blissey(), new Move("Surf"), new Field())
 
-    expect(result.description()).toEqual("32 SpA Torrent Blastoise Surf vs. 32 HP / 0 SpD Blissey: 67-81 (18.5 - 22.3%) -- possible 5HKO")
+    expect(result.description()).toEqual("32 SpA Torrent Blastoise Surf (Single Target) vs. 32 HP / 0 SpD Blissey: 67-81 (18.5 - 22.3%) -- possible 5HKO")
   })
 
   it("boosts a Bug move with Swarm at low HP", () => {
