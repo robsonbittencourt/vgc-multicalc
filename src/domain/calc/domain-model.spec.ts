@@ -59,6 +59,12 @@ describe("Internal domain model (gen 0)", () => {
 
       expect(internal.clone().fireBoost).toBe(true)
     })
+
+    it("clones the Commander", () => {
+      const internal = new Pokemon("Dondozo", { commanderActive: true })
+
+      expect(internal.clone().commanderActive).toBe(true)
+    })
   })
 
   describe("Pokemon Tera Type", () => {

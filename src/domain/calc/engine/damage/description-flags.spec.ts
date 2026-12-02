@@ -96,4 +96,68 @@ describe("Damage — description flags", () => {
 
     expect(result.description()).toEqual("32 SpA Gengar Shadow Ball vs. 0 HP / 0 SpD Shuckle: 33-40 (34.7 - 42.1%) -- guaranteed 3HKO")
   })
+
+  describe("Commander", () => {
+    it("a move that hits both foes deals full damage to a commanding Dondozo and is noted as Single Target", () => {
+      const attacker = new Pokemon("Chi-Yu", { sps: { spa: 32 }, nature: "Modest" })
+      const defender = new Pokemon("Dondozo", { sps: { hp: 32 }, commanderActive: true })
+      const move = new Move("Heat Wave")
+
+      const result = calculate(attacker, defender, move, field())
+
+      expect(result.description()).toEqual("32+ SpA Beads of Ruin Chi-Yu Heat Wave (Single Target) vs. 32 HP / 0 SpD Dondozo: 85-101 (33 - 39.2%) -- 99.9% chance to 3HKO")
+    })
+
+    it("a move that hits both foes deals the same damage to a commanding Dondozo as with Single Target on the field", () => {
+      const attacker = new Pokemon("Chi-Yu", { sps: { spa: 32 }, nature: "Modest" })
+      const commanding = new Pokemon("Dondozo", { sps: { hp: 32 }, commanderActive: true })
+      const alone = new Pokemon("Dondozo", { sps: { hp: 32 } })
+      const move = new Move("Heat Wave")
+
+      const result = calculate(attacker, commanding, move, field())
+      const singleTarget = calculate(attacker, alone, move, new Field({ gameType: "Singles" }))
+
+      expect(result.damage).toEqual(singleTarget.damage)
+    })
+
+    it("a move that hits both foes keeps the spread reduction against a Dondozo without Commander", () => {
+      const attacker = new Pokemon("Chi-Yu", { sps: { spa: 32 }, nature: "Modest" })
+      const defender = new Pokemon("Dondozo", { sps: { hp: 32 } })
+      const move = new Move("Heat Wave")
+
+      const result = calculate(attacker, defender, move, field())
+
+      expect(result.description()).toEqual("32+ SpA Beads of Ruin Chi-Yu Heat Wave vs. 32 HP / 0 SpD Dondozo: 63-75 (24.5 - 29.1%) -- 99.9% chance to 4HKO")
+    })
+
+    it("a move that hits every adjacent Pokemon keeps the spread reduction against a commanding Dondozo", () => {
+      const attacker = new Pokemon("Garchomp", { sps: { atk: 32 }, nature: "Adamant" })
+      const defender = new Pokemon("Dondozo", { sps: { hp: 32 }, commanderActive: true })
+      const move = new Move("Earthquake")
+
+      const result = calculate(attacker, defender, move, field())
+
+      expect(result.description()).toEqual("32+ Atk Garchomp Earthquake vs. 32 HP / 0 Def Dondozo: 63-75 (24.5 - 29.1%) -- 99.8% chance to 4HKO")
+    })
+
+    it("a move that hits every adjacent Pokemon deals full damage to a commanding Dondozo with Single Target on the field, without the Commander note", () => {
+      const attacker = new Pokemon("Garchomp", { sps: { atk: 32 }, nature: "Adamant" })
+      const defender = new Pokemon("Dondozo", { sps: { hp: 32 }, commanderActive: true })
+      const move = new Move("Earthquake")
+
+      const result = calculate(attacker, defender, move, new Field({ gameType: "Singles" }))
+
+      expect(result.description()).toEqual("32+ Atk Garchomp Earthquake vs. 32 HP / 0 Def Dondozo: 84-100 (32.6 - 38.9%) -- 99.3% chance to 3HKO")
+    })
+
+    it("Single Target on the field is not noted again against a commanding Dondozo", () => {
+      const attacker = new Pokemon("Chi-Yu", { sps: { spa: 32 }, nature: "Modest" })
+      const defender = new Pokemon("Dondozo", { sps: { hp: 32 }, commanderActive: true })
+      const move = new Move("Heat Wave")
+
+      const result = calculate(attacker, defender, move, new Field({ gameType: "Singles" }))
+
+      expect(result.description()).toEqual("32+ SpA Beads of Ruin Chi-Yu Heat Wave vs. 32 HP / 0 SpD Dondozo: 85-101 (33 - 39.2%) -- 99.9% chance to 3HKO")
+    })
+  })
 })

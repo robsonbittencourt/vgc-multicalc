@@ -188,4 +188,14 @@ describe("CalcPokemonBuilder", () => {
 
     expect(fromExisting(pokemon).fireBoost).toBe(true)
   })
+
+  it("should not have the Commander active by default", () => {
+    expect(fromScratch("Dondozo", {}).commanderActive).toBe(false)
+  })
+
+  it("should keep the Commander from an existing Pokemon", () => {
+    const pokemon = new Pokemon("Dondozo", { commanderActive: true })
+
+    expect(fromExisting(pokemon).commanderActive).toBe(true)
+  })
 })

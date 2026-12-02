@@ -143,6 +143,7 @@ export interface RawDesc {
   defenseBoost?: number
   defenseEVs?: string
   hits?: number
+  isSingleTarget?: boolean
   alliesFainted?: number
   isStellarFirstUse?: boolean
   isBeadsOfRuin?: boolean
@@ -180,6 +181,7 @@ export interface StatePokemon {
   ability?: AbilityName
   abilityOn?: boolean
   fireBoost?: boolean
+  commanderActive?: boolean
   alliesFainted?: number
   boostedStat?: StatIDExceptHP | "auto"
   item?: ItemName

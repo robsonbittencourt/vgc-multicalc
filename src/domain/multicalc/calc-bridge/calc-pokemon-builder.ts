@@ -28,6 +28,7 @@ export function fromExisting(pokemon: CalcPokemonSource, forceMaxIvs = false): C
     overrideTypes: pokemon.overrideTypes,
     staminaOff: pokemon.staminaOff,
     fireBoost: pokemon.fireBoost,
+    commanderActive: pokemon.commanderActive,
     addedType: pokemon.addedType
   })
 }
@@ -47,6 +48,7 @@ export function fromScratch(pokemonName: string, options: PokemonParameters): Ca
 
   calcPokemon.status = (options.status?.code as StatusName) ?? ""
   calcPokemon.fireBoost = options.fireBoost ?? false
+  calcPokemon.commanderActive = options.commanderActive ?? false
 
   if (calcPokemon.status === "tox") {
     calcPokemon.toxicCounter = options.toxicCounter ?? 1
