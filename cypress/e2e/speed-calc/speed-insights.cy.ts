@@ -5,10 +5,15 @@ import { PokemonBuild } from "@page-object/pokemon-build"
 import { SpeedCalc } from "@page-object/speed-calc"
 import { SpeedInsights } from "@page-object/speed-insights"
 import { Team } from "@page-object/team"
+import { SPEED_STATISTICS_REG_MC } from "@data/speed-statistics-reg-mc"
 
 const team = new Team()
 const speedCalc = new SpeedCalc()
 const insights = new SpeedInsights()
+const scarfUsers = Object.entries(SPEED_STATISTICS_REG_MC).filter(([name, data]) => !name.includes("-Mega") && data.statistics.some(s => s.type === "scarf"))
+const [scarfUser, scarfUserData] = scarfUsers[0]
+const scarfIsTheMostUsed = scarfUsers.find(([, data]) => data.choiceScarfIsMoreUsed)![0]
+const scarfIsNotTheMostUsed = scarfUsers.find(([, data]) => !data.choiceScarfIsMoreUsed)![0]
 
 describe("Of the selected Pokémon", () => {
   beforeEach(() => {
@@ -78,29 +83,29 @@ describe("Item modifications", () => {
   })
 
   it("Should describe the Choice Scarf speed of a Pokémon that uses it", () => {
-    team.add("Garchomp")
+    team.add(scarfUser)
     speedCalc.filter("Reg M-C")
     speedCalc.scaleSettles()
 
-    insights.baseIs(102)
-    insights.scarfInsightIsVisible("Garchomp")
+    insights.baseIs(scarfUserData.baseSpeed)
+    insights.scarfInsightIsVisible(scarfUser)
   })
 
   it("Should say the Choice Scarf is the most used item only when it is", () => {
-    team.add("Hydreigon")
+    team.add(scarfIsTheMostUsed)
     speedCalc.filter("Reg M-C")
     speedCalc.scaleSettles()
 
-    insights.scarfInsightIsVisible("Hydreigon")
+    insights.scarfInsightIsVisible(scarfIsTheMostUsed)
     insights.scarfIsTheMostUsedItem()
   })
 
   it("Should not claim the Choice Scarf is the most used item when it is not", () => {
-    team.add("Mamoswine")
+    team.add(scarfIsNotTheMostUsed)
     speedCalc.filter("Reg M-C")
     speedCalc.scaleSettles()
 
-    insights.scarfInsightIsVisible("Mamoswine")
+    insights.scarfInsightIsVisible(scarfIsNotTheMostUsed)
     insights.scarfIsNotTheMostUsedItem()
   })
 

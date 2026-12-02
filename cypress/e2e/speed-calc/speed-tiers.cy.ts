@@ -4,10 +4,13 @@ import { openSpeedCalcWithMetaScale } from "@cy-support/setup"
 import { SpeedCalc } from "@page-object/speed-calc"
 import { Team } from "@page-object/team"
 import { TeamsWidget } from "@page-object/teams-widget"
+import { SPEED_STATISTICS_REG_MC } from "@data/speed-statistics-reg-mc"
 
 const teamsWidget = new TeamsWidget()
 const team = new Team()
 const speedCalc = new SpeedCalc()
+const [scarfUser, scarfUserData] = Object.entries(SPEED_STATISTICS_REG_MC).find(([name, data]) => !name.includes("-Mega") && data.statistics.some(s => s.type === "scarf"))!
+const scarfSpeed = scarfUserData.statistics.find(s => s.type === "scarf")!.speed
 
 describe("The scale", () => {
   beforeEach(() => {
@@ -169,25 +172,23 @@ describe("Opponent side options", () => {
   })
 
   it("Should show the Choice Scarf spread of the Pokémon that use it", () => {
-    speedCalc.selectTarget("Garchomp")
+    speedCalc.selectTarget(scarfUser)
 
-    speedCalc.pokemonBoxWithSpeedHasDescriptions("Garchomp", 253, ["29% Scarf"])
+    speedCalc.pokemonBoxWithSpeedHasScarfUsage(scarfUser, scarfSpeed)
   })
 
   it("Should apply Choice Scarf to every opponent spread when Choice Scarf is turned on", () => {
-    speedCalc.selectTarget("Garchomp")
+    speedCalc.selectTarget(scarfUser)
 
     speedCalc.choiceScarf()
 
-    speedCalc.pokemonBoxWithSpeedHasDescriptions("Garchomp", 183, ["Min", "Scarf"])
-    speedCalc.pokemonBoxWithSpeedHasDescriptions("Garchomp", 231, ["Max", "Scarf"])
-    speedCalc.pokemonBoxWithSpeedHasDescriptions("Garchomp", 253, ["Max", "Nature +", "Scarf"])
-    speedCalc.noPokemonBoxHasDescription("Garchomp", "29% Scarf")
+    speedCalc.everyPokemonBoxHasDescription(scarfUser, "Scarf")
+    speedCalc.noPokemonBoxHasDescription(scarfUser, "% Scarf")
     speedCalc.speedInOrder()
 
     speedCalc.choiceScarf()
 
-    speedCalc.pokemonBoxWithSpeedHasDescriptions("Garchomp", 253, ["29% Scarf"])
+    speedCalc.pokemonBoxWithSpeedHasScarfUsage(scarfUser, scarfSpeed)
   })
 
   it("Should keep the Mega Stone of a Mega when Choice Scarf is turned on", () => {

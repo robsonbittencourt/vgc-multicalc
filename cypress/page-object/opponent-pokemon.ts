@@ -74,6 +74,11 @@ export class OpponentPokemon {
     return this
   }
 
+  hasDamageResult(): OpponentPokemon {
+    this._element.parent().contains(/\d+(\.\d+)? - \d+(\.\d+)?%/)
+    return this
+  }
+
   causeOHKO(): OpponentPokemon {
     this.contains("guaranteed OHKO")
     return this

@@ -44,6 +44,7 @@ const pokeNames = [
   "wo-chien",
   "vaporeon",
   "tyranitar",
+  "blissey",
   "baxcalibur",
   "rillaboom",
   "roaring-moon-high-atk",

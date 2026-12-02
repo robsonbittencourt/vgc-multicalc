@@ -139,8 +139,8 @@ describe("Side by Side boosts", () => {
   beforeEach(() => {
     setUpDefaultTeam()
     opponents.deleteAll()
-    opponents.add("Tyranitar")
-    opponents.add("Blissey")
+    opponents.importPokemon(poke["tyranitar"])
+    opponents.importPokemon(poke["blissey"])
   })
 
   it("Should apply the chosen boost to every opponent", () => {
@@ -149,8 +149,8 @@ describe("Side by Side boosts", () => {
 
     opponents.applySpecialBoost("+2")
 
-    opponents.get("Tyranitar").descriptionContains("+2 18 HP / 0 SpD Tyranitar")
-    opponents.get("Blissey").descriptionContains("+2 2 HP / 32+ SpD Blissey")
+    opponents.get("Tyranitar").descriptionContains("+2 11 HP / 0 SpD Tyranitar")
+    opponents.get("Blissey").descriptionContains("+2 1 HP / 32+ SpD Blissey")
   })
 })
 

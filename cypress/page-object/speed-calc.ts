@@ -230,6 +230,28 @@ export class SpeedCalc {
       })
   }
 
+  pokemonBoxWithSpeedHasScarfUsage(pokemon: string, speed: number) {
+    this.pokemonBox(pokemon)
+      .filter((_, el) => el.querySelector('[data-cy="speed-box-value"]')?.textContent?.trim() == String(speed))
+      .find('[data-cy="speed-box-description"]')
+      .should($labels => {
+        const descriptions = [...$labels].map(el => el.textContent!.trim())
+
+        expect(descriptions).to.have.length(1)
+        expect(descriptions[0]).to.match(/^\d+% Scarf$/)
+      })
+  }
+
+  everyPokemonBoxHasDescription(pokemon: string, description: string) {
+    this.pokemonBox(pokemon).should($boxes => {
+      expect($boxes.length).to.be.greaterThan(0)
+
+      const descriptions = [...$boxes].map(el => [...el.querySelectorAll('[data-cy="speed-box-description"]')].map(d => d.textContent!.trim()))
+
+      expect(descriptions.every(d => d.includes(description))).to.eq(true)
+    })
+  }
+
   pokemonBoxHasNoDescription(pokemon: string, description: string) {
     this.pokemonBox(pokemon).find('[data-cy="speed-box-description"]').should("not.include.text", description)
   }

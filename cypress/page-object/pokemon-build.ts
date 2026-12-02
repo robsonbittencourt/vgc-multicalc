@@ -557,6 +557,16 @@ export class PokemonBuild {
     this.container().find(`[data-cy="stat-spe"]`).find('[data-cy="sp-value"]').should("have.value", spe)
   }
 
+  spsAreNotEmpty() {
+    this.ensureEvMode()
+    this.container()
+      .find('[data-cy^="stat-"]')
+      .find('[data-cy="sp-value"]')
+      .should($values => {
+        expect([...$values].some(el => Number((el as HTMLInputElement).value) > 0)).to.eq(true)
+      })
+  }
+
   boostsIs(atk: number, def: number, spa: number, spd: number, spe: number) {
     this.closeTable()
     this.boostIs("atk", atk)
@@ -1239,6 +1249,14 @@ export class PokemonBuild {
 
   natureIs(name: string) {
     this.container().find('[data-cy="nature"]').should("contain.text", name)
+  }
+
+  storeNature(alias: string) {
+    this.container().find('[data-cy="nature"]').invoke("text").invoke("trim").as(alias)
+  }
+
+  natureIsTheStored(alias: string) {
+    cy.get<string>(`@${alias}`).then(nature => this.natureIs(nature))
   }
 
   private container() {
