@@ -28,7 +28,7 @@ variable "public_origin" {
 
 variable "current_team_regulation" {
   type    = string
-  default = "M-C"
+  default = "M-D"
 }
 
 variable "create_paste_concurrency" {

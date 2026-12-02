@@ -175,6 +175,9 @@
           @if (noTeamsMatch()) {
             <p class="empty-result" data-cy="teams-empty-result">No teams match these filters.</p>
           }
+          @if (noRegulationTeams()) {
+            <p class="empty-result" data-cy="teams-regulation-empty">No teams for this regulation yet.</p>
+          }
 
           @for (team of mobileTeams(); track team.id) {
             <article class="mobile-team" (click)="openPaste(team)" data-cy="community-team-mobile">
@@ -271,6 +274,9 @@
           @if (noTeamsMatch()) {
             <p class="empty-result" data-cy="teams-empty-result">No teams match these filters.</p>
           }
+          @if (noRegulationTeams()) {
+            <p class="empty-result" data-cy="teams-regulation-empty">No teams for this regulation yet.</p>
+          }
 
           @for (team of pageTeams(); track team.id) {
             <div class="compact-row compact-team-row" (click)="openPaste(team)" data-cy="community-team-compact">
@@ -344,6 +350,9 @@
       } @else {
         @if (noTeamsMatch()) {
           <p class="empty-result" data-cy="teams-empty-result">No teams match these filters.</p>
+        }
+        @if (noRegulationTeams()) {
+          <p class="empty-result" data-cy="teams-regulation-empty">No teams for this regulation yet.</p>
         }
 
         @for (team of detailedTeams(); track team.id) {

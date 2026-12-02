@@ -111,7 +111,9 @@ export class CommunityTeamsComponent {
 
   readonly regulationOptions = this.repository.regulationIds().map(id => ({ key: `Regulation ${id}`, value: id }))
 
-  readonly submissionRegulation = this.regulationOptions[0].value
+  readonly submissionRegulation = this.repository.currentRegulation
+
+  private readonly defaultRegulation = this.repository.regulationIds()[0]
 
   private readonly linkedFilters = communityTeamListState(this.route.snapshot.queryParams, this.repository.regulationIds())
   private readonly openedOnMobile = !this.deviceDetector.isDesktop()
@@ -248,11 +250,12 @@ export class CommunityTeamsComponent {
         withSps: this.withSps(),
         pokemon: this.pokemonFilters()
       },
-      this.submissionRegulation
+      this.defaultRegulation
     )
   )
 
   noTeamsMatch = computed(() => !this.filteredTeams().length && !!this.teams().length)
+  noRegulationTeams = computed(() => this.regulationTeams.hasValue() && !this.teams().length)
   pageCount = computed(() => pageCount(this.filteredTeams().length, this.pageSize()))
   pageTeams = computed(() => pageItems(this.filteredTeams(), this.page(), this.pageSize()))
 
@@ -419,7 +422,7 @@ export class CommunityTeamsComponent {
   }
 
   eventLink(event: string): string {
-    const queryParams = { reg: this.regulation() === this.submissionRegulation ? null : this.regulation(), event }
+    const queryParams = { reg: this.regulation() === this.defaultRegulation ? null : this.regulation(), event }
 
     return this.location.prepareExternalUrl(this.router.serializeUrl(this.router.createUrlTree(["/teams"], { queryParams })))
   }

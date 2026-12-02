@@ -1,0 +1,1 @@
+export const CURRENT_TEAM_REGULATION = "M-D"

@@ -8,13 +8,13 @@ function team(id: string, setsBlock: number): VgcPastesTeam {
   return { id, description: `${id} Team`, player: id, handle: id, regulation: "M-B", date: "2026-08-31", pasteId: "paste", hasSps: true, setsBlock, members: [{ name: "Incineroar" }] }
 }
 
-function fakeRegulation() {
+function fakeRegulation(currentRegulation = "M-B") {
   const teams = [team("A", 0), team("B", 0), team("C", 1), team("D", 2)]
   const blocks: CommunityTeamSets[] = [{ A: [INCINEROAR_SET], B: [INCINEROAR_SET] }, { C: [INCINEROAR_SET] }, { D: [INCINEROAR_SET] }]
   const setsBlocks = blocks.map(block => vi.fn(() => Promise.resolve(block)))
   const regulation: CommunityTeamsRegulation = { id: "M-B", teams: vi.fn(() => Promise.resolve(teams)), setsBlocks }
 
-  return { teams, setsBlocks, repository: new CommunityTeamsRepository([regulation]) }
+  return { teams, setsBlocks, repository: new CommunityTeamsRepository([regulation], currentRegulation) }
 }
 
 describe("CommunityTeamsRepository", () => {
@@ -24,7 +24,8 @@ describe("CommunityTeamsRepository", () => {
 
     const teams = await repository.teams(bundled.id)
 
-    expect(repository.regulationIds()).toEqual(COMMUNITY_TEAM_REGULATIONS.map(regulation => regulation.id))
+    expect(repository.regulationIds()).toEqual([...COMMUNITY_TEAM_REGULATIONS.map(regulation => regulation.id), "M-D"])
+    expect(repository.currentRegulation).toBe("M-D")
     expect(teams.length).toBeGreaterThan(0)
     expect(teams).toEqual(await bundled.teams())
   })
@@ -37,6 +38,32 @@ describe("CommunityTeamsRepository", () => {
 
   it("should return every team of the regulation", async () => {
     const { repository } = fakeRegulation()
+
+    const teams = await repository.teams("M-B")
+
+    expect(teams.map(t => t.id)).toEqual(["A", "B", "C", "D"])
+  })
+
+  it("should list the current regulation after the bundled ones while it has no bundled teams", () => {
+    const { repository } = fakeRegulation("M-D")
+
+    expect(repository.regulationIds()).toEqual(["M-B", "M-D"])
+  })
+
+  it("should not repeat the current regulation when it has bundled teams", () => {
+    const { repository } = fakeRegulation("M-B")
+
+    expect(repository.regulationIds()).toEqual(["M-B"])
+  })
+
+  it("should return no bundled teams for the current regulation while it has none", async () => {
+    const { repository } = fakeRegulation("M-D")
+
+    expect(await repository.teams("M-D")).toEqual([])
+  })
+
+  it("should return the bundled teams of the current regulation once it has them", async () => {
+    const { repository } = fakeRegulation("M-B")
 
     const teams = await repository.teams("M-B")
 

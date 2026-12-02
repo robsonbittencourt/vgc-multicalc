@@ -57,6 +57,11 @@ export class CommunityTeams {
     return this
   }
 
+  regulationEmptyIsShown(): CommunityTeams {
+    cy.get('[data-cy="teams-regulation-empty"]').should("be.visible")
+    return this
+  }
+
   everyOriginIs(origin: string): CommunityTeams {
     cy.get('[data-cy="community-team-compact"] [data-cy="community-team-origin"]').each(cell => expect(cell.text().trim()).to.eq(origin))
     return this

@@ -1,14 +1,22 @@
 import { CommunityTeamSets, CommunityTeamsRegulation, VgcPastesTeam } from "@data/community-teams/community-team-data"
 import { COMMUNITY_TEAM_REGULATIONS } from "@data/community-teams/community-teams-index"
+import { CURRENT_TEAM_REGULATION } from "@data/community-teams/current-team-regulation"
 
 export class CommunityTeamsRepository {
-  constructor(private readonly regulations: CommunityTeamsRegulation[] = COMMUNITY_TEAM_REGULATIONS) {}
+  constructor(
+    private readonly regulations: CommunityTeamsRegulation[] = COMMUNITY_TEAM_REGULATIONS,
+    readonly currentRegulation: string = CURRENT_TEAM_REGULATION
+  ) {}
 
   regulationIds(): string[] {
-    return this.regulations.map(regulation => regulation.id)
+    const bundledIds = this.regulations.map(regulation => regulation.id)
+
+    return bundledIds.includes(this.currentRegulation) ? bundledIds : [...bundledIds, this.currentRegulation]
   }
 
   teams(regulation: string): Promise<VgcPastesTeam[]> {
+    if (regulation === this.currentRegulation && !this.regulations.some(bundled => bundled.id === regulation)) return Promise.resolve([])
+
     return this.regulation(regulation).teams()
   }
 

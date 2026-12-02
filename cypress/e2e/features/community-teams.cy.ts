@@ -134,7 +134,7 @@ describe("Remove a submitted team", () => {
       expect(request.headers["x-team-token"]).to.eq("fake-delete-token")
     })
     snackbar.messageIs("Team removed")
-    teams.emptyResultIsShown().recentTeamsAreEmpty()
+    teams.regulationEmptyIsShown().recentTeamsAreEmpty()
   })
 
   it("Should keep the team when the removal is canceled", () => {
