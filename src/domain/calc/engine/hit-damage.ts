@@ -63,8 +63,8 @@ export function isSpreadMove(move: Move, field: Field, defender: Pokemon): boole
   return move.target === "allAdjacent"
 }
 
-export function isSingleTargetByCommander(move: Move, field: Field, defender: Pokemon): boolean {
-  return field.gameType !== "Singles" && move.target === "allAdjacentFoes" && defender.commanderActive
+function isSingleTargetSpreadMove(move: Move, field: Field, defender: Pokemon): boolean {
+  return ["allAdjacent", "allAdjacentFoes"].includes(move.target) && !isSpreadMove(move, field, defender)
 }
 
 function applyChain(value: number, mods: number[], lowerBound: number, upperBound: number): number {
@@ -148,7 +148,7 @@ function computeBaseDamage(attacker: Pokemon, defender: Pokemon, basePower: numb
     baseDamage = applyMod(baseDamage, MOD_0_75X)
   }
 
-  if (isSingleTargetByCommander(move, field, defender)) {
+  if (isSingleTargetSpreadMove(move, field, defender)) {
     description.isSingleTarget = true
   }
 

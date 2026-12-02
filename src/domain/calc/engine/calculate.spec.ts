@@ -39,7 +39,7 @@ describe("calculate — burn applied to the attacker", () => {
 
     const result = calculate(attacker, blissey(), new Move("Earthquake"), new Field())
 
-    expect(result.description()).toEqual("32+ Atk burned Garchomp Earthquake vs. 32 HP / 0 Def Blissey: 187-221 (51.6 - 61%) -- guaranteed 2HKO")
+    expect(result.description()).toEqual("32+ Atk burned Garchomp Earthquake (Single Target) vs. 32 HP / 0 Def Blissey: 187-221 (51.6 - 61%) -- guaranteed 2HKO")
   })
 
   it("ignores the burn drop when the attacker has Guts", () => {
@@ -47,7 +47,7 @@ describe("calculate — burn applied to the attacker", () => {
 
     const result = calculate(attacker, blissey(), new Move("Earthquake"), new Field())
 
-    expect(result.description()).toEqual("32+ Atk Guts Ursaluna Earthquake vs. 32 HP / 0 Def Blissey: 592-697 (163.5 - 192.5%) -- guaranteed OHKO")
+    expect(result.description()).toEqual("32+ Atk Guts Ursaluna Earthquake (Single Target) vs. 32 HP / 0 Def Blissey: 592-697 (163.5 - 192.5%) -- guaranteed OHKO")
   })
 
   it("ignores the burn drop for Facade", () => {
