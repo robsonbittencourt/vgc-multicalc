@@ -37,6 +37,7 @@ variable "pastes" {
     bucket_regional_domain_name = string
     create_paste_domain_name    = string
     paste_page_domain_name      = string
+    send_feedback_domain_name   = string
     lambda_access_control_id    = string
   })
   default = null

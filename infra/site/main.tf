@@ -25,5 +25,18 @@ module "pastes" {
   distribution_id               = module.site.distribution_id
   logs_bucket_name              = module.site.logs_bucket_name
   logs_bucket_arn               = module.site.logs_bucket_arn
+  feedback_identity             = data.terraform_remote_state.email.outputs.domain
+  feedback_sender               = data.terraform_remote_state.email.outputs.feedback_sender
+  feedback_recipient            = data.terraform_remote_state.email.outputs.feedback_recipient
   public_origin                 = "https://vgcmulticalc.com"
+}
+
+data "terraform_remote_state" "email" {
+  backend = "s3"
+
+  config = {
+    bucket = "vgcmulticalc-terraform-state"
+    key    = "email/terraform.tfstate"
+    region = "us-east-1"
+  }
 }

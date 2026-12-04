@@ -43,6 +43,14 @@ export class Header {
     return this
   }
 
+  openFeedback(): Header {
+    this.openMenu()
+    cy.get('[data-cy="feedback"]').click({ force: true })
+    cy.url().should("include", "/feedback")
+
+    return this
+  }
+
   private openMenuOption(selector: string): Header {
     cy.get(`[data-cy=${selector}]`).click({ force: true })
 

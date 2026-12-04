@@ -82,4 +82,9 @@ export class HeaderComponent {
     this.closeMenu()
     this.router.navigate(["how-to-use"])
   }
+
+  openFeedback() {
+    this.closeMenu()
+    this.router.navigate(["feedback"])
+  }
 }

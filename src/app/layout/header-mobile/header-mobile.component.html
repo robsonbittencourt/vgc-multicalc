@@ -60,6 +60,7 @@
     <a class="menu-item-button" [ngClass]="{ 'active-menu-option': menuStore.howToUseActivated(), pressed: pressedItemId() === 'howToUse' }" [href]="pageLink('how-to-use')" (click)="openInApp($event) && enableHowToUse()">
       <span>How to use</span>
     </a>
+    <button class="menu-item-button" (click)="enableFeedback()" data-cy="feedback"><span>Feedback</span></button>
     @if (features.shareCalcs) {
       <button class="menu-item-button" (click)="shareCalcs()"><span>Share your calcs</span></button>
     }

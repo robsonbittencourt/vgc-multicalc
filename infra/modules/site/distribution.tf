@@ -27,10 +27,12 @@ locals {
   paste_origins = var.pastes == null ? [] : [
     { id = "pastes", domain_name = var.pastes.bucket_regional_domain_name, access_control_id = aws_cloudfront_origin_access_control.site.id, s3 = true },
     { id = "create-paste", domain_name = var.pastes.create_paste_domain_name, access_control_id = var.pastes.lambda_access_control_id, s3 = false },
-    { id = "paste-page", domain_name = var.pastes.paste_page_domain_name, access_control_id = var.pastes.lambda_access_control_id, s3 = false }
+    { id = "paste-page", domain_name = var.pastes.paste_page_domain_name, access_control_id = var.pastes.lambda_access_control_id, s3 = false },
+    { id = "send-feedback", domain_name = var.pastes.send_feedback_domain_name, access_control_id = var.pastes.lambda_access_control_id, s3 = false }
   ]
 
   paste_behaviors = var.pastes == null ? [] : [
+    { path_pattern = "/api/feedback", origin = "send-feedback", allowed_methods = ["GET", "HEAD", "OPTIONS", "PUT", "POST", "PATCH", "DELETE"], cache_policy_id = data.aws_cloudfront_cache_policy.caching_disabled.id, origin_request_policy_id = aws_cloudfront_origin_request_policy.send_feedback[0].id },
     { path_pattern = "/api/pastes", origin = "create-paste", allowed_methods = ["GET", "HEAD", "OPTIONS", "PUT", "POST", "PATCH", "DELETE"], cache_policy_id = data.aws_cloudfront_cache_policy.caching_disabled.id, origin_request_policy_id = aws_cloudfront_origin_request_policy.create_paste[0].id },
     { path_pattern = "/api/pastes/*/unlock", origin = "create-paste", allowed_methods = ["GET", "HEAD", "OPTIONS", "PUT", "POST", "PATCH", "DELETE"], cache_policy_id = data.aws_cloudfront_cache_policy.caching_disabled.id, origin_request_policy_id = aws_cloudfront_origin_request_policy.create_paste[0].id },
     { path_pattern = "/api/teams", origin = "create-paste", allowed_methods = ["GET", "HEAD", "OPTIONS", "PUT", "POST", "PATCH", "DELETE"], cache_policy_id = data.aws_cloudfront_cache_policy.caching_disabled.id, origin_request_policy_id = aws_cloudfront_origin_request_policy.create_paste[0].id },
@@ -62,6 +64,29 @@ resource "aws_cloudfront_origin_request_policy" "create_paste" {
 
     headers {
       items = ["content-type", "x-paste-stamp", "x-team-token", "CloudFront-Viewer-Address", "CF-Connecting-IP"]
+    }
+  }
+
+  query_strings_config {
+    query_string_behavior = "none"
+  }
+}
+
+resource "aws_cloudfront_origin_request_policy" "send_feedback" {
+  count = var.pastes == null ? 0 : 1
+
+  name    = "${var.name_prefix}-send-feedback"
+  comment = "Headers forwarded to the send-feedback function"
+
+  cookies_config {
+    cookie_behavior = "none"
+  }
+
+  headers_config {
+    header_behavior = "whitelist"
+
+    headers {
+      items = ["content-type", "x-paste-stamp", "User-Agent", "CloudFront-Viewer-Address", "CF-Connecting-IP"]
     }
   }
 

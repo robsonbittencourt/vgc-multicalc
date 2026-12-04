@@ -56,6 +56,7 @@
       <button class="drawer-tile" (click)="openCreatePaste()" data-cy="create-paste"><mat-icon>content_paste</mat-icon><span>Create Paste</span></button>
       <button class="drawer-tile" (click)="openTeamList()" data-cy="team-list"><mat-icon>picture_as_pdf</mat-icon><span>Team List</span></button>
       <button class="drawer-tile" (click)="enableHowToUse()" data-cy="how-to-use-button"><mat-icon>help</mat-icon><span>How to use</span></button>
+      <button class="drawer-tile" (click)="openFeedback()" data-cy="feedback"><mat-icon>feedback</mat-icon><span>Feedback</span></button>
       @if (features.shareCalcs) {
         <button class="drawer-tile" (click)="uploadData()" data-cy="share-calcs-button"><mat-icon>share</mat-icon><span>Share your calcs</span></button>
       }

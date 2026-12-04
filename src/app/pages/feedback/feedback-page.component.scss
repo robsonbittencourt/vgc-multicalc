@@ -1,0 +1,139 @@
+.feedback {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xl);
+  max-width: 44em;
+  margin: 0 auto;
+  padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+  color: var(--text);
+
+  p {
+    margin: 0;
+  }
+}
+
+.page-title {
+  margin: 0;
+  font-size: var(--font-size-2xl);
+}
+
+.page-header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.intro {
+  line-height: 1.5;
+}
+
+.fields {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xl);
+  margin-top: var(--space-md);
+}
+
+.message {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.message-text {
+  box-sizing: border-box;
+  display: block;
+  width: 100%;
+  min-height: 16em;
+  padding: var(--space-md);
+  border: 1px solid var(--input-border);
+  border-radius: var(--radius-sm);
+  background-color: var(--widget-background);
+  color: var(--text);
+  font-family: inherit;
+  font-size: var(--font-size-md);
+  line-height: 1.5;
+  resize: vertical;
+  outline: none;
+
+  &:focus {
+    box-shadow: inset 0 0 0 1.8px var(--focus-ring);
+  }
+}
+
+.counter {
+  align-self: flex-end;
+  font-size: var(--font-size-sm);
+}
+
+.images {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+  margin-top: var(--space-md);
+
+  &:empty {
+    display: none;
+  }
+}
+
+.image {
+  position: relative;
+  margin: 0;
+  background-color: var(--highlight);
+
+  img {
+    display: block;
+    width: 10em;
+    height: 10em;
+    object-fit: contain;
+  }
+}
+
+.remove {
+  position: absolute;
+  top: var(--space-xs);
+  right: var(--space-xs);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-2xs);
+  border: none;
+  border-radius: var(--radius-sm);
+  background-color: var(--warn);
+  color: var(--primary-contrast);
+  cursor: pointer;
+}
+
+.file-input {
+  display: none;
+}
+
+.add-images {
+  margin-top: var(--space-md);
+}
+
+.send-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+
+  .send {
+    align-self: stretch;
+  }
+}
+
+.feedback-error {
+  color: var(--error);
+}
+
+.sent {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-lg);
+}
+
+.sent-message {
+  font-weight: 600;
+}

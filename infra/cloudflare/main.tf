@@ -45,3 +45,24 @@ resource "cloudflare_dns_record" "dev" {
   proxied = true
   ttl     = 1
 }
+
+data "terraform_remote_state" "email" {
+  backend = "s3"
+
+  config = {
+    bucket = "vgcmulticalc-terraform-state"
+    key    = "email/terraform.tfstate"
+    region = "us-east-1"
+  }
+}
+
+resource "cloudflare_dns_record" "ses_dkim" {
+  for_each = toset(data.terraform_remote_state.email.outputs.dkim_tokens)
+
+  zone_id = cloudflare_zone.site.id
+  name    = "${each.value}._domainkey.vgcmulticalc.com"
+  type    = "CNAME"
+  content = "${each.value}.dkim.amazonses.com"
+  proxied = false
+  ttl     = 300
+}

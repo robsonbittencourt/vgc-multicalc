@@ -59,3 +59,20 @@ variable "team_stats_schedule" {
   type    = string
   default = "cron(0 3 * * ? *)"
 }
+
+variable "feedback_identity" {
+  type = string
+}
+
+variable "feedback_sender" {
+  type = string
+}
+
+variable "feedback_recipient" {
+  type = string
+}
+
+variable "feedback_daily_limit" {
+  type    = number
+  default = 5
+}

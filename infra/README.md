@@ -7,6 +7,7 @@ The GitHub pipeline reads the deploy target from repository variables: `AWS_REGI
 | Folder       | Purpose                                                |
 | ------------ | ------------------------------------------------------ |
 | `bootstrap/` | Remote state storage for the other roots (local state) |
+| `email/`     | SES identities used by the feedback form               |
 | `site/`      | Production environment                                 |
 | `dev/`       | Isolated development environment                       |
 | `modules/`   | Shared modules used by `site/` and `dev/`              |
@@ -45,7 +46,18 @@ terraform -chdir=infra/bootstrap apply
 
 Skip this step if the storage already exists. This root keeps its state locally; if that file is lost, import the existing resources before running `apply`.
 
-**4. Apply the environment**
+**4. Create the email identities (once per AWS account)**
+
+`site/` and `dev/` read the outputs of `email/`, so apply it first. The recipient of the feedback form is a variable, so it never lands in the repository:
+
+```bash
+terraform -chdir=infra/email init
+TF_VAR_feedback_recipient=<your address> terraform -chdir=infra/email apply
+```
+
+SES sends a confirmation link to the recipient; open it. Then apply `infra/cloudflare` to publish the DKIM records and wait until the domain shows `SUCCESS` in `aws sesv2 get-email-identity --email-identity vgcmulticalc.com`. The account stays in the SES sandbox on purpose: it can only send to verified addresses.
+
+**5. Apply the environment**
 
 ```bash
 terraform -chdir=infra/dev init
@@ -55,7 +67,7 @@ terraform -chdir=infra/dev apply
 
 Use `site` instead of `dev` for production.
 
-**5. Deploy the first site release**
+**6. Deploy the first site release**
 
 The environment serves nothing until a release is deployed:
 

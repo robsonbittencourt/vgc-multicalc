@@ -36,6 +36,14 @@ export class HeaderMobile {
     return this
   }
 
+  openFeedback(): HeaderMobile {
+    this.openMenu()
+    cy.get('[data-cy="feedback"]').click({ force: true })
+    cy.url().should("include", "/feedback")
+
+    return this
+  }
+
   menuIsOpen() {
     cy.get(".menu-overlay").should("exist")
   }

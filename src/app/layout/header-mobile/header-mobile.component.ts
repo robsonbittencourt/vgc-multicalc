@@ -130,6 +130,10 @@ export class HeaderMobileComponent implements OnDestroy {
     this.updateMenuWithFeedback("howToUse", () => this.router.navigate(["how-to-use"]))
   }
 
+  enableFeedback() {
+    this.updateMenuWithFeedback("feedback", () => this.router.navigate(["feedback"]))
+  }
+
   enableCreatePaste() {
     this.updateMenuWithFeedback("createPaste", () => this.router.navigate(["paste"]))
   }
