@@ -28,7 +28,7 @@ export class MobileCalcShell extends MobileShell {
   }
 
   deleteOpponentCard(pokemonName: string): this {
-    cy.get(`[data-cy="pokemon-card-${pokemonName}"]`).find('[data-cy="delete-opponent-pokemon"]').click()
+    cy.get(`[data-cy="pokemon-card-${pokemonName}"]`).find('[data-cy="delete-opponent-pokemon"]').click({ scrollBehavior: "center" })
     return this
   }
 
