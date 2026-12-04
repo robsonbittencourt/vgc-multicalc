@@ -58,7 +58,7 @@
     "istanbul-lib-instrument": "6.0.3",
     "jsdom": "31.0.1",
     "mocha-junit-reporter": "2.2.1",
-    "prettier": "3.10.1",
+    "prettier": "3.10.2",
     "sharp": "0.35.6",
     "tsx": "4.23.15",
     "typescript": "6.0.3",
