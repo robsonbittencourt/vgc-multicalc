@@ -157,6 +157,7 @@ mat-divider {
   border: none;
   border-radius: var(--radius-md);
   cursor: pointer;
+  font: inherit;
   font-size: var(--font-size-md);
   color: var(--text);
   text-align: left;
@@ -257,7 +258,6 @@ app-mode-selector {
   display: flex;
   justify-content: center;
   gap: var(--space-xl);
-  margin-top: var(--space-xl);
 
   img {
     width: 30px;
@@ -270,6 +270,7 @@ app-mode-selector {
   display: flex;
   justify-content: center;
   margin-top: var(--space-xl);
+  margin-bottom: var(--space-md);
 
   img {
     height: 2.2em;

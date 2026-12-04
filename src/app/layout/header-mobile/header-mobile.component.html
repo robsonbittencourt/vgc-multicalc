@@ -44,13 +44,29 @@
     <a class="menu-item-button" [ngClass]="{ 'active-menu-option': menuStore.communityTeamsActivated(), pressed: pressedItemId() === 'teams' }" [href]="pageLink('teams')" (click)="openInApp($event) && enableTeams()" data-cy="teams-mobile">
       <span>Teams</span>
     </a>
-    <a class="menu-item-button" [ngClass]="{ 'active-menu-option': menuStore.howToUseActivated(), pressed: pressedItemId() === 'howToUse' }" [href]="pageLink('how-to-use')" (click)="openInApp($event) && enableHowToUse()">
-      <span>How to use</span>
-    </a>
 
     <mat-divider></mat-divider>
 
-    <span class="menu-title">Themes</span>
+    @if (showModeSelector()) {
+      <span class="menu-title">Mode</span>
+      <app-mode-selector />
+
+      <mat-divider></mat-divider>
+    }
+
+    <span class="menu-title">Tools</span>
+    <button class="menu-item-button" (click)="enableCreatePaste()" data-cy="create-paste"><span>Create Paste</span></button>
+    <button class="menu-item-button" (click)="enableTeamList()" data-cy="team-list"><span>Team List</span></button>
+    <a class="menu-item-button" [ngClass]="{ 'active-menu-option': menuStore.howToUseActivated(), pressed: pressedItemId() === 'howToUse' }" [href]="pageLink('how-to-use')" (click)="openInApp($event) && enableHowToUse()">
+      <span>How to use</span>
+    </a>
+    @if (features.shareCalcs) {
+      <button class="menu-item-button" (click)="shareCalcs()"><span>Share your calcs</span></button>
+    }
+
+    <mat-divider></mat-divider>
+
+    <span class="menu-title">Theme</span>
     @for (theme of themeService.getThemes(); track theme.name) {
       <div class="menu-item" [ngClass]="{ 'active-menu-option': themeService.selectedTheme().name === theme.name, pressed: pressedItemId() === 'theme-' + theme.name }" (click)="setTheme(theme.name)">
         <div class="pokemon-image-container">
@@ -62,7 +78,7 @@
 
     <mat-divider></mat-divider>
 
-    <span class="menu-title">Colors</span>
+    <span class="menu-title">Color</span>
     @for (color of themeService.getColors(); track color.name) {
       <div class="menu-item" [ngClass]="{ 'active-menu-option': themeService.selectedColor().name === color.name, pressed: pressedItemId() === 'color-' + color.name }" (click)="setColor(color.name)">
         <div class="pokemon-image-container">
@@ -74,19 +90,7 @@
 
     <mat-divider></mat-divider>
 
-    @if (showModeSelector()) {
-      <span class="menu-title">Mode</span>
-      <app-mode-selector />
-
-      <mat-divider></mat-divider>
-    }
-
-    <button class="share-button" (click)="enableCreatePaste()" data-cy="create-paste">Create Paste</button>
-    <button class="share-button" (click)="enableTeamList()" data-cy="team-list">Team List</button>
-    @if (features.shareCalcs) {
-      <button class="share-button" (click)="shareCalcs()">Share your calcs</button>
-    }
-
+    <span class="menu-title">Links</span>
     <div class="social-links">
       <a target="_blank" href="https://twitter.com/rluizv" aria-label="Twitter"><img src="assets/icons/twitter.svg" width="30" height="30" alt="Twitter" /></a>
       <a target="_blank" href="https://github.com/robsonbittencourt/vgc-multicalc" aria-label="GitHub"><img src="assets/icons/github.svg" width="30" height="30" alt="GitHub" /></a>
