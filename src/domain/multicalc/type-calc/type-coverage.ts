@@ -8,8 +8,11 @@ const ATE_ABILITY_TYPES: Record<string, PokemonType> = {
   Pixilate: "Fairy",
   Refrigerate: "Ice",
   Aerilate: "Flying",
-  Galvanize: "Electric"
+  Galvanize: "Electric",
+  Dragonize: "Dragon"
 }
+
+const ATE_IMMUNE_MOVES = ["Judgment", "Multi-Attack", "Natural Gift", "Revelation Dance", "Techno Blast", "Terrain Pulse", "Weather Ball"]
 
 interface MoveTypeInfo {
   type: PokemonType
@@ -397,8 +400,13 @@ export class TypeCoverage {
         continue
       }
 
+      if (move.name === "Weather Ball" && pokemon.ability.name === "Mega Sol") {
+        moveTypes.push({ type: "Fire", name: move.name })
+        continue
+      }
+
       const moveDetails = getMoveData(move.name)!
-      const type = ateType && moveDetails.type === "Normal" ? ateType : (moveDetails.type as PokemonType)
+      const type = ateType && moveDetails.type === "Normal" && !ATE_IMMUNE_MOVES.includes(move.name) ? ateType : (moveDetails.type as PokemonType)
 
       moveTypes.push({ type, name: move.name })
     }

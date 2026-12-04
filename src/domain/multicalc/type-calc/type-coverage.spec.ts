@@ -190,6 +190,66 @@ describe("TypeCoverage", () => {
     expect(normalRow!.pokemonData[0].coverageType).toBe("none")
   })
 
+  it("should convert Normal moves to Dragon when the attacker has Dragonize", () => {
+    const pokemon = new Pokemon("Feraligatr-Mega", {
+      ability: new Ability("Dragonize"),
+      moveSet: new MoveSet(new Move("Body Slam"), new Move("Protect"), new Move("Dragon Dance"), new Move("Swords Dance"))
+    })
+    const team = new Team("1", true, "Team", [new TeamMember(pokemon, true)])
+
+    const coverage = service.getOffensiveCoverage(team)
+
+    const dragonRow = coverage.find(row => row.pokemonType === "Dragon")
+    expect(dragonRow!.pokemonData[0].coverageType).toBe("super-effective")
+
+    const ghostRow = coverage.find(row => row.pokemonType === "Ghost")
+    expect(ghostRow!.pokemonData[0].coverageType).toBe("none")
+  })
+
+  it("should keep Weather Ball as Normal when the attacker has an -ate ability", () => {
+    const pokemon = new Pokemon("Sylveon", {
+      ability: new Ability("Pixilate"),
+      moveSet: new MoveSet(new Move("Weather Ball"), new Move("Protect"), new Move("Calm Mind"), new Move("Wish"))
+    })
+    const team = new Team("1", true, "Team", [new TeamMember(pokemon, true)])
+
+    const coverage = service.getOffensiveCoverage(team)
+
+    const ghostRow = coverage.find(row => row.pokemonType === "Ghost")
+    expect(ghostRow!.pokemonData[0].coverageType).toBe("immune")
+
+    const dragonRow = coverage.find(row => row.pokemonType === "Dragon")
+    expect(dragonRow!.pokemonData[0].coverageType).toBe("none")
+  })
+
+  it("should treat Weather Ball as Fire when the attacker has Mega Sol", () => {
+    const pokemon = new Pokemon("Meganium-Mega", {
+      ability: new Ability("Mega Sol"),
+      moveSet: new MoveSet(new Move("Weather Ball"), new Move("Protect"), new Move("Synthesis"), new Move("Leech Seed"))
+    })
+    const team = new Team("1", true, "Team", [new TeamMember(pokemon, true)])
+
+    const coverage = service.getOffensiveCoverage(team)
+
+    const steelRow = coverage.find(row => row.pokemonType === "Steel")
+    expect(steelRow!.pokemonData[0].coverageType).toBe("super-effective")
+
+    const ghostRow = coverage.find(row => row.pokemonType === "Ghost")
+    expect(ghostRow!.pokemonData[0].coverageType).toBe("none")
+  })
+
+  it("should keep Weather Ball as Normal when the attacker does not have Mega Sol", () => {
+    const pokemon = new Pokemon("Meganium", {
+      moveSet: new MoveSet(new Move("Weather Ball"), new Move("Protect"), new Move("Synthesis"), new Move("Leech Seed"))
+    })
+    const team = new Team("1", true, "Team", [new TeamMember(pokemon, true)])
+
+    const coverage = service.getOffensiveCoverage(team)
+
+    const ghostRow = coverage.find(row => row.pokemonType === "Ghost")
+    expect(ghostRow!.pokemonData[0].coverageType).toBe("immune")
+  })
+
   it("should use Grass type for Ivy Cudgel when Ogerpon is base form", () => {
     const pokemon = new Pokemon("Ogerpon", {
       moveSet: new MoveSet(new Move("Ivy Cudgel"), new Move("Spiky Shield"), new Move("Follow Me"), new Move("Protect"))
