@@ -32,42 +32,75 @@
       <app-copy-button [value]="userDataLink" />
       <a target="_blank" [href]="userDataLink" data-cy="user-data-link">Link</a>
     }
-    @if (showModeSelector()) {
-      <app-mode-selector />
-    }
-    <button mat-flat-button color="link" (click)="openCreatePaste()" data-cy="create-paste">Create Paste</button>
-    @if (features.shareCalcs) {
-      <button mat-flat-button color="link" (click)="uploadData()" data-cy="share-calcs-button">Share your calcs</button>
-    }
-    <button mat-flat-button color="link" (click)="enableHowToUse()" data-cy="how-to-use-button">How to use</button>
-    <a target="_blank" href="https://twitter.com/rluizv" aria-label="Twitter"><img class="icon" src="assets/icons/twitter.svg" width="30" height="30" alt="Twitter" /></a>
-    <a target="_blank" href="https://github.com/robsonbittencourt/vgc-multicalc" aria-label="GitHub"><img class="icon" src="assets/icons/github.svg" width="30" height="30" alt="GitHub" /></a>
-    <a href="https://ko-fi.com/B0B2VFTC3" target="_blank" aria-label="Buy Me a Coffee at ko-fi.com"><img style="border: 0px; margin-top: 0.2em; height: 2.2em" src="assets/icons/kofi.png" border="0" alt="Buy Me a Coffee at ko-fi.com" /></a>
-    <mat-icon [matMenuTriggerFor]="themeMenu">{{ themeService.selectedTheme().icon }}</mat-icon>
-    <mat-menu #themeMenu="matMenu">
-      <div class="menu-content">
-        <span class="menu-title">Themes</span>
-        @for (theme of themeService.getThemes(); track theme.name) {
-          <div class="menu-item" (click)="themeService.setTheme(theme.name)">
-            <div class="pokemon-image-container">
-              <img class="pokemon-image" src="assets/sprites/menu/{{ theme.pokemon }}.webp" width="192" height="200" loading="lazy" alt="" />
-            </div>
-            <span>{{ theme.name | titlecase }}</span>
-          </div>
-        }
-
-        <mat-divider></mat-divider>
-
-        <span class="menu-title">Colors</span>
-        @for (color of themeService.getColors(); track color.name) {
-          <div class="menu-item" (click)="themeService.setColor(color.name)">
-            <div class="pokemon-image-container">
-              <img class="pokemon-image" src="assets/sprites/menu/{{ color.pokemon }}.webp" width="192" height="200" loading="lazy" alt="" />
-            </div>
-            <span>{{ color.name | titlecase }}</span>
-          </div>
-        }
-      </div>
-    </mat-menu>
+    <button mat-flat-button color="link" (click)="openMenu()" data-cy="header-menu">Menu</button>
   </div>
 </div>
+
+@if (menuOpen()) {
+  <div class="drawer-scrim" (click)="closeMenu()"></div>
+  <nav class="drawer" aria-label="Menu" data-cy="header-drawer">
+    <div class="drawer-header">
+      <span class="drawer-title">Menu</span>
+      <button class="drawer-close" (click)="closeMenu()" aria-label="Close menu" data-cy="header-drawer-close"><mat-icon>close</mat-icon></button>
+    </div>
+
+    @if (showModeSelector()) {
+      <section class="drawer-section">
+        <span class="section-title">Mode</span>
+        <app-mode-selector />
+      </section>
+    }
+
+    <section class="drawer-section">
+      <span class="section-title">Tools</span>
+      <button class="drawer-tile" (click)="openCreatePaste()" data-cy="create-paste"><mat-icon>content_paste</mat-icon><span>Create Paste</span></button>
+      <button class="drawer-tile" (click)="enableHowToUse()" data-cy="how-to-use-button"><mat-icon>help</mat-icon><span>How to use</span></button>
+      @if (features.shareCalcs) {
+        <button class="drawer-tile" (click)="uploadData()" data-cy="share-calcs-button"><mat-icon>share</mat-icon><span>Share your calcs</span></button>
+      }
+    </section>
+
+    <section class="drawer-section">
+      <span class="section-title">Theme</span>
+      <div class="sprite-grid">
+        @for (theme of themeService.getThemes(); track theme.name) {
+          <button
+            class="sprite-option"
+            [class.selected]="themeService.selectedTheme().name === theme.name"
+            [attr.aria-pressed]="themeService.selectedTheme().name === theme.name"
+            (click)="themeService.setTheme(theme.name)"
+            [attr.data-cy]="'theme-' + theme.name">
+            <img src="assets/sprites/menu/{{ theme.pokemon }}.webp" width="192" height="200" alt="" />
+            <span>{{ theme.name | titlecase }}</span>
+          </button>
+        }
+      </div>
+    </section>
+
+    <section class="drawer-section">
+      <span class="section-title">Color</span>
+      <div class="sprite-grid">
+        @for (color of themeService.getColors(); track color.name) {
+          <button
+            class="sprite-option"
+            [class.selected]="themeService.selectedColor().name === color.name"
+            [attr.aria-pressed]="themeService.selectedColor().name === color.name"
+            (click)="themeService.setColor(color.name)"
+            [attr.data-cy]="'color-' + color.name">
+            <img src="assets/sprites/menu/{{ color.pokemon }}.webp" width="192" height="200" alt="" />
+            <span>{{ color.name | titlecase }}</span>
+          </button>
+        }
+      </div>
+    </section>
+
+    <section class="drawer-section">
+      <span class="section-title">Links</span>
+      <div class="links-row">
+        <a class="link-button" target="_blank" href="https://twitter.com/rluizv" aria-label="Twitter"><img src="assets/icons/twitter.svg" width="30" height="30" alt="Twitter" /></a>
+        <a class="link-button" target="_blank" href="https://github.com/robsonbittencourt/vgc-multicalc" aria-label="GitHub"><img src="assets/icons/github.svg" width="30" height="30" alt="GitHub" /></a>
+        <a class="kofi-link" href="https://ko-fi.com/B0B2VFTC3" target="_blank"><img src="assets/icons/kofi.png" width="580" height="146" alt="Buy Me a Coffee at ko-fi.com" /></a>
+      </div>
+    </section>
+  </nav>
+}

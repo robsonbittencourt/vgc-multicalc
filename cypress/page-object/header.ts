@@ -28,6 +28,7 @@ export class Header {
   }
 
   openCreatePaste(): Header {
+    this.openMenu()
     cy.get('[data-cy="create-paste"]').click({ force: true })
     cy.url().should("include", "/paste")
 
@@ -55,51 +56,65 @@ export class Header {
     cy.url().should("include", path)
   }
 
-  openThemeMenu(): Header {
-    cy.get(".right-header mat-icon").realClick()
-    cy.wait(300)
-
+  openMenu(): Header {
     cy.get("body").then($body => {
-      if ($body.find(".menu-item").length === 0) {
-        cy.get(".right-header mat-icon").realClick()
+      if ($body.find('[data-cy="header-drawer"]').length === 0) {
+        cy.get('[data-cy="header-menu"]').click({ force: true })
       }
     })
 
-    cy.get(".menu-item").should("exist")
+    cy.get('[data-cy="header-drawer"]').should("be.visible")
+
+    return this
+  }
+
+  closeMenu(): Header {
+    cy.get('[data-cy="header-drawer-close"]').click({ force: true })
+    cy.get('[data-cy="header-drawer"]').should("not.exist")
 
     return this
   }
 
   selectTheme(themeName: string): Header {
-    cy.get(".menu-item").contains(themeName).click({ force: true })
-    return this
+    this.openMenu()
+    cy.get(`[data-cy=theme-${themeName.toLowerCase()}]`).click({ force: true })
+
+    return this.closeMenu()
+  }
+
+  selectedThemeIs(themeName: string) {
+    this.openMenu()
+    cy.get(`[data-cy=theme-${themeName.toLowerCase()}]`).should("have.attr", "aria-pressed", "true")
+    this.closeMenu()
   }
 
   selectChampionsMode(): Header {
+    this.openMenu()
     cy.get("[data-cy=mode-champions]").click({ force: true })
     cy.get("[data-cy=mode-champions]").should("have.class", "selected")
 
-    return this
+    return this.closeMenu()
   }
 
   selectNationalDexMode(): Header {
+    this.openMenu()
     cy.get("[data-cy=mode-national-dex]").click({ force: true })
     cy.get("[data-cy=mode-national-dex]").should("have.class", "selected")
 
-    return this
+    return this.closeMenu()
   }
 
   selectedModeIs(mode: "champions" | "national-dex") {
+    this.openMenu()
     cy.get(`[data-cy=mode-${mode}]`).should("have.class", "selected")
+    this.closeMenu()
   }
 
   selectColor(colorName: string): Header {
-    cy.get(".menu-item").contains(colorName).click({ force: true })
-    return this
-  }
+    this.openMenu()
+    cy.get(`[data-cy=color-${colorName.toLowerCase()}]`).click({ force: true })
 
-  themeIconIs(icon: string) {
-    cy.get(".right-header mat-icon").should("have.text", icon)
+    return this.closeMenu()
   }
 
   colorSchemeIs(scheme: string) {

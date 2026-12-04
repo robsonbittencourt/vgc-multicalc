@@ -141,9 +141,7 @@ describe("State across a reload", () => {
 
 describe("Theme across a reload", () => {
   it("Should keep the selected theme and color", () => {
-    header.openThemeMenu()
     header.selectTheme("Dark")
-    header.openThemeMenu()
     header.selectColor("Blue")
 
     header.bodyHasColorTheme("blue")

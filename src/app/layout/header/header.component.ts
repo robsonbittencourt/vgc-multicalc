@@ -1,9 +1,7 @@
 import { NgClass, TitleCasePipe } from "@angular/common"
-import { Component, inject, input } from "@angular/core"
+import { Component, inject, input, signal } from "@angular/core"
 import { MatButton } from "@angular/material/button"
-import { MatDivider } from "@angular/material/divider"
 import { MatIcon } from "@angular/material/icon"
-import { MatMenu, MatMenuTrigger } from "@angular/material/menu"
 import { RouterLink } from "@angular/router"
 import { CopyButtonComponent } from "@shared/copy-button/copy-button.component"
 import { ModeSelectorComponent } from "@shared/mode-selector/mode-selector.component"
@@ -20,7 +18,10 @@ import { FEATURES } from "@configuration/feature-flags"
   selector: "app-header",
   templateUrl: "./header.component.html",
   styleUrls: ["./header.component.scss"],
-  imports: [NgClass, MatIcon, MatButton, MatMenu, MatMenuTrigger, MatDivider, TitleCasePipe, CopyButtonComponent, RouterLink, ModeSelectorComponent]
+  host: {
+    "(document:keydown.escape)": "closeMenu()"
+  },
+  imports: [NgClass, MatIcon, MatButton, TitleCasePipe, CopyButtonComponent, RouterLink, ModeSelectorComponent]
 })
 export class HeaderComponent {
   showModeSelector = input(true)
@@ -33,6 +34,16 @@ export class HeaderComponent {
   private router = inject(Router)
 
   userDataLink: string
+
+  menuOpen = signal(false)
+
+  openMenu() {
+    this.menuOpen.set(true)
+  }
+
+  closeMenu() {
+    this.menuOpen.set(false)
+  }
 
   uploadData() {
     const id = uuid()
@@ -58,10 +69,12 @@ export class HeaderComponent {
   }
 
   openCreatePaste() {
+    this.closeMenu()
     this.router.navigate(["paste"])
   }
 
   enableHowToUse() {
+    this.closeMenu()
     this.router.navigate(["how-to-use"])
   }
 }

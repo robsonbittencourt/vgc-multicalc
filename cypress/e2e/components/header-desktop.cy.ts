@@ -91,42 +91,36 @@ describe("Unknown route", () => {
 })
 
 describe("Theme and color", () => {
-  it("Should change the color scheme and the icon of the menu", () => {
-    header.openThemeMenu()
+  it("Should change the color scheme and the selected theme in the menu", () => {
     header.selectTheme("Dark")
 
     header.colorSchemeIs("dark")
-    header.themeIconIs("dark_mode")
+    header.selectedThemeIs("Dark")
 
-    header.openThemeMenu()
     header.selectTheme("Light")
 
     header.colorSchemeIs("light")
-    header.themeIconIs("light_mode")
+    header.selectedThemeIs("Light")
   })
 
   it("Should change the class of the body when a color is chosen", () => {
-    header.openThemeMenu()
     header.selectColor("Green")
 
     header.bodyHasColorTheme("green")
 
-    header.openThemeMenu()
     header.selectColor("Red")
 
     header.bodyHasColorTheme("red")
   })
 
   it("Should keep the choice after a reload", () => {
-    header.openThemeMenu()
     header.selectTheme("Dark")
-    header.openThemeMenu()
     header.selectColor("Blue")
 
     cy.reload()
 
     header.colorSchemeIs("dark")
-    header.themeIconIs("dark_mode")
+    header.selectedThemeIs("Dark")
     header.bodyHasColorTheme("blue")
   })
 })

@@ -1,5 +1,10 @@
 export class HowToUse {
   open(): HowToUse {
+    cy.get("body").then($body => {
+      if ($body.find('[data-cy="how-to-use-button"]').length === 0) {
+        cy.get('[data-cy="header-menu"]').click({ force: true })
+      }
+    })
     cy.get('[data-cy="how-to-use-button"]').click({ force: true })
     return this
   }
