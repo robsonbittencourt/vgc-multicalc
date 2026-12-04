@@ -134,6 +134,10 @@ export class HeaderMobileComponent implements OnDestroy {
     this.updateMenuWithFeedback("createPaste", () => this.router.navigate(["paste"]))
   }
 
+  enableTeamList() {
+    this.updateMenuWithFeedback("teamList", () => this.router.navigate(["team-list"]))
+  }
+
   setTheme(themeName: Theme) {
     this.updateMenuWithFeedback(`theme-${themeName}`, () => this.themeService.setTheme(themeName), false)
   }

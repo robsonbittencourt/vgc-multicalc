@@ -1,12 +1,35 @@
-import { Injectable } from "@angular/core"
+import { DOCUMENT } from "@angular/common"
+import { inject, Injectable } from "@angular/core"
 import { Ability, Move, MoveSet, Pokemon } from "@multicalc/model"
+import { PasteService } from "@app/services/paste.service"
+import { isProtectedPasteStub } from "@store/paste/paste-crypto"
 import { canonicalNames, InvalidNamesError, invalidNames } from "@store/user-data/import-name-validation"
 import { adjustName, buildBoosts, parsePokepasteText, withDefaults } from "@store/user-data/pokepaste-import"
+
+const OWN_PASTE_HOST = "vgcmulticalc.com"
+const OWN_PASTE_PATH = /^\/paste\/([^/]+)\/?$/
+
+export class PasteNotFoundError extends Error {
+  constructor() {
+    super("Paste not found")
+    this.name = "PasteNotFoundError"
+  }
+}
+
+export class ProtectedPasteError extends Error {
+  constructor() {
+    super("Paste has a password")
+    this.name = "ProtectedPasteError"
+  }
+}
 
 @Injectable({
   providedIn: "root"
 })
 export class PokePasteParserService {
+  private document = inject(DOCUMENT)
+  private pasteService = inject(PasteService)
+
   async parse(input: string, useSpsMode = true): Promise<Pokemon[]> {
     const { pokemon } = await this.parseTeam(input, useSpsMode)
 
@@ -14,13 +37,35 @@ export class PokePasteParserService {
   }
 
   async parseTeam(input: string, useSpsMode = true): Promise<{ name: string; pokemon: Pokemon[] }> {
-    if (input.startsWith("http") && input.includes("vrpastes.com")) {
-      return await this.parseFromVrPaste(input, useSpsMode)
-    } else if (input.startsWith("http")) {
-      return await this.parseFromPokePaste(input, useSpsMode)
-    } else {
-      return parsePokepasteText(input, useSpsMode)
-    }
+    if (!input.startsWith("http")) return parsePokepasteText(input, useSpsMode)
+
+    const ownPasteId = this.ownPasteId(input)
+
+    if (ownPasteId) return await this.parseFromOwnPaste(ownPasteId)
+    if (input.includes("vrpastes.com")) return await this.parseFromVrPaste(input, useSpsMode)
+
+    return await this.parseFromPokePaste(input, useSpsMode)
+  }
+
+  private ownPasteId(link: string): string | null {
+    const url = parseUrl(link)
+
+    if (!url) return null
+
+    const isOwnHost = url.host === this.document.location.host || url.hostname.endsWith(OWN_PASTE_HOST)
+
+    return isOwnHost ? (url.pathname.match(OWN_PASTE_PATH)?.[1] ?? null) : null
+  }
+
+  private async parseFromOwnPaste(id: string): Promise<{ name: string; pokemon: Pokemon[] }> {
+    const paste = await this.pasteService.get(id)
+
+    if (!paste) throw new PasteNotFoundError()
+    if (isProtectedPasteStub(paste)) throw new ProtectedPasteError()
+
+    const { pokemon } = await parsePokepasteText(paste.showdown, paste.useSpsMode)
+
+    return { name: paste.name ?? "", pokemon }
   }
 
   private async parseFromPokePaste(pokePasteLink: string, useSpsMode: boolean): Promise<{ name: string; pokemon: Pokemon[] }> {
@@ -50,5 +95,13 @@ export class PokePasteParserService {
     })
 
     return { name: data.title || "", pokemon }
+  }
+}
+
+function parseUrl(link: string): URL | null {
+  try {
+    return new URL(link)
+  } catch {
+    return null
   }
 }

@@ -28,6 +28,14 @@ export class HeaderMobile {
     return this
   }
 
+  openTeamList(): HeaderMobile {
+    this.openMenu()
+    cy.get('[data-cy="team-list"]').click({ force: true })
+    cy.url().should("include", "/team-list")
+
+    return this
+  }
+
   menuIsOpen() {
     cy.get(".menu-overlay").should("exist")
   }

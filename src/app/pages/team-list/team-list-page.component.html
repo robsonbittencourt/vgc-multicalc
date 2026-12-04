@@ -1,0 +1,28 @@
+<main class="team-list" data-cy="team-list-page">
+  <h1 class="page-title">Team List</h1>
+
+  <app-widget title="Player">
+    <div class="player">
+      <app-team-list-player-form [(info)]="playerInfo" />
+
+      <div class="points-mode">
+        <span class="points-label">Stat Points</span>
+        <app-segmented-control ariaLabel="Stat point unit" data-cy="team-list-sps-evs-toggle" [options]="pointsModeOptions" [(value)]="useSpsMode" />
+      </div>
+    </div>
+
+    <section class="generate-section">
+      <button mat-flat-button class="generate" type="button" [disabled]="!canGenerate()" (click)="generate()" data-cy="team-list-generate">
+        <mat-icon>picture_as_pdf</mat-icon>{{ generating() ? "Generating team list..." : "Generate Team List" }}
+      </button>
+
+      @if (error()) {
+        <p class="team-list-error" role="alert" data-cy="team-list-error">{{ error() }}</p>
+      }
+    </section>
+  </app-widget>
+
+  <app-widget title="Showdown Text">
+    <textarea class="showdown-text" aria-label="Showdown Text" [placeholder]="placeholder" [value]="text()" (input)="updateText($event)" spellcheck="false" data-cy="team-list-text"></textarea>
+  </app-widget>
+</main>

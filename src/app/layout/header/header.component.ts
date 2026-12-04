@@ -73,6 +73,11 @@ export class HeaderComponent {
     this.router.navigate(["paste"])
   }
 
+  openTeamList() {
+    this.closeMenu()
+    this.router.navigate(["team-list"])
+  }
+
   enableHowToUse() {
     this.closeMenu()
     this.router.navigate(["how-to-use"])

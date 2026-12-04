@@ -1,6 +1,8 @@
 import { provideZonelessChangeDetection } from "@angular/core"
 import { TestBed } from "@angular/core/testing"
-import { PokePasteParserService } from "@store/user-data/poke-paste-parser.service"
+import { PasteService } from "@app/services/paste.service"
+import { SharedTeam } from "@store/paste/shared-team"
+import { PasteNotFoundError, PokePasteParserService, ProtectedPasteError } from "@store/user-data/poke-paste-parser.service"
 import { InvalidNamesError } from "@store/user-data/import-name-validation"
 import { InvalidSpsError } from "@store/user-data/pokepaste-import"
 
@@ -504,6 +506,69 @@ describe("PokePasteParserService", () => {
       expect(result.length).toBe(1)
       expect(result[0].name).toBe("Pikachu")
       expect(result[0].boosts).toEqual({ atk: 0, def: 0, spa: 0, spd: 0, spe: 0 })
+    })
+  })
+
+  describe("parseFromOwnPaste", () => {
+    const incineroar = "Incineroar @ Sitrus Berry\nAbility: Intimidate\nEVs: 32 HP / 2 Def / 32 SpD\nCareful Nature\n- Fake Out\n- Knock Off\n- Flare Blitz\n- Parting Shot"
+
+    function sharedTeam(fields: Partial<SharedTeam> = {}): SharedTeam {
+      return { kind: "team", version: 1, useSpsMode: true, showdown: incineroar, ...fields }
+    }
+
+    it("should read a VGC Multi Calc paste with its own SP unit", async () => {
+      const get = vi.spyOn(TestBed.inject(PasteService), "get").mockResolvedValue(sharedTeam({ name: "Rain Team" }))
+
+      const result = await service.parseTeam("https://vgcmulticalc.com/paste/k3Lm9QxZ", false)
+
+      expect(get).toHaveBeenCalledWith("k3Lm9QxZ")
+      expect(result.name).toBe("Rain Team")
+      expect(result.pokemon.map(p => p.name)).toEqual(["Incineroar"])
+      expect(result.pokemon[0].sps).toEqual({ hp: 32, atk: 0, def: 2, spa: 0, spd: 32, spe: 0 })
+    })
+
+    it("should read a paste link from the current site with a trailing slash", async () => {
+      const get = vi.spyOn(TestBed.inject(PasteService), "get").mockResolvedValue(sharedTeam())
+
+      const result = await service.parseTeam(`${document.location.origin}/paste/Wq7Rt2Yp/`, true)
+
+      expect(get).toHaveBeenCalledWith("Wq7Rt2Yp")
+      expect(result.name).toBe("")
+      expect(result.pokemon.map(p => p.move1Name)).toEqual(["Fake Out"])
+    })
+
+    it("should reject a paste that does not exist", async () => {
+      vi.spyOn(TestBed.inject(PasteService), "get").mockResolvedValue(null)
+
+      await expect(service.parseTeam("https://vgcmulticalc.com/paste/missing1", true)).rejects.toThrow(PasteNotFoundError)
+    })
+
+    it("should reject a paste with a password", async () => {
+      vi.spyOn(TestBed.inject(PasteService), "get").mockResolvedValue({ kind: "team", version: 1, protected: true, kdf: { salt: "c2FsdA==", iterations: 600000 } })
+
+      await expect(service.parseTeam("https://vgcmulticalc.com/paste/locked77", true)).rejects.toThrow(ProtectedPasteError)
+    })
+
+    it("should treat a VGC Multi Calc link that is not a paste as a PokePaste link", async () => {
+      const get = vi.spyOn(TestBed.inject(PasteService), "get")
+      vi.spyOn(window, "fetch").mockReturnValue(Promise.resolve(new Response(JSON.stringify({ title: "Sun", paste: incineroar }))))
+
+      const result = await service.parseTeam("https://vgcmulticalc.com/teams", true)
+
+      expect(get).not.toHaveBeenCalled()
+      expect(window.fetch).toHaveBeenCalledWith("https://vgcmulticalc.com/teams/json")
+      expect(result.name).toBe("Sun")
+    })
+
+    it("should treat an unreadable link as a PokePaste link", async () => {
+      const get = vi.spyOn(TestBed.inject(PasteService), "get")
+      vi.spyOn(window, "fetch").mockReturnValue(Promise.resolve(new Response(JSON.stringify({ title: "Sand", paste: incineroar }))))
+
+      const result = await service.parseTeam("http://", true)
+
+      expect(get).not.toHaveBeenCalled()
+      expect(window.fetch).toHaveBeenCalledWith("http:///json")
+      expect(result.name).toBe("Sand")
     })
   })
 

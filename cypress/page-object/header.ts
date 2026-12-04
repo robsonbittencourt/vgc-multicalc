@@ -35,6 +35,14 @@ export class Header {
     return this
   }
 
+  openTeamList(): Header {
+    this.openMenu()
+    cy.get('[data-cy="team-list"]').click({ force: true })
+    cy.url().should("include", "/team-list")
+
+    return this
+  }
+
   private openMenuOption(selector: string): Header {
     cy.get(`[data-cy=${selector}]`).click({ force: true })
 

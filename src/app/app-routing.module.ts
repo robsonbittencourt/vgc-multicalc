@@ -35,6 +35,7 @@ const appRoutes: Routes = [
   },
   { path: "data/:userDataId", loadComponent: () => import("@app/routes/user-data-route.component").then(m => m.UserDataRouteComponent), resolve: { userData: UserDataResolver } },
   { path: "paste", loadComponent: () => import("@app/routes/create-paste-route.component").then(m => m.CreatePasteRouteComponent) },
+  { path: "team-list", loadComponent: () => import("@app/routes/team-list-route.component").then(m => m.TeamListRouteComponent) },
   { path: "paste/:id", loadComponent: () => import("@app/routes/paste-route.component").then(m => m.PasteRouteComponent) },
   { path: "404", component: NotFoundPageComponent },
   { path: "**", component: NotFoundPageComponent }

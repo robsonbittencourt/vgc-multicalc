@@ -1,0 +1,58 @@
+@use "pages/create-paste/showdown-text";
+
+.team-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xl);
+  max-width: 44em;
+  margin: 0 auto;
+  padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+  color: var(--text);
+
+  p {
+    margin: 0;
+  }
+}
+
+.page-title {
+  margin: 0;
+  font-size: var(--font-size-2xl);
+}
+
+.player {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xl);
+  margin-top: var(--space-md);
+}
+
+.points-mode {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-lg);
+}
+
+.points-label {
+  font-weight: 600;
+}
+
+.generate-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  margin-top: var(--space-xl);
+
+  .generate {
+    align-self: stretch;
+  }
+}
+
+.team-list-error {
+  color: var(--error);
+}
+
+.showdown-text {
+  margin-top: var(--space-md);
+  min-height: 30em;
+}
