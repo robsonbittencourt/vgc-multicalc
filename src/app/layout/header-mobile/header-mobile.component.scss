@@ -74,7 +74,7 @@
   top: 4em;
   left: auto;
   right: 0;
-  width: 15em;
+  width: 17em;
   bottom: 0;
   background-color: var(--background);
   z-index: 100;
@@ -281,4 +281,18 @@ app-mode-selector {
 .title-link {
   color: inherit;
   text-decoration: none;
+}
+
+.tool-text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2xs);
+}
+
+.tool-name {
+  font-weight: 700;
+}
+
+.tool-description {
+  font-size: var(--font-size-sm);
 }

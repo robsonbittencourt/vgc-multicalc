@@ -162,6 +162,7 @@
   font: inherit;
   font-size: var(--font-size-lg);
   text-align: left;
+  text-decoration: none;
   cursor: pointer;
 }
 
@@ -244,4 +245,18 @@
 .title-link {
   color: inherit;
   text-decoration: none;
+}
+
+.tool-text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2xs);
+}
+
+.tool-name {
+  font-weight: 700;
+}
+
+.tool-description {
+  font-size: var(--font-size-sm);
 }
