@@ -245,6 +245,7 @@ export const ABILITY_NAMES: Record<string, string> = {
   solidrock: "Roca Sólida",
   soulheart: "Coránima",
   soundproof: "Insonorizar",
+  specialorder: "Comanda Especial",
   speedboost: "Impulso",
   spicyspray: "Salpicante",
   stakeout: "Vigilante",

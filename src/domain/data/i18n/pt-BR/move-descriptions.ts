@@ -65,7 +65,7 @@ export const MOVE_DESCRIPTIONS: Record<string, string> = {
   reflect: "Por 5 turnos, o dano físico nos aliados cai pela metade.",
   rest: "O usuário dorme por 2 turnos e recupera HP e status. Falha com HP cheio.",
   roar: "Força o alvo a trocar por um aliado aleatório.",
-  rockslide: "30% de chance de fazer recuar o oponente(s).",
+  rockslide: "20% de chance de fazer recuar o oponente(s).",
   rockthrow: "Sem efeito adicional.",
   sandattack: "Diminui precisão do alvo em 1 estágio.",
   seismictoss: "Causa dano igual ao nível do usuário.",

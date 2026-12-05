@@ -835,6 +835,7 @@ export const POKEMON_NAMES: Record<string, string> = {
   froakie: "Froakie",
   frogadier: "Frogadier",
   greninja: "Greninja",
+  greninjabond: "Greninja-Morfosintonia",
   greninjaash: "Greninja-Ash",
   greninjamega: "Greninja-Mega",
   bunnelby: "Bunnelby",

@@ -245,6 +245,7 @@ export const ABILITY_NAMES: Record<string, string> = {
   solidrock: "Felskern",
   soulheart: "Seelenherz",
   soundproof: "Lärmschutz",
+  specialorder: "Spezialqualität",
   speedboost: "Temposchub",
   spicyspray: "Chilispritzer",
   stakeout: "Beschattung",

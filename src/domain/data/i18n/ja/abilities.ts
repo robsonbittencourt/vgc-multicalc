@@ -245,6 +245,7 @@ export const ABILITY_NAMES: Record<string, string> = {
   solidrock: "ハードロック",
   soulheart: "ソウルハート",
   soundproof: "ぼうおん",
+  specialorder: "とくじょう",
   speedboost: "かそく",
   spicyspray: "とびだすハバネロ",
   stakeout: "はりこみ",

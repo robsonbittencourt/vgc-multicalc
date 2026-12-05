@@ -65,7 +65,7 @@ export const MOVE_DESCRIPTIONS: Record<string, string> = {
   reflect: "在5回合內，同伴受到的物理攻擊傷害減半。",
   rest: "自己睡眠2回合，回復HP並治癒異常狀態。HP全滿時會失敗。",
   roar: "強制目標替換成隨機的同伴。",
-  rockslide: "有30%的機率使對手畏縮。",
+  rockslide: "有20%的機率使對手畏縮。",
   rockthrow: "沒有附加效果。",
   sandattack: "使目標的命中率降低1級。",
   seismictoss: "給予等同於自己等級的傷害。",
