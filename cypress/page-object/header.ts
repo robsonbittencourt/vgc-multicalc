@@ -91,29 +91,18 @@ export class Header {
     return this
   }
 
-  openLanguageMenu(): Header {
-    cy.get("[data-cy=language-button]").realClick()
-    cy.wait(300)
-
-    cy.get("body").then($body => {
-      if ($body.find("[data-cy^=language-]:not([data-cy=language-button])").length === 0) {
-        cy.get("[data-cy=language-button]").realClick()
-      }
-    })
-
-    cy.get("[data-cy=language-en]").should("exist")
-
-    return this
-  }
-
   selectLanguage(language: string): Header {
-    this.openLanguageMenu()
+    this.openMenu()
     cy.get(`[data-cy=language-${language}]`).click({ force: true })
-    return this
+    cy.get(`[data-cy=language-${language}]`).should("have.attr", "aria-pressed", "true")
+
+    return this.closeMenu()
   }
 
-  languageButtonIs(label: string) {
-    cy.get("[data-cy=language-button]").should("contain.text", label)
+  selectedLanguageIs(language: string) {
+    this.openMenu()
+    cy.get(`[data-cy=language-${language}]`).should("have.attr", "aria-pressed", "true")
+    this.closeMenu()
   }
 
   selectTheme(themeName: string): Header {
