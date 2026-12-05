@@ -245,6 +245,7 @@ export const ABILITY_NAMES: Record<string, string> = {
   solidrock: "堅硬岩石",
   soulheart: "魂心",
   soundproof: "隔音",
+  specialorder: "特級",
   speedboost: "加速",
   spicyspray: "辣椒噴發",
   stakeout: "監視",

@@ -65,7 +65,7 @@ export const MOVE_DESCRIPTIONS: Record<string, string> = {
   reflect: "Pendant 5 tours, les dégâts physiques subis par les alliés sont divisés par deux.",
   rest: "Le lanceur dort 2 tours et récupère ses PV et son statut. Échoue si ses PV sont au maximum.",
   roar: "Force la cible à être remplacée par un allié au hasard.",
-  rockslide: "30% de chances d’apeurer les adversaires.",
+  rockslide: "20% de chances d’apeurer les adversaires.",
   rockthrow: "Aucun effet supplémentaire.",
   sandattack: "Baisse la Précision de la cible de 1 cran.",
   seismictoss: "Inflige des dégâts égaux au niveau du lanceur.",

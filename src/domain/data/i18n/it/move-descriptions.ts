@@ -65,7 +65,7 @@ export const MOVE_DESCRIPTIONS: Record<string, string> = {
   reflect: "Per 5 turni dimezza i danni fisici subiti dagli alleati.",
   rest: "L’utilizzatore dorme 2 turni e recupera PS e stato. Fallisce con PS al massimo.",
   roar: "Costringe il bersaglio a cedere il posto a un alleato a caso.",
-  rockslide: "30% di probabilità di far tentennare gli avversari.",
+  rockslide: "20% di probabilità di far tentennare gli avversari.",
   rockthrow: "Nessun effetto aggiuntivo.",
   sandattack: "Abbassa la Precisione del bersaglio di 1 livello.",
   seismictoss: "Infligge danni pari al livello dell’utilizzatore.",
