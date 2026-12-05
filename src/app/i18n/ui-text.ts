@@ -11,7 +11,8 @@ export function registerUiTexts(language: Language, texts: Record<string, string
 const TEXTS_WITH_VALUE: { pattern: RegExp; text: string; param: string }[] = [
   { pattern: /^Team (\d+)$/, text: "Team {number}", param: "number" },
   { pattern: /^([\d.]+)% Usage$/, text: "{percentage}% Usage", param: "percentage" },
-  { pattern: /^Regulation ([A-Z][\w-]*)$/, text: "Regulation {id}", param: "id" }
+  { pattern: /^Regulation ([A-Z][\w-]*)$/, text: "Regulation {id}", param: "id" },
+  { pattern: /^Up to (\d+) images\.$/, text: "Up to {count} images.", param: "count" }
 ]
 
 export function uiText(text: string, language: Language, params?: UiTextParams): string {

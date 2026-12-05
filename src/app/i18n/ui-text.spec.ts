@@ -46,6 +46,12 @@ describe("uiText", () => {
     expect(texts).toEqual(["Regulación M-C", "Regulación F", "Regulation M-C"])
   })
 
+  it("should translate the image limit of the Feedback", () => {
+    const texts = [uiText("Up to 3 images.", "es"), uiText("Up to 5 images.", "es"), uiText("Up to 3 images.", "en")]
+
+    expect(texts).toEqual(["Hasta 3 imágenes.", "Hasta 5 imágenes.", "Up to 3 images."])
+  })
+
   it("should not treat a text with values as a default team name", () => {
     const text = uiText("Team 3", "es", { number: 4 })
 

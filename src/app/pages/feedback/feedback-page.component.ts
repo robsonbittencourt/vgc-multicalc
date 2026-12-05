@@ -3,6 +3,7 @@ import { MatButton } from "@angular/material/button"
 import { MatIcon } from "@angular/material/icon"
 import { InputComponent } from "@shared/input/input.component"
 import { WidgetComponent } from "@shared/widget/widget.component"
+import { TranslatePipe } from "@shared/localize/translate.pipe"
 import { addFeedbackImage, FeedbackImage, feedbackImageErrorMessage, MAX_FEEDBACK_IMAGES, prepareFeedbackImage } from "@app/services/feedback-image"
 import { feedbackErrorMessage, FeedbackService, MAX_FEEDBACK_CONTACT_LENGTH, MAX_FEEDBACK_MESSAGE_LENGTH } from "@app/services/feedback.service"
 
@@ -10,7 +11,7 @@ import { feedbackErrorMessage, FeedbackService, MAX_FEEDBACK_CONTACT_LENGTH, MAX
   selector: "app-feedback-page",
   templateUrl: "./feedback-page.component.html",
   styleUrl: "./feedback-page.component.scss",
-  imports: [MatButton, MatIcon, InputComponent, WidgetComponent]
+  imports: [MatButton, MatIcon, InputComponent, WidgetComponent, TranslatePipe]
 })
 export class FeedbackPageComponent {
   private feedbackService = inject(FeedbackService)

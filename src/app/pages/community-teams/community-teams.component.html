@@ -177,7 +177,7 @@
             <p class="empty-result" data-cy="teams-empty-result">{{ "No teams match these filters." | t }}</p>
           }
           @if (noRegulationTeams()) {
-            <p class="empty-result" data-cy="teams-regulation-empty">No teams for this regulation yet.</p>
+            <p class="empty-result" data-cy="teams-regulation-empty">{{ "No teams for this regulation yet." | t }}</p>
           }
 
           @for (team of mobileTeams(); track team.id) {
@@ -278,7 +278,7 @@
             <p class="empty-result" data-cy="teams-empty-result">{{ "No teams match these filters." | t }}</p>
           }
           @if (noRegulationTeams()) {
-            <p class="empty-result" data-cy="teams-regulation-empty">No teams for this regulation yet.</p>
+            <p class="empty-result" data-cy="teams-regulation-empty">{{ "No teams for this regulation yet." | t }}</p>
           }
 
           @for (team of pageTeams(); track team.id) {
@@ -355,7 +355,7 @@
           <p class="empty-result" data-cy="teams-empty-result">{{ "No teams match these filters." | t }}</p>
         }
         @if (noRegulationTeams()) {
-          <p class="empty-result" data-cy="teams-regulation-empty">No teams for this regulation yet.</p>
+          <p class="empty-result" data-cy="teams-regulation-empty">{{ "No teams for this regulation yet." | t }}</p>
         }
 
         @for (team of detailedTeams(); track team.id) {

@@ -1,26 +1,26 @@
 <main class="feedback" data-cy="feedback-page">
   <header class="page-header">
-    <h1 class="page-title">Feedback</h1>
-    <p class="intro" data-cy="feedback-intro">Found a bug, a wrong calc or have an idea? Every message is read, and your feedback decides what VGC Multi Calc improves next.</p>
+    <h1 class="page-title">{{ "Feedback" | t }}</h1>
+    <p class="intro" data-cy="feedback-intro">{{ "Found a bug, a wrong calc or have an idea? Every message is read, and your feedback decides what VGC Multi Calc improves next." | t }}</p>
   </header>
 
   @if (sent()) {
     <app-widget>
       <section class="sent" data-cy="feedback-sent">
-        <p class="sent-message">Feedback sent. Thank you for helping improve VGC Multi Calc.</p>
+        <p class="sent-message">{{ "Feedback sent. Thank you for helping improve VGC Multi Calc." | t }}</p>
         @if (replyContact()) {
-          <p data-cy="feedback-reply-contact">We will get back to you at {{ replyContact() }} and here on the site.</p>
+          <p data-cy="feedback-reply-contact">{{ "We will get back to you at {contact} and here on the site." | t: { contact: replyContact() } }}</p>
         } @else {
-          <p data-cy="feedback-reply-on-site">Any reply will show up here on the site, in this browser.</p>
+          <p data-cy="feedback-reply-on-site">{{ "Any reply will show up here on the site, in this browser." | t }}</p>
         }
-        <button mat-flat-button type="button" (click)="sendAnother()" data-cy="feedback-send-another">Send Another</button>
+        <button mat-flat-button type="button" (click)="sendAnother()" data-cy="feedback-send-another">{{ "Send Another" | t }}</button>
       </section>
     </app-widget>
   } @else {
     <app-widget title="Message">
       <div class="fields">
         <div class="message">
-          <textarea class="message-text" aria-label="Message" [attr.maxlength]="maxMessageLength" [value]="message()" (input)="updateMessage($event)" data-cy="feedback-message"></textarea>
+          <textarea class="message-text" [attr.aria-label]="'Message' | t" [attr.maxlength]="maxMessageLength" [value]="message()" (input)="updateMessage($event)" data-cy="feedback-message"></textarea>
           <span class="counter" data-cy="feedback-message-counter">{{ message().length }} / {{ maxMessageLength }}</span>
         </div>
 
@@ -32,8 +32,8 @@
       <div class="images">
         @for (image of images(); track image.id; let index = $index) {
           <figure class="image" data-cy="feedback-image">
-            <img [src]="image.previewUrl" [alt]="'Image ' + (index + 1)" />
-            <button class="remove" type="button" [attr.aria-label]="'Remove image ' + (index + 1)" (click)="removeImage(image.id)" data-cy="feedback-remove-image">
+            <img [src]="image.previewUrl" [alt]="'Image {number}' | t: { number: index + 1 }" />
+            <button class="remove" type="button" [attr.aria-label]="'Remove image {number}' | t: { number: index + 1 }" (click)="removeImage(image.id)" data-cy="feedback-remove-image">
               <mat-icon>close</mat-icon>
             </button>
           </figure>
@@ -41,14 +41,16 @@
       </div>
 
       <input #fileInput class="file-input" type="file" accept="image/png,image/jpeg,image/webp" multiple (change)="addImages($event)" data-cy="feedback-image-input" />
-      <button mat-flat-button class="add-images" type="button" [disabled]="!canAddImages()" (click)="fileInput.click()" data-cy="feedback-add-images"><mat-icon>add_photo_alternate</mat-icon>Add Images ({{ images().length }}/{{ maxImages }})</button>
+      <button mat-flat-button class="add-images" type="button" [disabled]="!canAddImages()" (click)="fileInput.click()" data-cy="feedback-add-images">
+        <mat-icon>add_photo_alternate</mat-icon>{{ "Add Images ({count}/{max})" | t: { count: images().length, max: maxImages } }}
+      </button>
     </app-widget>
 
     <section class="send-section">
-      <button mat-flat-button class="send" type="button" [disabled]="!canSend()" (click)="send()" data-cy="feedback-send"><mat-icon>send</mat-icon>{{ sending() ? "Sending..." : "Send Feedback" }}</button>
+      <button mat-flat-button class="send" type="button" [disabled]="!canSend()" (click)="send()" data-cy="feedback-send"><mat-icon>send</mat-icon>{{ (sending() ? "Sending..." : "Send Feedback") | t }}</button>
 
       @if (error()) {
-        <p class="feedback-error" role="alert" data-cy="feedback-error">{{ error() }}</p>
+        <p class="feedback-error" role="alert" data-cy="feedback-error">{{ error() | t }}</p>
       }
     </section>
   }
