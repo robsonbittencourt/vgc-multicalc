@@ -55,23 +55,25 @@
 
     <section class="drawer-section">
       <span class="section-title">{{ "Tools" | t }}</span>
-      <button class="drawer-tile" (click)="openCreatePaste()" data-cy="create-paste">
-        <mat-icon>content_paste</mat-icon><span>{{ "Create Paste" | t }}</span>
-      </button>
-      <button class="drawer-tile" (click)="openTeamList()" data-cy="team-list">
-        <mat-icon>picture_as_pdf</mat-icon><span>{{ "Team List" | t }}</span>
-      </button>
-      <button class="drawer-tile" (click)="enableHowToUse()" data-cy="how-to-use-button">
-        <mat-icon>help</mat-icon><span>{{ "How to use" | t }}</span>
-      </button>
-      <button class="drawer-tile" (click)="openFeedback()" data-cy="feedback">
-        <mat-icon>feedback</mat-icon><span>{{ "Feedback" | t }}</span>
-      </button>
-      @if (features.shareCalcs) {
-        <button class="drawer-tile" (click)="uploadData()" data-cy="share-calcs-button">
-          <mat-icon>share</mat-icon><span>{{ "Share your calcs" | t }}</span>
+      <div class="tools-grid">
+        <button class="drawer-tile" (click)="openCreatePaste()" data-cy="create-paste">
+          <mat-icon>content_paste</mat-icon><span>{{ "Create Paste" | t }}</span>
         </button>
-      }
+        <button class="drawer-tile" (click)="openTeamList()" data-cy="team-list">
+          <mat-icon>picture_as_pdf</mat-icon><span>{{ "Team List" | t }}</span>
+        </button>
+        <button class="drawer-tile" (click)="enableHowToUse()" data-cy="how-to-use-button">
+          <mat-icon>help</mat-icon><span>{{ "How to use" | t }}</span>
+        </button>
+        <button class="drawer-tile" (click)="openFeedback()" data-cy="feedback">
+          <mat-icon>feedback</mat-icon><span>{{ "Feedback" | t }}</span>
+        </button>
+        @if (features.shareCalcs) {
+          <button class="drawer-tile" (click)="uploadData()" data-cy="share-calcs-button">
+            <mat-icon>share</mat-icon><span>{{ "Share your calcs" | t }}</span>
+          </button>
+        }
+      </div>
     </section>
 
     <section class="drawer-section">
@@ -110,7 +112,7 @@
 
     <section class="drawer-section">
       <span class="section-title">{{ "Language" | t }}</span>
-      <div class="sprite-grid">
+      <div class="sprite-grid language-grid">
         @for (option of languageOptions; track option.value) {
           <button
             class="sprite-option"
