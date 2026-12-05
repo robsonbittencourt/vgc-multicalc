@@ -55,11 +55,13 @@ describe("Chinese damage description", () => {
         moveBP: 80,
         moveType: "Normal",
         hits: 2,
+        isSingleTarget: true,
+        fireBoost: true,
         moveTurns: "over 3 turns (stat changes considered)"
       })
 
       expect(description).toBe(
-        "+2 多重鳞片 一般太晶 快龙 (灼伤) 斗争心强化 (龙/飞行) (首次) 同伴1只濒死 灾祸之玉生效 灾祸之剑生效 帮助生效 同伴的花之礼生效 力量戏法生效 同伴的钢之意志生效 蓄电池生效 能量点生效 妖精气场生效 替换时 神速 (威力80 一般) (2次) (3回合) (含能力变化) "
+        "+2 多重鳞片 火属性威力提高状态 一般太晶 快龙 (灼伤) 斗争心强化 (龙/飞行) (首次) 同伴1只濒死 灾祸之玉生效 灾祸之剑生效 帮助生效 同伴的花之礼生效 力量戏法生效 同伴的钢之意志生效 蓄电池生效 能量点生效 妖精气场生效 替换时 神速 (威力80 一般) (2次) (单体) (3回合) (含能力变化) "
       )
     })
 

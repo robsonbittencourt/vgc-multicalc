@@ -41,6 +41,8 @@ const FRENCH = createLatinDescription("fr", {
   tera: type => `Téra ${type}`,
   power: "Puiss.",
   hits: count => `${count} coups`,
+  singleTarget: "cible unique",
+  fireBoost: "Boost Feu",
   overTurns: turns => `en ${turns} tours`,
   statChanges: " (avec changements de stats)",
   protected: "protégé",

@@ -29,11 +29,13 @@ describe("Brazilian Portuguese damage description", () => {
       moveBP: 80,
       moveType: "Normal",
       hits: 2,
+      isSingleTarget: true,
+      fireBoost: true,
       moveTurns: "over 3 turns (stat changes considered)"
     })
 
     expect(description).toBe(
-      "Tera Normal Dragonite com Burn fortalecido por Rivalry (Primeiro Uso) com 1 aliado derrotado com Helping Hand com Flower Gift do aliado fortalecido por Battery fortalecido pela troca Extreme Speed (80 Poder Normal) (2 golpes) em 3 turnos (com mudanças de stats) "
+      "Fire Boost Tera Normal Dragonite com Burn fortalecido por Rivalry (Primeiro Uso) com 1 aliado derrotado com Helping Hand com Flower Gift do aliado fortalecido por Battery fortalecido pela troca Extreme Speed (80 Poder Normal) (2 golpes) (alvo único) em 3 turnos (com mudanças de stats) "
     )
   })
 

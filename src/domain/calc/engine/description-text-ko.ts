@@ -97,6 +97,7 @@ export function buildAttackerDescriptionKo(description: RawDesc) {
   if (description.attackEVs) parts.push(localizeStatsKo(description.attackEVs))
   if (description.attackerItem) parts.push(nameKo(description.attackerItem))
   if (description.attackerAbility) parts.push(nameKo(description.attackerAbility))
+  if (description.fireBoost) parts.push("불꽃위력업 상태")
   if (description.attackerTera) parts.push(`${typeKo(description.attackerTera)} 테라스탈`)
 
   parts.push(localizedName("pokemon", description.attackerName, "ko"))
@@ -128,6 +129,7 @@ export function buildAttackerDescriptionKo(description: RawDesc) {
   }
 
   if (description.hits) parts.push(`(${description.hits}회)`)
+  if (description.isSingleTarget) parts.push("(단일 대상)")
   if (description.moveTurns) parts.push(moveTurnsKo(description.moveTurns))
 
   return parts.join(" ") + " "
