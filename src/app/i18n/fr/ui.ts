@@ -703,7 +703,6 @@ export const UI_TEXTS: Record<string, string> = {
   "Add at least one Pokémon in the Showdown format.": "Ajoutez au moins un Pokémon au format Showdown.",
   "A team list has at most {count} Pokémon.": "Une fiche d’équipe contient au plus {count} Pokémon.",
   "Invalid {points}. Check the spreads and the SP/EV option.": "{points} invalides. Vérifiez les spreads et l’option SP/EV.",
-  "Unknown Pokémon: {names}. Check the names.": "Pokémon inconnus : {names}. Vérifiez les noms.",
   "(no name)": "(sans nom)",
   "{names}. Check the names.": "{names}. Vérifiez les noms.",
   "This paste has a password. Paste the Showdown text instead.": "Ce paste a un mot de passe. Collez plutôt le texte Showdown.",
@@ -715,5 +714,18 @@ export const UI_TEXTS: Record<string, string> = {
   "New Feedback page: open it from the Menu to report a bug or suggest an improvement. You can attach up to 3 screenshots and leave a contact if you want an answer.":
     "Nouvelle page Commentaires : ouvrez-la depuis le Menu pour signaler un bug ou suggérer une amélioration. Vous pouvez joindre jusqu’à 3 captures d’écran et laisser un contact si vous voulez une réponse.",
   "Battle Bond": "Synergie",
-  "Fire Boost": "Boost Feu"
+  "Fire Boost": "Boost Feu",
+  "Unknown names — {names}": "Noms inconnus : {names}",
+  "Unknown Pokémon: {names}": "Pokémon inconnus : {names}",
+  name: "nom",
+  item: "objet",
+  ability: "talent",
+  nature: "nature",
+  "Tera type": "type Téra",
+  move: "capacité",
+  "The team name has more than {count} characters.": "Le nom de l’équipe dépasse {count} caractères.",
+  "The team name cannot have links.": "Le nom de l’équipe ne peut pas contenir de liens.",
+  "A paste has at most {count} Pokémon.": "Un paste contient au plus {count} Pokémon.",
+  "This paste has Pokémon that the calc does not know. {names}.": "Ce paste contient des Pokémon que le calcul ne connaît pas. {names}.",
+  "This paste has names that the calc does not know. {names}.": "Ce paste contient des noms que le calcul ne connaît pas. {names}."
 }

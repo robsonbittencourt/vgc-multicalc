@@ -1,4 +1,6 @@
-import { canonicalNames, InvalidNamesError, invalidNames, NamedFields } from "@store/user-data/import-name-validation"
+import { canonicalNames, InvalidNamesError, invalidNames, invalidNamesText, NamedFields } from "@store/user-data/import-name-validation"
+import { registerUiTexts, translateTo } from "@app/i18n/ui-text"
+import { UI_TEXTS as UI_ES } from "@app/i18n/es/ui"
 
 describe("invalidNames", () => {
   const exact: NamedFields = { item: "Lucarionite Z", ability: "Inner Focus", nature: "Jolly", teraType: "Fighting", moves: ["Close Combat", "Extreme Speed", "Meteor Mash", "Protect"] }
@@ -93,5 +95,18 @@ describe("InvalidNamesError", () => {
     expect(error.message).toBe('Unknown names — Lucario: item "LucarioniteZ", ability "inner focus"; garchomp: name "garchomp"')
     expect(error.name).toBe("InvalidNamesError")
     expect(error.invalid.length).toBe(3)
+  })
+})
+
+describe("invalidNamesText", () => {
+  beforeAll(() => registerUiTexts("es", UI_ES))
+
+  it("should translate the message and the fields, keeping the typed names", () => {
+    const invalid = [
+      { pokemon: "Lucario", field: "item" as const, value: "LucarioniteZ" },
+      { pokemon: "Lucario", field: "Tera type" as const, value: "Fight" }
+    ]
+
+    expect(invalidNamesText(invalid, translateTo("es"))).toBe('Nombres desconocidos: Lucario: objeto "LucarioniteZ", teratipo "Fight"')
   })
 })
