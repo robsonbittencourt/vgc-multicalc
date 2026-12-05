@@ -65,7 +65,7 @@ export const MOVE_DESCRIPTIONS: Record<string, string> = {
   reflect: "5ターンの間、味方が受ける物理技のダメージを半分にする。",
   rest: "2ターン眠り、HPと状態異常を回復する。HPが満タンのときは失敗する。",
   roar: "相手をランダムな控えのポケモンと強制的に交代させる。",
-  rockslide: "30%の確率で相手をひるませる。",
+  rockslide: "20%の確率で相手をひるませる。",
   rockthrow: "追加効果なし。",
   sandattack: "相手の命中率を1段階下げる。",
   seismictoss: "自分のレベルと同じダメージを与える。",

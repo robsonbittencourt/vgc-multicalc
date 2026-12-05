@@ -65,7 +65,7 @@ export const MOVE_DESCRIPTIONS: Record<string, string> = {
   reflect: "Halbiert 5 Runden lang den physischen Schaden, den Verbündete erleiden.",
   rest: "Der Anwender schläft 2 Runden und heilt KP und Statusprobleme. Scheitert bei vollen KP.",
   roar: "Zwingt das Ziel, gegen ein zufälliges Teammitglied ausgetauscht zu werden.",
-  rockslide: "30% Chance, die Gegner zurückschrecken zu lassen.",
+  rockslide: "20% Chance, die Gegner zurückschrecken zu lassen.",
   rockthrow: "Kein Zusatzeffekt.",
   sandattack: "Senkt die Genauigkeit des Ziels um 1 Stufe.",
   seismictoss: "Fügt Schaden in Höhe des Levels des Anwenders zu.",

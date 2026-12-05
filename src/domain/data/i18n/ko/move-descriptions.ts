@@ -65,7 +65,7 @@ export const MOVE_DESCRIPTIONS: Record<string, string> = {
   reflect: "5턴 동안 아군이 받는 물리 기술의 데미지를 절반으로 줄인다.",
   rest: "2턴 동안 잠들어 HP와 상태 이상을 회복한다. HP가 가득일 때는 실패한다.",
   roar: "상대를 무작위 동료 포켓몬과 강제로 교체시킨다.",
-  rockslide: "30% 확률로 상대를 풀죽게 한다.",
+  rockslide: "20% 확률로 상대를 풀죽게 한다.",
   rockthrow: "추가 효과 없음.",
   sandattack: "상대의 명중률을 1단계 떨어뜨린다.",
   seismictoss: "자신의 레벨과 같은 데미지를 준다.",
