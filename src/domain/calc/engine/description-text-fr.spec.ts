@@ -29,11 +29,13 @@ describe("French damage description", () => {
       moveBP: 80,
       moveType: "Normal",
       hits: 2,
+      isSingleTarget: true,
+      fireBoost: true,
       moveTurns: "over 3 turns (stat changes considered)"
     })
 
     expect(description).toBe(
-      "Téra Normal Dracolosse brûlé renforcé par Rivalité (Première Utilisation) avec 1 allié K.O. avec Coup d’Main avec Don Floral de l’allié renforcé par Batterie renforcé par le changement Vitesse Extrême (80 Puiss. Normal) (2 coups) en 3 tours (avec changements de stats) "
+      "Boost Feu Téra Normal Dracolosse brûlé renforcé par Rivalité (Première Utilisation) avec 1 allié K.O. avec Coup d’Main avec Don Floral de l’allié renforcé par Batterie renforcé par le changement Vitesse Extrême (80 Puiss. Normal) (2 coups) (cible unique) en 3 tours (avec changements de stats) "
     )
   })
 

@@ -29,11 +29,13 @@ describe("German damage description", () => {
       moveBP: 80,
       moveType: "Normal",
       hits: 2,
+      isSingleTarget: true,
+      fireBoost: true,
       moveTurns: "over 3 turns (stat changes considered)"
     })
 
     expect(description).toBe(
-      "Tera-Normal Dragoran verbrannt verstärkt durch Rivalität (Erster Einsatz) mit 1 besiegtem Verbündeten mit Rechte Hand mit Pflanzengabe des Verbündeten verstärkt durch Batterie verstärkt durch den Wechsel Turbotempo (80 Stärke Normal) (2 Treffer) in 3 Runden (mit Statuswertveränderungen) "
+      "Feuer-Boost Tera-Normal Dragoran verbrannt verstärkt durch Rivalität (Erster Einsatz) mit 1 besiegtem Verbündeten mit Rechte Hand mit Pflanzengabe des Verbündeten verstärkt durch Batterie verstärkt durch den Wechsel Turbotempo (80 Stärke Normal) (2 Treffer) (Einzelziel) in 3 Runden (mit Statuswertveränderungen) "
     )
   })
 

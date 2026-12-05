@@ -33,6 +33,8 @@ export type ChineseWords = {
   switching: string
   power: string
   hits: string
+  singleTarget: string
+  fireBoost: string
   turns: string
   statChanges: string
   under: string
@@ -110,6 +112,7 @@ export function createChineseDescription(language: Language, words: ChineseWords
     if (description.attackEVs) parts.push(localizeStats(description.attackEVs))
     if (description.attackerItem) parts.push(nameOf(description.attackerItem))
     if (description.attackerAbility) parts.push(nameOf(description.attackerAbility))
+    if (description.fireBoost) parts.push(words.fireBoost)
     if (description.attackerTera) parts.push(`${typeOf(description.attackerTera)}${words.tera}`)
 
     parts.push(localizedName("pokemon", description.attackerName, language))
@@ -141,6 +144,7 @@ export function createChineseDescription(language: Language, words: ChineseWords
     }
 
     if (description.hits) parts.push(`(${description.hits}${words.hits})`)
+    if (description.isSingleTarget) parts.push(`(${words.singleTarget})`)
     if (description.moveTurns) parts.push(description.moveTurns.replace(/^over (\d+) turns/, `($1${words.turns})`).replace(" (stat changes considered)", words.statChanges))
 
     return parts.join(" ") + " "
@@ -263,6 +267,8 @@ export const SIMPLIFIED = createChineseDescription("zh-Hans", {
   switching: "替换时",
   power: "威力",
   hits: "次",
+  singleTarget: "单体",
+  fireBoost: "火属性威力提高状态",
   turns: "回合",
   statChanges: " (含能力变化)",
   under: "下",
@@ -312,6 +318,8 @@ export const TRADITIONAL = createChineseDescription("zh-Hant", {
   switching: "替換時",
   power: "威力",
   hits: "次",
+  singleTarget: "單體",
+  fireBoost: "火屬性威力提高狀態",
   turns: "回合",
   statChanges: " (含能力變化)",
   under: "下",

@@ -59,11 +59,13 @@ describe("Spanish damage description", () => {
         moveBP: 80,
         moveType: "Normal",
         hits: 2,
+        isSingleTarget: true,
+        fireBoost: true,
         moveTurns: "over 3 turns (stat changes considered)"
       })
 
       expect(description).toBe(
-        "+2 Multiescamas Tera Normal Dragonite quemado potenciado por Rivalidad (Dragón/Volador) (Primer Uso) con 1 aliado debilitado con Abalorio Debacle con Espada Debacle con Refuerzo con Don Floral del aliado con Truco Fuerza con Alma Acerada del aliado potenciado por Batería potenciado por Fuente Energía con Aura Feérica potenciado por el cambio Velocidad Extrema (80 Pot Normal) (2 golpes) en 3 turnos (considerando cambios de características) "
+        "+2 Multiescamas Fuego avivado Tera Normal Dragonite quemado potenciado por Rivalidad (Dragón/Volador) (Primer Uso) con 1 aliado debilitado con Abalorio Debacle con Espada Debacle con Refuerzo con Don Floral del aliado con Truco Fuerza con Alma Acerada del aliado potenciado por Batería potenciado por Fuente Energía con Aura Feérica potenciado por el cambio Velocidad Extrema (80 Pot Normal) (2 golpes) (un objetivo) en 3 turnos (considerando cambios de características) "
       )
     })
 
