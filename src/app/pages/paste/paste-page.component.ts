@@ -21,6 +21,8 @@ import { PASTE_IMPORT_PARAM } from "@app/routes/paste-import.guard"
 import { declaredTera, pasteTeamName, SharedTeam } from "@store/paste/shared-team"
 import { uuid } from "@multicalc/utils"
 import { TranslatePipe } from "@shared/localize/translate.pipe"
+import { LanguageStore } from "@store/language-store"
+import { translateTo } from "@app/i18n/ui-text"
 
 type PasteState = "loading" | "locked" | "ready" | "not-found" | "unavailable" | "unreadable"
 
@@ -41,6 +43,7 @@ export class PastePageComponent implements OnInit {
   private clipboard = inject(Clipboard)
   private title = inject(Title)
   private document = inject(DOCUMENT)
+  private languageStore = inject(LanguageStore)
 
   pasteId = input<string>()
   titleAction = input<TemplateRef<unknown>>()
@@ -97,7 +100,7 @@ export class PastePageComponent implements OnInit {
     try {
       this.pokemon.set(await sharedTeamPokemon(team))
     } catch (error) {
-      this.unreadableMessage.set(unreadablePasteMessage(error))
+      this.unreadableMessage.set(unreadablePasteMessage(error, translateTo(this.languageStore.language())))
       this.state.set("unreadable")
       return
     }

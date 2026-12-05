@@ -701,7 +701,6 @@ export const UI_TEXTS: Record<string, string> = {
   "Add at least one Pokémon in the Showdown format.": "Adicione pelo menos um Pokémon no formato do Showdown.",
   "A team list has at most {count} Pokémon.": "Uma team list tem no máximo {count} Pokémon.",
   "Invalid {points}. Check the spreads and the SP/EV option.": "{points} inválidos. Verifique os spreads e a opção SP/EV.",
-  "Unknown Pokémon: {names}. Check the names.": "Pokémon desconhecidos: {names}. Verifique os nomes.",
   "(no name)": "(sem nome)",
   "{names}. Check the names.": "{names}. Verifique os nomes.",
   "This paste has a password. Paste the Showdown text instead.": "Este paste tem senha. Cole o texto do Showdown no lugar.",
@@ -713,5 +712,18 @@ export const UI_TEXTS: Record<string, string> = {
   "New Feedback page: open it from the Menu to report a bug or suggest an improvement. You can attach up to 3 screenshots and leave a contact if you want an answer.":
     "Nova página de Feedback: abra pelo Menu para relatar um bug ou sugerir uma melhoria. Você pode anexar até 3 capturas de tela e deixar um contato se quiser uma resposta.",
   "Battle Bond": "Battle Bond",
-  "Fire Boost": "Fire Boost"
+  "Fire Boost": "Fire Boost",
+  "Unknown names — {names}": "Nomes desconhecidos: {names}",
+  "Unknown Pokémon: {names}": "Pokémon desconhecidos: {names}",
+  name: "nome",
+  item: "item",
+  ability: "habilidade",
+  nature: "natureza",
+  "Tera type": "tipo Tera",
+  move: "golpe",
+  "The team name has more than {count} characters.": "O nome do time tem mais de {count} caracteres.",
+  "The team name cannot have links.": "O nome do time não pode ter links.",
+  "A paste has at most {count} Pokémon.": "Um paste tem no máximo {count} Pokémon.",
+  "This paste has Pokémon that the calc does not know. {names}.": "Este paste tem Pokémon que o calc não conhece. {names}.",
+  "This paste has names that the calc does not know. {names}.": "Este paste tem nomes que o calc não conhece. {names}."
 }

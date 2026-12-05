@@ -701,7 +701,6 @@ export const UI_TEXTS: Record<string, string> = {
   "Add at least one Pokémon in the Showdown format.": "Aggiungi almeno un Pokémon nel formato Showdown.",
   "A team list has at most {count} Pokémon.": "Una lista squadra ha al massimo {count} Pokémon.",
   "Invalid {points}. Check the spreads and the SP/EV option.": "{points} non validi. Controlla gli spread e l’opzione SP/EV.",
-  "Unknown Pokémon: {names}. Check the names.": "Pokémon sconosciuti: {names}. Controlla i nomi.",
   "(no name)": "(senza nome)",
   "{names}. Check the names.": "{names}. Controlla i nomi.",
   "This paste has a password. Paste the Showdown text instead.": "Questo paste ha una password. Incolla invece il testo Showdown.",
@@ -713,5 +712,18 @@ export const UI_TEXTS: Record<string, string> = {
   "New Feedback page: open it from the Menu to report a bug or suggest an improvement. You can attach up to 3 screenshots and leave a contact if you want an answer.":
     "Nuova pagina Feedback: aprila dal Menu per segnalare un bug o suggerire un miglioramento. Puoi allegare fino a 3 screenshot e lasciare un contatto se vuoi una risposta.",
   "Battle Bond": "Morfosintonia",
-  "Fire Boost": "Carica infuocata"
+  "Fire Boost": "Carica infuocata",
+  "Unknown names — {names}": "Nomi sconosciuti: {names}",
+  "Unknown Pokémon: {names}": "Pokémon sconosciuti: {names}",
+  name: "nome",
+  item: "strumento",
+  ability: "abilità",
+  nature: "natura",
+  "Tera type": "teratipo",
+  move: "mossa",
+  "The team name has more than {count} characters.": "Il nome della squadra supera i {count} caratteri.",
+  "The team name cannot have links.": "Il nome della squadra non può contenere link.",
+  "A paste has at most {count} Pokémon.": "Un paste ha al massimo {count} Pokémon.",
+  "This paste has Pokémon that the calc does not know. {names}.": "Questo paste ha Pokémon che il calcolatore non conosce. {names}.",
+  "This paste has names that the calc does not know. {names}.": "Questo paste ha nomi che il calcolatore non conosce. {names}."
 }

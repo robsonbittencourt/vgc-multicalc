@@ -703,7 +703,6 @@ export const UI_TEXTS: Record<string, string> = {
   "Add at least one Pokémon in the Showdown format.": "Füge mindestens ein Pokémon im Showdown-Format hinzu.",
   "A team list has at most {count} Pokémon.": "Eine Teamliste hat höchstens {count} Pokémon.",
   "Invalid {points}. Check the spreads and the SP/EV option.": "Ungültige {points}. Prüfe die Spreads und die SP/EV-Option.",
-  "Unknown Pokémon: {names}. Check the names.": "Unbekannte Pokémon: {names}. Prüfe die Namen.",
   "(no name)": "(kein Name)",
   "{names}. Check the names.": "{names}. Prüfe die Namen.",
   "This paste has a password. Paste the Showdown text instead.": "Dieser Paste hat ein Passwort. Füge stattdessen den Showdown-Text ein.",
@@ -715,5 +714,18 @@ export const UI_TEXTS: Record<string, string> = {
   "New Feedback page: open it from the Menu to report a bug or suggest an improvement. You can attach up to 3 screenshots and leave a contact if you want an answer.":
     "Neue Feedback-Seite: Öffne sie über das Menü, um einen Fehler zu melden oder eine Verbesserung vorzuschlagen. Du kannst bis zu 3 Screenshots anhängen und einen Kontakt angeben, wenn du eine Antwort möchtest.",
   "Battle Bond": "Freundschaftsakt",
-  "Fire Boost": "Feuer-Boost"
+  "Fire Boost": "Feuer-Boost",
+  "Unknown names — {names}": "Unbekannte Namen: {names}",
+  "Unknown Pokémon: {names}": "Unbekannte Pokémon: {names}",
+  name: "Name",
+  item: "Item",
+  ability: "Fähigkeit",
+  nature: "Wesen",
+  "Tera type": "Tera-Typ",
+  move: "Attacke",
+  "The team name has more than {count} characters.": "Der Teamname hat mehr als {count} Zeichen.",
+  "The team name cannot have links.": "Der Teamname darf keine Links enthalten.",
+  "A paste has at most {count} Pokémon.": "Ein Paste hat höchstens {count} Pokémon.",
+  "This paste has Pokémon that the calc does not know. {names}.": "Dieses Paste enthält Pokémon, die der Rechner nicht kennt. {names}.",
+  "This paste has names that the calc does not know. {names}.": "Dieses Paste enthält Namen, die der Rechner nicht kennt. {names}."
 }

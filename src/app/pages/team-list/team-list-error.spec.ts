@@ -102,6 +102,14 @@ describe("team-list-error", () => {
         expect(message).toBe("Pokémon desconocidos: Pikachuu, (sin nombre). Revisa los nombres.")
       })
 
+      it("should translate the invalid names and their fields", () => {
+        const error = new InvalidNamesError([{ pokemon: "Incineroar", field: "move", value: "Fakeout" }])
+
+        const message = teamListErrorMessage(error, true, spanish)
+
+        expect(message).toBe('Nombres desconocidos: Incineroar: movimiento "Fakeout". Revisa los nombres.')
+      })
+
       it("should translate the protected paste", () => {
         const message = teamListErrorMessage(new ProtectedPasteError(), true, spanish)
 

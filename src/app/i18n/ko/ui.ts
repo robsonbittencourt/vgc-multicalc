@@ -699,7 +699,6 @@ export const UI_TEXTS: Record<string, string> = {
   "Add at least one Pokémon in the Showdown format.": "Showdown 형식으로 포켓몬을 1마리 이상 추가하세요.",
   "A team list has at most {count} Pokémon.": "팀 리스트의 포켓몬은 최대 {count}마리입니다.",
   "Invalid {points}. Check the spreads and the SP/EV option.": "잘못된 {points}입니다. 배분과 SP/EV 옵션을 확인하세요.",
-  "Unknown Pokémon: {names}. Check the names.": "알 수 없는 포켓몬: {names}. 이름을 확인하세요.",
   "(no name)": "(이름 없음)",
   "{names}. Check the names.": "{names}. 이름을 확인하세요.",
   "This paste has a password. Paste the Showdown text instead.": "이 Paste에는 비밀번호가 있습니다. 대신 Showdown 텍스트를 붙여넣으세요.",
@@ -711,5 +710,18 @@ export const UI_TEXTS: Record<string, string> = {
   "New Feedback page: open it from the Menu to report a bug or suggest an improvement. You can attach up to 3 screenshots and leave a contact if you want an answer.":
     "새 피드백 페이지: 메뉴에서 열어 버그를 신고하거나 개선을 제안하세요. 스크린샷을 최대 3장 첨부할 수 있고, 답변을 원하면 연락처를 남길 수 있습니다.",
   "Battle Bond": "유대변화",
-  "Fire Boost": "불꽃위력업 상태"
+  "Fire Boost": "불꽃위력업 상태",
+  "Unknown names — {names}": "알 수 없는 이름: {names}",
+  "Unknown Pokémon: {names}": "알 수 없는 포켓몬: {names}",
+  name: "이름",
+  item: "도구",
+  ability: "특성",
+  nature: "성격",
+  "Tera type": "테라스탈 타입",
+  move: "기술",
+  "The team name has more than {count} characters.": "팀 이름이 {count}자를 넘습니다.",
+  "The team name cannot have links.": "팀 이름에는 링크를 넣을 수 없습니다.",
+  "A paste has at most {count} Pokémon.": "Paste의 포켓몬은 최대 {count}마리입니다.",
+  "This paste has Pokémon that the calc does not know. {names}.": "이 Paste에는 계산기가 모르는 포켓몬이 있습니다. {names}.",
+  "This paste has names that the calc does not know. {names}.": "이 Paste에는 계산기가 모르는 이름이 있습니다. {names}."
 }

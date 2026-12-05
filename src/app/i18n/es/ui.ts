@@ -698,7 +698,6 @@ export const UI_TEXTS: Record<string, string> = {
   "Add at least one Pokémon in the Showdown format.": "Añade al menos un Pokémon en el formato de Showdown.",
   "A team list has at most {count} Pokémon.": "Una lista de equipos tiene como máximo {count} Pokémon.",
   "Invalid {points}. Check the spreads and the SP/EV option.": "{points} no válidos. Revisa los spreads y la opción SP/EV.",
-  "Unknown Pokémon: {names}. Check the names.": "Pokémon desconocidos: {names}. Revisa los nombres.",
   "(no name)": "(sin nombre)",
   "{names}. Check the names.": "{names}. Revisa los nombres.",
   "This paste has a password. Paste the Showdown text instead.": "Este paste tiene contraseña. Pega el texto de Showdown en su lugar.",
@@ -710,5 +709,18 @@ export const UI_TEXTS: Record<string, string> = {
   "New Feedback page: open it from the Menu to report a bug or suggest an improvement. You can attach up to 3 screenshots and leave a contact if you want an answer.":
     "Nueva página de Comentarios: ábrela desde el Menú para informar de un error o sugerir una mejora. Puedes adjuntar hasta 3 capturas de pantalla y dejar un contacto si quieres una respuesta.",
   "Battle Bond": "Fuerte Afecto",
-  "Fire Boost": "Fuego avivado"
+  "Fire Boost": "Fuego avivado",
+  "Unknown names — {names}": "Nombres desconocidos: {names}",
+  "Unknown Pokémon: {names}": "Pokémon desconocidos: {names}",
+  name: "nombre",
+  item: "objeto",
+  ability: "habilidad",
+  nature: "naturaleza",
+  "Tera type": "teratipo",
+  move: "movimiento",
+  "The team name has more than {count} characters.": "El nombre del equipo tiene más de {count} caracteres.",
+  "The team name cannot have links.": "El nombre del equipo no puede tener enlaces.",
+  "A paste has at most {count} Pokémon.": "Un paste tiene como máximo {count} Pokémon.",
+  "This paste has Pokémon that the calc does not know. {names}.": "Este paste tiene Pokémon que la calc no conoce. {names}.",
+  "This paste has names that the calc does not know. {names}.": "Este paste tiene nombres que la calc no conoce. {names}."
 }

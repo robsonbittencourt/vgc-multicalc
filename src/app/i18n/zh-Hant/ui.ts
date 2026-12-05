@@ -696,7 +696,6 @@ export const UI_TEXTS: Record<string, string> = {
   "Add at least one Pokémon in the Showdown format.": "請以Showdown格式新增至少一隻寶可夢。",
   "A team list has at most {count} Pokémon.": "隊伍表最多{count}隻寶可夢。",
   "Invalid {points}. Check the spreads and the SP/EV option.": "{points}無效。請檢查分配和SP/EV選項。",
-  "Unknown Pokémon: {names}. Check the names.": "未知的寶可夢：{names}。請檢查名稱。",
   "(no name)": "（無名稱）",
   "{names}. Check the names.": "{names}。請檢查名稱。",
   "This paste has a password. Paste the Showdown text instead.": "此Paste有密碼。請改為貼上Showdown文字。",
@@ -708,5 +707,18 @@ export const UI_TEXTS: Record<string, string> = {
   "New Feedback page: open it from the Menu to report a bug or suggest an improvement. You can attach up to 3 screenshots and leave a contact if you want an answer.":
     "新的意見回饋頁面：從選單開啟，即可報告bug或提出改進建議。最多可附加3張截圖，如需回覆可留下聯絡方式。",
   "Battle Bond": "牽絆變身",
-  "Fire Boost": "火屬性威力提高狀態"
+  "Fire Boost": "火屬性威力提高狀態",
+  "Unknown names — {names}": "未知的名稱：{names}",
+  "Unknown Pokémon: {names}": "未知的寶可夢：{names}",
+  name: "名字",
+  item: "持有物",
+  ability: "特性",
+  nature: "性格",
+  "Tera type": "太晶屬性",
+  move: "招式",
+  "The team name has more than {count} characters.": "隊伍名稱超過{count}個字元。",
+  "The team name cannot have links.": "隊伍名稱不能包含連結。",
+  "A paste has at most {count} Pokémon.": "Paste最多{count}隻寶可夢。",
+  "This paste has Pokémon that the calc does not know. {names}.": "這個Paste中有計算器不認識的寶可夢。{names}。",
+  "This paste has names that the calc does not know. {names}.": "這個Paste中有計算器不認識的名稱。{names}。"
 }
