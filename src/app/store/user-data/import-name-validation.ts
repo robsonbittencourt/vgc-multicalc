@@ -4,6 +4,7 @@ import { getMoveData } from "@data/move-data"
 import { MOVESETS } from "@data/moveset-data"
 import { getNatureData } from "@data/nature-data"
 import { TYPE_CHART } from "@data/type-chart-data"
+import { ENGLISH, Translate } from "@app/i18n/ui-text"
 
 export type InvalidName = { pokemon: string; field: "name" | "item" | "ability" | "nature" | "Tera type" | "move"; value: string }
 
@@ -11,7 +12,7 @@ export type NamedFields = { item?: string | null; ability?: string | null; natur
 
 export class InvalidNamesError extends Error {
   constructor(readonly invalid: InvalidName[]) {
-    super(`Unknown names — ${describeInvalidNames(invalid)}`)
+    super(invalidNamesText(invalid))
     this.name = "InvalidNamesError"
   }
 }
@@ -65,12 +66,14 @@ function comparable(name: string): string {
     .toLowerCase()
 }
 
-function describeInvalidNames(invalid: InvalidName[]): string {
+export function invalidNamesText(invalid: InvalidName[], translate: Translate = ENGLISH): string {
   const byPokemon = new Map<string, string[]>()
 
   for (const { pokemon, field, value } of invalid) {
-    byPokemon.set(pokemon, [...(byPokemon.get(pokemon) ?? []), `${field} "${value}"`])
+    byPokemon.set(pokemon, [...(byPokemon.get(pokemon) ?? []), `${translate(field)} "${value}"`])
   }
 
-  return [...byPokemon.entries()].map(([pokemon, entries]) => `${pokemon}: ${entries.join(", ")}`).join("; ")
+  const names = [...byPokemon.entries()].map(([pokemon, entries]) => `${pokemon}: ${entries.join(", ")}`).join("; ")
+
+  return translate("Unknown names — {names}", { names })
 }

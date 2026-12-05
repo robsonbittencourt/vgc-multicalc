@@ -17,6 +17,8 @@ import { buildSharedTeamFromText, InvalidPasteTextError } from "@store/paste/pas
 import { MAX_NAME_LENGTH } from "@store/paste/shared-team"
 import { isReplicaCode, normalizeReplicaCode } from "@multicalc/community-teams"
 import { TranslatePipe } from "@shared/localize/translate.pipe"
+import { LanguageStore } from "@store/language-store"
+import { translateTo } from "@app/i18n/ui-text"
 
 const SP_EXAMPLE = "Incineroar @ Sitrus Berry\nAbility: Intimidate\nLevel: 50\nEVs: 32 HP / 2 Def / 32 SpD\nCareful Nature\n- Fake Out\n- Knock Off\n- Flare Blitz\n- Parting Shot"
 const EV_EXAMPLE = SP_EXAMPLE.replace("32 HP / 2 Def / 32 SpD", "252 HP / 12 Def / 252 SpD")
@@ -29,6 +31,7 @@ const EV_EXAMPLE = SP_EXAMPLE.replace("32 HP / 2 Def / 32 SpD", "252 HP / 12 Def
 })
 export class CreatePastePageComponent {
   private calcStore = inject(CalcStore)
+  private languageStore = inject(LanguageStore)
   private pasteService = inject(PasteService)
   private clipboard = inject(Clipboard)
   private location = inject(Location)
@@ -121,7 +124,7 @@ export class CreatePastePageComponent {
   }
 
   private failureMessage(error: unknown): string {
-    if (error instanceof InvalidPasteTextError) return error.message
+    if (error instanceof InvalidPasteTextError) return error.describe(translateTo(this.languageStore.language()))
     if (error instanceof TooManyPastesError) return "Too many pastes are being created right now. Try again in a few seconds."
 
     console.error(error)

@@ -700,7 +700,6 @@ export const UI_TEXTS: Record<string, string> = {
   "Add at least one Pokémon in the Showdown format.": "Showdown形式でポケモンを1匹以上追加してください。",
   "A team list has at most {count} Pokémon.": "チームリストのポケモンは{count}匹までです。",
   "Invalid {points}. Check the spreads and the SP/EV option.": "{points}が不正です。配分とSP/EVの設定を確認してください。",
-  "Unknown Pokémon: {names}. Check the names.": "不明なポケモン：{names}。名前を確認してください。",
   "(no name)": "（名前なし）",
   "{names}. Check the names.": "{names}。名前を確認してください。",
   "This paste has a password. Paste the Showdown text instead.": "このPasteにはパスワードがあります。代わりにShowdownのテキストを貼り付けてください。",
@@ -712,5 +711,18 @@ export const UI_TEXTS: Record<string, string> = {
   "New Feedback page: open it from the Menu to report a bug or suggest an improvement. You can attach up to 3 screenshots and leave a contact if you want an answer.":
     "新しいフィードバックページ：メニューから開いて、バグの報告や改善の提案ができます。スクリーンショットを3枚まで添付でき、返信が欲しい場合は連絡先も残せます。",
   "Battle Bond": "きずなへんげ",
-  "Fire Boost": "ほのお威力アップ状態"
+  "Fire Boost": "ほのお威力アップ状態",
+  "Unknown names — {names}": "不明な名前：{names}",
+  "Unknown Pokémon: {names}": "不明なポケモン：{names}",
+  name: "名前",
+  item: "持ち物",
+  ability: "特性",
+  nature: "性格",
+  "Tera type": "テラスタイプ",
+  move: "技",
+  "The team name has more than {count} characters.": "チーム名が{count}文字を超えています。",
+  "The team name cannot have links.": "チーム名にリンクは使えません。",
+  "A paste has at most {count} Pokémon.": "Pasteのポケモンは{count}匹までです。",
+  "This paste has Pokémon that the calc does not know. {names}.": "このPasteには計算機が知らないポケモンがいます。{names}。",
+  "This paste has names that the calc does not know. {names}.": "このPasteには計算機が知らない名前があります。{names}。"
 }

@@ -1,5 +1,7 @@
 import { Ability, Move, MoveSet, Pokemon } from "@multicalc/model"
 import { buildPasteCards, sharedTeamPokemon, unlockErrorMessage, unreadablePasteMessage } from "@pages/paste/paste-view"
+import { registerUiTexts, translateTo } from "@app/i18n/ui-text"
+import { UI_TEXTS as UI_ES } from "@app/i18n/es/ui"
 
 describe("paste view", () => {
   function incineroar(item = "Sitrus Berry"): Pokemon {
@@ -133,6 +135,14 @@ describe("paste view", () => {
       const error = await sharedTeamPokemon({ kind: "team", version: 1, useSpsMode: true, showdown: "\n\n" }).catch(e => e)
 
       expect(unreadablePasteMessage(error)).toBe("The calc could not read this paste.")
+    })
+
+    it("should write the message in the given language", async () => {
+      registerUiTexts("es", UI_ES)
+
+      const error = await sharedTeamPokemon({ kind: "team", version: 1, useSpsMode: true, showdown: "Fakemon @ Leftovers\n- Tackle" }).catch(e => e)
+
+      expect(unreadablePasteMessage(error, translateTo("es"))).toBe("Este paste tiene Pokémon que la calc no conoce. Pokémon desconocidos: Fakemon.")
     })
   })
 

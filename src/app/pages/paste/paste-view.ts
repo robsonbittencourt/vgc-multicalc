@@ -7,7 +7,8 @@ import { Stats } from "@multicalc/types"
 import { spToEv } from "@multicalc/utils"
 import { unknownPokemonList } from "@store/paste/paste-from-text"
 import { baseForm, megaForm, SharedTeam } from "@store/paste/shared-team"
-import { InvalidNamesError } from "@store/user-data/import-name-validation"
+import { InvalidNamesError, invalidNamesText } from "@store/user-data/import-name-validation"
+import { ENGLISH, Translate } from "@app/i18n/ui-text"
 import { parsePokepasteText, UnknownPokemonError } from "@store/user-data/pokepaste-import"
 
 const MAX_TEAM_MEMBERS = 6
@@ -66,11 +67,11 @@ export async function sharedTeamPokemon(team: SharedTeam): Promise<Pokemon[]> {
   return pokemon
 }
 
-export function unreadablePasteMessage(error: unknown): string {
-  if (error instanceof UnknownPokemonError) return `This paste has Pokémon that the calc does not know. ${unknownPokemonList(error)}.`
-  if (error instanceof InvalidNamesError) return `This paste has names that the calc does not know. ${error.message}.`
+export function unreadablePasteMessage(error: unknown, translate: Translate = ENGLISH): string {
+  if (error instanceof UnknownPokemonError) return translate("This paste has Pokémon that the calc does not know. {names}.", { names: unknownPokemonList(error, translate) })
+  if (error instanceof InvalidNamesError) return translate("This paste has names that the calc does not know. {names}.", { names: invalidNamesText(error.invalid, translate) })
 
-  return "The calc could not read this paste."
+  return translate("The calc could not read this paste.")
 }
 
 export function unlockErrorMessage(wrongPassword: boolean, retryAfter?: number): string {
