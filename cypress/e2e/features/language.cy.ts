@@ -5,12 +5,12 @@ const header = new Header()
 const leftPokemonBuild = new PokemonBuild("left-pokemon")
 
 describe("Language", () => {
-  it("Should show the current language in the header", () => {
-    header.languageButtonIs("English")
+  it("Should mark the current language in the menu", () => {
+    header.selectedLanguageIs("en")
 
     header.selectLanguage("ja")
 
-    header.languageButtonIs("日本語")
+    header.selectedLanguageIs("ja")
   })
 
   it("Should show and search the move names in Spanish", () => {
