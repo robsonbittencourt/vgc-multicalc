@@ -1,10 +1,11 @@
 import { Component, computed, effect, HostBinding, inject, input } from "@angular/core"
 import { MatTooltip } from "@angular/material/tooltip"
 import { CalcStore } from "@store/calc-store"
+import { TranslatePipe } from "@shared/localize/translate.pipe"
 
 @Component({
   selector: "app-fire-boost-button",
-  imports: [MatTooltip],
+  imports: [MatTooltip, TranslatePipe],
   templateUrl: "./fire-boost-button.component.html",
   styleUrl: "./fire-boost-button.component.scss"
 })

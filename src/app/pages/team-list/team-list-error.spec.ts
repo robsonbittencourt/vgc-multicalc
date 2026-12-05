@@ -1,4 +1,6 @@
 import { checkTeamListSize, InvalidTeamListError, teamListErrorMessage } from "@pages/team-list/team-list-error"
+import { registerUiTexts, translateTo } from "@app/i18n/ui-text"
+import { UI_TEXTS as UI_ES } from "@app/i18n/es/ui"
 import { InvalidNamesError } from "@store/user-data/import-name-validation"
 import { PasteNotFoundError, ProtectedPasteError } from "@store/user-data/poke-paste-parser.service"
 import { InvalidSpsError, UnknownPokemonError } from "@store/user-data/pokepaste-import"
@@ -10,7 +12,7 @@ describe("team-list-error", () => {
     })
 
     it("should reject a team with more than six Pokémon", () => {
-      expect(() => checkTeamListSize(7)).toThrow(new InvalidTeamListError("A team list has at most 6 Pokémon."))
+      expect(() => checkTeamListSize(7)).toThrow(new InvalidTeamListError("A team list has at most {count} Pokémon.", { count: 6 }))
     })
 
     it("should accept a team with six Pokémon", () => {
@@ -69,6 +71,42 @@ describe("team-list-error", () => {
       const message = teamListErrorMessage(new TypeError("Failed to fetch"), true)
 
       expect(message).toBe("Could not generate the team list. Check the text or the link and try again.")
+    })
+
+    it("should name a Pokémon without a name", () => {
+      const message = teamListErrorMessage(new UnknownPokemonError(["Pikachuu", " "]), true)
+
+      expect(message).toBe("Unknown Pokémon: Pikachuu, (no name). Check the names.")
+    })
+
+    describe("in another language", () => {
+      beforeAll(() => registerUiTexts("es", UI_ES))
+
+      const spanish = translateTo("es")
+
+      it("should translate the size limit of the team list", () => {
+        const message = teamListErrorMessage(new InvalidTeamListError("A team list has at most {count} Pokémon.", { count: 6 }), true, spanish)
+
+        expect(message).toBe("Una lista de equipos tiene como máximo 6 Pokémon.")
+      })
+
+      it("should translate the invalid spreads with the unit of the points", () => {
+        const message = teamListErrorMessage(new InvalidSpsError(), false, spanish)
+
+        expect(message).toBe("EVs no válidos. Revisa los spreads y la opción SP/EV.")
+      })
+
+      it("should translate the unknown Pokémon and a missing name", () => {
+        const message = teamListErrorMessage(new UnknownPokemonError(["Pikachuu", ""]), true, spanish)
+
+        expect(message).toBe("Pokémon desconocidos: Pikachuu, (sin nombre). Revisa los nombres.")
+      })
+
+      it("should translate the protected paste", () => {
+        const message = teamListErrorMessage(new ProtectedPasteError(), true, spanish)
+
+        expect(message).toBe("Este paste tiene contraseña. Pega el texto de Showdown en su lugar.")
+      })
     })
   })
 })

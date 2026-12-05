@@ -1,5 +1,5 @@
 @if (visible()) {
-  <div (click)="toggleFireBoost($event)" matTooltip="Fire Boost" [matTooltipShowDelay]="1000" data-cy="fire-boost">
+  <div (click)="toggleFireBoost($event)" [matTooltip]="'Fire Boost' | t" [matTooltipShowDelay]="1000" data-cy="fire-boost">
     @if (active()) {
       <img class="icon-fire-boost" src="assets/icons/fire-boost.png" width="60" height="60" loading="lazy" data-cy="fire-boost-activated" alt="" />
     } @else {
