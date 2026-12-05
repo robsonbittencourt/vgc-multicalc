@@ -29,11 +29,13 @@ describe("Italian damage description", () => {
       moveBP: 80,
       moveType: "Normal",
       hits: 2,
+      isSingleTarget: true,
+      fireBoost: true,
       moveTurns: "over 3 turns (stat changes considered)"
     })
 
     expect(description).toBe(
-      "Tera Normale Dragonite scottato potenziato da Antagonismo (Primo Uso) con 1 alleato esausto con Altruismo con Regalfiore dell’alleato potenziato da Batteria potenziato dal cambio Extrarapido (80 Pot Normale) (2 colpi) in 3 turni (con modifiche alle statistiche) "
+      "Carica infuocata Tera Normale Dragonite scottato potenziato da Antagonismo (Primo Uso) con 1 alleato esausto con Altruismo con Regalfiore dell’alleato potenziato da Batteria potenziato dal cambio Extrarapido (80 Pot Normale) (2 colpi) (bersaglio singolo) in 3 turni (con modifiche alle statistiche) "
     )
   })
 

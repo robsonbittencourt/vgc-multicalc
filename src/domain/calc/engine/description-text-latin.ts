@@ -32,6 +32,8 @@ export type DescriptionWords = {
   tera: (type: string) => string
   power: string
   hits: (count: number) => string
+  singleTarget: string
+  fireBoost: string
   overTurns: (turns: string) => string
   statChanges: string
   protected: string
@@ -120,6 +122,7 @@ export function createLatinDescription(language: Language, words: DescriptionWor
     if (description.attackEVs) parts.push(localizeStats(description.attackEVs))
     if (description.attackerItem) parts.push(nameOf(description.attackerItem))
     if (description.attackerAbility) parts.push(nameOf(description.attackerAbility))
+    if (description.fireBoost) parts.push(words.fireBoost)
     if (description.attackerTera) parts.push(words.tera(typeOf(description.attackerTera)))
 
     parts.push(localizedName("pokemon", description.attackerName, language))
@@ -151,6 +154,7 @@ export function createLatinDescription(language: Language, words: DescriptionWor
     }
 
     if (description.hits) parts.push(`(${words.hits(description.hits)})`)
+    if (description.isSingleTarget) parts.push(`(${words.singleTarget})`)
     if (description.moveTurns) parts.push(moveTurns(description.moveTurns))
 
     return parts.join(" ") + " "

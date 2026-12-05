@@ -97,6 +97,7 @@ export function buildAttackerDescriptionJa(description: RawDesc) {
   if (description.attackEVs) parts.push(localizeStatsJa(description.attackEVs))
   if (description.attackerItem) parts.push(nameJa(description.attackerItem))
   if (description.attackerAbility) parts.push(nameJa(description.attackerAbility))
+  if (description.fireBoost) parts.push("ほのお威力アップ状態")
   if (description.attackerTera) parts.push(`${typeJa(description.attackerTera)}テラスタル`)
 
   parts.push(localizedName("pokemon", description.attackerName, "ja"))
@@ -128,6 +129,7 @@ export function buildAttackerDescriptionJa(description: RawDesc) {
   }
 
   if (description.hits) parts.push(`(${description.hits}回)`)
+  if (description.isSingleTarget) parts.push("(単体)")
   if (description.moveTurns) parts.push(moveTurnsJa(description.moveTurns))
 
   return parts.join(" ") + " "

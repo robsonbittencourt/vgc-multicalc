@@ -41,6 +41,8 @@ const ITALIAN = createLatinDescription("it", {
   tera: type => `Tera ${type}`,
   power: "Pot",
   hits: count => `${count} colpi`,
+  singleTarget: "bersaglio singolo",
+  fireBoost: "Carica infuocata",
   overTurns: turns => `in ${turns} turni`,
   statChanges: " (con modifiche alle statistiche)",
   protected: "protetto",
