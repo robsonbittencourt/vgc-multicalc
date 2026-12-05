@@ -1211,7 +1211,7 @@ export const POKEMON_NAMES: Record<string, string> = {
   dolliv: "Dolliv",
   arboliva: "Arboliva",
   squawkabilly: "Squawkabilly",
-  squawkabillyblue: "Squawkabilly-Blu",
+  squawkabillyblue: "Squawkabilly-Azzurro",
   squawkabillywhite: "Squawkabilly-Bianco",
   squawkabillyyellow: "Squawkabilly-Giallo",
   nacli: "Nacli",

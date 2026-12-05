@@ -19,7 +19,7 @@ import { LanguageStore } from "@store/language-store"
 type KoEntry = {
   id: string
   pokemons: Pokemon[]
-  move: string
+  moves: string[]
   result: string
   hpPercentage: number
 }
@@ -108,7 +108,7 @@ export class KoColumnsComponent implements OnDestroy {
     return {
       id: result.id,
       pokemons,
-      move: result.secondAttacker ? `${result.move} + ${result.secondAttacker.move.name}` : result.move,
+      moves: result.secondAttacker ? [result.move, result.secondAttacker.move.name] : [result.move],
       result: result.result,
       hpPercentage: remainingHpPercentage(defender.hp, defender.actualHp, result.damageByRollConfig(config))
     }

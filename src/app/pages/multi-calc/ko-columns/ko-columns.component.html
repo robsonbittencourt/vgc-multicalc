@@ -40,7 +40,14 @@
               }
             </span>
             @if (isAttacker()) {
-              <span class="move" data-cy="ko-pokemon-move">{{ entry.move | localizeName: "moves" }}</span>
+              <span class="move" data-cy="ko-pokemon-move">
+                @for (move of entry.moves; track $index) {
+                  @if (!$first) {
+                    +
+                  }
+                  {{ move | localizeName: "moves" }}
+                }
+              </span>
             }
             <span class="hp-bar">
               <span class="hp-fill" [class]="hpBarClass(entry.hpPercentage)" [style.width.%]="entry.hpPercentage"></span>

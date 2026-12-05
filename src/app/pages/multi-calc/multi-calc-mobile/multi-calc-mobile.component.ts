@@ -56,6 +56,7 @@ import { PokemonSearchInputComponent } from "@shared/pokemon-search-input/pokemo
 import { CloseTableButtonComponent } from "@shared/close-table-button/close-table-button.component"
 import { localizedOptions } from "@shared/localize/localized-options"
 import { LanguageStore } from "@store/language-store"
+import { pokemonDisplayName } from "@data/i18n/localized-names"
 import { LocalizeNamePipe } from "@shared/localize/localize-name.pipe"
 import { TranslatePipe } from "@shared/localize/translate.pipe"
 
@@ -371,6 +372,7 @@ export class MultiCalcMobileComponent implements OnDestroy {
 
   readonly setNameByPokemonId = computed(() => {
     const customSets = this.store.customSetsByPokemon()
+    const language = this.languageStore.language()
     const map = new Map<string, string>()
 
     for (const result of this.damageResults()) {
@@ -380,7 +382,7 @@ export class MultiCalcMobileComponent implements OnDestroy {
         const matched = sets.find(s => setsMatch(s.state, state))
 
         if (matched) {
-          map.set(pokemon.id, `${pokemon.name} - ${matched.setName}`)
+          map.set(pokemon.id, `${pokemonDisplayName(pokemon.name, language)} - ${matched.setName}`)
         }
       }
     }

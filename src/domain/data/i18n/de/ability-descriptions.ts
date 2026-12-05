@@ -313,7 +313,7 @@ export const ABILITY_DESCRIPTIONS: Record<string, string> = {
   wimpout: "Dieses Pokémon wird ausgetauscht, wenn es auf die Hälfte seiner max. KP oder weniger fällt.",
   windpower: "Dieses Pokémon erhält den Effekt von Ladevorgang bei Treffern durch Windattacken oder wenn Rückenwind beginnt.",
   windrider: "Angriff +1 bei Treffern durch Windattacken oder wenn Rückenwind beginnt. Immun gegen Windattacken.",
-  wonderguard: "Dieses Pokémon erleidet nur durch sehr effektive Attacken und indirekten Schaden Schaden.",
+  wonderguard: "Nur sehr effektive Attacken und indirekter Schaden können diesem Pokémon schaden.",
   wonderskin: "Statusattacken mit Genauigkeitsprüfung haben gegen dieses Pokémon nur 50% Genauigkeit.",
   zenmode: "Flampivian wechselt bei der Hälfte seiner max. KP oder weniger am Rundenende in den Trance-Modus und kehrt in den Normal-Modus zurück, wenn seine KP über die Hälfte steigen.",
   zerotohero: "Ist dieses Pokémon Delfinator in der Alltagsform, wechselt es beim Austauschen in die Heldenform."

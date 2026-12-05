@@ -46,7 +46,7 @@ const BRAZILIAN_PORTUGUESE = createLatinDescription("pt-BR", {
   overTurns: turns => `em ${turns} turnos`,
   statChanges: " (com mudanças de stats)",
   protected: "protegido",
-  inWeather: weather => `em ${weather}`,
+  inWeather: weather => `com ${weather}`,
   onTerrain: terrain => `em ${terrain}`,
   through: screens => `através de ${screens}`,
   critical: "com acerto crítico",

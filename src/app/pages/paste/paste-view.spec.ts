@@ -1,6 +1,6 @@
 import { Ability, Move, MoveSet, Pokemon } from "@multicalc/model"
 import { buildPasteCards, sharedTeamPokemon, unlockErrorMessage, unreadablePasteMessage } from "@pages/paste/paste-view"
-import { registerUiTexts, translateTo } from "@app/i18n/ui-text"
+import { ENGLISH, registerUiTexts, translateTo } from "@app/i18n/ui-text"
 import { UI_TEXTS as UI_ES } from "@app/i18n/es/ui"
 
 describe("paste view", () => {
@@ -148,15 +148,25 @@ describe("paste view", () => {
 
   describe("unlockErrorMessage", () => {
     it("should tell a wrong password", () => {
-      expect(unlockErrorMessage(true)).toBe("Wrong password.")
+      expect(unlockErrorMessage(true, ENGLISH)).toBe("Wrong password.")
     })
 
     it("should add the wait when a wrong password starts a lock", () => {
-      expect(unlockErrorMessage(true, 60)).toBe("Wrong password. Too many attempts. Try again in 1 minute.")
+      expect(unlockErrorMessage(true, ENGLISH, 60)).toBe("Wrong password. Too many attempts. Try again in 1 minute.")
     })
 
     it("should round the wait of a locked paste up to minutes", () => {
-      expect(unlockErrorMessage(false, 181)).toBe("Too many attempts. Try again in 4 minutes.")
+      expect(unlockErrorMessage(false, ENGLISH, 181)).toBe("Too many attempts. Try again in 4 minutes.")
+    })
+
+    it("should write the messages in the selected language", () => {
+      registerUiTexts("es", UI_ES)
+
+      const oneMinute = unlockErrorMessage(true, translateTo("es"), 60)
+      const minutes = unlockErrorMessage(false, translateTo("es"), 181)
+
+      expect(oneMinute).toBe("Contraseña incorrecta. Demasiados intentos. Inténtalo de nuevo en 1 minuto.")
+      expect(minutes).toBe("Demasiados intentos. Inténtalo de nuevo en 4 minutos.")
     })
   })
 })

@@ -9,6 +9,7 @@ import { PokemonTypes, Stats } from "@multicalc/types"
 import { evToSp } from "@multicalc/utils"
 import { FeatureFlagsStore } from "@store/feature-flags-store"
 import { LanguageStore } from "@store/language-store"
+import { pokemonDisplayName } from "@data/i18n/localized-names"
 import { ActionSheetComponent } from "@shared/action-sheet/action-sheet.component"
 import { ActionSheetItemComponent } from "@shared/action-sheet/action-sheet-item.component"
 import { LocalizeNamePipe } from "@shared/localize/localize-name.pipe"
@@ -46,7 +47,7 @@ export class PokemonTableComponent {
   customSetActionTitle = computed(() => {
     const set = this.customSetActionSet()
 
-    return set ? `${set.basePokemonName} - ${set.setName}` : undefined
+    return set ? `${pokemonDisplayName(set.basePokemonName, this.languageStore.language())} - ${set.setName}` : undefined
   })
 
   private longPressTimeout: any

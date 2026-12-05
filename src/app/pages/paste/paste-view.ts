@@ -74,13 +74,13 @@ export function unreadablePasteMessage(error: unknown, translate: Translate = EN
   return translate("The calc could not read this paste.")
 }
 
-export function unlockErrorMessage(wrongPassword: boolean, retryAfter?: number): string {
-  const wrong = wrongPassword ? "Wrong password." : ""
+export function unlockErrorMessage(wrongPassword: boolean, translate: Translate, retryAfter?: number): string {
+  const wrong = wrongPassword ? translate("Wrong password.") : ""
 
   if (!retryAfter) return wrong
 
   const minutes = Math.ceil(retryAfter / 60)
-  const wait = `Too many attempts. Try again in ${minutes} ${minutes === 1 ? "minute" : "minutes"}.`
+  const wait = minutes === 1 ? translate("Too many attempts. Try again in 1 minute.") : translate("Too many attempts. Try again in {minutes} minutes.", { minutes })
 
   return wrong ? `${wrong} ${wait}` : wait
 }

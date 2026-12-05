@@ -19,6 +19,16 @@ describe("normalizeReplicaCode", () => {
 })
 
 describe("submissionError", () => {
+  it("should give the text key and the limit to the translation", () => {
+    const keyAndParams = (text: string, params?: Record<string, string | number>) => `${text} ${JSON.stringify(params)}`
+
+    const tooShort = submissionError({ ...VALID, player: "E" }, keyAndParams)
+    const noName = submissionError({ ...VALID, name: " " }, keyAndParams)
+
+    expect(tooShort).toBe('The creator has at least {count} characters. {"count":2}')
+    expect(noName).toBe("Add the team name. undefined")
+  })
+
   it("should accept a team with every field", () => {
     expect(submissionError(VALID)).toBeUndefined()
   })

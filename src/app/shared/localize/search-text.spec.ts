@@ -18,4 +18,17 @@ describe("searchText", () => {
 
     expect(typed).toBe("trick room")
   })
+
+  it("should match accented Latin names typed without the accents", () => {
+    const typed = ["electrico", "eclair", "uberreste"].map(searchText)
+
+    expect(typed).toEqual(["Eléctrico", "Éclair", "Überreste"].map(searchText))
+  })
+
+  it("should keep the voiced marks of Japanese names", () => {
+    const voiced = searchText("ガブリアス")
+
+    expect(voiced).not.toBe(searchText("カフリアス"))
+    expect(voiced).toBe("ガブリアス")
+  })
 })

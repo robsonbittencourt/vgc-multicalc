@@ -37,13 +37,13 @@ describe("uiText", () => {
   it("should translate the usage of a Speed", () => {
     const texts = [uiText("33% Usage", "es"), uiText("12.5% Usage", "es"), uiText("33% Usage", "en")]
 
-    expect(texts).toEqual(["33% Uso", "12.5% Uso", "33% Usage"])
+    expect(texts).toEqual(["33% de Uso", "12.5% de Uso", "33% Usage"])
   })
 
   it("should translate the name of a Regulation", () => {
     const texts = [uiText("Regulation M-C", "es"), uiText("Regulation F", "es"), uiText("Regulation M-C", "en")]
 
-    expect(texts).toEqual(["Regulación M-C", "Regulación F", "Regulation M-C"])
+    expect(texts).toEqual(["Reglamento M-C", "Reglamento F", "Regulation M-C"])
   })
 
   it("should translate the image limit of the Feedback", () => {

@@ -264,7 +264,7 @@ export const ABILITY_DESCRIPTIONS: Record<string, string> = {
   suctioncups: "這隻寶可夢不會因其他寶可夢的招式或道具而被強制替換下場。",
   superluck: "這隻寶可夢的擊中要害率提高1級。",
   supersweetsyrup: "出場時，這隻寶可夢會使對手的閃避率降低1級。每場對戰只能發動一次。",
-  supremeoverlord: "己方每有1只寶可夢陷入瀕死狀態，這隻寶可夢的招式威力就提高10%，最多5只。",
+  supremeoverlord: "己方每有1隻寶可夢陷入瀕死狀態，這隻寶可夢的招式威力就提高10%，最多5隻。",
   surgesurfer: "電氣場地上時，這隻寶可夢的速度加倍。",
   swarm: "HP在最大HP的1/3以下時，這隻寶可夢使出蟲屬性招式時的攻擊能力變為1.5倍。",
   sweetveil: "這隻寶可夢和同伴不會陷入睡眠狀態；已經睡著的寶可夢不會醒來。",
