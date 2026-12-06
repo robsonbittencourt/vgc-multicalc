@@ -306,6 +306,8 @@ export class SpSliderComponent {
   private updateSp(sp: number): void {
     this.sp.set(sp)
 
+    if (sp === this.pokemon().sps[this.stat()]) return
+
     const updatedSps = { ...this.pokemon().sps }
     updatedSps[this.stat()] = sp
     this.store.evs(this.pokemonId(), { hp: spToEv(updatedSps.hp), atk: spToEv(updatedSps.atk), def: spToEv(updatedSps.def), spa: spToEv(updatedSps.spa), spd: spToEv(updatedSps.spd), spe: spToEv(updatedSps.spe) })

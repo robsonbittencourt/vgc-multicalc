@@ -39,6 +39,49 @@ describe("State Mapper", () => {
     })
   })
 
+  describe("stateToPokemon reuse", () => {
+    it("should return the same Pokémon while the state does not change", () => {
+      const first = stateToPokemon(pikachuState, true)
+
+      const second = stateToPokemon(pikachuState, true)
+
+      expect(second).toBe(first)
+      expect(second.isAttacker).toBe(true)
+    })
+
+    it("should keep one Pokémon for each side of the same state", () => {
+      const attacker = stateToPokemon(pikachuState, true)
+      const defender = stateToPokemon(pikachuState, false)
+
+      const attackerAgain = stateToPokemon(pikachuState, true)
+      const defenderAgain = stateToPokemon(pikachuState, false)
+
+      expect(attacker.isAttacker).toBe(true)
+      expect(defender.isAttacker).toBe(false)
+      expect(attackerAgain).toBe(attacker)
+      expect(defenderAgain).toBe(defender)
+    })
+
+    it("should build the Pokémon again when the added type offer changes", () => {
+      const state: PokemonState = { ...pikachuState, teraTypeActive: false }
+      const withoutOffer = stateToPokemon(state, false)
+
+      const withOffer = stateToPokemon(state, false, { type: "Ghost", optional: false })
+
+      expect(withoutOffer.addedType).toBeUndefined()
+      expect(withOffer.addedType).toBe("Ghost")
+    })
+
+    it("should build the Pokémon again when the state changes", () => {
+      const before = stateToPokemon(pikachuState)
+
+      const after = stateToPokemon({ ...pikachuState, nature: "Modest" })
+
+      expect(before.nature).toBe("Timid")
+      expect(after.nature).toBe("Modest")
+    })
+  })
+
   describe("pokemonToState", () => {
     it("should map Pikachu back to state correctly", () => {
       const result = pokemonToState(pikachu)

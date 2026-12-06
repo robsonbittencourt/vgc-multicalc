@@ -35,6 +35,8 @@ export interface SpeedTeamPokemon {
 }
 
 export class SpeedCalc {
+  private metaPokemonCache?: { options: SpeedCalcOptions; pokemon: Pokemon[] }
+
   constructor(private readonly statisticsByRegulation: Record<string, Record<string, SpeedData>> = { MC: SPEED_STATISTICS_REG_MC }) {}
 
   orderedPokemon(pokemon: Pokemon, field: Field, pokemonEachSide: number, teamPokemon: SpeedTeamPokemon, options: SpeedCalcOptions = new SpeedCalcOptions(), opponentsNoPaddingThreshold = 0): SpeedDefinition[] {
@@ -105,19 +107,25 @@ export class SpeedCalc {
 
     const speedDefinitions: SpeedDefinition[] = []
 
-    const quantity = options.targetName.length > 0 ? undefined : options.topUsage
-    const includeAllPokemon = options._topUsage === "All"
-    const pokemon = pokemonByRegulation(options.regulation, quantity, options.setdex, includeAllPokemon)
-
-    pokemon.forEach(p => {
-      const pokemon = this.adjustPokemonByOptions(p, options)
-
+    this.metaPokemon(options).forEach(pokemon => {
       this.loadStats(pokemon, field, speedDefinitions, options)
       this.loadMetaStatistics(pokemon, field, speedDefinitions, options)
       this.loadBaseSpeed(pokemon, speedDefinitions, options)
     })
 
     return speedDefinitions
+  }
+
+  private metaPokemon(options: SpeedCalcOptions): Pokemon[] {
+    if (this.metaPokemonCache?.options !== options) {
+      const quantity = options.targetName.length > 0 ? undefined : options.topUsage
+      const includeAllPokemon = options._topUsage === "All"
+      const pokemon = pokemonByRegulation(options.regulation, quantity, options.setdex, includeAllPokemon).map(p => this.adjustPokemonByOptions(p, options))
+
+      this.metaPokemonCache = { options, pokemon }
+    }
+
+    return this.metaPokemonCache.pokemon
   }
 
   private loadMyTeam(myTeam: Pokemon[], options: SpeedCalcOptions, field: Field): SpeedDefinition[] {

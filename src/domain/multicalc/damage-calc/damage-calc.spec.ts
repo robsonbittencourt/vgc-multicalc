@@ -54,6 +54,27 @@ describe("Damage Calc Service", () => {
     expect(damageResults.map(result => result.hitsToKo)).toEqual([3, 3, Infinity, Infinity])
   })
 
+  it("should give the max damage percentage of each attack", () => {
+    const attacker = new Pokemon("Raging Bolt", { moveSet: new MoveSet(new Move("Thunderbolt"), new Move("Thunderclap"), new Move("Draco Meteor"), new Move("Protect")) })
+    const target = new Pokemon("Flutter Mane")
+
+    const percentages = service.maxPercentagesForAllAttacks(attacker, target, new Field(), true)
+
+    expect(percentages).toEqual([48.4, 37.6, 0, 0])
+  })
+
+  it("should double Assurance in the max damage percentages when the faster ally already hit the target", () => {
+    const attacker = new Pokemon("Kingambit", { moveSet: new MoveSet(new Move("Assurance"), new Move("Kowtow Cleave"), new Move("Sucker Punch"), new Move("Protect")) })
+    const ally = new Pokemon("Flutter Mane", { moveSet: new MoveSet(new Move("Moonblast"), new Move("Shadow Ball"), new Move("Protect"), new Move("Dazzling Gleam")) })
+    const target = new Pokemon("Gholdengo")
+
+    const alone = service.maxPercentagesForAllAttacks(attacker, target, new Field(), true)
+    const withAlly = service.maxPercentagesForAllAttacks(attacker, target, new Field(), true, ally)
+
+    expect(alone).toEqual([67.9, 96.2, 79, 0])
+    expect(withAlly).toEqual([134.5, 96.2, 79, 0])
+  })
+
   it("should never KO when the attack is not a KO within the counted hits", () => {
     const attacker = new Pokemon("Magikarp", { nature: "Bold", moveSet: new MoveSet(new Move("Tackle"), new Move(""), new Move(""), new Move("")) })
     const defender = new Pokemon("Blissey", { sps: { hp: 32, def: 32 }, nature: "Bold" })

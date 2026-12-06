@@ -59,9 +59,9 @@ export class MultiCalc {
   }
 
   bestMoveIndex(attacker: Pokemon, defender: Pokemon, ally?: Pokemon): number {
-    const allResults = this.singleUseDamageCalc.calcDamageAllAttacks(attacker, defender, this.field, true, false, ally)
+    const percentages = this.singleUseDamageCalc.maxPercentagesForAllAttacks(attacker, defender, this.field, true, ally)
 
-    return allResults.reduce((bestIdx: number, current: DamageResult, idx: number, arr: DamageResult[]) => (current.damage > arr[bestIdx].damage ? idx : bestIdx), 0)
+    return percentages.reduce((bestIdx: number, current: number, idx: number, arr: number[]) => (current > arr[bestIdx] ? idx : bestIdx), 0)
   }
 
   bestMoveIndexForTargets(attacker: Pokemon): { targetId: string; moveIndex: number }[] {

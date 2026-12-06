@@ -6,7 +6,25 @@ import { AddedTypeOffer, AddedTypeOffers, appliedAddedType } from "@store/utils/
 
 const MOVE_SLOTS = [0, 1, 2, 3]
 
+type CachedPokemon = { addedTypeOffer?: AddedTypeOffer; pokemon: Pokemon }
+
+const POKEMON_BY_STATE = new WeakMap<PokemonState, Map<boolean, CachedPokemon>>()
+
 export function stateToPokemon(state: PokemonState, isAttacker = false, addedTypeOffer?: AddedTypeOffer): Pokemon {
+  const byRole = POKEMON_BY_STATE.get(state) ?? new Map<boolean, CachedPokemon>()
+  const cached = byRole.get(isAttacker)
+
+  if (cached && cached.addedTypeOffer === addedTypeOffer) return cached.pokemon
+
+  const pokemon = buildPokemon(state, isAttacker, addedTypeOffer)
+
+  byRole.set(isAttacker, { addedTypeOffer, pokemon })
+  POKEMON_BY_STATE.set(state, byRole)
+
+  return pokemon
+}
+
+function buildPokemon(state: PokemonState, isAttacker: boolean, addedTypeOffer?: AddedTypeOffer): Pokemon {
   const [moveOne, moveTwo, moveThree, moveFour] = MOVE_SLOTS.map(slot => stateToMove(state.moveSet[slot]))
   const activeMovePosition = (state.activeMove + 1) as MovePosition
 

@@ -98,6 +98,10 @@ export class DamageCalc {
     })
   }
 
+  maxPercentagesForAllAttacks(attacker: Pokemon, target: Pokemon, field: Field, rightIsDefender: boolean, ally?: Pokemon): number[] {
+    return attacker.moveSet.moves.map(move => this.maxPercentageDamage(this.calculateResult(attacker, target, move, field, rightIsDefender, ally)))
+  }
+
   calcDamageForTwoAttackers(attacker: Pokemon, secondAttacker: Pokemon, target: Pokemon, field: Field, rightIsDefender = true, useSpsMode = false): DamageResult {
     const { firstAttacker, secondAttackerOrdered, prepOne, prepTwo } = this.prepareOrderedPair(attacker, secondAttacker, target, field, rightIsDefender)
 

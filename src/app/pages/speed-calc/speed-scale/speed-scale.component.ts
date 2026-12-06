@@ -46,7 +46,10 @@ export class SpeedScaleComponent implements OnInit {
   constructor() {
     effect(() => {
       if (!isPlatformBrowser(this.platformId)) return
-      this.calculateSpeedRange(this.pokemon(), this.optionsStore.options(), this.fieldStore.field())
+
+      const options = this.optionsStore.options()
+
+      this.calculateSpeedRange(this.pokemon(), options, this.fieldStore.field(), this.teamPokemon(options))
     })
   }
 
@@ -54,11 +57,11 @@ export class SpeedScaleComponent implements OnInit {
     this.actualPokemonSpeed = this.speedCalcService.modifiedSpeed(this.pokemon(), this.fieldStore.field())
   }
 
-  calculateSpeedRange(pokemon: Pokemon, options: SpeedScaleOptions, field: Field) {
+  calculateSpeedRange(pokemon: Pokemon, options: SpeedScaleOptions, field: Field, teamPokemon: SpeedTeamPokemon) {
     clearTimeout(this.timeoutId)
 
     this.timeoutId = setTimeout(() => {
-      const range = this.speedCalcService.orderedSpeeds(pokemon, field, this.pokemonEachSide(), this.teamPokemon(options), options, this.opponentsNoPaddingThreshold())
+      const range = this.speedCalcService.orderedSpeeds(pokemon, field, this.pokemonEachSide(), teamPokemon, options, this.opponentsNoPaddingThreshold())
       this.inSpeedRange.set(range)
 
       this.verifyChanges(range)

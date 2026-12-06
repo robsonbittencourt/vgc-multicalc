@@ -603,6 +603,28 @@ describe("SpeedCalc", () => {
     })
   })
 
+  describe("meta Pokémon reuse", () => {
+    const metaEntries = <T extends { isPadding: boolean; description: string[] }>(inRange: T[]) => inRange.filter(s => !s.isPadding && !s.description.includes(ACTUAL))
+
+    it("should reuse the meta Pokémon when the same options are used again", () => {
+      const options = new SpeedCalcOptions({ mode: SpeedCalcMode.Base, topUsage: "5" })
+
+      const first = metaEntries(service.orderedPokemon(new Pokemon("Lopunny-Mega"), new Field(), 30, teamPokemonFrom(store), options))
+      const second = metaEntries(service.orderedPokemon(new Pokemon("Lopunny-Mega"), new Field(), 30, teamPokemonFrom(store), options))
+
+      expect(first.map(s => `${s.pokemonName} ${s.value}`)).toEqual(["Kingambit 50", "Incineroar 60", "Basculegion 78", "Rillaboom 85", "Sneasler 120"])
+      second.forEach((s, i) => expect(s.pokemon).toBe(first[i].pokemon))
+    })
+
+    it("should build the meta Pokémon again when other options are used", () => {
+      const first = metaEntries(service.orderedPokemon(new Pokemon("Lopunny-Mega"), new Field(), 30, teamPokemonFrom(store), new SpeedCalcOptions({ mode: SpeedCalcMode.Base, topUsage: "5" })))
+      const second = metaEntries(service.orderedPokemon(new Pokemon("Lopunny-Mega"), new Field(), 30, teamPokemonFrom(store), new SpeedCalcOptions({ mode: SpeedCalcMode.Base, topUsage: "5" })))
+
+      expect(second.map(s => `${s.pokemonName} ${s.value}`)).toEqual(["Kingambit 50", "Incineroar 60", "Basculegion 78", "Rillaboom 85", "Sneasler 120"])
+      second.forEach((s, i) => expect(s.pokemon).not.toBe(first[i].pokemon))
+    })
+  })
+
   describe("Test orderPairBySpeed method", () => {
     it("should return first Pokémon as first in pair when it is faster", () => {
       const pokemonOne = new Pokemon("Rillaboom")
