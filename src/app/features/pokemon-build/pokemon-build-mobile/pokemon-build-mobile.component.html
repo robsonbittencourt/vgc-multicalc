@@ -53,7 +53,7 @@
                   height="120"
                   loading="lazy"
                   (click)="toggleMega()"
-                  alt="Mega Stone" />
+                  [alt]="'Mega Stone' | t" />
               </div>
             }
             <div class="item-mobile-trigger" (click)="!pokemon().hasFixedItem && editItemRequested.emit()">

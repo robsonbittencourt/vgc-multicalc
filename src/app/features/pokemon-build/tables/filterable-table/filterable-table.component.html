@@ -4,7 +4,7 @@
       <span class="filter-label">{{ "Filters:" | t }}</span>
       @for (filter of activeFilters(); track filter.field + filter.value) {
         <div class="filter-tag">
-          <span>{{ filter.value | localizeName: "types" | t }}</span>
+          <span>{{ filterTagLabel(filter) }}</span>
           <span class="remove-filter" (click)="removeFilter(filter)">×</span>
         </div>
       }
@@ -127,7 +127,7 @@
     <div class="filter-list-section">
       <div class="filter-list-header">
         <h3>{{ "Select a {filter} to filter" | t: { filter: (currentFilterConfig()?.description | t) } }}</h3>
-        <button mat-flat-button (click)="backToTable()">< Back</button>
+        <button mat-flat-button (click)="backToTable()">&lt; {{ "Back" | t }}</button>
       </div>
       <div class="filter-options-list">
         @for (option of currentFilterOptions(); track option.value) {

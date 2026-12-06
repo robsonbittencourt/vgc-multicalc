@@ -9,7 +9,7 @@ const FRENCH = createLatinDescription("fr", {
     Snow: "Neige",
     "Harsh Sunshine": "Soleil Intense",
     "Heavy Rain": "Pluie Battante",
-    "Strong Winds": "Turbulences"
+    "Strong Winds": "Vent Mystérieux"
   },
   endOfTurn: {
     "sandstorm damage": "dégâts de la Tempête de Sable",

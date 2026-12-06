@@ -8,7 +8,7 @@
       <div class="attacker-header">
         <app-pokemon-search-input
           #pokemonInput
-          [value]="editingPokemonName() | localizeName: 'pokemon'"
+          [value]="editingPokemonName()"
           [searching]="overlay.kind() === 'pokemon'"
           [ariaLabel]="'Pokémon' | t"
           dataCy="pokemon-select"
@@ -73,7 +73,7 @@
       <div class="attacker-header" [hidden]="overlay.kind() === 'moves' || overlay.kind() === 'abilities' || overlay.kind() === 'items'">
         <app-pokemon-search-input
           #pokemonInput
-          [value]="editingPokemonName() | localizeName: 'pokemon'"
+          [value]="editingPokemonName()"
           [searching]="overlay.kind() === 'pokemon'"
           [ariaLabel]="'Pokémon' | t"
           dataCy="pokemon-select"

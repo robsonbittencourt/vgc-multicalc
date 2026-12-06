@@ -13,7 +13,7 @@
 
 @if (isMobile()) {
   <div class="ability-mobile-trigger" (click)="openAbilityTableRequested.emit()">
-    <app-input-select class="input-select" label="Ability" [value]="pokemon().ability.name" [allValues]="availableAbilities()" data-cy="ability" />
+    <app-input-select class="input-select" label="Ability" [value]="pokemon().ability.name" [allValues]="availableAbilities()" [translateValues]="false" data-cy="ability" />
   </div>
 } @else {
   <app-input

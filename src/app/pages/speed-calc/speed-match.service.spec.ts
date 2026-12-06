@@ -2,6 +2,7 @@ import { provideZonelessChangeDetection } from "@angular/core"
 import { TestBed } from "@angular/core/testing"
 import { SpeedMatchService } from "@app/pages/speed-calc/speed-match.service"
 import { CalcStore } from "@store/calc-store"
+import { LanguageStore } from "@store/language-store"
 import { Field, Pokemon } from "@multicalc/model"
 
 describe("SpeedMatchService", () => {
@@ -85,5 +86,18 @@ describe("SpeedMatchService", () => {
     expect(result.message).toBe(`${active.name} set to outspeed ${target.name} (24 SP, Jolly)`)
     expect(store.findPokemonById(activeId).nature).toBe("Jolly")
     expect(store.findPokemonById(activeId).sps.spe).toBe(24)
+  })
+
+  it("should write the messages with the Pokémon and nature names in the selected language", async () => {
+    await TestBed.inject(LanguageStore).updateLanguage("es")
+    const activeId = store.addPokemonToTeam("Rotom-Wash")
+    store.nature(activeId, "Modest")
+    store.evs(activeId, { hp: 0, atk: 0, def: 0, spa: 252, spd: 0, spe: 0 })
+
+    const target = new Pokemon("Rotom-Wash", { nature: "Timid", sps: { hp: 0, atk: 0, def: 0, spa: 32, spd: 0, spe: 23 } })
+
+    const result = service.matchSpeed(activeId, target, field)
+
+    expect(result.message).toBe("Rotom Lavado ajustado para superar a Rotom Lavado (24 SP, Miedosa)")
   })
 })

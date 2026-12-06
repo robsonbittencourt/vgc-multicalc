@@ -9,10 +9,12 @@ import { PokemonTypes, Stats } from "@multicalc/types"
 import { evToSp } from "@multicalc/utils"
 import { FeatureFlagsStore } from "@store/feature-flags-store"
 import { LanguageStore } from "@store/language-store"
+import { pokemonDisplayName } from "@data/i18n/localized-names"
 import { ActionSheetComponent } from "@shared/action-sheet/action-sheet.component"
 import { ActionSheetItemComponent } from "@shared/action-sheet/action-sheet-item.component"
 import { LocalizeNamePipe } from "@shared/localize/localize-name.pipe"
 import { TranslatePipe } from "@shared/localize/translate.pipe"
+import { uiText } from "@app/i18n/ui-text"
 
 @Component({
   selector: "app-pokemon-table",
@@ -47,7 +49,7 @@ export class PokemonTableComponent {
   customSetActionTitle = computed(() => {
     const set = this.customSetActionSet()
 
-    return set ? `${set.basePokemonName} - ${set.setName}` : undefined
+    return set ? `${pokemonDisplayName(set.basePokemonName, this.languageStore.language())} - ${set.setName}` : undefined
   })
 
   private longPressTimeout: any
@@ -137,11 +139,12 @@ export class PokemonTableComponent {
     const labels: Record<keyof Stats, string> = { hp: "HP", atk: "Atk", def: "Def", spa: "SpA", spd: "SpD", spe: "Spe" }
     const stats: (keyof Stats)[] = ["hp", "atk", "def", "spa", "spd", "spe"]
     const useSps = this.store.useSpsMode()
+    const language = this.languageStore.language()
 
     return stats
       .map(stat => ({ stat, value: useSps ? evToSp(set.state.evs[stat] ?? 0) : (set.state.evs[stat] ?? 0) }))
       .filter(({ value }) => value > 0)
-      .map(({ stat, value }) => `${value} ${labels[stat]}`)
+      .map(({ stat, value }) => `${value} ${uiText(labels[stat], language)}`)
       .join(" / ")
   }
 
@@ -182,7 +185,7 @@ export class PokemonTableComponent {
     new ColumnConfig<PokemonDetail>({
       field: "types",
       header: "Types",
-      description: "Pokemon type",
+      description: "Pokémon type",
       filterable: true,
       isPokemonType: true,
       filterValues: [...PokemonTypes],

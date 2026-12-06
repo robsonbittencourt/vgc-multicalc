@@ -14,5 +14,7 @@ export class WidgetComponent {
 
   stretchContent = input(false, { transform: booleanAttribute })
 
+  rightHeaderFirst = input(false, { transform: booleanAttribute })
+
   hasTitle = computed(() => this.title() !== undefined)
 }

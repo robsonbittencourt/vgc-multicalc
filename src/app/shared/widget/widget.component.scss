@@ -35,6 +35,10 @@
   gap: var(--space-lg);
 }
 
+.header.right-header-first .left-header {
+  flex: 1 1 0;
+}
+
 .title {
   color: var(--text-strong);
   font-weight: 500;

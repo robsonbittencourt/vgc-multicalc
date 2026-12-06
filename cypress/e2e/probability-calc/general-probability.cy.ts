@@ -28,7 +28,7 @@ describe("Reference tables", { testIsolation: false }, () => {
   it("Should give the remaining tables their own headers", () => {
     generalProbability.cardHeadersAre("Fully paralyzed", ["Turns", "1x", "2x", "3x", "4x", "5x"])
     generalProbability.cardHeadersAre("Freeze", ["Duration", "Chance to thaw", "Chance to freeze"])
-    generalProbability.cardHeadersAre("Snap out of confusion", ["Duration", "Snap out confusion", "One hit himself"])
+    generalProbability.cardHeadersAre("Snap out of confusion", ["Duration", "Snap out of confusion", "Hurts itself"])
     generalProbability.cardHeadersAre("Multi hit moves", ["Times", "Probability", "One critical hit"])
   })
 

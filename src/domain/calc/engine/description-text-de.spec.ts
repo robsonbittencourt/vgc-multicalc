@@ -35,20 +35,20 @@ describe("German damage description", () => {
     })
 
     expect(description).toBe(
-      "Feuer-Boost Tera-Normal Dragoran verbrannt verstärkt durch Rivalität (Erster Einsatz) mit 1 besiegtem Verbündeten mit Rechte Hand mit Pflanzengabe des Verbündeten verstärkt durch Batterie verstärkt durch den Wechsel Turbotempo (80 Stärke Normal) (2 Treffer) (Einzelziel) in 3 Runden (mit Statuswertveränderungen) "
+      "Feuer-Boost Tera-Normal Dragoran verbrannt verstärkt durch Rivalität (Erster Einsatz) mit 1 besiegtem Mitstreiter mit Rechte Hand mit Pflanzengabe des Mitstreiters verstärkt durch Batterie verstärkt durch den Wechsel Turbotempo (80 Stärke Normal) (2 Treffer) (Einzelziel) in 3 Runden (mit Statuswertänderungen) "
     )
   })
 
   it("should write a weakened rivalry and several fainted allies", () => {
     const description = GERMAN_HELPERS.buildAttackerDescription({ ...base, rivalry: "nerfed", alliesFainted: 3 })
 
-    expect(description).toBe("Dragoran geschwächt durch Rivalität mit 3 besiegten Verbündeten Turbotempo ")
+    expect(description).toBe("Dragoran geschwächt durch Rivalität mit 3 besiegten Mitstreitern Turbotempo ")
   })
 
   it("should place the field and the screens after the defender", () => {
     const description = GERMAN_HELPERS.buildDefenderTail({ ...base, isProtected: true, weather: "Rain", terrain: "Electric", isReflect: true, isLightScreen: true, isCritical: true, isWonderRoom: true })
 
-    expect(description).toBe("Fuegro geschützt bei Regen und auf Elektrofeld durch Reflektor und Lichtschild mit Volltreffer im Wunderraum")
+    expect(description).toBe("Fuegro geschützt bei Regen und auf dem Elektrofeld durch Reflektor und Lichtschild mit Volltreffer im Wunderraum")
   })
 
   it("should translate the end of turn effects and the residual damage", () => {

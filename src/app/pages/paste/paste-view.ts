@@ -2,7 +2,7 @@ import { getItemData } from "@data/item-data"
 import { getMoveData } from "@data/move-data"
 import { StatIDExceptHP } from "@data/types"
 import { natureEffect, Pokemon } from "@multicalc/model"
-import { PasteCard, PasteForm } from "@shared/paste-card/paste-card"
+import { PasteCard, PasteForm, PasteSpreadPoints } from "@shared/paste-card/paste-card"
 import { Stats } from "@multicalc/types"
 import { spToEv } from "@multicalc/utils"
 import { unknownPokemonList } from "@store/paste/paste-from-text"
@@ -53,10 +53,8 @@ function natureStat(nature: string, effect: "+" | "-"): string | undefined {
   return STATS.find(([stat]) => stat !== "hp" && natureEffect(nature, stat as StatIDExceptHP) === effect)?.[1]
 }
 
-function spread(sps: Stats, useSpsMode: boolean): string {
-  return STATS.filter(([stat]) => sps[stat] > 0)
-    .map(([stat, label]) => `${useSpsMode ? sps[stat] : spToEv(sps[stat])}\u00a0${label}`)
-    .join("\u00a0/ ")
+function spread(sps: Stats, useSpsMode: boolean): PasteSpreadPoints[] {
+  return STATS.filter(([stat]) => sps[stat] > 0).map(([stat, label]) => ({ points: useSpsMode ? sps[stat] : spToEv(sps[stat]), stat: label }))
 }
 
 export async function sharedTeamPokemon(team: SharedTeam): Promise<Pokemon[]> {
@@ -74,13 +72,13 @@ export function unreadablePasteMessage(error: unknown, translate: Translate = EN
   return translate("The calc could not read this paste.")
 }
 
-export function unlockErrorMessage(wrongPassword: boolean, retryAfter?: number): string {
-  const wrong = wrongPassword ? "Wrong password." : ""
+export function unlockErrorMessage(wrongPassword: boolean, translate: Translate, retryAfter?: number): string {
+  const wrong = wrongPassword ? translate("Wrong password.") : ""
 
   if (!retryAfter) return wrong
 
   const minutes = Math.ceil(retryAfter / 60)
-  const wait = `Too many attempts. Try again in ${minutes} ${minutes === 1 ? "minute" : "minutes"}.`
+  const wait = minutes === 1 ? translate("Too many attempts. Try again in 1 minute.") : translate("Too many attempts. Try again in {minutes} minutes.", { minutes })
 
   return wrong ? `${wrong} ${wait}` : wait
 }

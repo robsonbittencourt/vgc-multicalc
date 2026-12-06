@@ -17,8 +17,8 @@ const BRAZILIAN_PORTUGUESE = createLatinDescription("pt-BR", {
     "toxic damage": "dano de Badly Poison",
     "burn damage": "dano de Burn",
     "reduced burn damage": "dano de Burn reduzido",
-    "trapping damage": "dano de prisão",
-    "Sea of Fire damage": "dano do mar de fogo"
+    "trapping damage": "dano de aprisionamento",
+    "Sea of Fire damage": "dano de Sea of Fire"
   },
   toxicTurn: turn => `dano de Badly Poison (turno ${turn})`,
   spikes: (layers, spikes) => `${layers} ${layers === "1" ? "camada" : "camadas"} de ${spikes}`,
@@ -46,7 +46,7 @@ const BRAZILIAN_PORTUGUESE = createLatinDescription("pt-BR", {
   overTurns: turns => `em ${turns} turnos`,
   statChanges: " (com mudanças de stats)",
   protected: "protegido",
-  inWeather: weather => `em ${weather}`,
+  inWeather: weather => `com ${weather}`,
   onTerrain: terrain => `em ${terrain}`,
   through: screens => `através de ${screens}`,
   critical: "com acerto crítico",

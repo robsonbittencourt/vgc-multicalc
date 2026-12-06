@@ -1,7 +1,7 @@
 <app-widget [title]="'Speed Insights'">
   <div class="container">
     @if (!hasSelection()) {
-      <p data-cy="speed-insights-empty">{{ "Select a Pokémon from the Speed List to see insights about metagame." | t }}</p>
+      <p data-cy="speed-insights-empty">{{ "Select a Pokémon from the Speed List to see insights about the metagame." | t }}</p>
     }
 
     @if (speedInsights()) {
@@ -35,7 +35,7 @@
         <li>
           <span
             [innerHTML]="
-              '<b>{speed}</b> Speed is used by <b>{percentage}%</b> of {name} and allows it to outspeed or tie with <b>{percentile}%</b> of others {name}.'
+              '<b>{speed}</b> Speed is used by <b>{percentage}%</b> of {name} and allows it to outspeed or tie with <b>{percentile}%</b> of other {name}.'
                 | t: { speed: firstInsight().speed, percentage: firstInsight().percentage, percentile: firstInsight().percentile, name: name }
             "></span>
           @if (firstInsightIsMoreUsed()) {

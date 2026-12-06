@@ -23,7 +23,7 @@
             }
 
             @if ($last && rolls().length > 1) {
-              <span> ( {{ rollsCount() }} {{ rollsUnit() }} )</span>
+              <span> {{ rollsLabel() | t: { count: rollsCount() } }}</span>
             }
           }
         </div>
@@ -44,7 +44,7 @@
                 <span class="move-chip-content">
                   @if (damageResult.move && damageResult.moveType) {
                     <span class="move-type-segment">
-                      <img class="move-type-icon" src="assets/sprites/types/{{ damageResult.moveType | lowercase }}.png" width="60" height="60" [alt]="damageResult.moveType" />
+                      <img class="move-type-icon" src="assets/sprites/types/{{ damageResult.moveType | lowercase }}.png" width="60" height="60" [alt]="damageResult.moveType | localizeName: 'types'" />
                     </span>
                   }
                   <span class="move-chip-name">{{ damageResult.move | localizeName: "moves" }}</span>

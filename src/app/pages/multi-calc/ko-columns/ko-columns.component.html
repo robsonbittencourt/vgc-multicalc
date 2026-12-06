@@ -9,7 +9,7 @@
             class="ko-pokemon"
             animate.enter="ko-enter"
             [attr.data-cy]="'ko-pokemon-' + entry.pokemons[0].displayName"
-            [attr.aria-label]="entry.pokemons[0].displayName"
+            [attr.aria-label]="entry.pokemons[0].name | localizeName: 'pokemonDisplay'"
             [matTooltip]="pokemonTooltip(entry.pokemons[0])"
             [matTooltipDisabled]="mobile()"
             matTooltipClass="multiline-tooltip"
@@ -27,7 +27,7 @@
                 } @else {
                   <span
                     class="partner-sprite"
-                    [attr.aria-label]="pokemon.displayName"
+                    [attr.aria-label]="pokemon.name | localizeName: 'pokemonDisplay'"
                     [matTooltip]="pokemonTooltip(pokemon)"
                     [matTooltipDisabled]="mobile()"
                     matTooltipClass="multiline-tooltip"
@@ -40,7 +40,14 @@
               }
             </span>
             @if (isAttacker()) {
-              <span class="move" data-cy="ko-pokemon-move">{{ entry.move | localizeName: "moves" }}</span>
+              <span class="move" data-cy="ko-pokemon-move">
+                @for (move of entry.moves; track $index) {
+                  @if (!$first) {
+                    +
+                  }
+                  {{ move | localizeName: "moves" }}
+                }
+              </span>
             }
             <span class="hp-bar">
               <span class="hp-fill" [class]="hpBarClass(entry.hpPercentage)" [style.width.%]="entry.hpPercentage"></span>

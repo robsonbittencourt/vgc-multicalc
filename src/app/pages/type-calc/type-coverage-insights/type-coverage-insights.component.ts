@@ -170,12 +170,12 @@ export class TypeCoverageInsightsComponent {
     if (isOffensive) {
       const inSuperEffectiveList = this.offensiveSuperEffectivePokemon().find(item => item.pokemon.id === pokemon.id)
       if (inSuperEffectiveList) {
-        return uiText("{count} super effective", this.languageStore.language(), { count: inSuperEffectiveList.value })
+        return uiText(inSuperEffectiveList.value === 1 ? "{count} super effective" : "{count} super effective [plural]", this.languageStore.language(), { count: inSuperEffectiveList.value })
       }
 
       const inNotVeryEffectiveList = this.offensiveNotVeryEffectivePokemon().find(item => item.pokemon.id === pokemon.id)
       if (inNotVeryEffectiveList) {
-        return uiText("{count} not very effective", this.languageStore.language(), { count: inNotVeryEffectiveList.value })
+        return uiText(inNotVeryEffectiveList.value === 1 ? "{count} not very effective" : "{count} not very effective [plural]", this.languageStore.language(), { count: inNotVeryEffectiveList.value })
       }
     } else {
       const inResist = this.topDefensiveResist().find(item => item.pokemon.id === pokemon.id)

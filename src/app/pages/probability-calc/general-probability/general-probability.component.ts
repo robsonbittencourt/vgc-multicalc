@@ -49,9 +49,9 @@ export class GeneralProbabilityComponent {
     title: "Wake up from sleep",
     headers: ["Condition", "Chance to wake up"],
     rows: [
-      ["If is turn 1 after sleep", "0%"],
-      ["If is turn 2 after sleep", "33.3%"],
-      ["If is turn 3 after sleep", "100%"]
+      ["If it is turn 1 after sleep", "0%"],
+      ["If it is turn 2 after sleep", "33.3%"],
+      ["If it is turn 3 after sleep", "100%"]
     ]
   }
 
@@ -79,7 +79,7 @@ export class GeneralProbabilityComponent {
 
   snapOutOfConfusionCard = {
     title: "Snap out of confusion",
-    headers: ["Duration", "Snap out confusion", "One hit himself"],
+    headers: ["Duration", "Snap out of confusion", "Hurts itself"],
     rows: [
       ["1 turn", "0%", "33%"],
       ["2 turns", "25%", "55%"],

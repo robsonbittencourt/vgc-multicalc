@@ -5,6 +5,7 @@
     label="Tera Type"
     [value]="pokemon().teraType"
     [allValues]="allTeraTypes()"
+    [translateValues]="false"
     [disabled]="isTeraDisabled()"
     (selected)="selected.emit()"
     (valueChange)="store.teraType(pokemonId(), $event)"

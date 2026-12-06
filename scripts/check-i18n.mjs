@@ -1,4 +1,4 @@
-import { readdirSync, readFileSync, statSync } from "node:fs"
+import { existsSync, readdirSync, readFileSync, statSync } from "node:fs"
 import { join, relative } from "node:path"
 
 const ROOT = new URL("..", import.meta.url).pathname
@@ -6,6 +6,7 @@ const APP = join(ROOT, "src/app")
 const I18N = join(APP, "i18n")
 
 const SELF_TRANSLATING = ["app-input", "app-input-select", "app-input-autocomplete", "app-widget", "app-how-to-use-subpage"]
+const TRANSLATED_BINDINGS = { "app-action-sheet-item": ["hint"] }
 const TS_FIELDS = ["header", "description", "group", "label", "title"]
 const UNTRANSLATED = new Set([
   "Pokémon",
@@ -49,6 +50,25 @@ function templateTexts(source) {
     }
   }
 
+  for (const [element, attributes] of Object.entries(TRANSLATED_BINDINGS)) {
+    for (const match of source.matchAll(new RegExp(`<${element}\\b[^>]*>`, "g"))) {
+      for (const attribute of match[0].matchAll(new RegExp(`\\[(?:${attributes.join("|")})\\]="([^"]*)"`, "g"))) texts.push(...literals(attribute[1]))
+    }
+  }
+
+  return texts
+}
+
+function memberTexts(template, component) {
+  const texts = []
+  const members = new Set([...template.matchAll(/(?<![\w$.'"])([A-Za-z_$][\w$]*)(?:\(\))?\s*\|\s*t\b/g)].map(match => match[1]))
+
+  for (const member of members) {
+    const declaration = component.match(new RegExp(`^ {2}(?:(?:readonly|private|protected|public)\\s+)*${member}\\s*(?::[^=\\n]+)?=([\\s\\S]*?)(?=\\n {2}\\S|\\n}\\s*$)`, "m"))
+
+    if (declaration) texts.push(...literals(declaration[1]).filter(text => /[A-Z ]/.test(text)))
+  }
+
   return texts
 }
 
@@ -76,7 +96,8 @@ for (const file of files(APP)) {
   if (file.includes("/i18n/") || file.endsWith(".spec.ts") || (file.includes("/how-to-use/") && file.includes("/content/"))) continue
 
   const source = readFileSync(file, "utf8")
-  const texts = file.endsWith(".html") ? templateTexts(source) : file.endsWith(".component.ts") || file.endsWith(".ts") ? codeTexts(source) : []
+  const component = file.replace(/\.html$/, ".ts")
+  const texts = file.endsWith(".html") ? [...templateTexts(source), ...(existsSync(component) ? memberTexts(source, readFileSync(component, "utf8")) : [])] : file.endsWith(".ts") ? codeTexts(source) : []
 
   for (const text of texts) {
     if (!/[A-Za-z]/.test(text) || UNTRANSLATED.has(text) || text.includes("{{")) continue

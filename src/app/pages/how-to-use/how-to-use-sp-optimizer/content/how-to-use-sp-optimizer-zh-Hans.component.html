@@ -4,8 +4,7 @@
   <h3 class="subsection-title">运作方式</h3>
   <app-how-to-use-figure [image]="images.survive" alt="炽焰咆哮虎的SP优化器结果">炽焰咆哮虎对环境中的攻击方：用52点SP承受60只中的53只。</app-how-to-use-figure>
   <p class="desktop-only">
-    面板位于配置的能力值下方，可以读成一句话：<strong>用最少的SP 承受 攻击方的 2发</strong>，或<strong>击倒 目标： 1发</strong
-    >。选择目标和门槛，点击<strong>优化</strong>查看结果。<strong>应用</strong>会把新的分配写入配置，<strong>放弃</strong>则保留原来的分配。
+    面板位于配置的能力值下方，可以读成一句话：<strong>用最少的SP承受攻击方，使其需要2发才能击倒</strong>，或<strong>在1发内击倒目标</strong>。选择目标和门槛，点击<strong>优化</strong>查看结果。<strong>应用</strong>会把新的分配写入配置，<strong>放弃</strong>则保留原来的分配。
   </p>
   <p class="mobile-only">面板位于配置的能力值下方。选择门槛，点击<strong>优化</strong>查看结果。<strong>应用</strong>会把新的分配写入配置，<strong>放弃</strong>则保留原来的分配。</p>
 
@@ -32,8 +31,8 @@
 
 <div class="subsection">
   <h3 class="subsection-title">击倒</h3>
-  <app-how-to-use-figure [image]="images.ko" alt="SP优化器的击倒结果">赛富豪要用暗影球确定2发击倒超级喷火龙Y，特攻需要22点SP。</app-how-to-use-figure>
-  <p>击倒会根据招式把SP分配给攻击或特攻，让对手被确定1发、2发、3发或4发击倒。</p>
+  <app-how-to-use-figure [image]="images.ko" alt="SP优化器的击倒结果">赛富豪要用暗影球2发击倒喷火龙-超级-Ｙ，特攻需要22点SP。</app-how-to-use-figure>
+  <p>击倒会根据招式把SP分配给攻击或特攻，让对手被1发、2发、3发或4发击倒。</p>
 
   <ul class="subsection-list">
     <li><strong>多个对手：</strong>在一对多中，会尽量击倒列表中更多的对手。</li>
@@ -54,8 +53,5 @@
 
 <div class="subsection">
   <h3 class="subsection-title">最佳结果</h3>
-  <p>
-    没有能达成目标的分配时，会提出最接近的分配，并显示接近的程度，例如<strong>最佳结果：乱数2发(28.9%)</strong>。完全没有能达成目标的分配时，会直接说明：
-    <strong>没有能达成这个击倒的分配</strong>或<strong>没有能承受这次攻击的分配</strong>。
-  </p>
+  <p>没有能达成目标的分配时，会提出最接近的分配，并显示接近的程度，例如<strong>最佳结果：乱数2发(28.9%)</strong>。完全没有能达成目标的分配时，会直接说明：<strong>没有能达成这个击倒的分配</strong>或<strong>没有能承受这次攻击的分配</strong>。</p>
 </div>

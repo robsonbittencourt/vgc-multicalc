@@ -7,8 +7,8 @@
   <h3 class="subsection-title">So funktioniert es</h3>
   <app-how-to-use-figure [image]="images.survive" alt="Ergebnis des SP-Optimierers für Fuegro">Fuegro gegen die Meta-Angreifer: Es übersteht 53 von 60 mit 52 SP.</app-how-to-use-figure>
   <p class="desktop-only">
-    Das Panel befindet sich unter den Statuswerten des Builds und liest sich wie ein Satz: <strong>Möglichst wenige SP ausgeben, um den 2HKO des Angreifers zu überstehen</strong> oder <strong>das Ziel mit OHKO zu besiegen</strong>. Wähle Ziel und
-    Schwelle, klicke auf <strong>Optimieren</strong> und prüfe das Ergebnis. <strong>Anwenden</strong> schreibt die neue Verteilung in den Build, <strong>Verwerfen</strong> behält die alte.
+    Das Panel befindet sich unter den Statuswerten des Builds und liest sich wie ein Satz: <strong>Möglichst wenige SP ausgeben zum Überstehen des 2HKO des Angreifers</strong> oder <strong>zum KO des Ziels per OHKO</strong>. Wähle Ziel und Schwelle,
+    klicke auf <strong>Optimieren</strong> und prüfe das Ergebnis. <strong>Anwenden</strong> schreibt die neue Verteilung in den Build, <strong>Verwerfen</strong> behält die alte.
   </p>
   <p class="mobile-only">
     Das Panel befindet sich unter den Statuswerten des Builds. Wähle die Schwelle, tippe auf <strong>Optimieren</strong> und prüfe das Ergebnis. <strong>Anwenden</strong> schreibt die neue Verteilung in den Build, <strong>Verwerfen</strong> behält
@@ -29,7 +29,7 @@
 
   <ul class="subsection-list">
     <li><strong>2HKO:</strong> übersteht einen Treffer. Beeren wie die Tsitrubeere zählen, wenn sie auslösen, auch mitten in Mehrfachattacken wie Trefferschwall.</li>
-    <li><strong>3HKO und 4HKO:</strong> übersteht zwei oder drei Treffer nacheinander. Die Effekte am Rundenende zwischen den Treffern zählen: Überreste, Grasfeld, Wetter, Verbrennung und Gift.</li>
+    <li><strong>3HKO und 4HKO:</strong> übersteht zwei oder drei Treffer nacheinander. Die Effekte am Rundenende zwischen den Treffern zählen: Überreste, Grasfeld, Wetter, Verbrennung und Vergiftung.</li>
     <li><strong>Viele Angreifer:</strong> In Viele vs Team schützt er gegen so viele Angreifer der Liste wie möglich. Das Ergebnis zeigt, wie viele abgedeckt sind und welcher der schlimmste Fall ist.</li>
     <li><strong>Kombinierte Angreifer:</strong> Sind zwei Angreifer kombiniert, findet er die Defensive, um beide Treffer in derselben Runde zu überstehen.</li>
     <li><strong>Gleichstand:</strong> Kosten zwei Verteilungen gleich viele SP, wählt er die mit mehr KP.</li>
@@ -53,8 +53,8 @@
   <ul class="subsection-list columns-2">
     <li><strong>unter Beibehaltung der SP:</strong> Die bereits verteilten SP bleiben, und der Optimierer fügt nur weitere hinzu.</li>
     <li><strong>mit Wesenswechsel:</strong> Der Optimierer darf zu einem Wesen wechseln, das SP spart, etwa Kühn oder Still zum Überstehen oder Hart oder Mäßig für ein KO.</li>
-    <li><strong>Roll-Stufe:</strong> Der Optimierer nutzt die Roll-Stufe der Berechnung. <strong>Hoch</strong> deckt alle Würfe ab, <strong>Mittel</strong> und <strong>Niedrig</strong> ignorieren die höchsten.</li>
-    <li><strong>Einsätze nacheinander:</strong> Mehrfach nacheinander eingesetzte Attacken werden mit den Statuswertveränderungen jedes Einsatzes berechnet.</li>
+    <li><strong>Roll-Stufe:</strong> Der Optimierer nutzt die Roll-Stufe der Berechnung. <strong>Hoch</strong> deckt alle Rolls ab, <strong>Mittel</strong> und <strong>Niedrig</strong> ignorieren die höchsten.</li>
+    <li><strong>Einsätze in Folge:</strong> Mehrfach nacheinander eingesetzte Attacken werden mit den Statuswertänderungen jedes Einsatzes berechnet.</li>
   </ul>
 </div>
 

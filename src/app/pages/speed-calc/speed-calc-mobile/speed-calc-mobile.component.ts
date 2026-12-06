@@ -4,7 +4,7 @@ import { InputAutocompleteComponent } from "@shared/input-autocomplete/input-aut
 import { InputSelectComponent } from "@shared/input-select/input-select.component"
 import { WidgetComponent } from "@shared/widget/widget.component"
 import { CalcStore } from "@store/calc-store"
-import { SELECT_POKEMON_LABEL } from "@store/utils/select-pokemon-label"
+import { pokemonInputLabel } from "@store/utils/select-pokemon-label"
 import { CustomSet } from "@store/custom-set"
 import { FieldStore } from "@store/field-store"
 import { SpeedCalcOptionsStore } from "@store/speed-calc-options-store"
@@ -137,11 +137,7 @@ export class SpeedCalcMobileComponent implements OnDestroy {
     return id ? this.store.findNullablePokemonById(id) : undefined
   })
 
-  editingPokemonName = computed(() => {
-    if (this.creationFlow.isCreating()) return SELECT_POKEMON_LABEL
-
-    return this.editingPokemon()?.name ?? ""
-  })
+  editingPokemonName = computed(() => pokemonInputLabel(this.editingPokemon()?.name ?? "", this.creationFlow.isCreating(), this.languageStore.language()))
 
   noPokemonSelected = computed(() => {
     const pokemon = this.editingPokemon() ?? this.store.team().activePokemon()

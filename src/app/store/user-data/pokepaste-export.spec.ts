@@ -1,5 +1,7 @@
 import { Ability, Move, MoveSet, Pokemon } from "@multicalc/model"
-import { toPokepasteText } from "@store/user-data/pokepaste-export"
+import { evsDescription, spsDescription, toPokepasteText } from "@store/user-data/pokepaste-export"
+import { registerUiTexts, translateTo } from "@app/i18n/ui-text"
+import { UI_TEXTS as UI_ES } from "@app/i18n/es/ui"
 
 describe("toPokepasteText", () => {
   it("should export a Pokémon in EV notation", async () => {
@@ -206,6 +208,28 @@ describe("toPokepasteText", () => {
     const text = await toPokepasteText(pokemon, false, true)
 
     expect(text).toBe(pasteWithTeraType)
+  })
+})
+
+describe("spsDescription", () => {
+  it("should name the stats in the language of the site", () => {
+    registerUiTexts("es", UI_ES)
+    const pokemon = new Pokemon("Rillaboom", { sps: { hp: 18, atk: 15, def: 1, spa: 2, spd: 11, spe: 21 } })
+
+    const description = spsDescription(pokemon, translateTo("es"))
+
+    expect(description).toBe("18 PS / 15 Atq / 1 Def / 2 AtEsp / 11 DefEsp / 21 Vel")
+  })
+})
+
+describe("evsDescription", () => {
+  it("should name the stats in the language of the site", () => {
+    registerUiTexts("es", UI_ES)
+    const pokemon = new Pokemon("Rillaboom", { sps: { hp: 18, atk: 15, def: 1, spa: 0, spd: 11, spe: 21 } })
+
+    const description = evsDescription(pokemon, translateTo("es"))
+
+    expect(description).toBe("140 PS / 116 Atq / 4 Def / 84 DefEsp / 164 Vel")
   })
 })
 

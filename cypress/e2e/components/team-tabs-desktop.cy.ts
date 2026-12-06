@@ -67,7 +67,7 @@ describe("Remove a Pokémon", () => {
 
     team.teamSizeIs(3)
     team.tabIsActive("Dragonite")
-    snackbar.messageIs("Pokemon deleted")
+    snackbar.messageIs("Pokémon deleted")
   })
 
   it("Should go back to the add mode when the last Pokémon is removed", () => {
@@ -95,7 +95,7 @@ describe("Duplicate a Pokémon", () => {
 
     team.teamSizeIs(5)
     team.pokemonTabsCountIs("Charizard", 2)
-    snackbar.messageIs("Pokemon duplicated")
+    snackbar.messageIs("Pokémon duplicated")
   })
 
   it("Should hide the duplicate action when the team is full", () => {

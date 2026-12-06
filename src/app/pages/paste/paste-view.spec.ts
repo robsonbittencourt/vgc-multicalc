@@ -1,7 +1,8 @@
 import { Ability, Move, MoveSet, Pokemon } from "@multicalc/model"
 import { buildPasteCards, sharedTeamPokemon, unlockErrorMessage, unreadablePasteMessage } from "@pages/paste/paste-view"
-import { registerUiTexts, translateTo } from "@app/i18n/ui-text"
+import { ENGLISH, registerUiTexts, translateTo } from "@app/i18n/ui-text"
 import { UI_TEXTS as UI_ES } from "@app/i18n/es/ui"
+import { spreadText } from "@shared/paste-card/paste-card"
 
 describe("paste view", () => {
   function incineroar(item = "Sitrus Berry"): Pokemon {
@@ -35,7 +36,12 @@ describe("paste view", () => {
           { name: "Knock Off", type: "dark" },
           { name: "Parting Shot", type: "dark" }
         ],
-        spread: "32\u00a0HP\u00a0/ 2\u00a0Def\u00a0/ 16\u00a0SpD\u00a0/ 15\u00a0Spe"
+        spread: [
+          { points: 32, stat: "HP" },
+          { points: 2, stat: "Def" },
+          { points: 16, stat: "SpD" },
+          { points: 15, stat: "Spe" }
+        ]
       })
     })
 
@@ -48,7 +54,7 @@ describe("paste view", () => {
     it("should show the points in EV when the team was shared in EV", () => {
       const [card] = buildPasteCards([incineroar()], false, [false])
 
-      expect(card.spread).toBe("252\u00a0HP\u00a0/ 12\u00a0Def\u00a0/ 124\u00a0SpD\u00a0/ 116\u00a0Spe")
+      expect(spreadText(card.spread, ENGLISH)).toBe("252\u00a0HP\u00a0/ 12\u00a0Def\u00a0/ 124\u00a0SpD\u00a0/ 116\u00a0Spe")
     })
 
     it("should leave the type out of an unknown move", () => {
@@ -82,7 +88,7 @@ describe("paste view", () => {
       expect(card.mega!.name).toBe("Floette-Mega")
       expect(card.mega!.ability).toBe("Fairy Aura")
       expect(card.mega!.type1).toBe("Fairy")
-      expect(card.spread).toBe("2\u00a0HP\u00a0/ 32\u00a0SpA\u00a0/ 32\u00a0Spe")
+      expect(spreadText(card.spread, ENGLISH)).toBe("2\u00a0HP\u00a0/ 32\u00a0SpA\u00a0/ 32\u00a0Spe")
     })
 
     it("should have no Mega form without a Mega Stone", () => {
@@ -148,15 +154,25 @@ describe("paste view", () => {
 
   describe("unlockErrorMessage", () => {
     it("should tell a wrong password", () => {
-      expect(unlockErrorMessage(true)).toBe("Wrong password.")
+      expect(unlockErrorMessage(true, ENGLISH)).toBe("Wrong password.")
     })
 
     it("should add the wait when a wrong password starts a lock", () => {
-      expect(unlockErrorMessage(true, 60)).toBe("Wrong password. Too many attempts. Try again in 1 minute.")
+      expect(unlockErrorMessage(true, ENGLISH, 60)).toBe("Wrong password. Too many attempts. Try again in 1 minute.")
     })
 
     it("should round the wait of a locked paste up to minutes", () => {
-      expect(unlockErrorMessage(false, 181)).toBe("Too many attempts. Try again in 4 minutes.")
+      expect(unlockErrorMessage(false, ENGLISH, 181)).toBe("Too many attempts. Try again in 4 minutes.")
+    })
+
+    it("should write the messages in the selected language", () => {
+      registerUiTexts("es", UI_ES)
+
+      const oneMinute = unlockErrorMessage(true, translateTo("es"), 60)
+      const minutes = unlockErrorMessage(false, translateTo("es"), 181)
+
+      expect(oneMinute).toBe("Contraseña incorrecta. Demasiados intentos. Inténtalo de nuevo en 1 minuto.")
+      expect(minutes).toBe("Demasiados intentos. Inténtalo de nuevo en 4 minutos.")
     })
   })
 })

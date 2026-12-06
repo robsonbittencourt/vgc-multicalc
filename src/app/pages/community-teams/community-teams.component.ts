@@ -50,6 +50,7 @@ import { localizedOptions } from "@shared/localize/localized-options"
 import { DATE_FORMATS, LanguageStore } from "@store/language-store"
 import { uiText } from "@app/i18n/ui-text"
 import { pokemonDisplayName } from "@data/i18n/localized-names"
+import { LocalizeNamePipe } from "@shared/localize/localize-name.pipe"
 import { TranslatePipe } from "@shared/localize/translate.pipe"
 
 type TeamsView = "compact" | "detailed"
@@ -86,6 +87,7 @@ const PLACEMENT_LABELS: Record<CommunityTeamPlacement, string> = { all: "", top8
     MatIcon,
     NgTemplateOutlet,
     DatePipe,
+    LocalizeNamePipe,
     TranslatePipe
   ],
   templateUrl: "./community-teams.component.html",
@@ -314,7 +316,7 @@ export class CommunityTeamsComponent {
   }
 
   cardDetails(team: CommunityTeamSummary): string {
-    return [team.event, team.hasSps ? "SPs" : "", team.replicaCode ? uiText("Replica", this.languageStore.language()) : ""].filter(Boolean).join(", ")
+    return [team.event, team.hasSps ? uiText("SPs", this.languageStore.language()) : "", team.replicaCode ? uiText("Replica", this.languageStore.language()) : ""].filter(Boolean).join(", ")
   }
 
   recordUse(pasteId: string) {

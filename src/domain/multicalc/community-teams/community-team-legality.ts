@@ -2,6 +2,8 @@ import { toID } from "@data/id"
 import { getPokemonData } from "@data/pokemon-data"
 import { getPokemonMoveset } from "@data/pokemon-moveset"
 import { getBaseName, getMegaFormName, isMegaStoneCompatible } from "@multicalc/model"
+import { ENGLISH_TEAM_TEXT, TeamTextTranslate } from "@multicalc/community-teams/community-team-submission"
+import { Language, localizedName, pokemonDisplayName } from "@data/i18n/localized-names"
 
 export type CommunityTeamSet = {
   species: string
@@ -17,37 +19,38 @@ const NO_ITEM = "none"
 const SPECIES_ALIASES: Record<string, string> = { aegislash: "Aegislash-Shield" }
 const DISTINCT_SPECIES = ["porygonz"]
 
-export function teamLegalityError(sets: CommunityTeamSet[]): string | undefined {
-  if (sets.length !== TEAM_SIZE) return `A team has ${TEAM_SIZE} Pokémon.`
+export function teamLegalityError(sets: CommunityTeamSet[], translate: TeamTextTranslate = ENGLISH_TEAM_TEXT, language: Language = "en"): string | undefined {
+  if (sets.length !== TEAM_SIZE) return translate("A team has {count} Pokémon.", { count: TEAM_SIZE })
 
   const repeatedSpecies = firstRepeated(sets.map(set => baseSpecies(set.species)))
 
-  if (repeatedSpecies) return `${displayName(repeatedSpecies)} is repeated. A team has one of each Pokémon.`
+  if (repeatedSpecies) return translate("{name} is repeated. A team has one of each Pokémon.", { name: pokemonDisplayName(displayName(repeatedSpecies), language) })
 
   const repeatedItem = firstRepeated(sets.map(set => set.item).filter((item): item is string => !!item && toID(item) !== NO_ITEM))
 
-  if (repeatedItem) return `${repeatedItem} is repeated. A team has one of each item.`
+  if (repeatedItem) return translate("{item} is repeated. A team has one of each item.", { item: localizedName("items", repeatedItem, language) })
 
-  return sets.map(setLegalityError).find(error => error !== undefined)
+  return sets.map(set => setLegalityError(set, translate, language)).find(error => error !== undefined)
 }
 
-function setLegalityError(set: CommunityTeamSet): string | undefined {
-  const name = displayName(set.species)
+function setLegalityError(set: CommunityTeamSet, translate: TeamTextTranslate, language: Language): string | undefined {
+  const species = displayName(set.species)
+  const name = pokemonDisplayName(species, language)
   const moves = set.moves.filter(move => move.trim() !== "")
   const learnset = getPokemonMoveset(speciesKey(set.species))!.learnset!.map(toID)
   const requiredMoves = Math.min(MAX_MOVES, learnset.length)
 
-  if (!set.nature) return `${name}: add the nature.`
-  if (set.ability && !abilities(set).includes(toID(set.ability))) return `${name}: ${set.ability} is not one of its abilities.`
-  if (moves.length < requiredMoves) return `${name}: add ${requiredMoves} moves.`
+  if (!set.nature) return translate("{name}: add the nature.", { name })
+  if (set.ability && !abilities(set).includes(toID(set.ability))) return translate("{name}: {ability} is not one of its abilities.", { name, ability: localizedName("abilities", set.ability, language) })
+  if (moves.length < requiredMoves) return translate("{name}: add {count} moves.", { name, count: requiredMoves })
 
   const repeatedMove = firstRepeated(moves)
 
-  if (repeatedMove) return `${name}: ${repeatedMove} is repeated.`
+  if (repeatedMove) return translate("{name}: {move} is repeated.", { name, move: localizedName("moves", repeatedMove, language) })
 
   const unlearned = moves.find(move => !learnset.includes(toID(move)))
 
-  if (unlearned) return `${name}: ${unlearned} is not learned.`
+  if (unlearned) return translate("{name}: {move} is not learned.", { name, move: localizedName("moves", unlearned, language) })
 
   return undefined
 }

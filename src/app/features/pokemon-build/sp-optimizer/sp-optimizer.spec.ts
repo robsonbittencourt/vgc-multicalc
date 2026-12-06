@@ -7,6 +7,8 @@ import { registerNames } from "@data/i18n/localized-names"
 import { NAMES as NAMES_ES } from "@data/i18n/es"
 import { registerUiTexts } from "@app/i18n/ui-text"
 import { UI_TEXTS as UI_ES } from "@app/i18n/es/ui"
+import { UI_TEXTS as UI_JA } from "@app/i18n/ja/ui"
+import { UI_TEXTS as UI_FR } from "@app/i18n/fr/ui"
 
 const empty: Stats = { hp: 0, atk: 0, def: 0, spa: 0, spd: 0, spe: 0 }
 
@@ -149,6 +151,16 @@ describe("SpOptimizer", () => {
       expect(sps).toEqual("SPs")
       expect(evs).toEqual("EVs")
     })
+
+    it("should write the unit as the selected language writes it", () => {
+      registerUiTexts("fr", UI_FR)
+      const source = { ...setup().source, language: () => "fr" as const }
+      const optimizer = new SpOptimizer(source)
+
+      const sps = optimizer.spLabel()
+
+      expect(sps).toEqual("SP")
+    })
   })
 
   describe("panel visibility", () => {
@@ -205,33 +217,95 @@ describe("SpOptimizer", () => {
       const { optimizer } = setup()
 
       expect(optimizer.goalLabel()).toEqual("survive")
-      expect(optimizer.goalTailLabel()).toEqual("the attacker's")
+    })
+
+    it("should build the survival sentence around the goal, the threshold and the chance", () => {
+      const { optimizer } = setup()
+
+      const sentence = optimizer.goalSentence()
+
+      expect(sentence).toEqual([
+        { key: "text-0", kind: "text", text: "Spend the fewest SPs to" },
+        { key: "goal", kind: "goal", text: "" },
+        { key: "text-2", kind: "text", text: "the attacker's" },
+        { key: "threshold", kind: "threshold", text: "" },
+        { key: "chance", kind: "chance", text: "" },
+        { key: "text-6", kind: "text", text: "of the time" }
+      ])
+    })
+
+    it("should start the mobile phrase with the goal", () => {
+      const { optimizer } = damageSetup()
+
+      const phrase = optimizer.goalPhrase()
+
+      expect(phrase).toEqual([
+        { key: "goal", kind: "goal", text: "" },
+        { key: "text-2", kind: "text", text: "the target with" },
+        { key: "threshold", kind: "threshold", text: "" },
+        { key: "chance", kind: "chance", text: "" },
+        { key: "text-6", kind: "text", text: "of the time" }
+      ])
     })
 
     it("should describe the KO goal in the damage mode", () => {
       const { optimizer } = damageSetup()
 
       expect(optimizer.goalLabel()).toEqual("KO")
-      expect(optimizer.goalTailLabel()).toEqual("the target with")
+    })
+
+    it("should build the KO sentence around the goal, the threshold and the chance", () => {
+      const { optimizer } = damageSetup()
+
+      const sentence = optimizer.goalSentence()
+
+      expect(sentence.map(part => part.text || part.kind)).toEqual(["Spend the fewest SPs to", "goal", "the target with", "threshold", "chance", "of the time"])
+    })
+
+    it("should start the mobile survival phrase with the goal", () => {
+      const { optimizer } = setup()
+
+      const phrase = optimizer.goalPhrase()
+
+      expect(phrase.map(part => part.text || part.kind)).toEqual(["goal", "the attacker's", "threshold", "chance", "of the time"])
     })
   })
 
-  describe("successTailLabel", () => {
-    it("should end the sentence with the success chance alone when nobody alternates Protect", () => {
-      const { optimizer } = setup()
-
-      const label = optimizer.successTailLabel()
-
-      expect(label).toEqual("of the time")
-    })
-
-    it("should end the sentence with the alternating Protect of the optimized Pokémon", () => {
+  describe("goal sentence with alternating Protect", () => {
+    it("should end the survival sentence with the alternating Protect of the optimized Pokémon", () => {
       const { source, optimizer } = setup()
       source.alternatingProtect.set({ defending: true, target: false })
 
-      const label = optimizer.successTailLabel()
+      const sentence = optimizer.goalSentence()
 
-      expect(label).toEqual("of the time with alternating Protect")
+      expect(sentence.map(part => part.text || part.kind)).toEqual(["Spend the fewest SPs to", "goal", "the attacker's", "threshold", "chance", "of the time with alternating Protect"])
+    })
+
+    it("should end the mobile survival phrase with the alternating Protect of the optimized Pokémon", () => {
+      const { source, optimizer } = setup()
+      source.alternatingProtect.set({ defending: true, target: false })
+
+      const phrase = optimizer.goalPhrase()
+
+      expect(phrase.map(part => part.text || part.kind)).toEqual(["goal", "the attacker's", "threshold", "chance", "of the time with alternating Protect"])
+    })
+
+    it("should end the KO sentence with the alternating Protect of the target", () => {
+      const { source, optimizer } = damageSetup()
+      source.alternatingProtect.set({ defending: false, target: true })
+
+      const sentence = optimizer.goalSentence()
+
+      expect(sentence.map(part => part.text || part.kind)).toEqual(["Spend the fewest SPs to", "goal", "the target with", "threshold", "chance", "of the time against alternating Protect"])
+    })
+
+    it("should end the mobile KO phrase with the alternating Protect of the target", () => {
+      const { source, optimizer } = damageSetup()
+      source.alternatingProtect.set({ defending: false, target: true })
+
+      const phrase = optimizer.goalPhrase()
+
+      expect(phrase.map(part => part.text || part.kind)).toEqual(["goal", "the target with", "threshold", "chance", "of the time against alternating Protect"])
     })
   })
 
@@ -1123,6 +1197,7 @@ describe("SpOptimizer", () => {
     beforeAll(() => {
       registerNames("es", NAMES_ES)
       registerUiTexts("es", UI_ES)
+      registerUiTexts("ja", UI_JA)
     })
 
     it("should write the labels and the Pokémon names in the selected language", () => {
@@ -1133,6 +1208,15 @@ describe("SpOptimizer", () => {
       const label = optimizer.impossibleLabel()
 
       expect(label).toEqual("Ningún spread sobrevive a Melenaleteo")
+    })
+
+    it("should follow the word order of the selected language in the sentence", () => {
+      const source = { ...setup().source, language: () => "ja" as const, canOptimizeBulk: signal(false), canOptimizeDamage: signal(true) }
+      const optimizer = new SpOptimizer(source)
+
+      const sentence = optimizer.goalSentence()
+
+      expect(sentence.map(part => part.text || part.kind)).toEqual(["最小のSPで相手を", "threshold", "で", "chance", "の確率で", "goal"])
     })
   })
 })

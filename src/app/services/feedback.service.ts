@@ -43,7 +43,7 @@ export class FeedbackService {
 export function feedbackErrorMessage(error: unknown): string {
   if (!(error instanceof FeedbackRejectedError)) return "Feedback not sent. Check your connection and try again."
   if (error.status === 429 && error.reason === DAILY_LIMIT_REASON) return "Feedback is closed for today. Try again tomorrow."
-  if (error.status === 429) return "Too many feedbacks from you. Try again in an hour."
+  if (error.status === 429) return "Too many messages from you. Try again in an hour."
   if (error.status === 413) return "The images are too large. Remove one and try again."
 
   return "Feedback not sent. Try again later."

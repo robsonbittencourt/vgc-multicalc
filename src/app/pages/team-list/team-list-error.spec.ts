@@ -1,6 +1,7 @@
 import { checkTeamListSize, InvalidTeamListError, teamListErrorMessage } from "@pages/team-list/team-list-error"
 import { registerUiTexts, translateTo } from "@app/i18n/ui-text"
 import { UI_TEXTS as UI_ES } from "@app/i18n/es/ui"
+import { UI_TEXTS as UI_FR } from "@app/i18n/fr/ui"
 import { InvalidNamesError } from "@store/user-data/import-name-validation"
 import { PasteNotFoundError, ProtectedPasteError } from "@store/user-data/poke-paste-parser.service"
 import { InvalidSpsError, UnknownPokemonError } from "@store/user-data/pokepaste-import"
@@ -87,13 +88,21 @@ describe("team-list-error", () => {
       it("should translate the size limit of the team list", () => {
         const message = teamListErrorMessage(new InvalidTeamListError("A team list has at most {count} Pokémon.", { count: 6 }), true, spanish)
 
-        expect(message).toBe("Una lista de equipos tiene como máximo 6 Pokémon.")
+        expect(message).toBe("Una lista de equipo tiene como máximo 6 Pokémon.")
       })
 
       it("should translate the invalid spreads with the unit of the points", () => {
         const message = teamListErrorMessage(new InvalidSpsError(), false, spanish)
 
         expect(message).toBe("EVs no válidos. Revisa los spreads y la opción SP/EV.")
+      })
+
+      it("should write the unit of the points as the language writes it", () => {
+        registerUiTexts("fr", UI_FR)
+
+        const message = teamListErrorMessage(new InvalidSpsError(), true, translateTo("fr"))
+
+        expect(message).toBe("SP invalides. Vérifiez les répartitions et l’option SP/EV.")
       })
 
       it("should translate the unknown Pokémon and a missing name", () => {

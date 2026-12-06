@@ -29,7 +29,7 @@ const FAQ = [
   },
   {
     question: "Does VGC Multi Calc support Pokémon Champions?",
-    answer: "Yes. Pokémon Champions is the default mode, with its Regulations, Mega Evolutions, Stat Points and all available Pokémon, moves, abilities and items. Use the Champions / National Dex switch in the header to change modes."
+    answer: "Yes. Pokémon Champions is the default mode, with its Regulations, Mega Evolutions, Stat Points and all available Pokémon, moves, abilities and items. Use the Champions / National Dex switch in the Menu to change modes."
   }
 ]
 const OG_IMAGE = "https://vgcmulticalc.com/assets/icons/calc-512x512.png"

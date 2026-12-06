@@ -42,23 +42,33 @@
         <div class="optimizer-slot">
           <div class="optimizer-sentence" [class.optimizer-slot-hidden]="!optimizer().showOptimizeOptions() || optimizationImpossible()">
             <span class="optimizer-goal-phrase">
-              <span class="optimizer-word">{{ "Spend the fewest {points} to" | t: { points: optimizer().spLabel() } }}</span>
-              @if (optimizer().showModeToggle()) {
-                <app-segmented-control surface="widget" [ariaLabel]="'Optimization goal' | t" data-cy="optimize-mode" [options]="optimizeModeOptions" [value]="optimizer().activeOptimizeMode()" (valueChange)="optimizer().selectMode($event)" />
-              } @else {
-                <span class="optimizer-goal-fixed" data-cy="optimize-mode-fixed">{{ optimizer().goalLabel() }}</span>
+              @for (part of optimizer().goalSentence(); track part.key; let last = $last) {
+                @switch (part.kind) {
+                  @case ("goal") {
+                    @if (optimizer().showModeToggle()) {
+                      <app-segmented-control surface="widget" [ariaLabel]="'Optimization goal' | t" data-cy="optimize-mode" [options]="optimizeModeOptions" [value]="optimizer().activeOptimizeMode()" (valueChange)="optimizer().selectMode($event)" />
+                    } @else {
+                      <span class="optimizer-goal-fixed" data-cy="optimize-mode-fixed">{{ optimizer().goalLabel() }}</span>
+                    }
+                  }
+                  @case ("threshold") {
+                    <app-input-select class="threshold-select" [(value)]="optimizer().survivalThreshold" [allValues]="optimizer().thresholdOptions()" data-cy="survival-threshold-select" />
+                  }
+                  @case ("chance") {
+                    <app-input-autocomplete
+                      class="success-chance-input"
+                      [value]="optimizer().successChanceText()"
+                      [allValues]="optimizer().successChanceOptions"
+                      [emitOnType]="true"
+                      [showAllOptions]="true"
+                      (valueChange)="optimizer().changeSuccessChance($event)"
+                      data-cy="success-chance-input" />
+                  }
+                  @default {
+                    <span class="optimizer-word" [attr.data-cy]="last ? 'optimizer-success-tail' : null">{{ part.text }}</span>
+                  }
+                }
               }
-              <span class="optimizer-word">{{ optimizer().goalTailLabel() }}</span>
-              <app-input-select class="threshold-select" [(value)]="optimizer().survivalThreshold" [allValues]="optimizer().thresholdOptions()" data-cy="survival-threshold-select" />
-              <app-input-autocomplete
-                class="success-chance-input"
-                [value]="optimizer().successChanceText()"
-                [allValues]="optimizer().successChanceOptions"
-                [emitOnType]="true"
-                [showAllOptions]="true"
-                (valueChange)="optimizer().changeSuccessChance($event)"
-                data-cy="success-chance-input" />
-              <span class="optimizer-word" data-cy="optimizer-success-tail">{{ optimizer().successTailLabel() }}</span>
             </span>
           </div>
 

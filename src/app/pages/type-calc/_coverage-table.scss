@@ -78,6 +78,7 @@ app-pokemon-sprite {
   border-bottom: 0.125em solid var(--grid-line);
   border-left: 0.125em solid var(--grid-line);
   padding: var(--space-sm) var(--space-sm);
+  word-break: keep-all;
 }
 
 .type-header {

@@ -13,7 +13,7 @@ const WEATHER_KO: Record<string, string> = {
   Sun: "쾌청",
   Rain: "비",
   Sand: "모래바람",
-  Snow: "설경",
+  Snow: "눈",
   "Harsh Sunshine": "아주 강한 햇살",
   "Heavy Rain": "강한 비",
   "Strong Winds": "난기류"
@@ -25,7 +25,7 @@ const END_OF_TURN_KO: Record<string, string> = {
   "toxic damage": "맹독 데미지",
   "burn damage": "화상 데미지",
   "reduced burn damage": "감소된 화상 데미지",
-  "trapping damage": "속박 데미지",
+  "trapping damage": "조이기 데미지",
   "Sea of Fire damage": "불바다 데미지"
 }
 
@@ -219,6 +219,6 @@ export const DESCRIPTION_KO: DescriptionLanguage = {
   staminaConsidered: () => ` (${nameKo("Stamina")} 포함)`,
   statChangesConsidered: " (능력 변화 포함)",
   overTurns: turns => ` (${turns}턴)`,
-  and: "＆",
+  and: "&",
   worstMoveEver: "역대 최악의 기술일지도 모른다"
 }

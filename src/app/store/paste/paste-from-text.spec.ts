@@ -1,5 +1,6 @@
 import { registerUiTexts, translateTo } from "@app/i18n/ui-text"
 import { UI_TEXTS as UI_ES } from "@app/i18n/es/ui"
+import { UI_TEXTS as UI_FR } from "@app/i18n/fr/ui"
 import { buildSharedTeamFromText, PasteTextOptions, unknownPokemonList } from "@store/paste/paste-from-text"
 import { UnknownPokemonError } from "@store/user-data/pokepaste-import"
 
@@ -97,6 +98,15 @@ describe("buildSharedTeamFromText", () => {
     const error = await buildSharedTeamFromText("", "Incineroar @ SitrusBerry\n- Fakeout", options).catch(e => e)
 
     expect(error.describe(translateTo("es"))).toBe('Nombres desconocidos: Incineroar: objeto "SitrusBerry", movimiento "Fakeout". Revisa los nombres.')
+  })
+
+  it("should describe the invalid spreads with the unit of the points in the given language", async () => {
+    registerUiTexts("fr", UI_FR)
+    const evs = incineroar.replace("32 HP / 2 Def / 32 SpD", "252 HP / 12 Def / 252 SpD")
+
+    const error = await buildSharedTeamFromText("", evs, options).catch(e => e)
+
+    expect(error.describe(translateTo("fr"))).toBe("SP invalides. Vérifiez les répartitions et l’option SP/EV.")
   })
 
   it("should let an unexpected failure through", async () => {

@@ -248,7 +248,7 @@ export class TeamComponent {
     const team = previousTeam.duplicateMember(memberId)
 
     this.store.replaceActiveTeam(team)
-    this.snackbar.open("Pokemon duplicated")
+    this.snackbar.open("Pokémon duplicated")
   }
 
   removePokemon() {
@@ -271,7 +271,7 @@ export class TeamComponent {
       this.startAddingPokemon()
     }
 
-    this.snackbar.open("Pokemon deleted")
+    this.snackbar.open("Pokémon deleted")
   }
 
   selectSecondAttacker() {
@@ -318,6 +318,6 @@ export class TeamComponent {
 
     this.addingPokemon.set(false)
     this.teamMemberSelected.emit(importedPokemon.id)
-    this.snackbar.open("Pokemon imported")
+    this.snackbar.open("Pokémon imported")
   }
 }

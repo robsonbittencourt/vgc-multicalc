@@ -52,7 +52,7 @@
     <mat-button-toggle-group class="toggle-field-group" [hideSingleSelectionIndicator]="true" [disabled]="pledgeCombinedByAlly() !== undefined" data-cy="ally-pledge">
       @for (pledge of pledgeOptions(); track pledge) {
         <mat-button-toggle [checked]="pledge === selectedAllyPledge()" (change)="allyPledgeSelected(pledge)" [attr.data-cy]="'ally-pledge-' + pledgeLabel(pledge)">
-          {{ pledgeLabel(pledge) }}
+          {{ pledge ? (pledgeLabel(pledge) | localizeName: "types") : ("None" | t) }}
         </mat-button-toggle>
       }
     </mat-button-toggle-group>

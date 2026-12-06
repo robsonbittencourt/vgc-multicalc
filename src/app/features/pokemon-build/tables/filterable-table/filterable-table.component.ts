@@ -10,12 +10,14 @@ import { ActiveFilter, ColumnConfig, LinkedTableData, TableData } from "./filter
 import { TableDataFilterService } from "./table-data-filter.service"
 import { TemplateRef } from "@angular/core"
 import { TranslatePipe } from "@shared/localize/translate.pipe"
-import { LocalizeNamePipe } from "@shared/localize/localize-name.pipe"
+import { LanguageStore } from "@store/language-store"
+import { localizedName } from "@data/i18n/localized-names"
+import { uiText } from "@app/i18n/ui-text"
 
 @Component({
   selector: "app-filterable-table",
   standalone: true,
-  imports: [CommonModule, ScrollingModule, MatTooltip, MatIcon, TypeComboBoxComponent, HiddenDirective, PokemonSpriteComponent, TranslatePipe, LocalizeNamePipe],
+  imports: [CommonModule, ScrollingModule, MatTooltip, MatIcon, TypeComboBoxComponent, HiddenDirective, PokemonSpriteComponent, TranslatePipe],
   templateUrl: "./filterable-table.component.html",
   styleUrls: ["./filterable-table.component.scss"],
   host: { "[class.mobile]": "isMobile()", "[class.fill-height]": "fillHeight()", "[style.--table-row-height.px]": "rowHeight()" }
@@ -23,6 +25,7 @@ import { LocalizeNamePipe } from "@shared/localize/localize-name.pipe"
 export class FilterableTableComponent<T extends Record<string, any>> implements AfterViewInit {
   filterService = inject(TableDataFilterService)
   private host = inject(ElementRef)
+  private languageStore = inject(LanguageStore)
 
   data = input.required<TableData<T>[]>()
   selectedValues = input.required<string[]>()
@@ -100,14 +103,30 @@ export class FilterableTableComponent<T extends Record<string, any>> implements 
     const field = this.currentFilterField()
     if (!field) return []
 
-    return this.columns()
-      .find(col => col.field === field)
-      ?.filterValues?.map(value => ({ value: value, label: value }))
+    const column = this.columns().find(col => col.field === field)
+
+    return column?.filterValues?.map(value => ({ value: value, label: this.filterLabel(column, value) }))
   })
 
   currentFilterConfig = computed(() => {
     return this.columns().find(col => col.field === this.currentFilterField())
   })
+
+  filterTagLabel(filter: ActiveFilter): string {
+    const column = this.columns().find(col => String(col.field) === filter.field)
+
+    return this.filterLabel(column, filter.value)
+  }
+
+  private filterLabel(column: ColumnConfig<T> | undefined, value: string): string {
+    if (column?.filterLabelFn) return column.filterLabelFn(value)
+
+    const language = this.languageStore.language()
+
+    if (column?.isPokemonType) return localizedName("types", value, language)
+
+    return uiText(value, language)
+  }
 
   gridTemplateColumnsSize = computed(() => {
     return this.columns()

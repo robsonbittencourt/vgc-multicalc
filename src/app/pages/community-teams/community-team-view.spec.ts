@@ -2,6 +2,8 @@ import { CommunityTeamSet, CommunityTeamSpecies, SubmittedTeam, VgcPastesTeam } 
 import { calcTeamPokemon, pasteCalcPokemon, teamSpecies, toCommunityTeamView, toSubmittedTeamView } from "@pages/community-teams/community-team-view"
 import { Pokemon } from "@multicalc/model"
 import { SharedTeam } from "@store/paste/shared-team"
+import { spreadText } from "@shared/paste-card/paste-card"
+import { ENGLISH } from "@app/i18n/ui-text"
 
 function team(members: CommunityTeamSpecies[]): VgcPastesTeam {
   return {
@@ -47,7 +49,7 @@ describe("toCommunityTeamView", () => {
     expect(card.ability).toBe("Blaze")
     expect(card.nature).toBe("Careful")
     expect(card.moves.map(move => move.name)).toEqual(["Fake Out", "Knock Off", "Parting Shot", "Protect"])
-    expect(card.spread).toBe("32 HP / 2 Atk / 16 Def / 16 SpD")
+    expect(spreadText(card.spread, ENGLISH)).toBe("32 HP / 2 Atk / 16 Def / 16 SpD")
   })
 
   it("should show the ability of the paste on the base form of a Mega Evolution", () => {
@@ -67,7 +69,7 @@ describe("toCommunityTeamView", () => {
     expect(card.nature).toBeUndefined()
     expect(card.natureBoost).toBeUndefined()
     expect(card.natureDrop).toBeUndefined()
-    expect(card.spread).toBe("")
+    expect(spreadText(card.spread, ENGLISH)).toBe("")
     expect(card.moves.map(move => move.name)).toEqual(["Earthquake", "Rock Slide"])
   })
 
@@ -85,7 +87,7 @@ describe("toCommunityTeamView", () => {
     expect(card.item).toBe("Choice Scarf")
     expect(card.ability).toBeUndefined()
     expect(card.nature).toBeUndefined()
-    expect(card.spread).toBe("")
+    expect(spreadText(card.spread, ENGLISH)).toBe("")
     expect(card.moves).toEqual([])
   })
 
@@ -149,7 +151,7 @@ describe("toSubmittedTeamView", () => {
     expect(view.cards.map(card => card.name)).toEqual(["Pelipper", "Dragonite", "Archaludon"])
     expect(view.cards[0].ability).toBe("Drizzle")
     expect(view.cards[0].nature).toBe("Modest")
-    expect(view.cards[0].spread).toBe("2\u00a0HP\u00a0/ 32\u00a0SpA")
+    expect(spreadText(view.cards[0].spread, ENGLISH)).toBe("2\u00a0HP\u00a0/ 32\u00a0SpA")
     expect(view.cards[1].mega!.name).toBe("Dragonite-Mega")
   })
 

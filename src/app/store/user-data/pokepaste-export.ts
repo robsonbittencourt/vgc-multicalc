@@ -1,5 +1,6 @@
 import { Pokemon } from "@multicalc/model"
 import { spToEv } from "@multicalc/utils"
+import { ENGLISH, Translate } from "@app/i18n/ui-text"
 
 export async function toPokepasteText(pokemon: Pokemon, useSpsMode: boolean, includeTeraType: boolean, includePoints = true): Promise<string> {
   let text = `${nameForExport(pokemon.name)} @ ${pokemon.item}\nAbility: ${pokemon.ability.name}\nLevel: ${pokemon.level}\n`
@@ -28,7 +29,7 @@ function nameForExport(name: string): string {
   return name
 }
 
-export function evsDescription(pokemon: Pokemon): string {
+export function evsDescription(pokemon: Pokemon, translate: Translate = ENGLISH): string {
   const evs: string[] = []
 
   const stats: [keyof typeof pokemon.sps, string][] = [
@@ -42,21 +43,21 @@ export function evsDescription(pokemon: Pokemon): string {
 
   for (const [stat, label] of stats) {
     const ev = spToEv(pokemon.sps[stat])
-    if (ev) evs.push(`${ev} ${label}`)
+    if (ev) evs.push(`${ev} ${translate(label)}`)
   }
 
   return evs.join(" / ")
 }
 
-export function spsDescription(pokemon: Pokemon): string {
+export function spsDescription(pokemon: Pokemon, translate: Translate = ENGLISH): string {
   const sps: string[] = []
 
-  if (pokemon.sps.hp) sps.push(`${pokemon.sps.hp} HP`)
-  if (pokemon.sps.atk) sps.push(`${pokemon.sps.atk} Atk`)
-  if (pokemon.sps.def) sps.push(`${pokemon.sps.def} Def`)
-  if (pokemon.sps.spa) sps.push(`${pokemon.sps.spa} SpA`)
-  if (pokemon.sps.spd) sps.push(`${pokemon.sps.spd} SpD`)
-  if (pokemon.sps.spe) sps.push(`${pokemon.sps.spe} Spe`)
+  if (pokemon.sps.hp) sps.push(`${pokemon.sps.hp} ${translate("HP")}`)
+  if (pokemon.sps.atk) sps.push(`${pokemon.sps.atk} ${translate("Atk")}`)
+  if (pokemon.sps.def) sps.push(`${pokemon.sps.def} ${translate("Def")}`)
+  if (pokemon.sps.spa) sps.push(`${pokemon.sps.spa} ${translate("SpA")}`)
+  if (pokemon.sps.spd) sps.push(`${pokemon.sps.spd} ${translate("SpD")}`)
+  if (pokemon.sps.spe) sps.push(`${pokemon.sps.spe} ${translate("Spe")}`)
 
   return sps.join(" / ")
 }

@@ -135,8 +135,8 @@ export class PastePageComponent implements OnInit {
   }
 
   private unlockFailure(error: unknown): string {
-    if (error instanceof WrongPasswordError) return unlockErrorMessage(true, error.retryAfter)
-    if (error instanceof PasteLockedError) return unlockErrorMessage(false, error.retryAfter)
+    if (error instanceof WrongPasswordError) return unlockErrorMessage(true, translateTo(this.languageStore.language()), error.retryAfter)
+    if (error instanceof PasteLockedError) return unlockErrorMessage(false, translateTo(this.languageStore.language()), error.retryAfter)
 
     console.error(error)
 

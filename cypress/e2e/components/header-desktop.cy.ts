@@ -81,11 +81,11 @@ describe("Unknown route", () => {
   it("Should show the not found page with a link back to the home", () => {
     cy.visit("/this-route-does-not-exist", { failOnStatusCode: false })
 
-    cy.contains("Ops... This page does not exist").should("be.visible")
+    cy.contains("Oops... This page does not exist").should("be.visible")
 
     cy.contains("Return to home").click()
 
-    cy.contains("Ops... This page does not exist").should("not.exist")
+    cy.contains("Oops... This page does not exist").should("not.exist")
     header.onlyActiveMenuOptionIs("one-vs-one")
   })
 })

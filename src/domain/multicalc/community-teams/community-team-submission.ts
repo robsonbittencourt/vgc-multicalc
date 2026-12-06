@@ -48,21 +48,25 @@ export function isReplicaCode(replicaCode: string): boolean {
   return REPLICA_CODE_PATTERN.test(replicaCode)
 }
 
-export function submissionError(fields: CommunityTeamSubmissionFields): string | undefined {
+export type TeamTextTranslate = (text: string, params?: Record<string, string | number>) => string
+
+export const ENGLISH_TEAM_TEXT: TeamTextTranslate = (text, params = {}) => text.replace(/\{(\w+)\}/g, (_, key: string) => String(params[key]))
+
+export function submissionError(fields: CommunityTeamSubmissionFields, translate: TeamTextTranslate = ENGLISH_TEAM_TEXT): string | undefined {
   const handle = normalizeHandle(fields.handle)
   const replicaCode = normalizeReplicaCode(fields.replicaCode)
 
-  if (!fields.name.trim()) return "Add the team name."
-  if (fields.name.trim().length < MIN_NAME_LENGTH || !LETTER_PATTERN.test(fields.name)) return `The team name has at least ${MIN_NAME_LENGTH} characters and a letter.`
-  if (fields.name.trim().length > MAX_NAME_LENGTH) return `The team name has more than ${MAX_NAME_LENGTH} characters.`
-  if (!fields.player.trim()) return "Add the creator."
-  if (fields.player.trim().length < MIN_PLAYER_LENGTH) return `The creator has at least ${MIN_PLAYER_LENGTH} characters.`
-  if (fields.player.trim().length > MAX_PLAYER_LENGTH) return `The creator has more than ${MAX_PLAYER_LENGTH} characters.`
-  if (handle && !HANDLE_PATTERN.test(handle)) return "The Twitter handle has up to 15 letters, numbers or underscores."
-  if (fields.event.trim().length > MAX_EVENT_LENGTH) return `The event has more than ${MAX_EVENT_LENGTH} characters.`
-  if (replicaCode && !isReplicaCode(replicaCode)) return "The replica code has 10 letters and numbers."
-  if (fields.placement.trim() && !PLACEMENT_PATTERN.test(fields.placement.trim())) return "Use a placement like Champion, 2nd, Top 8 or 5th."
-  if ([fields.name, fields.player, fields.event].some(text => LINK_PATTERN.test(text))) return "Links are not allowed."
+  if (!fields.name.trim()) return translate("Add the team name.")
+  if (fields.name.trim().length < MIN_NAME_LENGTH || !LETTER_PATTERN.test(fields.name)) return translate("The team name has at least {count} characters and a letter.", { count: MIN_NAME_LENGTH })
+  if (fields.name.trim().length > MAX_NAME_LENGTH) return translate("The team name has more than {count} characters.", { count: MAX_NAME_LENGTH })
+  if (!fields.player.trim()) return translate("Add the creator.")
+  if (fields.player.trim().length < MIN_PLAYER_LENGTH) return translate("The creator has at least {count} characters.", { count: MIN_PLAYER_LENGTH })
+  if (fields.player.trim().length > MAX_PLAYER_LENGTH) return translate("The creator has more than {count} characters.", { count: MAX_PLAYER_LENGTH })
+  if (handle && !HANDLE_PATTERN.test(handle)) return translate("The Twitter handle has up to 15 letters, numbers or underscores.")
+  if (fields.event.trim().length > MAX_EVENT_LENGTH) return translate("The event has more than {count} characters.", { count: MAX_EVENT_LENGTH })
+  if (replicaCode && !isReplicaCode(replicaCode)) return translate("The replica code has 10 letters and numbers.")
+  if (fields.placement.trim() && !PLACEMENT_PATTERN.test(fields.placement.trim())) return translate("Use a placement like Champion, 2nd, Top 8 or 5th.")
+  if ([fields.name, fields.player, fields.event].some(text => LINK_PATTERN.test(text))) return translate("Links are not allowed.")
 
   return undefined
 }

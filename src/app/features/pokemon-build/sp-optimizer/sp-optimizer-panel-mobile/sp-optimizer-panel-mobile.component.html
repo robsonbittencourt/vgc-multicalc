@@ -10,18 +10,29 @@
       @if (optimizer().showOptimizeOptions() && !optimizationImpossible()) {
         <div class="optimizer-sentence">
           <div class="optimizer-phrase">
-            <span class="optimizer-goal-fixed" data-cy="optimize-mode-fixed-mobile">{{ optimizer().goalLabel() }}</span>
-            <span class="optimizer-word">{{ optimizer().goalTailLabel() }}</span>
-            <app-input-select class="threshold-select" [(value)]="optimizer().survivalThreshold" [allValues]="optimizer().thresholdOptions()" data-cy="survival-threshold-select-mobile" />
-            <app-input-autocomplete
-              class="success-chance-input"
-              [value]="optimizer().successChanceText()"
-              [allValues]="optimizer().successChanceOptions"
-              [emitOnType]="true"
-              [showAllOptions]="true"
-              (valueChange)="optimizer().changeSuccessChance($event)"
-              data-cy="success-chance-input-mobile" />
-            <span class="optimizer-word" data-cy="optimizer-success-tail-mobile">{{ optimizer().successTailLabel() }}</span>
+            @for (part of optimizer().goalPhrase(); track part.key; let last = $last) {
+              @switch (part.kind) {
+                @case ("goal") {
+                  <span class="optimizer-goal-fixed" data-cy="optimize-mode-fixed-mobile">{{ optimizer().goalLabel() }}</span>
+                }
+                @case ("threshold") {
+                  <app-input-select class="threshold-select" [(value)]="optimizer().survivalThreshold" [allValues]="optimizer().thresholdOptions()" data-cy="survival-threshold-select-mobile" />
+                }
+                @case ("chance") {
+                  <app-input-autocomplete
+                    class="success-chance-input"
+                    [value]="optimizer().successChanceText()"
+                    [allValues]="optimizer().successChanceOptions"
+                    [emitOnType]="true"
+                    [showAllOptions]="true"
+                    (valueChange)="optimizer().changeSuccessChance($event)"
+                    data-cy="success-chance-input-mobile" />
+                }
+                @default {
+                  <span class="optimizer-word" [attr.data-cy]="last ? 'optimizer-success-tail-mobile' : null">{{ part.text }}</span>
+                }
+              }
+            }
           </div>
         </div>
 

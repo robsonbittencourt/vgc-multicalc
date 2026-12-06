@@ -106,7 +106,7 @@ export function buildAttackerDescriptionJa(description: RawDesc) {
   if (description.rivalry) parts.push(`${nameJa("Rivalry")}${description.rivalry === "buffed" ? "強化" : "弱化"}`)
   if (description.attackerTypes) parts.push(`(${typesJa(description.attackerTypes)})`)
   if (description.isStellarFirstUse) parts.push("(初回)")
-  if (description.alliesFainted) parts.push(`味方${Math.min(5, description.alliesFainted)}体ひんし`)
+  if (description.alliesFainted) parts.push(`味方${Math.min(5, description.alliesFainted)}匹ひんし`)
   if (description.isBeadsOfRuin) parts.push(`${nameJa("Beads of Ruin")}あり`)
   if (description.isSwordOfRuin) parts.push(`${nameJa("Sword of Ruin")}あり`)
   if (description.isHelpingHand) parts.push(`${nameJa("Helping Hand")}あり`)
