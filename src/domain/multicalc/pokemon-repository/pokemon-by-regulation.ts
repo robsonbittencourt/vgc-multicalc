@@ -1,3 +1,4 @@
+import { isCosmeticForm } from "@data/cosmetic-forms"
 import { topUsageByRegulation } from "@data/top-usage-regulation"
 import { Ability } from "@multicalc/model/ability"
 import { Move } from "@multicalc/model/move"
@@ -17,7 +18,7 @@ export function pokemonByRegulation(regulation: Regulation, quantity: number | u
 
     result = dedupeByName(result.filter(pokemon => usageOrder.includes(pokemon.name))).sort((a, b) => sortByRegulationOrder(a, b, usageOrder))
   } else {
-    result = result.sort((a, b) => a.displayNameWithoutSuffix.localeCompare(b.displayNameWithoutSuffix))
+    result = result.filter(pokemon => !isCosmeticForm(pokemon.name)).sort((a, b) => a.displayNameWithoutSuffix.localeCompare(b.displayNameWithoutSuffix))
   }
 
   return result.slice(0, quantity)

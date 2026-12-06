@@ -73,6 +73,14 @@ describe("pokemonByRegulation", () => {
     expect(pokemon.map(p => p.name)).toEqual(["Bulbasaur", "Kingambit"])
   })
 
+  it("keeps only the base form of a Pokémon whose other forms are cosmetic when includeAllPokemon is true", () => {
+    const setdex = { Vivillon: MOVESETS["Vivillon"], "Vivillon-Fancy": MOVESETS["Vivillon-Fancy"], "Vivillon-Pokeball": MOVESETS["Vivillon-Pokeball"], "Rotom-Wash": MOVESETS["Rotom-Wash"], "Rotom-Heat": MOVESETS["Rotom-Heat"] }
+
+    const pokemon = pokemonByRegulation("MC", undefined, setdex, true)
+
+    expect(pokemon.map(p => p.name)).toEqual(["Rotom-Wash", "Rotom-Heat", "Vivillon"])
+  })
+
   it("returns no Pokémon for a regulation that has no usage list, instead of failing", () => {
     const setdex = { Kingambit: MOVESETS["Kingambit"], Incineroar: MOVESETS["Incineroar"] }
 

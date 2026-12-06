@@ -70,7 +70,7 @@ describe("Speed Calc Options Store", () => {
 
       const pokemonList = store.pokemonNamesByReg()
 
-      expect(pokemonList.length).toBe(374)
+      expect(pokemonList.length).toBe(349)
     })
 
     it("should restrict Top Usage All to the available Pokémon of Regulation M-D", () => {
@@ -79,7 +79,7 @@ describe("Speed Calc Options Store", () => {
 
       const pokemonList = store.pokemonNamesByReg()
 
-      expect(pokemonList.length).toBe(406)
+      expect(pokemonList.length).toBe(377)
     })
 
     it("should not list the Pokémon added in Regulation M-D on Regulation M-C", () => {
