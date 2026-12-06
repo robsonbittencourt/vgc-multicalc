@@ -139,7 +139,8 @@
             "runnerConfig": "vitest.config.mts",
             "coverage": false,
             "coverageReporters": ["lcov", "text-summary", "json-summary", "json"],
-            "coverageExclude": ["src/app/**/*.component.html", "src/app/**/*.component.ts", "src/app/**/*.pipe.ts"]
+            "coverageExclude": ["src/app/**/*.component.html", "src/app/**/*.component.ts", "src/app/**/*.pipe.ts"],
+            "coverageThresholds": { "statements": 100, "branches": 100, "functions": 100, "lines": 100 }
           }
         },
         "lint": {
