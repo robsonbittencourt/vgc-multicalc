@@ -1,4 +1,7 @@
-import { Injectable } from "@angular/core"
+import { inject, Injectable } from "@angular/core"
+import { uuid } from "@multicalc/utils"
+import { FeedbackReplyService } from "@app/services/feedback-reply.service"
+import { newFeedbackTicket } from "@app/services/feedback-ticket"
 import { postJson, serverReason } from "@app/services/paste.service"
 
 const FEEDBACK_API = "/api/feedback"
@@ -25,12 +28,15 @@ export class FeedbackRejectedError extends Error {
 
 @Injectable({ providedIn: "root" })
 export class FeedbackService {
+  private feedbackReplyService = inject(FeedbackReplyService)
+
   async send(feedback: FeedbackRequest): Promise<void> {
-    const response = await postJson(FEEDBACK_API, feedback)
+    const ticket = uuid()
+    const response = await postJson(FEEDBACK_API, { ...feedback, ticket })
 
-    if (response.ok) return
+    if (!response.ok) throw new FeedbackRejectedError(response.status, await serverReason(response))
 
-    throw new FeedbackRejectedError(response.status, await serverReason(response))
+    this.feedbackReplyService.remember(newFeedbackTicket(ticket, feedback.message, Date.now()))
   }
 }
 

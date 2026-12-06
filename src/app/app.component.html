@@ -4,6 +4,7 @@
 
 @if (showAnnouncement()) {
   <app-announcement-popup
+    [(visible)]="announcementVisible"
     title="What's New!"
     [items]="[
       {
@@ -16,4 +17,8 @@
       }
     ]"
     version="2026-12-04" />
+}
+
+@if (showFeedbackReply()) {
+  <app-feedback-reply-popup />
 }

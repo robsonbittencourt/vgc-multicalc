@@ -1,3 +1,5 @@
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/
+
 export class FeedbackPage {
   respondWith(statusCode: number, body: object = { sent: true }): FeedbackPage {
     cy.intercept("POST", "/api/feedback", { statusCode, body }).as("sendFeedback")
@@ -79,12 +81,39 @@ export class FeedbackPage {
   }
 
   replyContactIs(contact: string): FeedbackPage {
-    cy.get('[data-cy="feedback-reply-contact"]').should("have.text", `We will get back to you at ${contact}.`)
+    cy.get('[data-cy="feedback-reply-contact"]').should("have.text", `We will get back to you at ${contact} and here on the site.`)
     return this
   }
 
   hasNoReplyContact(): FeedbackPage {
     cy.get('[data-cy="feedback-reply-contact"]').should("not.exist")
+    return this
+  }
+
+  repliesOnSite(): FeedbackPage {
+    cy.get('[data-cy="feedback-reply-on-site"]').should("have.text", "Any reply will show up here on the site, in this browser.")
+    return this
+  }
+
+  remembersSentTicket(excerpt: string): FeedbackPage {
+    cy.get("@sendFeedback")
+      .its("request.body")
+      .then(body => {
+        const feedback = typeof body === "string" ? JSON.parse(body) : body
+
+        expect(feedback.ticket).to.match(UUID)
+
+        cy.window().should(win => {
+          const tickets = JSON.parse(win.localStorage.getItem("feedbackTickets") ?? "[]")
+
+          expect(tickets.map((ticket: { id: string; excerpt: string }) => [ticket.id, ticket.excerpt])).to.deep.eq([[feedback.ticket, excerpt]])
+        })
+      })
+    return this
+  }
+
+  remembersNoTicket(): FeedbackPage {
+    cy.window().then(win => expect(JSON.parse(win.localStorage.getItem("feedbackTickets") ?? "[]")).to.deep.eq([]))
     return this
   }
 

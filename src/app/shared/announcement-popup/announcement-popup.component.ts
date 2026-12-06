@@ -1,4 +1,4 @@
-import { Component, input, OnInit, signal } from "@angular/core"
+import { Component, input, model, OnInit } from "@angular/core"
 import { MatButton } from "@angular/material/button"
 
 const STORAGE_KEY = "announcementDismissed"
@@ -21,7 +21,7 @@ export class AnnouncementPopupComponent implements OnInit {
   items = input.required<AnnouncementItem[]>()
   version = input.required<string>()
 
-  visible = signal(false)
+  visible = model(false)
 
   ngOnInit() {
     if (typeof localStorage === "undefined") return

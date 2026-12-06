@@ -9,7 +9,9 @@
       <section class="sent" data-cy="feedback-sent">
         <p class="sent-message">Feedback sent. Thank you for helping improve VGC Multi Calc.</p>
         @if (replyContact()) {
-          <p data-cy="feedback-reply-contact">We will get back to you at {{ replyContact() }}.</p>
+          <p data-cy="feedback-reply-contact">We will get back to you at {{ replyContact() }} and here on the site.</p>
+        } @else {
+          <p data-cy="feedback-reply-on-site">Any reply will show up here on the site, in this browser.</p>
         }
         <button mat-flat-button type="button" (click)="sendAnother()" data-cy="feedback-send-another">Send Another</button>
       </section>

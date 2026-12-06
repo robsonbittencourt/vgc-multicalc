@@ -14,6 +14,7 @@ const CRLF = "\r\n"
 const BASE64_PATTERN = /^[A-Za-z0-9+/]+={0,2}$/
 const CONTROL_CHARACTER = /[\u0000-\u001f\u007f]/
 const CONTROL_CHARACTERS = /[\u0000-\u001f\u007f]/g
+const TICKET_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/
 const EMAIL_PATTERN = /^[^\s@<>",;:()[\]\\]+@[^\s@<>",;:()[\]\\]+\.[^\s@<>",;:()[\]\\]+$/
 
 const IMAGE_FORMATS = [
@@ -42,11 +43,15 @@ export function validateFeedback(rawBody) {
 
   if (contact === null) return invalid("Invalid contact")
 
+  const ticket = readTicket(body.ticket)
+
+  if (ticket === null) return invalid("Invalid ticket")
+
   const images = readImages(body.images)
 
   if (!images.ok) return images
 
-  return { ok: true, feedback: { message, contact, images: images.images } }
+  return { ok: true, feedback: { message, contact, ticket, images: images.images } }
 }
 
 function readContact(value) {
@@ -58,6 +63,13 @@ function readContact(value) {
   if (contact.length > MAX_CONTACT_LENGTH || CONTROL_CHARACTER.test(contact)) return null
 
   return contact
+}
+
+function readTicket(value) {
+  if (value === undefined || value === null) return ""
+  if (typeof value !== "string" || !TICKET_PATTERN.test(value)) return null
+
+  return value
 }
 
 function readImages(value) {
@@ -114,7 +126,7 @@ export function feedbackText(feedback, userAgent) {
     .replace(CONTROL_CHARACTERS, " ")
     .slice(0, MAX_USER_AGENT_LENGTH)
 
-  return `${feedback.message}\n\nContact: ${feedback.contact || "-"}\nImages: ${feedback.images.length}\nUser agent: ${agent || "-"}\n`
+  return `${feedback.message}\n\nContact: ${feedback.contact || "-"}\nTicket: ${feedback.ticket || "-"}\nImages: ${feedback.images.length}\nUser agent: ${agent || "-"}\n`
 }
 
 export function buildRawEmail({ from, to, feedback, userAgent, date, boundary }) {

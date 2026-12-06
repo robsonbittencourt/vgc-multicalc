@@ -132,4 +132,17 @@ resource "aws_s3_bucket_lifecycle_configuration" "pastes" {
       days = 7
     }
   }
+
+  rule {
+    id     = "expire-feedback-replies"
+    status = "Enabled"
+
+    filter {
+      prefix = "api/feedback/status/"
+    }
+
+    expiration {
+      days = 180
+    }
+  }
 }

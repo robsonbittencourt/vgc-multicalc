@@ -1,0 +1,34 @@
+@use "shared/announcement-popup/popup";
+
+.reply {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-sm);
+
+  & + & {
+    margin-top: var(--space-lg);
+  }
+}
+
+.status {
+  padding: var(--space-xs) var(--space-sm);
+  background-color: var(--highlight);
+  color: var(--highlight-contrast);
+  font-weight: 500;
+}
+
+.excerpt,
+.message {
+  color: var(--text);
+  margin: 0;
+  line-height: 1.5;
+}
+
+.excerpt-label {
+  font-weight: 500;
+}
+
+.message {
+  white-space: pre-line;
+}

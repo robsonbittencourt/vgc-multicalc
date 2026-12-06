@@ -1,0 +1,25 @@
+@if (replies().length) {
+  <div class="overlay" data-cy="feedback-reply-popup">
+    <div class="popup" role="dialog" aria-modal="true" aria-labelledby="feedback-reply-title">
+      <h2 id="feedback-reply-title" class="title" data-cy="feedback-reply-title">{{ title() }}</h2>
+      @for (reply of replies(); track reply.ticket.id) {
+        <section class="reply" data-cy="feedback-reply">
+          @if (reply.status === "implemented") {
+            <span class="status" data-cy="feedback-reply-status">Implemented</span>
+          }
+          <p class="excerpt">
+            <span class="excerpt-label">You Wrote:</span> <span data-cy="feedback-reply-excerpt">“{{ reply.ticket.excerpt }}”</span>
+          </p>
+          <p class="message" data-cy="feedback-reply-message">{{ reply.message }}</p>
+          @if (reply.image) {
+            <img class="preview-image" [src]="reply.image" alt="Reply image" data-cy="feedback-reply-image" />
+          }
+        </section>
+      }
+      <div class="actions">
+        <button mat-button disableRipple (click)="close()" class="close-button" data-cy="feedback-reply-close">Close</button>
+        <button mat-flat-button disableRipple (click)="dismissForever()" data-cy="feedback-reply-dismiss-forever">Don't show again</button>
+      </div>
+    </div>
+  </div>
+}

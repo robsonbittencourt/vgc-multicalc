@@ -4,8 +4,10 @@ import { NavigationEnd, Router, RouterOutlet } from "@angular/router"
 import { MatIconRegistry } from "@angular/material/icon"
 import { DomSanitizer } from "@angular/platform-browser"
 import { AnnouncementPopupComponent } from "@shared/announcement-popup/announcement-popup.component"
+import { FeedbackReplyPopupComponent } from "@shared/feedback-reply-popup/feedback-reply-popup.component"
 import { AppUpdateService } from "@app/services/app-update.service"
 import { ChunkErrorRecoveryService } from "@app/services/chunk-error-recovery.service"
+import { FeedbackReplyService } from "@app/services/feedback-reply.service"
 import { ThemeService } from "@app/services/theme.service"
 import { filter, map, take } from "rxjs"
 
@@ -13,15 +15,17 @@ import { filter, map, take } from "rxjs"
   selector: "app-root",
   templateUrl: "./app.component.html",
   styleUrls: ["./app.component.scss"],
-  imports: [RouterOutlet, AnnouncementPopupComponent]
+  imports: [RouterOutlet, AnnouncementPopupComponent, FeedbackReplyPopupComponent]
 })
 export class AppComponent implements OnInit {
   private appUpdateService = inject(AppUpdateService)
   private chunkErrorRecoveryService = inject(ChunkErrorRecoveryService)
+  private feedbackReplyService = inject(FeedbackReplyService)
   private themeService = inject(ThemeService)
   private router = inject(Router)
 
   appReady = signal(false)
+  announcementVisible = signal(false)
 
   private currentUrl = toSignal(
     this.router.events.pipe(
@@ -32,6 +36,7 @@ export class AppComponent implements OnInit {
   )
 
   showAnnouncement = computed(() => this.appReady() && !isPastePath(this.currentUrl()))
+  showFeedbackReply = computed(() => this.appReady() && !this.announcementVisible())
 
   constructor() {
     const iconRegistry = inject(MatIconRegistry)
@@ -57,6 +62,7 @@ export class AppComponent implements OnInit {
   ngOnInit() {
     this.appUpdateService.init()
     this.chunkErrorRecoveryService.init()
+    this.feedbackReplyService.check()
   }
 }
 

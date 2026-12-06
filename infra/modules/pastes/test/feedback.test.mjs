@@ -10,6 +10,7 @@ const PNG = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 0x00, 0
 const JPEG = Buffer.from([0xff, 0xd8, 0xff, 0xe0, 0x00, 0x10, 0x4a, 0x46])
 const WEBP = Buffer.concat([Buffer.from("RIFF", "latin1"), Buffer.from([0x24, 0x00, 0x00, 0x00]), Buffer.from("WEBPVP8 ", "latin1")])
 const GIF = Buffer.from("GIF89a", "latin1")
+const TICKET = "3f2b8c1e-7d4a-4f6b-9e21-5a8c0d4b7e19"
 
 function body(value) {
   return JSON.stringify(value)
@@ -59,7 +60,7 @@ function decodeTextPart(raw) {
 
 describe("validateFeedback", () => {
   it("accepts a trimmed message without contact or images", () => {
-    assert.deepEqual(validateFeedback(body({ message: "  Speed tiers are off for Tailwind  " })), { ok: true, feedback: { message: "Speed tiers are off for Tailwind", contact: "", images: [] } })
+    assert.deepEqual(validateFeedback(body({ message: "  Speed tiers are off for Tailwind  " })), { ok: true, feedback: { message: "Speed tiers are off for Tailwind", contact: "", ticket: "", images: [] } })
   })
 
   it("accepts a trimmed contact and detects png, jpeg and webp images", () => {
@@ -77,8 +78,18 @@ describe("validateFeedback", () => {
     )
   })
 
-  it("accepts a null contact and null images", () => {
-    assert.deepEqual(validateFeedback(body({ message: "Hi", contact: null, images: null })), { ok: true, feedback: { message: "Hi", contact: "", images: [] } })
+  it("accepts a null contact, ticket and images", () => {
+    assert.deepEqual(validateFeedback(body({ message: "Hi", contact: null, ticket: null, images: null })), { ok: true, feedback: { message: "Hi", contact: "", ticket: "", images: [] } })
+  })
+
+  it("accepts a ticket in the UUID format", () => {
+    assert.equal(validateFeedback(body({ message: "Hi", ticket: TICKET })).feedback.ticket, TICKET)
+  })
+
+  it("rejects a ticket that is not a lowercase UUID", () => {
+    assert.deepEqual(validateFeedback(body({ message: "Hi", ticket: 42 })), { ok: false, error: "Invalid ticket" })
+    assert.deepEqual(validateFeedback(body({ message: "Hi", ticket: "../count/2026-12-05" })), { ok: false, error: "Invalid ticket" })
+    assert.deepEqual(validateFeedback(body({ message: "Hi", ticket: TICKET.toUpperCase() })), { ok: false, error: "Invalid ticket" })
   })
 
   it("rejects a body that is not JSON", () => {
@@ -176,13 +187,13 @@ describe("reserveDailySlot", () => {
 })
 
 describe("feedbackText", () => {
-  it("lists the message, contact, image count and user agent", () => {
-    assert.equal(feedbackText({ message: "Great calc", contact: "@trainer", images: [{}, {}] }, "Mozilla/5.0"), "Great calc\n\nContact: @trainer\nImages: 2\nUser agent: Mozilla/5.0\n")
+  it("lists the message, contact, ticket, image count and user agent", () => {
+    assert.equal(feedbackText({ message: "Great calc", contact: "@trainer", ticket: TICKET, images: [{}, {}] }, "Mozilla/5.0"), `Great calc\n\nContact: @trainer\nTicket: ${TICKET}\nImages: 2\nUser agent: Mozilla/5.0\n`)
   })
 
-  it("shows a dash for a missing contact and user agent and strips control characters", () => {
-    assert.equal(feedbackText({ message: "Hi", contact: "", images: [] }, undefined), "Hi\n\nContact: -\nImages: 0\nUser agent: -\n")
-    assert.equal(feedbackText({ message: "Hi", contact: "", images: [] }, "Bot\r\nX-Evil: 1"), "Hi\n\nContact: -\nImages: 0\nUser agent: Bot  X-Evil: 1\n")
+  it("shows a dash for a missing contact, ticket and user agent and strips control characters", () => {
+    assert.equal(feedbackText({ message: "Hi", contact: "", ticket: "", images: [] }, undefined), "Hi\n\nContact: -\nTicket: -\nImages: 0\nUser agent: -\n")
+    assert.equal(feedbackText({ message: "Hi", contact: "", ticket: "", images: [] }, "Bot\r\nX-Evil: 1"), "Hi\n\nContact: -\nTicket: -\nImages: 0\nUser agent: Bot  X-Evil: 1\n")
   })
 })
 
@@ -214,7 +225,7 @@ describe("buildRawEmail", () => {
   it("encodes the text in base64 so any character survives", () => {
     const raw = buildRawEmail({ ...base, feedback: { message: "Pokémon ★ ポケモン", contact: "", images: [] } })
 
-    assert.equal(decodeTextPart(raw), "Pokémon ★ ポケモン\n\nContact: -\nImages: 0\nUser agent: Mozilla/5.0\n")
+    assert.equal(decodeTextPart(raw), "Pokémon ★ ポケモン\n\nContact: -\nTicket: -\nImages: 0\nUser agent: Mozilla/5.0\n")
   })
 
   it("attaches each image with its own name and wraps lines at 76 characters", () => {
@@ -242,7 +253,7 @@ describe("buildRawEmail", () => {
 })
 
 describe("sendFeedbackHandler", () => {
-  const FEEDBACK = body({ message: "Please add Gen 3", contact: "fan@example.com", images: [PNG.toString("base64")] })
+  const FEEDBACK = body({ message: "Please add Gen 3", contact: "fan@example.com", ticket: TICKET, images: [PNG.toString("base64")] })
   const HEADERS = { "x-paste-stamp": mintStamp(FEEDBACK, NOW), "cloudfront-viewer-address": "203.0.113.7:51234", "user-agent": "Mozilla/5.0" }
 
   function setup({ store = memoryStore(), allowRequest = () => true } = {}) {
@@ -260,7 +271,7 @@ describe("sendFeedbackHandler", () => {
     assert.equal(response.statusCode, 201)
     assert.deepEqual(JSON.parse(response.body), { sent: true })
     assert.equal(sent.length, 1)
-    assert.equal(decodeTextPart(sent[0]), "Please add Gen 3\n\nContact: fan@example.com\nImages: 1\nUser agent: Mozilla/5.0\n")
+    assert.equal(decodeTextPart(sent[0]), `Please add Gen 3\n\nContact: fan@example.com\nTicket: ${TICKET}\nImages: 1\nUser agent: Mozilla/5.0\n`)
     assert.match(sent[0], /Reply-To: fan@example\.com/)
     assert.equal(store.values.get("feedback/count/2026-12-04"), 1)
   })
