@@ -1,5 +1,9 @@
 import { createLatinDescription } from "@calc/engine/description-text-latin"
 
+const VOWEL_START = /^[aeiouyàâäéèêëîïôöùûüœæ]/i
+
+const ofName = (name: string): string => (VOWEL_START.test(name) ? `d’${name}` : `de ${name}`)
+
 const FRENCH = createLatinDescription("fr", {
   stats: { HP: "PV", Atk: "Atq", Def: "Déf", SpA: "Atq Spé", SpD: "Déf Spé", Spe: "Vit" },
   weather: {
@@ -9,7 +13,7 @@ const FRENCH = createLatinDescription("fr", {
     Snow: "Neige",
     "Harsh Sunshine": "Soleil Intense",
     "Heavy Rain": "Pluie Battante",
-    "Strong Winds": "Turbulences"
+    "Strong Winds": "Vent Mystérieux"
   },
   endOfTurn: {
     "sandstorm damage": "dégâts de la Tempête de Sable",
@@ -22,8 +26,8 @@ const FRENCH = createLatinDescription("fr", {
   },
   toxicTurn: turn => `dégâts du poison grave (tour ${turn})`,
   spikes: (layers, spikes) => `${layers} ${layers === "1" ? "couche" : "couches"} de ${spikes}`,
-  recovery: name => `récupération de ${name}`,
-  damage: name => `dégâts de ${name}`,
+  recovery: name => `récupération ${ofName(name)}`,
+  damage: name => `dégâts ${ofName(name)}`,
   and: " et ",
   recovered: " récupérés",
   lost: " perdus",

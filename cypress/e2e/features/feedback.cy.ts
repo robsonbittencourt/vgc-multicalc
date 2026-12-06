@@ -54,6 +54,6 @@ describe("Send feedback", () => {
   it("Should tell when the sender sent too many feedbacks", () => {
     feedback.respondWith(429, { error: "Too many requests" }).typeMessage("Please add Gen 3").send()
 
-    feedback.errorIs("Too many feedbacks from you. Try again in an hour.")
+    feedback.errorIs("Too many messages from you. Try again in an hour.")
   })
 })

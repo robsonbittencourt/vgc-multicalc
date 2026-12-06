@@ -38,8 +38,8 @@
 
         <mat-button-toggle-group multiple class="button-group botton-space" [hideMultipleSelectionIndicator]="true">
           <mat-button-toggle class="max-width" [checked]="fieldStore.attackerSide().isSeeded" (change)="fieldStore.toggleAttackerSeeded()" data-cy="leech-seed-attacker">{{ "Leech Seed" | t }}</mat-button-toggle>
-          <mat-button-toggle class="max-width" [checked]="fieldStore.attackerSide().isAquaRing" (change)="fieldStore.toggleAttackerAquaRing()" data-cy="aqua-ring-attacker">Aqua Ring</mat-button-toggle>
-          <mat-button-toggle class="max-width" [checked]="fieldStore.attackerSide().isIngrain" (change)="fieldStore.toggleAttackerIngrain()" data-cy="ingrain-attacker">Ingrain</mat-button-toggle>
+          <mat-button-toggle class="max-width" [checked]="fieldStore.attackerSide().isAquaRing" (change)="fieldStore.toggleAttackerAquaRing()" data-cy="aqua-ring-attacker">{{ "Aqua Ring" | t }}</mat-button-toggle>
+          <mat-button-toggle class="max-width" [checked]="fieldStore.attackerSide().isIngrain" (change)="fieldStore.toggleAttackerIngrain()" data-cy="ingrain-attacker">{{ "Ingrain" | t }}</mat-button-toggle>
         </mat-button-toggle-group>
       }
       @if (!onlySpeed()) {
@@ -50,8 +50,8 @@
           </mat-button-toggle-group>
 
           <mat-button-toggle-group multiple class="button-group botton-space" [hideMultipleSelectionIndicator]="true">
-            <mat-button-toggle class="max-width" [checked]="fieldStore.attackerSide().isAquaRing" (change)="fieldStore.toggleAttackerAquaRing()" data-cy="aqua-ring-attacker">Aqua Ring</mat-button-toggle>
-            <mat-button-toggle class="max-width" [checked]="fieldStore.attackerSide().isIngrain" (change)="fieldStore.toggleAttackerIngrain()" data-cy="ingrain-attacker">Ingrain</mat-button-toggle>
+            <mat-button-toggle class="max-width" [checked]="fieldStore.attackerSide().isAquaRing" (change)="fieldStore.toggleAttackerAquaRing()" data-cy="aqua-ring-attacker">{{ "Aqua Ring" | t }}</mat-button-toggle>
+            <mat-button-toggle class="max-width" [checked]="fieldStore.attackerSide().isIngrain" (change)="fieldStore.toggleAttackerIngrain()" data-cy="ingrain-attacker">{{ "Ingrain" | t }}</mat-button-toggle>
           </mat-button-toggle-group>
         }
 
@@ -208,8 +208,8 @@
 
         <mat-button-toggle-group multiple class="button-group botton-space" [hideMultipleSelectionIndicator]="true">
           <mat-button-toggle class="max-width" [checked]="fieldStore.defenderSide().isSeeded" (change)="fieldStore.toggleDefenderSeeded()" data-cy="leech-seed-defender">{{ "Leech Seed" | t }}</mat-button-toggle>
-          <mat-button-toggle class="max-width" [checked]="fieldStore.defenderSide().isAquaRing" (change)="fieldStore.toggleDefenderAquaRing()" data-cy="aqua-ring-defender">Aqua Ring</mat-button-toggle>
-          <mat-button-toggle class="max-width" [checked]="fieldStore.defenderSide().isIngrain" (change)="fieldStore.toggleDefenderIngrain()" data-cy="ingrain-defender">Ingrain</mat-button-toggle>
+          <mat-button-toggle class="max-width" [checked]="fieldStore.defenderSide().isAquaRing" (change)="fieldStore.toggleDefenderAquaRing()" data-cy="aqua-ring-defender">{{ "Aqua Ring" | t }}</mat-button-toggle>
+          <mat-button-toggle class="max-width" [checked]="fieldStore.defenderSide().isIngrain" (change)="fieldStore.toggleDefenderIngrain()" data-cy="ingrain-defender">{{ "Ingrain" | t }}</mat-button-toggle>
         </mat-button-toggle-group>
       }
 

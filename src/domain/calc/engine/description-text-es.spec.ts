@@ -65,14 +65,14 @@ describe("Spanish damage description", () => {
       })
 
       expect(description).toBe(
-        "+2 Multiescamas Fuego avivado Tera Normal Dragonite quemado potenciado por Rivalidad (Dragón/Volador) (Primer Uso) con 1 aliado debilitado con Abalorio Debacle con Espada Debacle con Refuerzo con Don Floral del aliado con Truco Fuerza con Alma Acerada del aliado potenciado por Batería potenciado por Fuente Energía con Aura Feérica potenciado por el cambio Velocidad Extrema (80 Pot Normal) (2 golpes) (un objetivo) en 3 turnos (considerando cambios de características) "
+        "+2 Multiescamas Fuego Avivado Tera Normal Dragonite quemado potenciado por Rivalidad (Dragón/Volador) (Primer Uso) con 1 aliado debilitado con Abalorio Debacle con Espada Debacle con Refuerzo con Don Floral del aliado con Truco Fuerza con Alma Acerada del aliado potenciado por Batería potenciado por Fuente Energía con Aura Feérica potenciado por el cambio Velocidad Extrema (80 Pot Normal) (2 golpes) (un objetivo) en 3 turnos (considerando cambios de características) "
       )
     })
 
     it("should write a negative boost, a weakened rivalry and many fainted allies", () => {
       const description = buildAttackerDescriptionEs({ ...base, attackBoost: -1, rivalry: "nerfed", alliesFainted: 7 })
 
-      expect(description).toBe("-1 Dragonite debilitado por Rivalidad con 5 aliados debilitados Velocidad Extrema ")
+      expect(description).toBe("-1 Dragonite penalizado por Rivalidad con 5 aliados debilitados Velocidad Extrema ")
     })
 
     it("should write only the base power or only the type of the move", () => {

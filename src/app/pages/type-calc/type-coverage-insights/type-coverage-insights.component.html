@@ -10,14 +10,14 @@
             @if (getPokemonSuperEffectiveCount2x(offensiveSuperEffectivePokemon()[0].pokemon) === 1) {
               <span class="explanation" data-cy="explanation">{{ "{count} super effective" | t: { count: getPokemonSuperEffectiveCount2x(offensiveSuperEffectivePokemon()[0].pokemon) } }}</span>
             } @else {
-              <span class="explanation" data-cy="explanation">{{ "{count} super effective" | t: { count: getPokemonSuperEffectiveCount2x(offensiveSuperEffectivePokemon()[0].pokemon) } }}</span>
+              <span class="explanation" data-cy="explanation">{{ "{count} super effective [plural]" | t: { count: getPokemonSuperEffectiveCount2x(offensiveSuperEffectivePokemon()[0].pokemon) } }}</span>
             }
           }
           @if (getPokemonSuperEffectiveCount4x(offensiveSuperEffectivePokemon()[0].pokemon) > 0) {
             @if (getPokemonSuperEffectiveCount4x(offensiveSuperEffectivePokemon()[0].pokemon) === 1) {
               <span class="explanation" data-cy="explanation">{{ "{count} super effective x4" | t: { count: getPokemonSuperEffectiveCount4x(offensiveSuperEffectivePokemon()[0].pokemon) } }}</span>
             } @else {
-              <span class="explanation" data-cy="explanation">{{ "{count} super effective x4" | t: { count: getPokemonSuperEffectiveCount4x(offensiveSuperEffectivePokemon()[0].pokemon) } }}</span>
+              <span class="explanation" data-cy="explanation">{{ "{count} super effective x4 [plural]" | t: { count: getPokemonSuperEffectiveCount4x(offensiveSuperEffectivePokemon()[0].pokemon) } }}</span>
             }
           }
         </div>
@@ -33,14 +33,14 @@
             @if (getPokemonSuperEffectiveCount2x(offensiveSuperEffectivePokemon()[1].pokemon) === 1) {
               <span class="explanation" data-cy="explanation">{{ "{count} super effective" | t: { count: getPokemonSuperEffectiveCount2x(offensiveSuperEffectivePokemon()[1].pokemon) } }}</span>
             } @else {
-              <span class="explanation" data-cy="explanation">{{ "{count} super effective" | t: { count: getPokemonSuperEffectiveCount2x(offensiveSuperEffectivePokemon()[1].pokemon) } }}</span>
+              <span class="explanation" data-cy="explanation">{{ "{count} super effective [plural]" | t: { count: getPokemonSuperEffectiveCount2x(offensiveSuperEffectivePokemon()[1].pokemon) } }}</span>
             }
           }
           @if (getPokemonSuperEffectiveCount4x(offensiveSuperEffectivePokemon()[1].pokemon) > 0) {
             @if (getPokemonSuperEffectiveCount4x(offensiveSuperEffectivePokemon()[1].pokemon) === 1) {
               <span class="explanation" data-cy="explanation">{{ "{count} super effective x4" | t: { count: getPokemonSuperEffectiveCount4x(offensiveSuperEffectivePokemon()[1].pokemon) } }}</span>
             } @else {
-              <span class="explanation" data-cy="explanation">{{ "{count} super effective x4" | t: { count: getPokemonSuperEffectiveCount4x(offensiveSuperEffectivePokemon()[1].pokemon) } }}</span>
+              <span class="explanation" data-cy="explanation">{{ "{count} super effective x4 [plural]" | t: { count: getPokemonSuperEffectiveCount4x(offensiveSuperEffectivePokemon()[1].pokemon) } }}</span>
             }
           }
         </div>
@@ -49,7 +49,11 @@
     @if (mostSuperEffectiveType() && !isAgainstTeam()) {
       <div class="summary-super-effective" data-cy="summary-super-effective">
         <div class="most-super-effective-type">
-          <span class="super-effective-label" data-cy="summary-super-effective-count">{{ "{count} super effective to" | t: { count: mostSuperEffectiveType()!.count } }}</span>
+          @if (mostSuperEffectiveType()!.count === 1) {
+            <span class="super-effective-label" data-cy="summary-super-effective-count">{{ "{count} super effective to" | t: { count: mostSuperEffectiveType()!.count } }}</span>
+          } @else {
+            <span class="super-effective-label" data-cy="summary-super-effective-count">{{ "{count} super effective to [plural]" | t: { count: mostSuperEffectiveType()!.count } }}</span>
+          }
           <app-type-combo-box [type1]="getTypeName(mostSuperEffectiveType()!.type)" [centralized]="true" />
         </div>
       </div>
@@ -73,7 +77,11 @@
     @if (mostNotVeryEffectiveType() && !isAgainstTeam()) {
       <div class="summary-not-very-effective" data-cy="summary-not-very-effective">
         <div class="most-not-very-effective-type">
-          <span class="not-very-effective-label" data-cy="summary-not-very-effective-count">{{ "{count} not very effective to" | t: { count: mostNotVeryEffectiveType()!.count } }}</span>
+          @if (mostNotVeryEffectiveType()!.count === 1) {
+            <span class="not-very-effective-label" data-cy="summary-not-very-effective-count">{{ "{count} not very effective to" | t: { count: mostNotVeryEffectiveType()!.count } }}</span>
+          } @else {
+            <span class="not-very-effective-label" data-cy="summary-not-very-effective-count">{{ "{count} not very effective to [plural]" | t: { count: mostNotVeryEffectiveType()!.count } }}</span>
+          }
           <app-type-combo-box [type1]="getTypeName(mostNotVeryEffectiveType()!.type)" [centralized]="true" />
         </div>
       </div>
@@ -179,7 +187,11 @@
             }
           }
           @if (!isAgainstTeam() && features.teraType() && getPokemonWeaknessesCoveredByTera(defensiveWeakPokemon()[0].pokemon) > 0) {
-            <span class="explanation" data-cy="explanation">{{ "{count} covered by tera" | t: { count: getPokemonWeaknessesCoveredByTera(defensiveWeakPokemon()[0].pokemon) } }}</span>
+            @if (getPokemonWeaknessesCoveredByTera(defensiveWeakPokemon()[0].pokemon) === 1) {
+              <span class="explanation" data-cy="explanation">{{ "{count} covered by tera" | t: { count: getPokemonWeaknessesCoveredByTera(defensiveWeakPokemon()[0].pokemon) } }}</span>
+            } @else {
+              <span class="explanation" data-cy="explanation">{{ "{count} covered by tera [plural]" | t: { count: getPokemonWeaknessesCoveredByTera(defensiveWeakPokemon()[0].pokemon) } }}</span>
+            }
           }
         </div>
       </div>
@@ -205,7 +217,11 @@
             }
           }
           @if (!isAgainstTeam() && features.teraType() && getPokemonWeaknessesCoveredByTera(defensiveWeakPokemon()[1].pokemon) > 0) {
-            <span class="explanation" data-cy="explanation">{{ "{count} covered by tera" | t: { count: getPokemonWeaknessesCoveredByTera(defensiveWeakPokemon()[1].pokemon) } }}</span>
+            @if (getPokemonWeaknessesCoveredByTera(defensiveWeakPokemon()[1].pokemon) === 1) {
+              <span class="explanation" data-cy="explanation">{{ "{count} covered by tera" | t: { count: getPokemonWeaknessesCoveredByTera(defensiveWeakPokemon()[1].pokemon) } }}</span>
+            } @else {
+              <span class="explanation" data-cy="explanation">{{ "{count} covered by tera [plural]" | t: { count: getPokemonWeaknessesCoveredByTera(defensiveWeakPokemon()[1].pokemon) } }}</span>
+            }
           }
         </div>
       </div>

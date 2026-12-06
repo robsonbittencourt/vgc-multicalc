@@ -15,6 +15,8 @@ import { buildSharedTeamFromText, InvalidPasteTextError } from "@store/paste/pas
 import { adjustName } from "@store/user-data/pokepaste-import"
 import { parseShowdownText } from "@store/user-data/showdown-text-parser"
 import { TranslatePipe } from "@shared/localize/translate.pipe"
+import { translateTo } from "@app/i18n/ui-text"
+import { LanguageStore } from "@store/language-store"
 
 const SP_EXAMPLE = "Incineroar @ Sitrus Berry\nAbility: Intimidate\nLevel: 50\nEVs: 32 HP / 2 Def / 32 SpD\nCareful Nature\n- Fake Out\n- Darkest Lariat\n- Flare Blitz\n- Parting Shot"
 const EV_EXAMPLE = SP_EXAMPLE.replace("32 HP / 2 Def / 32 SpD", "252 HP / 12 Def / 252 SpD")
@@ -28,6 +30,7 @@ const EV_EXAMPLE = SP_EXAMPLE.replace("32 HP / 2 Def / 32 SpD", "252 HP / 12 Def
 export class CommunityTeamSubmitComponent {
   private calcStore = inject(CalcStore)
   private communityTeams = inject(CommunityTeamsService)
+  private languageStore = inject(LanguageStore)
 
   regulation = input.required<string>()
 
@@ -61,7 +64,9 @@ export class CommunityTeamSubmitComponent {
   }
 
   async submit() {
-    const fieldsError = submissionError({ name: this.name(), player: this.player(), handle: this.handle(), event: this.event(), replicaCode: this.replicaCode(), placement: this.placement() })
+    const language = this.languageStore.language()
+    const translate = translateTo(language)
+    const fieldsError = submissionError({ name: this.name(), player: this.player(), handle: this.handle(), event: this.event(), replicaCode: this.replicaCode(), placement: this.placement() }, translate)
 
     if (fieldsError) {
       this.error.set(fieldsError)
@@ -73,7 +78,11 @@ export class CommunityTeamSubmitComponent {
 
     try {
       const team = await buildSharedTeamFromText(this.name(), this.text(), { useSpsMode: this.useSpsMode(), includePoints: true, defaultItems: false })
-      const legalityError = teamLegalityError(parseShowdownText(this.text()).pokemon.map(set => ({ ...set, species: adjustName(set.species) })))
+      const legalityError = teamLegalityError(
+        parseShowdownText(this.text()).pokemon.map(set => ({ ...set, species: adjustName(set.species) })),
+        translate,
+        language
+      )
 
       if (legalityError) {
         this.error.set(legalityError)
@@ -98,8 +107,10 @@ export class CommunityTeamSubmitComponent {
   }
 
   private failureMessage(error: unknown): string {
-    if (error instanceof InvalidPasteTextError) return error.message
-    if (error instanceof TeamSubmissionRejectedError) return `The team was not accepted: ${error.reason}.`
+    const translate = translateTo(this.languageStore.language())
+
+    if (error instanceof InvalidPasteTextError) return error.describe(translate)
+    if (error instanceof TeamSubmissionRejectedError) return translate("The team was not accepted: {reason}.", { reason: error.reason })
     if (error instanceof TooManyPastesError) return "Too many teams are being submitted right now. Try again in a minute."
 
     console.error(error)

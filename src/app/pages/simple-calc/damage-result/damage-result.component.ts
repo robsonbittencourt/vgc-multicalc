@@ -40,7 +40,7 @@ export class DamageResultComponent {
     return this.activeDamageResult().attackerRolls
   })
 
-  rollsUnit = computed(() => (+this.pokemon().moveSet.activeMove.timesUsed > 1 ? "uses" : "hits"))
+  rollsLabel = computed(() => (+this.pokemon().moveSet.activeMove.timesUsed > 1 ? "( {count} uses )" : "( {count} hits )"))
 
   rollsCount = computed(() => {
     const timesUsed = +this.pokemon().moveSet.activeMove.timesUsed

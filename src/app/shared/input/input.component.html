@@ -3,7 +3,7 @@
   @if (type() === "password") {
     <div class="password-field">
       <ng-container [ngTemplateOutlet]="field" />
-      <button class="reveal" type="button" [attr.aria-label]="revealed() ? 'Hide password' : 'Show password'" [attr.aria-pressed]="revealed()" (click)="toggleReveal()" data-cy="input-reveal">
+      <button class="reveal" type="button" [attr.aria-label]="(revealed() ? 'Hide password' : 'Show password') | t" [attr.aria-pressed]="revealed()" (click)="toggleReveal()" data-cy="input-reveal">
         <mat-icon>{{ revealed() ? "visibility_off" : "visibility" }}</mat-icon>
       </button>
     </div>

@@ -63,7 +63,7 @@ describe("feedbackErrorMessage", () => {
   })
 
   it("should tell when the sender is over its own limit", () => {
-    expect(feedbackErrorMessage(new FeedbackRejectedError(429, ": Too many requests"))).toBe("Too many feedbacks from you. Try again in an hour.")
+    expect(feedbackErrorMessage(new FeedbackRejectedError(429, ": Too many requests"))).toBe("Too many messages from you. Try again in an hour.")
   })
 
   it("should tell when the request is too large", () => {

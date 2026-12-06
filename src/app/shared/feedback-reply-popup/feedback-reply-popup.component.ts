@@ -1,12 +1,13 @@
 import { Component, computed, inject } from "@angular/core"
 import { MatButton } from "@angular/material/button"
 import { FeedbackReplyService } from "@app/services/feedback-reply.service"
+import { TranslatePipe } from "@shared/localize/translate.pipe"
 
 @Component({
   selector: "app-feedback-reply-popup",
   templateUrl: "./feedback-reply-popup.component.html",
   styleUrl: "./feedback-reply-popup.component.scss",
-  imports: [MatButton]
+  imports: [MatButton, TranslatePipe]
 })
 export class FeedbackReplyPopupComponent {
   private feedbackReplyService = inject(FeedbackReplyService)

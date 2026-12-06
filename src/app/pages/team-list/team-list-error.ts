@@ -23,7 +23,7 @@ export function checkTeamListSize(memberCount: number) {
 
 export function teamListErrorMessage(error: unknown, useSpsMode: boolean, translate: Translate = ENGLISH): string {
   if (error instanceof InvalidTeamListError) return translate(error.text, error.params)
-  if (error instanceof InvalidSpsError) return translate("Invalid {points}. Check the spreads and the SP/EV option.", { points: useSpsMode ? "SPs" : "EVs" })
+  if (error instanceof InvalidSpsError) return translate("Invalid {points}. Check the spreads and the SP/EV option.", { points: translate(useSpsMode ? "SPs" : "EVs") })
   if (error instanceof UnknownPokemonError) return translate("{names}. Check the names.", { names: unknownPokemonList(error, translate) })
   if (error instanceof InvalidNamesError) return translate("{names}. Check the names.", { names: invalidNamesText(error.invalid, translate) })
   if (error instanceof ProtectedPasteError) return translate("This paste has a password. Paste the Showdown text instead.")

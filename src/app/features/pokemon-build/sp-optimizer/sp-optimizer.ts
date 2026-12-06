@@ -16,6 +16,8 @@ export type DefensiveOptimizationRequest = { updateNature: boolean; keepOffensiv
 
 export type OffensiveOptimizationRequest = { koThreshold: KoThreshold; keepOtherSps: boolean; updateNature: boolean; partnerKeepOtherSps: boolean; partnerUpdateNature: boolean }
 
+export type GoalSentencePart = { key: string; kind: "text" | "goal" | "threshold" | "chance"; text: string }
+
 export type SpOptimizerSource = {
   status: () => OptimizationStatus | "idle"
   koChance: () => number | null
@@ -63,7 +65,7 @@ export class SpOptimizer {
 
   readonly thresholdOptions = computed(() => (this.isDamageMode() ? OFFENSIVE_THRESHOLD_OPTIONS : DEFENSIVE_THRESHOLD_OPTIONS))
 
-  readonly spLabel = computed(() => (this.source.useSpsMode() ? "SPs" : "EVs"))
+  readonly spLabel = computed(() => this.translate()(this.source.useSpsMode() ? "SPs" : "EVs"))
 
   readonly isBestEffort = computed(() => this.source.status() === "best-effort")
 
@@ -85,7 +87,30 @@ export class SpOptimizer {
 
   readonly goalLabel = computed(() => this.translate()(this.isDamageMode() ? "KO" : "survive"))
 
-  readonly goalTailLabel = computed(() => this.translate()(this.isDamageMode() ? "the target with" : "the attacker's"))
+  readonly goalSentence = computed(() => {
+    const protect = this.alternatingProtectLabel() !== ""
+
+    if (this.isDamageMode()) {
+      return this.goalSentenceParts(protect ? "Spend the fewest {points} to {goal} the target with {threshold} {chance} of the time against alternating Protect" : "Spend the fewest {points} to {goal} the target with {threshold} {chance} of the time")
+    }
+
+    return this.goalSentenceParts(protect ? "Spend the fewest {points} to {goal} the attacker's {threshold} {chance} of the time with alternating Protect" : "Spend the fewest {points} to {goal} the attacker's {threshold} {chance} of the time")
+  })
+
+  readonly goalPhrase = computed(() => {
+    const protect = this.alternatingProtectLabel() !== ""
+
+    if (this.isDamageMode()) return this.goalSentenceParts(protect ? "{goal} the target with {threshold} {chance} of the time against alternating Protect" : "{goal} the target with {threshold} {chance} of the time")
+
+    return this.goalSentenceParts(protect ? "{goal} the attacker's {threshold} {chance} of the time with alternating Protect" : "{goal} the attacker's {threshold} {chance} of the time")
+  })
+
+  private goalSentenceParts(text: string): GoalSentencePart[] {
+    return this.translate()(text, { points: this.spLabel() })
+      .split(/\{(goal|threshold|chance)\}/)
+      .map((part, index): GoalSentencePart => (index % 2 === 1 ? { key: part, kind: part as GoalSentencePart["kind"], text: "" } : { key: `text-${index}`, kind: "text", text: part.trim() }))
+      .filter(part => part.kind !== "text" || part.text !== "")
+  }
 
   readonly alternatingProtectLabel = computed(() => {
     const sides = this.source.alternatingProtect()
@@ -93,14 +118,6 @@ export class SpOptimizer {
     if (this.isDamageMode()) return sides.target ? this.translate()("against alternating Protect") : ""
 
     return sides.defending ? this.translate()("with alternating Protect") : ""
-  })
-
-  readonly successTailLabel = computed(() => {
-    const protect = this.alternatingProtectLabel()
-
-    if (!protect) return this.translate()("of the time")
-
-    return this.isDamageMode() ? this.translate()("of the time against alternating Protect") : this.translate()("of the time with alternating Protect")
   })
 
   private readonly protectSuffix = computed(() => {

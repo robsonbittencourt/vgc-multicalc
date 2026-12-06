@@ -1,5 +1,6 @@
 import { ENGLISH, registerUiTexts, translateTo, uiText } from "@app/i18n/ui-text"
 import { UI_TEXTS as UI_ES } from "@app/i18n/es/ui"
+import { UI_TEXTS as UI_JA } from "@app/i18n/ja/ui"
 
 describe("uiText", () => {
   beforeAll(() => registerUiTexts("es", UI_ES))
@@ -28,6 +29,18 @@ describe("uiText", () => {
     expect(texts).toEqual(["Outspeed Dragonite", "Superar a Dragonite", "2 inmunidades"])
   })
 
+  it("should write the plural form of a text in the language and drop the plural mark in English", () => {
+    const texts = [uiText("{count} super effective [plural]", "es", { count: 3 }), uiText("{count} super effective", "es", { count: 1 }), uiText("{count} super effective [plural]", "en", { count: 3 })]
+
+    expect(texts).toEqual(["3 supereficaces", "1 supereficaz", "3 super effective"])
+  })
+
+  it("should translate a text by its context and drop the context mark in English", () => {
+    const texts = [uiText("Status [move category]", "es"), uiText("Status", "es"), uiText("Status [move category]", "en")]
+
+    expect(texts).toEqual(["De estado", "Estado", "Status"])
+  })
+
   it("should translate the default team names", () => {
     const names = [uiText("Team 3", "es"), uiText("Team 3", "en"), uiText("Team Rocket", "es")]
 
@@ -37,13 +50,21 @@ describe("uiText", () => {
   it("should translate the usage of a Speed", () => {
     const texts = [uiText("33% Usage", "es"), uiText("12.5% Usage", "es"), uiText("33% Usage", "en")]
 
-    expect(texts).toEqual(["33% Uso", "12.5% Uso", "33% Usage"])
+    expect(texts).toEqual(["33% de Uso", "12.5% de Uso", "33% Usage"])
   })
 
   it("should translate the name of a Regulation", () => {
     const texts = [uiText("Regulation M-C", "es"), uiText("Regulation F", "es"), uiText("Regulation M-C", "en")]
 
-    expect(texts).toEqual(["Regulación M-C", "Regulación F", "Regulation M-C"])
+    expect(texts).toEqual(["Reglamento M-C", "Reglamento F", "Regulation M-C"])
+  })
+
+  it("should translate the short name of a Regulation", () => {
+    registerUiTexts("ja", UI_JA)
+
+    const texts = [uiText("Reg M-D", "ja"), uiText("Reg M-C", "es"), uiText("Reg M-D", "en")]
+
+    expect(texts).toEqual(["レギュM-D", "Reg M-C", "Reg M-D"])
   })
 
   it("should translate the image limit of the Feedback", () => {

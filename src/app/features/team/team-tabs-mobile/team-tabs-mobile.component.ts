@@ -219,7 +219,7 @@ export class TeamTabsMobileComponent implements OnDestroy {
     if (id && this.canDuplicate()) {
       const source = this.store.findPokemonById(id)
       this.store.addTeamMember(source.clone())
-      this.snackbar.open("Pokemon duplicated")
+      this.snackbar.open("Pokémon duplicated")
     }
 
     this.closeActionMenu()
@@ -329,10 +329,10 @@ export class TeamTabsMobileComponent implements OnDestroy {
       }
 
       this.store.removeTeamMember(idToRemove)
-      this.snackbar.open("Pokemon deleted")
+      this.snackbar.open("Pokémon deleted")
     } else {
       this.store.removeTeamMember(idToRemove)
-      this.snackbar.open("Pokemon deleted")
+      this.snackbar.open("Pokémon deleted")
     }
 
     this.pokemonOnEditId.set(nextId)

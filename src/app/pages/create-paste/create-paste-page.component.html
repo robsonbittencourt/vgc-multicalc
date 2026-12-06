@@ -38,14 +38,14 @@
       </div>
       <div class="option">
         <div class="option-text">
-          <span class="option-label">{{ "Show {points}" | t: { points: pointsLabel() } }}</span>
+          <span class="option-label">{{ "Show {points}" | t: { points: pointsLabel() | t } }}</span>
           @if (showPoints()) {
             <span>{{ "Full team list, including the spreads." | t }}</span>
           } @else {
-            <span>{{ "Open team sheet, without the {points}." | t: { points: pointsLabel() } }}</span>
+            <span>{{ "Open team sheet, without the {points}." | t: { points: pointsLabel() | t } }}</span>
           }
         </div>
-        <mat-slide-toggle [checked]="showPoints()" (change)="showPoints.set($event.checked)" [aria-label]="'Show {points}' | t: { points: pointsLabel() }" data-cy="create-paste-show-points" />
+        <mat-slide-toggle [checked]="showPoints()" (change)="showPoints.set($event.checked)" [aria-label]="'Show {points}' | t: { points: pointsLabel() | t }" data-cy="create-paste-show-points" />
       </div>
       <div class="option">
         <div class="option-text">

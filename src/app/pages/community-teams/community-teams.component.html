@@ -210,7 +210,7 @@
                     <span class="compact-member">
                       <app-pokemon-sprite [name]="member.name" />
                       @if (itemSprite(member.item); as sprite) {
-                        <img class="compact-item" src="assets/sprites/items/{{ sprite }}.webp" width="32" height="32" loading="lazy" [alt]="member.item" />
+                        <img class="compact-item" src="assets/sprites/items/{{ sprite }}.webp" width="32" height="32" loading="lazy" [alt]="member.item | localizeName: 'items'" />
                       }
                     </span>
                   }
@@ -311,7 +311,7 @@
                   <div class="compact-member">
                     <app-pokemon-sprite [name]="member.name" />
                     @if (itemSprite(member.item); as sprite) {
-                      <img class="compact-item" src="assets/sprites/items/{{ sprite }}.webp" width="32" height="32" loading="lazy" [alt]="member.item" />
+                      <img class="compact-item" src="assets/sprites/items/{{ sprite }}.webp" width="32" height="32" loading="lazy" [alt]="member.item | localizeName: 'items'" />
                     }
                   </div>
                 }

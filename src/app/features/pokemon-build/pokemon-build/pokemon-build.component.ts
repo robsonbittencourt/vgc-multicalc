@@ -8,7 +8,7 @@ import { MatIcon } from "@angular/material/icon"
 import { MatTooltip } from "@angular/material/tooltip"
 import { InputComponent } from "@shared/input/input.component"
 import { CalcStore, CombinedAttacker } from "@store/calc-store"
-import { SELECT_POKEMON_LABEL } from "@store/utils/select-pokemon-label"
+import { pokemonInputLabel } from "@store/utils/select-pokemon-label"
 import { CustomSet } from "@store/custom-set"
 import { FieldStore } from "@store/field-store"
 import { MenuStore } from "@store/menu-store"
@@ -189,7 +189,7 @@ export class PokemonBuildComponent {
   })
   homeSpritePath = computed(() => this.spriteService.homePath(this.pokemon().name))
   isAddMode = computed(() => this.resolvedPokemon() == undefined)
-  selectPokemonLabel = SELECT_POKEMON_LABEL
+  selectPokemonLabel = computed(() => pokemonInputLabel("", true, this.languageStore.language()))
   isTeamMember = computed(() => this.store.team().teamMembers.some(member => member.pokemon.id === this.editingId()))
   hasDuplicateItem = computed(() => this.isTeamMember() && this.store.duplicateItemPokemonIds().has(this.editingId()))
 

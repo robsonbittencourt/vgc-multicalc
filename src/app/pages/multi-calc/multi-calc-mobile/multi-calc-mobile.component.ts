@@ -32,7 +32,7 @@ import { SaveSetButtonComponent } from "@features/buttons/save-set-button/save-s
 import { PokemonCardComponent } from "@pages/multi-calc/pokemon-card/pokemon-card.component"
 import { FieldComponent } from "@features/field/field.component"
 import { Pokemon, Target } from "@multicalc/model"
-import { SELECT_POKEMON_LABEL } from "@store/utils/select-pokemon-label"
+import { pokemonInputLabel } from "@store/utils/select-pokemon-label"
 import { BackNavigationService } from "@app/services/back-navigation.service"
 import { HeaderVisibilityService } from "@app/services/header-visibility.service"
 import { AddPokemonCardComponent } from "@pages/multi-calc/add-pokemon-card/add-pokemon-card.component"
@@ -55,6 +55,7 @@ import { PokemonSearchInputComponent } from "@shared/pokemon-search-input/pokemo
 import { CloseTableButtonComponent } from "@shared/close-table-button/close-table-button.component"
 import { localizedOptions } from "@shared/localize/localized-options"
 import { LanguageStore } from "@store/language-store"
+import { pokemonDisplayName } from "@data/i18n/localized-names"
 import { LocalizeNamePipe } from "@shared/localize/localize-name.pipe"
 import { TranslatePipe } from "@shared/localize/translate.pipe"
 
@@ -229,11 +230,7 @@ export class MultiCalcMobileComponent implements OnDestroy {
     return id ? this.store.findNullablePokemonById(id) : undefined
   })
 
-  editingPokemonName = computed(() => {
-    if (this.isAddMode()) return SELECT_POKEMON_LABEL
-
-    return this.editingPokemon()?.name ?? ""
-  })
+  editingPokemonName = computed(() => pokemonInputLabel(this.editingPokemon()?.name ?? "", this.isAddMode(), this.languageStore.language()))
 
   isAddMode = computed(() => {
     return this.addingTarget() || this.addingPokemon() || this.editingPokemon() == undefined
@@ -370,6 +367,7 @@ export class MultiCalcMobileComponent implements OnDestroy {
 
   readonly setNameByPokemonId = computed(() => {
     const customSets = this.store.customSetsByPokemon()
+    const language = this.languageStore.language()
     const map = new Map<string, string>()
 
     for (const result of this.damageResults()) {
@@ -379,7 +377,7 @@ export class MultiCalcMobileComponent implements OnDestroy {
         const matched = sets.find(s => setsMatch(s.state, state))
 
         if (matched) {
-          map.set(pokemon.id, `${pokemon.name} - ${matched.setName}`)
+          map.set(pokemon.id, `${pokemonDisplayName(pokemon.name, language)} - ${matched.setName}`)
         }
       }
     }

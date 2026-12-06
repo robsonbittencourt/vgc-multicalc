@@ -48,7 +48,7 @@ describe("Brazilian Portuguese damage description", () => {
   it("should place the field and the screens after the defender", () => {
     const description = BRAZILIAN_PORTUGUESE_HELPERS.buildDefenderTail({ ...base, isProtected: true, weather: "Rain", terrain: "Electric", isReflect: true, isLightScreen: true, isCritical: true, isWonderRoom: true })
 
-    expect(description).toBe("Incineroar protegido em Rain e em Electric Terrain através de Reflect e Light Screen com acerto crítico em Wonder Room")
+    expect(description).toBe("Incineroar protegido com Rain e em Electric Terrain através de Reflect e Light Screen com acerto crítico em Wonder Room")
   })
 
   it("should translate the end of turn effects and the residual damage", () => {

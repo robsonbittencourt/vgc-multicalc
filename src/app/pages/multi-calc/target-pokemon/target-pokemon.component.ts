@@ -31,6 +31,7 @@ import { PokemonCardComponent } from "@pages/multi-calc/pokemon-card/pokemon-car
 import { MultiCalcService } from "@pages/multi-calc/multi-calc.service"
 import { localizedOptions } from "@shared/localize/localized-options"
 import { LanguageStore } from "@store/language-store"
+import { pokemonDisplayName } from "@data/i18n/localized-names"
 import { TranslatePipe } from "@shared/localize/translate.pipe"
 
 @Component({
@@ -154,6 +155,7 @@ export class TargetPokemonComponent {
 
   readonly setNameByPokemonId = computed(() => {
     const customSets = this.store.customSetsByPokemon()
+    const language = this.languageStore.language()
     const map = new Map<string, string>()
 
     for (const result of this.damageResults()) {
@@ -163,7 +165,7 @@ export class TargetPokemonComponent {
         const matched = sets.find(s => setsMatch(s.state, state))
 
         if (matched) {
-          map.set(pokemon.id, `${pokemon.name} - ${matched.setName}`)
+          map.set(pokemon.id, `${pokemonDisplayName(pokemon.name, language)} - ${matched.setName}`)
         }
       }
     }

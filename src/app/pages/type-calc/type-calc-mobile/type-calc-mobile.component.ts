@@ -1,6 +1,7 @@
 import { computed, inject, signal, Component, ElementRef, OnDestroy, ViewChild } from "@angular/core"
 import { CalcStore } from "@store/calc-store"
-import { SELECT_POKEMON_LABEL } from "@store/utils/select-pokemon-label"
+import { LanguageStore } from "@store/language-store"
+import { pokemonInputLabel } from "@store/utils/select-pokemon-label"
 import { CustomSet } from "@store/custom-set"
 import { FieldStore } from "@store/field-store"
 import { FIELD_CONTEXT } from "@store/tokens/field-context.token"
@@ -63,6 +64,7 @@ export class TypeCalcMobileComponent implements OnDestroy {
   overlay = inject(MobileTableOverlayService)
   readonly buildEditing = inject(MobileBuildEditingService)
   creationFlow = inject(MobileCreationFlowService)
+  private languageStore = inject(LanguageStore)
 
   constructor() {
     this.buildEditing.track({
@@ -140,11 +142,7 @@ export class TypeCalcMobileComponent implements OnDestroy {
     return id ? this.store.findNullablePokemonById(id) : undefined
   })
 
-  editingPokemonName = computed(() => {
-    if (this.creationFlow.isCreating()) return SELECT_POKEMON_LABEL
-
-    return this.editingPokemon()?.name ?? ""
-  })
+  editingPokemonName = computed(() => pokemonInputLabel(this.editingPokemon()?.name ?? "", this.creationFlow.isCreating(), this.languageStore.language()))
 
   editingPokemonItem = computed(() => this.editingPokemon()?.item ?? "")
   editingMoveIndex = computed(() => Math.max(0, this.editingPokemon()?.activeMoveIndex ?? 0))

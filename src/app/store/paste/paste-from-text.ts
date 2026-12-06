@@ -34,7 +34,7 @@ async function parsePokemon(text: string, useSpsMode: boolean, defaultItems: boo
 
     return pokemon
   } catch (error) {
-    if (error instanceof InvalidSpsError) throw new InvalidPasteTextError(t => t("Invalid {points}. Check the spreads and the SP/EV option.", { points: useSpsMode ? "SPs" : "EVs" }))
+    if (error instanceof InvalidSpsError) throw new InvalidPasteTextError(t => t("Invalid {points}. Check the spreads and the SP/EV option.", { points: t(useSpsMode ? "SPs" : "EVs") }))
     if (error instanceof UnknownPokemonError) throw new InvalidPasteTextError(t => t("{names}. Check the names.", { names: unknownPokemonList(error, t) }))
     if (error instanceof InvalidNamesError) throw new InvalidPasteTextError(t => t("{names}. Check the names.", { names: invalidNamesText(error.invalid, t) }))
 

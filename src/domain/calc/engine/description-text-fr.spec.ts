@@ -72,6 +72,12 @@ describe("French damage description", () => {
     ])
   })
 
+  it("should elide the preposition before a name that starts with a vowel", () => {
+    const texts = ["Aqua Ring recovery", "Ingrain recovery", "Aqua Ring damage", "Leech Seed damage"].map(FRENCH_HELPERS.translateEndOfTurnText)
+
+    expect(texts).toEqual(["récupération d’Anneau Hydro", "récupération de Racines", "dégâts d’Anneau Hydro", "dégâts de Vampigraine"])
+  })
+
   it("should write the uses and the alternating Protects in French", () => {
     const ko = DESCRIPTION_FR.ko
 

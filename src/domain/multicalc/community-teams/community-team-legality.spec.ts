@@ -1,4 +1,6 @@
 import { CommunityTeamSet, teamLegalityError } from "@multicalc/community-teams"
+import { registerNames } from "@data/i18n/localized-names"
+import { NAMES as NAMES_ES } from "@data/i18n/es"
 
 const MAWILE: CommunityTeamSet = { species: "Mawile", item: "Mawilite", ability: "Hyper Cutter", nature: "Adamant", moves: ["Play Rough", "Rock Slide", "Sucker Punch", "Protect"] }
 const CAMERUPT: CommunityTeamSet = { species: "Camerupt", item: "Cameruptite", ability: "Solid Rock", nature: "Quiet", moves: ["Heat Wave", "Earth Power", "Ancient Power", "Protect"] }
@@ -88,6 +90,42 @@ describe("teamLegalityError", () => {
     const aegislash = { species: "Aegislash", item: "Weakness Policy", ability: "Stance Change", nature: "Quiet", moves: ["Shadow Ball", "Flash Cannon", "King's Shield", "Shadow Sneak"] }
 
     expect(teamLegalityError(teamWith(aegislash))).toBeUndefined()
-    expect(teamLegalityError(teamWith({ ...aegislash, moves: ["Shadow Ball", "Flash Cannon", "King's Shield", "Surf"] }))).toBe("Aegislash-Shield: Surf is not learned.")
+    expect(teamLegalityError(teamWith({ ...aegislash, moves: ["Shadow Ball", "Flash Cannon", "King's Shield", "Surf"] }))).toBe("Aegislash Shield: Surf is not learned.")
+  })
+
+  describe("in another language", () => {
+    const keyAndParams = (text: string, params?: Record<string, string | number>) => `${text} ${JSON.stringify(params)}`
+
+    beforeEach(() => {
+      registerNames("es", NAMES_ES)
+    })
+
+    it("should give the text key and the count", () => {
+      expect(teamLegalityError(TEAM.slice(0, 5), keyAndParams, "es")).toBe('A team has {count} Pokémon. {"count":6}')
+    })
+
+    it("should give the repeated Pokémon and item in the selected language", () => {
+      const rotomWash = { species: "Rotom-Wash", nature: "Bold", moves: ["Hydro Pump", "Thunderbolt", "Protect", "Will-O-Wisp"] }
+
+      const pokemon = teamLegalityError(teamWith({ ...MAWILE, species: "Mawile-Mega" }, { ...MAWILE, item: undefined }), keyAndParams, "es")
+      const item = teamLegalityError(teamWith({ ...MAWILE, item: "Sitrus Berry" }), keyAndParams, "es")
+      const form = teamLegalityError(teamWith({ ...rotomWash, nature: undefined }), keyAndParams, "es")
+
+      expect(pokemon).toBe('{name} is repeated. A team has one of each Pokémon. {"name":"Mawile"}')
+      expect(item).toBe('{item} is repeated. A team has one of each item. {"item":"Baya Zidra"}')
+      expect(form).toBe('{name}: add the nature. {"name":"Rotom Lavado"}')
+    })
+
+    it("should give the ability and the moves in the selected language", () => {
+      const ability = teamLegalityError(teamWith({ ...MAWILE, item: undefined, ability: "Levitate" }), keyAndParams, "es")
+      const moves = teamLegalityError(teamWith({ ...MAWILE, moves: ["Play Rough", "", "Protect"] }), keyAndParams, "es")
+      const repeated = teamLegalityError(teamWith({ ...MAWILE, moves: ["Play Rough", "Protect", "Sucker Punch", "protect"] }), keyAndParams, "es")
+      const unlearned = teamLegalityError(teamWith({ ...MAWILE, moves: ["Play Rough", "Surf", "Sucker Punch", "Protect"] }), keyAndParams, "es")
+
+      expect(ability).toBe('{name}: {ability} is not one of its abilities. {"name":"Mawile","ability":"Levitación"}')
+      expect(moves).toBe('{name}: add {count} moves. {"name":"Mawile","count":4}')
+      expect(repeated).toBe('{name}: {move} is repeated. {"name":"Mawile","move":"Protección"}')
+      expect(unlearned).toBe('{name}: {move} is not learned. {"name":"Mawile","move":"Surf"}')
+    })
   })
 })

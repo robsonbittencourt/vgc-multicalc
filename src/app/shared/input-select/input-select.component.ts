@@ -20,6 +20,7 @@ export class InputSelectComponent {
   disabled = input(false)
   haveFocus = input(false)
   displayMap = input<Record<string, string>>()
+  translateValues = input(true, { transform: booleanAttribute })
 
   selected = output()
 

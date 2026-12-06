@@ -13,9 +13,9 @@
       <div class="name-row">
         <h2 data-cy="paste-pokemon-name">{{ form.name | localizeName: "pokemon" }}</h2>
         <div class="card-types" data-cy="paste-pokemon-types">
-          <img src="assets/sprites/types/{{ form.type1.toLowerCase() }}.png" width="60" height="60" loading="lazy" [alt]="form.type1" />
+          <img src="assets/sprites/types/{{ form.type1.toLowerCase() }}.png" width="60" height="60" loading="lazy" [alt]="form.type1 | localizeName: 'types'" />
           @if (form.type2) {
-            <img src="assets/sprites/types/{{ form.type2.toLowerCase() }}.png" width="60" height="60" loading="lazy" [alt]="form.type2" />
+            <img src="assets/sprites/types/{{ form.type2.toLowerCase() }}.png" width="60" height="60" loading="lazy" [alt]="form.type2 | localizeName: 'types'" />
           }
         </div>
       </div>
@@ -46,7 +46,7 @@
     @for (move of card.moves; track $index) {
       <li>
         @if (move.type) {
-          <img class="move-type" src="assets/sprites/types/{{ move.type }}.png" width="60" height="60" loading="lazy" [alt]="move.type" />
+          <img class="move-type" src="assets/sprites/types/{{ move.type }}.png" width="60" height="60" loading="lazy" [alt]="move.type | localizeName: 'types'" />
         } @else {
           <span class="move-marker"></span>
         }
@@ -55,25 +55,25 @@
     }
   </ul>
 
-  @if (card.nature || (showTera() && card.teraType) || card.spread) {
+  @if (card.nature || (showTera() && card.teraType) || card.spread.length) {
     <div class="footer">
       @if (card.nature) {
         <span class="line">
           {{ card.nature | localizeName: "natures" }}
           @if (card.natureBoost) {
             <span class="nature-effect"
-              >(<span class="boost">+{{ card.natureBoost }}</span
-              >, <span class="drop">-{{ card.natureDrop }}</span
+              >(<span class="boost">+{{ card.natureBoost | t }}</span
+              >, <span class="drop">-{{ card.natureDrop | t }}</span
               >)</span
             >
           }
         </span>
       }
       @if (showTera() && card.teraType) {
-        <span class="line">Tera {{ card.teraType | localizeName: "types" }}</span>
+        <span class="line">{{ "Tera {type}" | t: { type: (card.teraType | localizeName: "types") } }}</span>
       }
-      @if (card.spread) {
-        <span class="line spread">{{ card.spread }}</span>
+      @if (card.spread.length) {
+        <span class="line spread">{{ spreadLine() }}</span>
       }
     </div>
   }

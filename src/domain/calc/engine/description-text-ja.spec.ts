@@ -65,14 +65,14 @@ describe("Japanese damage description", () => {
       })
 
       expect(description).toBe(
-        "+2 マルチスケイル ほのお威力アップ状態 ノーマルテラスタル カイリュー (やけど) とうそうしん強化 (ドラゴン/ひこう) (初回) 味方1体ひんし わざわいのたまあり わざわいのつるぎあり てだすけあり 味方のフラワーギフトあり パワートリックあり 味方のはがねのせいしんあり バッテリーあり パワースポットあり フェアリーオーラあり 交代時 の しんそく (威力80 ノーマル) (2回) (単体) (3ターン) (能力変化込み) "
+        "+2 マルチスケイル ほのお威力アップ状態 ノーマルテラスタル カイリュー (やけど) とうそうしん強化 (ドラゴン/ひこう) (初回) 味方1匹ひんし わざわいのたまあり わざわいのつるぎあり てだすけあり 味方のフラワーギフトあり パワートリックあり 味方のはがねのせいしんあり バッテリーあり パワースポットあり フェアリーオーラあり 交代時 の しんそく (威力80 ノーマル) (2回) (単体) (3ターン) (能力変化込み) "
       )
     })
 
     it("should write a negative boost, a weakened rivalry and many fainted allies", () => {
       const description = buildAttackerDescriptionJa({ ...base, attackBoost: -1, rivalry: "nerfed", alliesFainted: 7 })
 
-      expect(description).toBe("-1 カイリュー とうそうしん弱化 味方5体ひんし の しんそく ")
+      expect(description).toBe("-1 カイリュー とうそうしん弱化 味方5匹ひんし の しんそく ")
     })
 
     it("should write only the base power or only the type of the move", () => {

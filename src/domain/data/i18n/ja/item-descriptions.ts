@@ -240,7 +240,7 @@ export const ITEM_DESCRIPTIONS: Record<string, string> = {
   emboarite: "エンブオーに持たせると、対戦中にメガシンカできる。",
   excadrite: "ドリュウズに持たせると、対戦中にメガシンカできる。",
   feraligite: "オーダイルに持たせると、対戦中にメガシンカできる。",
-  floettite: "フラエッテ-えいえんに持たせると、対戦中にメガシンカできる。",
+  floettite: "えいえんのはなのフラエッテに持たせると、対戦中にメガシンカできる。",
   froslassite: "ユキメノコに持たせると、対戦中にメガシンカできる。",
   galladite: "エルレイドに持たせると、対戦中にメガシンカできる。",
   garchompite: "ガブリアスに持たせると、対戦中にメガシンカできる。",

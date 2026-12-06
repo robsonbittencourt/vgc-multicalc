@@ -13,13 +13,13 @@ import { evsDescription, spsDescription } from "@store/user-data/pokepaste-expor
 import { LocalizeNamePipe } from "@shared/localize/localize-name.pipe"
 import { TranslatePipe } from "@shared/localize/translate.pipe"
 import { localizedName, NameKind } from "@data/i18n/localized-names"
-import { uiText } from "@app/i18n/ui-text"
+import { translateTo, uiText } from "@app/i18n/ui-text"
 import { LanguageStore } from "@store/language-store"
 
 type KoEntry = {
   id: string
   pokemons: Pokemon[]
-  move: string
+  moves: string[]
   result: string
   hpPercentage: number
 }
@@ -108,7 +108,7 @@ export class KoColumnsComponent implements OnDestroy {
     return {
       id: result.id,
       pokemons,
-      move: result.secondAttacker ? `${result.move} + ${result.secondAttacker.move.name}` : result.move,
+      moves: result.secondAttacker ? [result.move, result.secondAttacker.move.name] : [result.move],
       result: result.result,
       hpPercentage: remainingHpPercentage(defender.hp, defender.actualHp, result.damageByRollConfig(config))
     }
@@ -116,12 +116,13 @@ export class KoColumnsComponent implements OnDestroy {
 
   pokemonInfo(pokemon: Pokemon): PokemonInfo[] {
     const useSpsMode = this.store.useSpsMode()
+    const translate = translateTo(this.languageStore.language())
 
     return [
       { label: "Item", value: pokemon.item, kind: "items" },
       { label: "Nature", value: pokemon.nature, kind: "natures" },
       { label: "Ability", value: pokemon.ability.simpleName, kind: "abilities" },
-      { label: useSpsMode ? "SPs" : "EVs", value: useSpsMode ? spsDescription(pokemon) : evsDescription(pokemon) }
+      { label: useSpsMode ? "SPs" : "EVs", value: useSpsMode ? spsDescription(pokemon, translate) : evsDescription(pokemon, translate) }
     ]
   }
 

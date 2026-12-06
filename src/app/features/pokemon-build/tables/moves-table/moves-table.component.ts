@@ -105,6 +105,7 @@ export class MovesTableComponent {
         isImageColumn: true,
         displayFn: (item: MoveDetail) => `assets/icons/${item.category.toLowerCase()}.png`,
         filterValues: ["Physical", "Special", "Status"],
+        filterLabelFn: (value: string) => uiText(value === "Status" ? "Status [move category]" : value, this.languageStore.language()),
         width: "verysmall"
       }),
       new ColumnConfig<MoveDetail>({

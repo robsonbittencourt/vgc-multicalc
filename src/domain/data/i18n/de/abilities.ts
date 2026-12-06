@@ -69,7 +69,7 @@ export const ABILITY_NAMES: Record<string, string> = {
   embodyaspectcornerstone: "Erinnerungskraft (Fundament)",
   embodyaspect: "Erinnerungskraft",
   embodyaspecthearthflame: "Erinnerungskraft (Ofen)",
-  embodyaspectteal: "Erinnerungskraft (Türkisgrüne)",
+  embodyaspectteal: "Erinnerungskraft (Türkisgrün)",
   embodyaspectwellspring: "Erinnerungskraft (Brunnen)",
   emergencyexit: "Rückzug",
   fairyaura: "Feenaura",

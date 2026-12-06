@@ -3,5 +3,5 @@
     <span class="pokemon-name-fallback">{{ name() | localizeName: "pokemonDisplay" }}</span>
   }
 } @else {
-  <img [src]="src()" [alt]="name()" [attr.width]="intrinsicSize" [attr.height]="intrinsicSize" loading="lazy" (error)="onError()" />
+  <img [src]="src()" [alt]="name() | localizeName: 'pokemon'" [attr.width]="intrinsicSize" [attr.height]="intrinsicSize" loading="lazy" (error)="onError()" />
 }

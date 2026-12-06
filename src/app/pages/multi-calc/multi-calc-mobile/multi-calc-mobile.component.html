@@ -8,7 +8,7 @@
       <div class="attacker-header" [hidden]="overlay.kind() === 'moves' || overlay.kind() === 'abilities' || overlay.kind() === 'items'">
         <app-pokemon-search-input
           #pokemonInput
-          [value]="editingPokemonName() | localizeName: 'pokemon'"
+          [value]="editingPokemonName()"
           [searching]="overlay.kind() === 'pokemon'"
           [ariaLabel]="'Pokémon' | t"
           dataCy="pokemon-select"
@@ -177,7 +177,7 @@
             (cleared)="clearSetFilter()" />
 
           @if (store.sourceHasDefaultSps()) {
-            <span class="default-sps-notice" data-cy="default-sps-notice">{{ "Spreads missing: default {points} loaded" | t: { points: store.useSpsMode() ? "SPs" : "EVs" } }}</span>
+            <span class="default-sps-notice" data-cy="default-sps-notice">{{ "Spreads missing: default {points} loaded" | t: { points: (store.useSpsMode() ? "SPs" : "EVs") | t } }}</span>
           }
         </div>
 

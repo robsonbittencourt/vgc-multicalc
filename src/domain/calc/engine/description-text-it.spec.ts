@@ -48,7 +48,7 @@ describe("Italian damage description", () => {
   it("should place the field and the screens after the defender", () => {
     const description = ITALIAN_HELPERS.buildDefenderTail({ ...base, isProtected: true, weather: "Rain", terrain: "Electric", isReflect: true, isLightScreen: true, isCritical: true, isWonderRoom: true })
 
-    expect(description).toBe("Incineroar protetto con Pioggia e su Campo Elettrico attraverso Riflesso e Schermoluce con brutto colpo in Mirabilzona")
+    expect(description).toBe("Incineroar protetto con Pioggia e sul Campo Elettrico attraverso Riflesso e Schermoluce con brutto colpo in Mirabilzona")
   })
 
   it("should translate the end of turn effects and the residual damage", () => {
@@ -59,7 +59,7 @@ describe("Italian damage description", () => {
 
     expect(texts).toEqual([
       "danni della tempesta di sabbia",
-      "danni da veleno grave (turno 3)",
+      "danni da iperavvelenamento (turno 3)",
       "1 strato di Punte",
       "2 strati di Punte",
       "recupero di Avanzi",

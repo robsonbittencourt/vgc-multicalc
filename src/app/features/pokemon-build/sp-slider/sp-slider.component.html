@@ -48,7 +48,7 @@
           [matTooltipDisabled]="!wasClamped()"
           data-cy="sp-value"
           appColumnTab="sp"
-          [attr.aria-label]="statName() + ' SP'" />
+          [attr.aria-label]="(statName() | t) + ' SP'" />
       } @else {
         <input
           class="sp-value-input"
@@ -63,7 +63,7 @@
           [matTooltipDisabled]="!wasClamped()"
           data-cy="sp-value"
           appColumnTab="sp"
-          [attr.aria-label]="statName() + ' SPs'" />
+          [attr.aria-label]="(statName() | t) + ' SPs'" />
       }
     </mat-form-field>
   </div>
@@ -88,7 +88,7 @@
       <input
         matSliderThumb
         tabindex="-1"
-        [attr.aria-label]="statName() + ' SPs'"
+        [attr.aria-label]="(statName() | t) + ' SPs'"
         [(ngModel)]="sp"
         (input)="beforeChangeSpValue()"
         (change)="spChanged()"

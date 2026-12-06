@@ -22,8 +22,8 @@
     }
   }
 
-  @if (pairPosition()) {
-    <span class="pair-position" data-cy="team-pair-position">{{ pairPosition() }}</span>
+  @if (pairPosition(); as position) {
+    <span class="pair-position" data-cy="team-pair-position">{{ position | t }}</span>
   }
 
   <div class="team-row">

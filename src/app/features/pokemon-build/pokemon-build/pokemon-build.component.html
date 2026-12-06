@@ -7,7 +7,7 @@
 
       <app-input
         #pokemonInput
-        [value]="selectPokemonLabel"
+        [value]="selectPokemonLabel()"
         (valueChange)="pokemonDataFilter.set($event)"
         [haveFocus]="pokemonHasFocus()"
         (selected)="pokemonSelectorOnClick()"
@@ -28,7 +28,7 @@
   <div class="data">
     <div class="pokemon-image-container" [ngStyle]="(reverse() && { order: 4 }) || null">
       <div class="pokemon-image">
-        <img [src]="homeSpritePath()" width="256" height="256" loading="lazy" [alt]="pokemon().name" />
+        <img [src]="homeSpritePath()" width="256" height="256" loading="lazy" [alt]="pokemon().name | localizeName: 'pokemon'" />
       </div>
 
       <app-input
@@ -53,7 +53,7 @@
       <div class="item-with-mega">
         @if (isMegaStoneCompatible()) {
           <div class="mega-icon-wrapper">
-            <img class="mega-icon" [ngClass]="{ 'mega-active': pokemon().name.includes('-Mega') }" src="assets/sprites/items/{{ getMegaStoneSprite() }}.webp" width="120" height="120" loading="lazy" (click)="toggleMega()" alt="Mega Stone" />
+            <img class="mega-icon" [ngClass]="{ 'mega-active': pokemon().name.includes('-Mega') }" src="assets/sprites/items/{{ getMegaStoneSprite() }}.webp" width="120" height="120" loading="lazy" (click)="toggleMega()" [alt]="'Mega Stone' | t" />
           </div>
         }
         <app-input
@@ -112,7 +112,7 @@
               [style.background-color]="'var(--type-' + (pokemon().moveSet.move1.type | lowercase) + ')'"
               width="60"
               height="60"
-              [alt]="pokemon().moveSet.move1.type" />
+              [alt]="pokemon().moveSet.move1.type | localizeName: 'types'" />
           }
         </div>
         <div class="move" [ngClass]="{ 'move-row-active': !moveSelectorDisabled(1) }">
@@ -135,7 +135,7 @@
               [style.background-color]="'var(--type-' + (pokemon().moveSet.move2.type | lowercase) + ')'"
               width="60"
               height="60"
-              [alt]="pokemon().moveSet.move2.type" />
+              [alt]="pokemon().moveSet.move2.type | localizeName: 'types'" />
           }
         </div>
         <div class="move" [ngClass]="{ 'move-row-active': !moveSelectorDisabled(2) }">
@@ -158,7 +158,7 @@
               [style.background-color]="'var(--type-' + (pokemon().moveSet.move3.type | lowercase) + ')'"
               width="60"
               height="60"
-              [alt]="pokemon().moveSet.move3.type" />
+              [alt]="pokemon().moveSet.move3.type | localizeName: 'types'" />
           }
         </div>
         <div class="move" [ngClass]="{ 'move-row-active': !moveSelectorDisabled(3) }">
@@ -181,7 +181,7 @@
               [style.background-color]="'var(--type-' + (pokemon().moveSet.move4.type | lowercase) + ')'"
               width="60"
               height="60"
-              [alt]="pokemon().moveSet.move4.type" />
+              [alt]="pokemon().moveSet.move4.type | localizeName: 'types'" />
           }
         </div>
       </div>

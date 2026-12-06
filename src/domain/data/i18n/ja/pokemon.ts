@@ -937,7 +937,7 @@ export const POKEMON_NAMES: Record<string, string> = {
   xerneas: "ゼルネアス",
   yveltal: "イベルタル",
   zygarde: "ジガルデ",
-  zygarde10: "ジガルデ-10%",
+  zygarde10: "ジガルデ-１０％",
   zygardecomplete: "ジガルデ-パーフェクト",
   zygardemega: "ジガルデ-メガ",
   diancie: "ディアンシー",

@@ -1,8 +1,10 @@
 import { Component, computed, inject, input } from "@angular/core"
 import { MatIcon } from "@angular/material/icon"
 import { CalcStore } from "@store/calc-store"
+import { LanguageStore } from "@store/language-store"
 import { ExportPokeService } from "@store/user-data/export-poke.service"
 import { TranslatePipe } from "@shared/localize/translate.pipe"
+import { localizedName } from "@data/i18n/localized-names"
 
 @Component({
   selector: "app-export-pokemon-button",
@@ -20,8 +22,9 @@ export class ExportPokemonButtonComponent {
   pokemon = computed(() => this.store.findPokemonById(this.pokemonId()))
 
   private exportPokeService = inject(ExportPokeService)
+  private languageStore = inject(LanguageStore)
 
   exportPokemon() {
-    this.exportPokeService.export(this.pokemon().name, this.pokemon(), this.store.useSpsMode())
+    this.exportPokeService.export(localizedName("pokemon", this.pokemon().name, this.languageStore.language()), this.pokemon(), this.store.useSpsMode())
   }
 }

@@ -6,7 +6,7 @@
       @if (hasPokemon) {
         <div class="points-controls">
           <app-segmented-control [ariaLabel]="'Stat point unit' | t" data-cy="export-sps-evs-toggle" [options]="pointsModeOptions" [value]="useSpsMode" (valueChange)="useSpsMode = $event; buildContent()" />
-          <mat-slide-toggle [checked]="showPoints" (change)="setShowPoints($event.checked)" data-cy="export-show-points">{{ "Show {points}" | t: { points: pointsLabel() } }}</mat-slide-toggle>
+          <mat-slide-toggle [checked]="showPoints" (change)="setShowPoints($event.checked)" data-cy="export-show-points">{{ "Show {points}" | t: { points: pointsLabel() | t } }}</mat-slide-toggle>
         </div>
       }
       <div class="showdown-box">
