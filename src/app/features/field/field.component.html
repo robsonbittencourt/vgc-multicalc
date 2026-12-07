@@ -25,12 +25,13 @@
           <mat-button-toggle class="max-width" [checked]="fieldStore.attackerSide().spikes === 3" (change)="fieldStore.toggleAttackerSpikes3()" data-cy="three-spikes-attacker">3 spikes</mat-button-toggle>
           <mat-button-toggle class="max-width" [checked]="fieldStore.attackerSide().spikes === 2" (change)="fieldStore.toggleAttackerSpikes2()" data-cy="two-spikes-attacker">2</mat-button-toggle>
           <mat-button-toggle class="max-width" [checked]="fieldStore.attackerSide().spikes === 1" (change)="fieldStore.toggleAttackerSpikes1()" data-cy="one-spikes-attacker">1</mat-button-toggle>
-          <mat-button-toggle class="max-width" [checked]="fieldStore.attackerSide().spikes === 0" (change)="fieldStore.toggleAttackerSpikes0()">0</mat-button-toggle>
+          <mat-button-toggle class="max-width" [checked]="fieldStore.attackerSide().spikes === 0" (change)="fieldStore.toggleAttackerSpikes0()" data-cy="zero-spikes-attacker">0</mat-button-toggle>
         </mat-button-toggle-group>
 
         <mat-button-toggle-group multiple class="button-group botton-space" [hideMultipleSelectionIndicator]="true">
           <mat-button-toggle class="max-width" [checked]="fieldStore.attackerSide().isSR" (change)="fieldStore.toggleAttackerStealthRock()" data-cy="stealth-rock-attacker">Stealth Rock</mat-button-toggle>
           <mat-button-toggle class="max-width" [checked]="fieldStore.attackerSide().isSeeded" (change)="fieldStore.toggleAttackerSeeded()" data-cy="leech-seed-attacker">Leech Seed</mat-button-toggle>
+          <mat-button-toggle class="max-width" [checked]="fieldStore.attackerSide().isAlternatingProtect" (change)="fieldStore.toggleAttackerAlternatingProtect()" data-cy="alternating-protect-attacker">Alternating Protect</mat-button-toggle>
         </mat-button-toggle-group>
       }
       @if (!onlySpeed()) {
@@ -178,12 +179,13 @@
           <mat-button-toggle class="max-width" [checked]="fieldStore.defenderSide().spikes === 3" (change)="fieldStore.toggleDefenderSpikes3()" data-cy="three-spikes-defender">3 spikes</mat-button-toggle>
           <mat-button-toggle class="max-width" [checked]="fieldStore.defenderSide().spikes === 2" (change)="fieldStore.toggleDefenderSpikes2()" data-cy="two-spikes-defender">2</mat-button-toggle>
           <mat-button-toggle class="max-width" [checked]="fieldStore.defenderSide().spikes === 1" (change)="fieldStore.toggleDefenderSpikes1()" data-cy="one-spikes-defender">1</mat-button-toggle>
-          <mat-button-toggle class="max-width" [checked]="fieldStore.defenderSide().spikes === 0" (change)="fieldStore.toggleDefenderSpikes0()">0</mat-button-toggle>
+          <mat-button-toggle class="max-width" [checked]="fieldStore.defenderSide().spikes === 0" (change)="fieldStore.toggleDefenderSpikes0()" data-cy="zero-spikes-defender">0</mat-button-toggle>
         </mat-button-toggle-group>
 
         <mat-button-toggle-group multiple class="button-group botton-space" [hideMultipleSelectionIndicator]="true">
           <mat-button-toggle class="max-width" [checked]="fieldStore.defenderSide().isSR" (change)="fieldStore.toggleDefenderStealthRock()" data-cy="stealth-rock-defender">Stealth Rock</mat-button-toggle>
           <mat-button-toggle class="max-width" [checked]="fieldStore.defenderSide().isSeeded" (change)="fieldStore.toggleDefenderSeeded()" data-cy="leech-seed-defender">Leech Seed</mat-button-toggle>
+          <mat-button-toggle class="max-width" [checked]="fieldStore.defenderSide().isAlternatingProtect" (change)="fieldStore.toggleDefenderAlternatingProtect()" data-cy="alternating-protect-defender">Alternating Protect</mat-button-toggle>
         </mat-button-toggle-group>
       }
 

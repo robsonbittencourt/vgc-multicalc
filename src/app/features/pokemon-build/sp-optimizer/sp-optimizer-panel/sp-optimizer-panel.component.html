@@ -58,7 +58,7 @@
                 [showAllOptions]="true"
                 (valueChange)="optimizer().changeSuccessChance($event)"
                 data-cy="success-chance-input" />
-              <span class="optimizer-word">of the time</span>
+              <span class="optimizer-word" data-cy="optimizer-success-tail">{{ optimizer().successTailLabel() }}</span>
             </span>
           </div>
 

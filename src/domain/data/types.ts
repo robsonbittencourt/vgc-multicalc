@@ -242,6 +242,7 @@ export interface StateSide {
   isLightScreen?: boolean
   isProtected?: boolean
   isSeeded?: boolean
+  isAlternatingProtect?: boolean
   isSaltCured?: boolean
   isTailwind?: boolean
   isHelpingHand?: boolean

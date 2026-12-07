@@ -52,6 +52,7 @@ export class FieldMapper {
     calcSide.spikes = fieldSide.spikes
     calcSide.isSR = fieldSide.isSR
     calcSide.isSeeded = fieldSide.isSeeded
+    calcSide.isAlternatingProtect = fieldSide.isAlternatingProtect
     calcSide.isProtected = fieldSide.isProtected
 
     return calcSide

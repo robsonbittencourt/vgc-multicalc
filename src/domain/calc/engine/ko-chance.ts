@@ -30,6 +30,7 @@ type ComputeKOChanceParams = {
   damageAfterFirstHit?: number[]
   damagePerHit?: number[][]
   damagePerHitAtFullHp?: number[][]
+  alternatingProtect?: boolean
   memo?: Map<string, KOChanceResult>
 }
 
@@ -38,6 +39,7 @@ type KOChanceTextContext = {
   eotTexts: string[]
   berryText: string
   qualifier: string
+  alternatingProtect: boolean
 }
 
 type KOChanceTextParams = {
@@ -51,7 +53,7 @@ type KOChanceTextParams = {
 }
 
 function formatKOChanceText(ctx: KOChanceTextContext, params: KOChanceTextParams) {
-  const { hazardsTexts, eotTexts, berryText, qualifier } = ctx
+  const { hazardsTexts, eotTexts, berryText, qualifier, alternatingProtect } = ctx
   const { chanceWithoutEot, chanceWithEot, n, multipleTurns = false, berryRelevant, firstBerryTurn, anyBerryConsumed = false } = params
 
   const combinedTexts = hazardsTexts.concat(eotTexts)
@@ -63,7 +65,8 @@ function formatKOChanceText(ctx: KOChanceTextContext, params: KOChanceTextParams
   const hazardsText = hazardsTexts.length > 0 ? " after " + serializeText(hazardsTexts) : ""
   const afterText = combinedTexts.length > 0 ? " after " + serializeEndOfTurnTexts(combinedTexts) : ""
   const afterTextNoHazards = eotTexts.length > 0 || (berryRelevant && berryText) ? " after " + serializeEndOfTurnTexts(berryRelevant && berryText ? eotTexts.concat([berryText]) : eotTexts) : ""
-  const KOTurnText = n === 1 ? "OHKO" : multipleTurns ? `KO in ${n} turns` : `${n}HKO`
+  const showsProtects = alternatingProtect && n > 1 && eotTexts.length > 0
+  const KOTurnText = n === 1 ? "OHKO" : multipleTurns ? `KO in ${n} ${showsProtects ? "uses" : "turns"}` : `${n}HKO`
 
   let text = qualifier
   let chance = undefined
@@ -98,7 +101,17 @@ function formatKOChanceText(ctx: KOChanceTextContext, params: KOChanceTextParams
     }
   }
 
+  if (showsProtects && chance !== 0) {
+    text += protectsText(n)
+  }
+
   return { chance, n, text, berryConsumed: berryRelevant, anyBerryConsumed, firstBerryTurn }
+}
+
+export function protectsText(hits: number): string {
+  const protects = hits - 1
+
+  return ` with ${protects} ${protects === 1 ? "Protect" : "Protects"} (${2 * hits - 1} turns)`
 }
 
 export function getKOChance(attacker: Pokemon, defender: Pokemon, move: Move, field: Field, damageObj: Damage, rawDesc: RawDesc, later: LaterHits = {}) {
@@ -127,6 +140,7 @@ export function getKOChance(attacker: Pokemon, defender: Pokemon, move: Move, fi
   const afterFirstHit = afterHits([{ attacker, move, damage: damageObj }], defender, field)
   const eot = getEndOfTurn(attacker, afterFirstHit.defender, move, afterFirstHit.field)
   const toxicCounter = defender.hasStatus("tox") && !defender.hasAbility("Magic Guard", "Poison Heal") ? defender.toxicCounter : 0
+  const alternatingProtect = field.defenderSide.isAlternatingProtect
 
   const qualifier = approximate && move.timesUsed === 1 ? "approx. " : ""
 
@@ -140,7 +154,7 @@ export function getKOChance(attacker: Pokemon, defender: Pokemon, move: Move, fi
 
   const damageWithoutBerry = computeDamageWithoutBerry(damageObj, rawDesc, move, defender)
 
-  const textContext: KOChanceTextContext = { hazardsTexts: hazards.texts, eotTexts: eot.texts, berryText, qualifier }
+  const textContext: KOChanceTextContext = { hazardsTexts: hazards.texts, eotTexts: eot.texts, berryText, qualifier, alternatingProtect }
   const KOChance = (params: KOChanceTextParams) => formatKOChanceText(textContext, params)
 
   if (move.timesUsed === 1 && move.timesUsedWithMetronome === 1) {
@@ -199,7 +213,8 @@ export function getKOChance(attacker: Pokemon, defender: Pokemon, move: Move, fi
         damageWithoutBerry,
         damageAfterFirstHit,
         damagePerHit,
-        damagePerHitAtFullHp
+        damagePerHitAtFullHp,
+        alternatingProtect
       })
 
       if (res.chance > 0) {
@@ -215,7 +230,7 @@ export function getKOChance(attacker: Pokemon, defender: Pokemon, move: Move, fi
     }
 
     if (later.perHit && later.perHitAtFullHp) {
-      const path = laterHitsPath(damageObj, later.perHit, later.perHitAtFullHp, { hp: defender.currentHp() - hazards.damage, maxHp: defender.maxHp(), eot: eot.damage, toxicCounter, berryRecovery, berryThreshold })
+      const path = laterHitsPath(damageObj, later.perHit, later.perHitAtFullHp, { hp: defender.currentHp() - hazards.damage, maxHp: defender.maxHp(), eot: eot.damage, toxicCounter, berryRecovery, berryThreshold, alternatingProtect })
 
       for (let i = 5; i <= 9; i++) {
         if (path(0, i)) return KOChance({ chanceWithoutEot: 0, chanceWithEot: 1, n: i, berryRelevant: berryRecovery > 0 })
@@ -230,6 +245,7 @@ export function getKOChance(attacker: Pokemon, defender: Pokemon, move: Move, fi
         i,
         toxicCounter,
         defender.maxHp(),
+        alternatingProtect,
         damageAfterFirstHit?.[0],
         damagePerHit?.map(d => d[0])
       )
@@ -244,6 +260,7 @@ export function getKOChance(attacker: Pokemon, defender: Pokemon, move: Move, fi
           i,
           toxicCounter,
           defender.maxHp(),
+          alternatingProtect,
           damageAfterFirstHit?.[damageAfterFirstHit.length - 1],
           damagePerHit?.map(d => d[d.length - 1])
         ) >=
@@ -254,7 +271,7 @@ export function getKOChance(attacker: Pokemon, defender: Pokemon, move: Move, fi
     }
   } else {
     const timesUsed = move.timesUsed
-    const res = multiTurnKOChance(damageObj, move, { hp: defender.currentHp() - hazards.damage, maxHp: defender.maxHp(), eot: eot.damage, toxicCounter, berryRecovery, berryThreshold }, later)
+    const res = multiTurnKOChance(damageObj, move, { hp: defender.currentHp() - hazards.damage, maxHp: defender.maxHp(), eot: eot.damage, toxicCounter, berryRecovery, berryThreshold, alternatingProtect }, later)
 
     return KOChance({ chanceWithoutEot: 0, chanceWithEot: res.chance, n: timesUsed, multipleTurns: true, berryRelevant: res.berryConsumed, firstBerryTurn: res.firstBerryTurn, anyBerryConsumed: res.anyBerryConsumed })
   }
@@ -269,14 +286,14 @@ function multiTurnKOChance(damageObj: Damage, move: Move, base: PathBase, later:
   const rows = allRows.slice(0, keep).map(row => truncateToRoll(row, rollIndex))
   const rowsAtFullHp = later.rowsAtFullHp?.slice(0, keep).map(row => truncateToRoll(row, rollIndex))
 
-  return computeMultiHitKOChance(rows, base.hp, base.eot, base.maxHp, base.berryRecovery, base.berryThreshold, rowsPerTurn, base.toxicCounter, [], rowsAtFullHp, continuesEachUse(rows.length, rowsPerTurn))
+  return computeMultiHitKOChance(rows, base.hp, base.eot, base.maxHp, base.berryRecovery, base.berryThreshold, rowsPerTurn, base.toxicCounter, [], rowsAtFullHp, continuesEachUse(rows.length, rowsPerTurn), base.alternatingProtect)
 }
 
 export function continuesEachUse(rows: number, rowsPerUse: number): boolean[] {
   return Array.from({ length: rows }, (_, row) => row % rowsPerUse !== 0)
 }
 
-type PathBase = { hp: number; maxHp: number; eot: number; toxicCounter: number; berryRecovery: number; berryThreshold: number }
+type PathBase = { hp: number; maxHp: number; eot: number; toxicCounter: number; berryRecovery: number; berryThreshold: number; alternatingProtect: boolean }
 
 function laterHitsPath(damageObj: Damage, perHit: Damage[], perHitAtFullHp: Damage[], base: PathBase): (rollIndex: number, hits: number) => boolean {
   const first = extractDamageSubArrays(damageObj)
@@ -290,7 +307,8 @@ function laterHitsPath(damageObj: Damage, perHit: Damage[], perHitAtFullHp: Dama
     eot: base.eot,
     toxicDamageForTurn: turn => (base.toxicCounter > 0 ? toxicDamageAtStage(base.toxicCounter + turn - 1, base.maxHp) : 0),
     berryRecovery: base.berryRecovery,
-    berryThreshold: base.berryThreshold
+    berryThreshold: base.berryThreshold,
+    alternatingProtect: base.alternatingProtect
   }
 
   return (rollIndex, hits) =>
@@ -343,7 +361,8 @@ export function getKOChanceWithin(attacker: Pokemon, defender: Pokemon, move: Mo
       eot: getEndOfTurn(attacker, afterFirstHit.defender, move, afterFirstHit.field).damage,
       toxicCounter,
       berryRecovery: berry.recovery,
-      berryThreshold: berry.threshold
+      berryThreshold: berry.threshold,
+      alternatingProtect: field.defenderSide.isAlternatingProtect
     }
 
     return multiTurnKOChance(damageObj, move, base, later, hits, rollIndex).chance
@@ -357,6 +376,7 @@ export function getKOChanceWithin(attacker: Pokemon, defender: Pokemon, move: Mo
   const afterFirstHit = afterHits([{ attacker, move, damage: damageObj }], defender, field)
   const eot = getEndOfTurn(attacker, afterFirstHit.defender, move, afterFirstHit.field)
   const toxicCounter = defender.hasStatus("tox") && !defender.hasAbility("Magic Guard", "Poison Heal") ? defender.toxicCounter : 0
+  const alternatingProtect = field.defenderSide.isAlternatingProtect
 
   const { recovery: berryRecovery, threshold: berryThreshold } = getBerryRecovery(attacker, afterFirstHit.defender, move, field)
   const rawDamageWithoutBerry = computeDamageWithoutBerry(damageObj, rawDesc, move, defender)
@@ -398,12 +418,12 @@ export function getKOChanceWithin(attacker: Pokemon, defender: Pokemon, move: Mo
     }
   }
 
-  if (damageCannotProgress(damage, eot.damage, toxicCounter, damageAfterFirstHit, damagePerHit, damageWithoutBerry)) {
+  if (damageCannotProgress(damage, alternatingProtect ? eot.damage * 2 : eot.damage, toxicCounter, damageAfterFirstHit, damagePerHit, damageWithoutBerry)) {
     return chance
   }
 
   for (let i = 2; i <= hits; i++) {
-    const res = computeKOChance({ damage, hp, eot: eot.damage, hits: i, timesUsed: 1, maxHP, toxicCounter, berryRecovery, berryThreshold, damageWithoutBerry, damageAfterFirstHit, damagePerHit, damagePerHitAtFullHp, memo })
+    const res = computeKOChance({ damage, hp, eot: eot.damage, hits: i, timesUsed: 1, maxHP, toxicCounter, berryRecovery, berryThreshold, damageWithoutBerry, damageAfterFirstHit, damagePerHit, damagePerHitAtFullHp, alternatingProtect, memo })
 
     chance = Math.max(chance, res.chance)
 
@@ -544,7 +564,8 @@ export function computeMultiHitKOChance(
   toxicCounter = 0,
   damageAfterBerryByRow: (number[] | undefined)[] = [],
   damageAtFullHpByRow: number[][] = [],
-  continuesUse: boolean[] = []
+  continuesUse: boolean[] = [],
+  alternatingProtect = false
 ): KOChanceResult {
   let state: HPState = new Map<number, number>()
   let stateBerry: HPState = new Map<number, number>()
@@ -585,15 +606,19 @@ export function computeMultiHitKOChance(
     ;({ state, stateBerry } = states)
 
     if (rowsPerTurn && (i + 1) % rowsPerTurn === 0) {
-      let toxicDamage = 0
+      const ticks = alternatingProtect && i + 1 < damageMatrix.length ? 2 : 1
 
-      if (toxicCounter > 0) {
-        toxicDamage = toxicDamageAtStage(toxicCounter, maxHP)
-        toxicCounter++
-      }
+      for (let tick = 0; tick < ticks; tick++) {
+        let toxicDamage = 0
 
-      if (eot !== 0 || toxicDamage !== 0) {
-        ;({ nextState: state, nextStateBerry: stateBerry } = applyEndOfTurn(state, stateBerry, eot, toxicDamage, maxHP, acc))
+        if (toxicCounter > 0) {
+          toxicDamage = toxicDamageAtStage(toxicCounter, maxHP)
+          toxicCounter++
+        }
+
+        if (eot !== 0 || toxicDamage !== 0) {
+          ;({ nextState: state, nextStateBerry: stateBerry } = applyEndOfTurn(state, stateBerry, eot, toxicDamage, maxHP, acc))
+        }
       }
     }
   }
@@ -827,10 +852,10 @@ function toWeighted(damage: number[]): WeightedDamage {
 }
 
 function computeKOChance(params: ComputeKOChanceParams): KOChanceResult {
-  const { damage, hp, hits, timesUsed, maxHP, berryRecovery, berryThreshold, berryConsumed = false, damageWithoutBerry, damageAfterFirstHit, damagePerHit, damagePerHitAtFullHp, memo } = params
+  const { damage, hp, hits, timesUsed, maxHP, berryRecovery, berryThreshold, berryConsumed = false, damageWithoutBerry, damageAfterFirstHit, damagePerHit, damagePerHitAtFullHp, alternatingProtect = false, memo } = params
   let { eot, toxicCounter } = params
 
-  const memoKey = memo ? `${damageArrayId(damage)}|${hp}|${hits}|${eot}|${toxicCounter}|${berryConsumed ? 1 : 0}` : ""
+  const memoKey = memo ? `${damageArrayId(damage)}|${hp}|${hits}|${eot}|${toxicCounter}|${berryConsumed ? 1 : 0}|${alternatingProtect ? 1 : 0}` : ""
   const cached = memo?.get(memoKey)
 
   if (cached) {
@@ -896,6 +921,9 @@ function computeKOChance(params: ComputeKOChanceParams): KOChanceResult {
   let berryConsumedInKO = false
   let firstBerryTurn: number | undefined
 
+  const protectToxicDamage = alternatingProtect && toxicCounter > 0 ? toxicDamageAtStage(toxicCounter, maxHP) : 0
+  const nextToxicCounter = protectToxicDamage > 0 ? toxicCounter + 1 : toxicCounter
+
   for (let i = 0; i < values.length; i++) {
     let hpAfterDamage = hp - values[i]
     let consumed = berryConsumed
@@ -906,7 +934,8 @@ function computeKOChance(params: ComputeKOChanceParams): KOChanceResult {
       consumed = berry.consumed
     }
 
-    const nextHp = hpAfterEndOfTurn(hpAfterDamage, eot, toxicDamage, maxHP)
+    const hpAfterTurn = hpAfterEndOfTurn(hpAfterDamage, eot, toxicDamage, maxHP)
+    const nextHp = alternatingProtect && hpAfterTurn > 0 ? hpAfterEndOfTurn(hpAfterTurn, eot, protectToxicDamage, maxHP) : hpAfterTurn
     const nextDamageAtFullHp = nextHp === maxHP ? damagePerHitAtFullHp?.[0] : undefined
 
     const result = computeKOChance({
@@ -916,7 +945,7 @@ function computeKOChance(params: ComputeKOChanceParams): KOChanceResult {
       hits: hits - 1,
       timesUsed,
       maxHP,
-      toxicCounter,
+      toxicCounter: nextToxicCounter,
       berryRecovery,
       berryThreshold,
       berryConsumed: damageWithoutBerry ? true : consumed,
@@ -924,6 +953,7 @@ function computeKOChance(params: ComputeKOChanceParams): KOChanceResult {
       damageAfterFirstHit,
       damagePerHit: damagePerHit ? damagePerHit.slice(1) : undefined,
       damagePerHitAtFullHp: damagePerHitAtFullHp?.slice(1),
+      alternatingProtect,
       memo
     })
 
@@ -957,20 +987,21 @@ function computeKOChance(params: ComputeKOChanceParams): KOChanceResult {
   return combined
 }
 
-function predictTotal(damage: number, eot: number, hits: number, toxicCounter: number, maxHP: number, damageAfterFirstHit?: number, damagePerHit?: number[]) {
+function predictTotal(damage: number, eot: number, hits: number, toxicCounter: number, maxHP: number, alternatingProtect: boolean, damageAfterFirstHit?: number, damagePerHit?: number[]) {
+  const ticks = (alternatingProtect ? 2 : 1) * (hits - 1)
   let toxicDamage = 0
   let lastTurnEot = eot
 
   if (toxicCounter > 0) {
-    for (let i = 0; i < hits - 1; i++) {
+    for (let i = 0; i < ticks; i++) {
       toxicDamage += toxicDamageAtStage(toxicCounter + i, maxHP)
     }
 
-    lastTurnEot -= toxicDamageAtStage(toxicCounter + (hits - 1), maxHP)
+    lastTurnEot -= toxicDamageAtStage(toxicCounter + ticks, maxHP)
   }
 
   const laterHits = damagePerHit ? damagePerHit.slice(0, hits - 1).reduce((total, hit) => total + hit, 0) : (damageAfterFirstHit ?? damage) * (hits - 1)
-  let total = damage + laterHits - eot * (hits - 1) + toxicDamage
+  let total = damage + laterHits - eot * ticks + toxicDamage
 
   if (lastTurnEot < 0) {
     total -= lastTurnEot

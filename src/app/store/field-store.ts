@@ -563,6 +563,14 @@ export class FieldStore extends signalStore(
     patchState(this, state => ({ defenderSide: { ...state.defenderSide, isSeeded: !state.defenderSide.isSeeded } }))
   }
 
+  toggleAttackerAlternatingProtect() {
+    patchState(this, state => ({ attackerSide: { ...state.attackerSide, isAlternatingProtect: !state.attackerSide.isAlternatingProtect } }))
+  }
+
+  toggleDefenderAlternatingProtect() {
+    patchState(this, state => ({ defenderSide: { ...state.defenderSide, isAlternatingProtect: !state.defenderSide.isAlternatingProtect } }))
+  }
+
   toggleAttackerStealthRock() {
     patchState(this, state => ({ attackerSide: { ...state.attackerSide, isSR: !state.attackerSide.isSR } }))
   }

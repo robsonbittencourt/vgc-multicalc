@@ -103,7 +103,7 @@ describe("FieldMapper", () => {
     it("should mapping Field Defender Side to Calc Defender Side when rightIsDefender is true", () => {
       const rightIsDefender = true
       const attackerSide = new FieldSide({ isTailwind: false, isReflect: false, isLightScreen: false, isAuroraVeil: false, isFriendGuard: false, spikes: 0, isSR: false, isSeeded: false })
-      const defenderSide = new FieldSide({ isTailwind: true, isReflect: true, isLightScreen: true, isAuroraVeil: true, isFriendGuard: true, spikes: 0, isSR: true, isSeeded: true })
+      const defenderSide = new FieldSide({ isTailwind: true, isReflect: true, isLightScreen: true, isAuroraVeil: true, isFriendGuard: true, spikes: 0, isSR: true, isSeeded: true, isAlternatingProtect: true })
       const field = new Field({ attackerSide, defenderSide })
 
       const calcField = mapper.toCalc(field, rightIsDefender)
@@ -116,12 +116,13 @@ describe("FieldMapper", () => {
       expect(calcField.defenderSide.spikes).toEqual(0)
       expect(calcField.defenderSide.isSR).toEqual(true)
       expect(calcField.defenderSide.isSeeded).toEqual(true)
+      expect(calcField.defenderSide.isAlternatingProtect).toEqual(true)
     })
 
     it("should mapping Field Attacker Side to Calc Defender Side when rightIsDefender is false", () => {
       const rightIsDefender = false
       const attackerSide = new FieldSide({ isTailwind: false, isReflect: false, isLightScreen: false, isAuroraVeil: false, isFriendGuard: false, spikes: 0, isSR: false, isSeeded: false })
-      const defenderSide = new FieldSide({ isTailwind: true, isReflect: true, isLightScreen: true, isAuroraVeil: true, isFriendGuard: true, spikes: 0, isSR: true, isSeeded: true })
+      const defenderSide = new FieldSide({ isTailwind: true, isReflect: true, isLightScreen: true, isAuroraVeil: true, isFriendGuard: true, spikes: 0, isSR: true, isSeeded: true, isAlternatingProtect: true })
       const field = new Field({ attackerSide, defenderSide })
 
       const calcField = mapper.toCalc(field, rightIsDefender)
@@ -134,6 +135,7 @@ describe("FieldMapper", () => {
       expect(calcField.defenderSide.spikes).toEqual(0)
       expect(calcField.defenderSide.isSR).toEqual(false)
       expect(calcField.defenderSide.isSeeded).toEqual(false)
+      expect(calcField.defenderSide.isAlternatingProtect).toEqual(false)
     })
   })
 })

@@ -1118,6 +1118,32 @@ describe("Field Store", () => {
       expect(store.field().defenderSide.isSeeded).toBe(false)
     })
 
+    it("should change attacker Alternating Protect to true when it is false", () => {
+      store.toggleAttackerAlternatingProtect()
+
+      expect(store.field().attackerSide.isAlternatingProtect).toBe(true)
+    })
+
+    it("should change attacker Alternating Protect to false when it is true", () => {
+      store.toggleAttackerAlternatingProtect()
+      store.toggleAttackerAlternatingProtect()
+
+      expect(store.field().attackerSide.isAlternatingProtect).toBe(false)
+    })
+
+    it("should change defender Alternating Protect to true when it is false", () => {
+      store.toggleDefenderAlternatingProtect()
+
+      expect(store.field().defenderSide.isAlternatingProtect).toBe(true)
+    })
+
+    it("should change defender Alternating Protect to false when it is true", () => {
+      store.toggleDefenderAlternatingProtect()
+      store.toggleDefenderAlternatingProtect()
+
+      expect(store.field().defenderSide.isAlternatingProtect).toBe(false)
+    })
+
     it("should change attacker Stealth Rock to true when it is false", () => {
       store.toggleAttackerStealthRock()
 

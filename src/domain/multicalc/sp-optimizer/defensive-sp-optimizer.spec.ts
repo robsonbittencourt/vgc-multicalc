@@ -1795,6 +1795,24 @@ describe("DefensiveSpOptimizer", () => {
           expect(result.sps!.spd).toBe(0)
         })
 
+        it("should need fewer SPs to survive two hits when the defender alternates Protect with Leftovers in Grassy Terrain", () => {
+          const defender = () => new Pokemon("Dondozo", { nature: "Impish", item: "Leftovers", boosts: { def: 2 } })
+
+          const attacker = new Pokemon("Rillaboom", {
+            nature: "Adamant",
+            item: "Miracle Seed",
+            moveSet: new MoveSet(new Move("Wood Hammer"), new Move(""), new Move(""), new Move("")),
+            sps: { atk: 32 }
+          })
+
+          const targets = [new Target(attacker)]
+          const withoutProtect = service.optimize(defender(), targets, new Field({ terrain: "Grassy" }), false, false, 3)
+          const withProtect = service.optimize(defender(), targets, new Field({ terrain: "Grassy", defenderSide: new FieldSide({ isAlternatingProtect: true }) }), false, false, 3)
+
+          expect(withoutProtect.sps).toEqual({ hp: 15, atk: 0, def: 31, spa: 0, spd: 0, spe: 0 })
+          expect(withProtect.sps).toEqual({ hp: 0, atk: 0, def: 24, spa: 0, spd: 0, spe: 0 })
+        })
+
         it("should optimize SPs when have recovery and 3HKO configured and update nature", () => {
           const defender = new Pokemon("Landorus", {
             item: "Leftovers"

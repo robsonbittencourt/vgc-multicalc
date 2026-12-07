@@ -195,6 +195,14 @@ export class Field {
     this.clickOnButton("one-spikes-defender")
   }
 
+  zeroSpikesAttacker() {
+    this.clickOnButton("zero-spikes-attacker")
+  }
+
+  zeroSpikesDefender() {
+    this.clickOnButton("zero-spikes-defender")
+  }
+
   stealthRockAttacker() {
     this.clickOnButton("stealth-rock-attacker")
   }
@@ -209,6 +217,14 @@ export class Field {
 
   leechSeedDefender() {
     this.clickOnButton("leech-seed-defender")
+  }
+
+  alternatingProtectAttacker() {
+    this.clickOnButton("alternating-protect-attacker")
+  }
+
+  alternatingProtectDefender() {
+    this.clickOnButton("alternating-protect-defender")
   }
 
   unnerve() {
@@ -228,11 +244,12 @@ export class Field {
   }
 
   onlyActiveOptionIs(selector: string) {
-    cy.get("app-field mat-button-toggle.mat-button-toggle-checked").should($options => {
-      const active = [...$options].map(option => option.getAttribute("data-cy")).filter(option => option !== null)
-
-      expect(active).to.deep.eq([selector])
-    })
+    cy.get(`[data-cy=${selector}]`)
+      .closest("mat-button-toggle-group")
+      .find("mat-button-toggle.mat-button-toggle-checked")
+      .should($options => {
+        expect([...$options].map(option => option.getAttribute("data-cy"))).to.deep.eq([selector])
+      })
   }
 
   optionIsVisible(selector: string) {

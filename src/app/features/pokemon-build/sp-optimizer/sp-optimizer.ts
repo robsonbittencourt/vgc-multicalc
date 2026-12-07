@@ -6,6 +6,7 @@ import { formatOffensiveBestEffortLabel, formatOutOfReachLabel, formatPendingTar
 import { formatCostOf, formatKeptStatsLabel } from "@features/pokemon-build/utils/optimization-cost-label"
 import { DEFENSIVE_THRESHOLD_OPTIONS, OFFENSIVE_THRESHOLD_OPTIONS, OptimizeMode } from "@features/pokemon-build/utils/optimize-mode"
 import { formatSuccessChance, formatSurvivalChance, SUCCESS_CHANCE_OPTIONS } from "@features/pokemon-build/utils/success-chance"
+import { AlternatingProtectSides } from "@features/pokemon-build/utils/alternating-protect"
 
 export type OptimizationCost = { pokemonId: string; name: string; sps: Stats; originalSps: Stats }
 
@@ -24,6 +25,7 @@ export type SpOptimizerSource = {
   isSupported: () => boolean
   canOptimizeBulk: () => boolean
   canOptimizeDamage: () => boolean
+  alternatingProtect: () => AlternatingProtectSides
   successChance: WritableSignal<string>
 }
 
@@ -78,6 +80,26 @@ export class SpOptimizer {
 
   readonly goalTailLabel = computed(() => (this.isDamageMode() ? "the target with" : "the attacker's"))
 
+  readonly alternatingProtectLabel = computed(() => {
+    const sides = this.source.alternatingProtect()
+
+    if (this.isDamageMode()) return sides.target ? "against alternating Protect" : ""
+
+    return sides.defending ? "with alternating Protect" : ""
+  })
+
+  readonly successTailLabel = computed(() => {
+    const protect = this.alternatingProtectLabel()
+
+    return protect ? `of the time ${protect}` : "of the time"
+  })
+
+  private readonly protectSuffix = computed(() => {
+    const protect = this.alternatingProtectLabel()
+
+    return protect ? ` ${protect}` : ""
+  })
+
   readonly bestEffortLabel = computed(() => {
     const koChance = this.source.koChance() ?? 1
     const coverage = this.source.coverage()
@@ -86,10 +108,10 @@ export class SpOptimizer {
     const bestTargetName = coverage?.bestTargetName ?? null
 
     if (this.isDamageMode()) {
-      return `${formatOffensiveBestEffortLabel(koChance, Number(this.survivalThreshold()), covered, total, bestTargetName)}${this.successChanceSuffix()}`
+      return `${formatOffensiveBestEffortLabel(koChance, Number(this.survivalThreshold()), covered, total, bestTargetName)}${this.successChanceSuffix()}${this.protectSuffix()}`
     }
 
-    return `${formatBestEffortLabel(koChance, Number(this.survivalThreshold()), covered, total, bestTargetName)}${this.successChanceSuffix()}`
+    return `${formatBestEffortLabel(koChance, Number(this.survivalThreshold()), covered, total, bestTargetName)}${this.successChanceSuffix()}${this.protectSuffix()}`
   })
 
   readonly impossibleLabel = computed(() => {
@@ -112,21 +134,29 @@ export class SpOptimizer {
     const hko = this.thresholdLabel()
     const suffix = this.successChanceSuffix()
 
-    if (this.isDamageMode()) return `Already reaches the ${hko}${suffix} with no ${this.spLabel()}`
+    if (this.isDamageMode()) return `Already reaches the ${hko}${suffix}${this.noSpsTail()}`
 
     const coverage = this.source.coverage()
 
     if (coverage && coverage.total > 1 && coverage.covered < coverage.total) {
-      return `Already survives ${coverage.covered} of ${coverage.total} attackers${suffix} with no ${this.spLabel()}`
+      return `Already survives ${coverage.covered} of ${coverage.total} attackers${suffix}${this.noSpsTail()}`
     }
 
-    return `Already survives the ${hko}${suffix} with no ${this.spLabel()}`
+    return `Already survives the ${hko}${suffix}${this.noSpsTail()}`
+  })
+
+  private readonly noSpsTail = computed(() => {
+    const protect = this.alternatingProtectLabel()
+
+    if (!protect) return ` with no ${this.spLabel()}`
+
+    return this.isDamageMode() ? ` ${protect} with no ${this.spLabel()}` : ` ${protect} and no ${this.spLabel()}`
   })
 
   readonly optimizationVerdictLabel = computed(() => {
     if (this.isBestEffort()) return this.bestEffortLabel()
 
-    return `${this.reachedVerdictLabel()}${this.successChanceSuffix()}`
+    return `${this.reachedVerdictLabel()}${this.successChanceSuffix()}${this.protectSuffix()}`
   })
 
   private readonly reachedVerdictLabel = computed(() => {

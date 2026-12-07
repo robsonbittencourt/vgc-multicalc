@@ -18,6 +18,7 @@ function setup() {
     isSupported: signal(true),
     canOptimizeBulk: signal(true),
     canOptimizeDamage: signal(false),
+    alternatingProtect: signal({ defending: false, target: false }),
     successChance: signal("100%")
   }
 
@@ -211,7 +212,84 @@ describe("SpOptimizer", () => {
     })
   })
 
+  describe("successTailLabel", () => {
+    it("should end the sentence with the success chance alone when nobody alternates Protect", () => {
+      const { optimizer } = setup()
+
+      const label = optimizer.successTailLabel()
+
+      expect(label).toEqual("of the time")
+    })
+
+    it("should end the sentence with the alternating Protect of the optimized Pokémon", () => {
+      const { source, optimizer } = setup()
+      source.alternatingProtect.set({ defending: true, target: false })
+
+      const label = optimizer.successTailLabel()
+
+      expect(label).toEqual("of the time with alternating Protect")
+    })
+  })
+
+  describe("alternatingProtectLabel", () => {
+    it("should tell the survival goal that the optimized Pokémon alternates Protect", () => {
+      const { source, optimizer } = setup()
+      source.alternatingProtect.set({ defending: true, target: false })
+
+      const label = optimizer.alternatingProtectLabel()
+
+      expect(label).toEqual("with alternating Protect")
+    })
+
+    it("should leave the survival goal unchanged when only the target alternates Protect", () => {
+      const { source, optimizer } = setup()
+      source.alternatingProtect.set({ defending: false, target: true })
+
+      const label = optimizer.alternatingProtectLabel()
+
+      expect(label).toEqual("")
+    })
+
+    it("should tell the KO goal that the target alternates Protect", () => {
+      const { source, optimizer } = damageSetup()
+      source.alternatingProtect.set({ defending: false, target: true })
+
+      const label = optimizer.alternatingProtectLabel()
+
+      expect(label).toEqual("against alternating Protect")
+    })
+
+    it("should leave the KO goal unchanged when only the optimized Pokémon alternates Protect", () => {
+      const { source, optimizer } = damageSetup()
+      source.alternatingProtect.set({ defending: true, target: false })
+
+      const label = optimizer.alternatingProtectLabel()
+
+      expect(label).toEqual("")
+    })
+  })
+
   describe("bestEffortLabel", () => {
+    it("should tell that the best effort survival counts alternating Protect", () => {
+      const { source, optimizer } = setup()
+      source.koChance.set(0.375)
+      source.alternatingProtect.set({ defending: true, target: false })
+
+      const label = optimizer.bestEffortLabel()
+
+      expect(label).toEqual("Best effort: 37.5% chance to OHKO with alternating Protect")
+    })
+
+    it("should tell that the best effort KO counts the target alternating Protect", () => {
+      const { source, optimizer } = damageSetup()
+      source.coverage.set({ covered: 1, total: 2, outOfReach: 1, bestTargetName: "Amoonguss", successChances: [{ name: "Rillaboom", chance: 0.8125 }] })
+      source.alternatingProtect.set({ defending: false, target: true })
+
+      const label = optimizer.bestEffortLabel()
+
+      expect(label).toEqual("Knocks out 1 of 2 targets 81.3% of the time against alternating Protect")
+    })
+
     it("should report how often the covered target is knocked out in a partial best effort", () => {
       const { source, optimizer } = damageSetup()
       source.coverage.set({ covered: 1, total: 2, outOfReach: 1, bestTargetName: "Amoonguss", successChances: [{ name: "Rillaboom", chance: 0.8125 }] })
@@ -305,6 +383,25 @@ describe("SpOptimizer", () => {
   })
 
   describe("solutionNotNeededLabel", () => {
+    it("should tell that the attack is already survived with alternating Protect", () => {
+      const { source, optimizer } = setup()
+      optimizer.survivalThreshold.set("3")
+      source.alternatingProtect.set({ defending: true, target: false })
+
+      const label = optimizer.solutionNotNeededLabel()
+
+      expect(label).toEqual("Already survives the 2HKO with alternating Protect and no SPs")
+    })
+
+    it("should tell that the KO already lands against alternating Protect", () => {
+      const { source, optimizer } = damageSetup()
+      source.alternatingProtect.set({ defending: false, target: true })
+
+      const label = optimizer.solutionNotNeededLabel()
+
+      expect(label).toEqual("Already reaches the OHKO against alternating Protect with no SPs")
+    })
+
     it("should report how often the attack is already survived when a risk was accepted", () => {
       const { source, optimizer } = setup()
       optimizer.survivalThreshold.set("3")
@@ -399,6 +496,16 @@ describe("SpOptimizer", () => {
   })
 
   describe("optimizationVerdictLabel", () => {
+    it("should tell that the survived threshold counts alternating Protect", () => {
+      const { source, optimizer } = setup()
+      optimizer.survivalThreshold.set("4")
+      source.alternatingProtect.set({ defending: true, target: false })
+
+      const label = optimizer.optimizationVerdictLabel()
+
+      expect(label).toEqual("Survives the 3HKO with alternating Protect")
+    })
+
     it("should use the best effort label for a best effort result", () => {
       const { source, optimizer } = setup()
       source.status.set("best-effort")

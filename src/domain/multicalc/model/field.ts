@@ -80,6 +80,7 @@ export class FieldSide {
   readonly spikes: number
   readonly isSR: boolean
   readonly isSeeded: boolean
+  readonly isAlternatingProtect: boolean
   readonly isProtected: boolean
 
   constructor(
@@ -98,6 +99,7 @@ export class FieldSide {
       spikes?: number
       isSR?: boolean
       isSeeded?: boolean
+      isAlternatingProtect?: boolean
       isProtected?: boolean
     } = {}
   ) {
@@ -115,6 +117,7 @@ export class FieldSide {
     this.spikes = options.spikes ?? 0
     this.isSR = options.isSR ?? false
     this.isSeeded = options.isSeeded ?? false
+    this.isAlternatingProtect = options.isAlternatingProtect ?? false
     this.isProtected = options.isProtected ?? false
   }
 }

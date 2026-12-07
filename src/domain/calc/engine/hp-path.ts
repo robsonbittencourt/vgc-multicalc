@@ -12,6 +12,7 @@ export type HpPathInput = {
   berryRecovery: number
   berryThreshold: number
   itemLoss?: { row: number; rowWithoutItem: number[] }
+  alternatingProtect?: boolean
 }
 
 export type HpPathTurn = { hp: number; recovered: number }
@@ -26,8 +27,16 @@ export function walkHpPath(input: HpPathInput, rollIndex: number): HpPath {
   let berryEaten = false
   let recovered = 0
   let useAtFullHp = false
+  let ticks = 0
 
   input.rows.forEach((row, index) => {
+    if (input.alternatingProtect && index > 0 && index % input.rowsPerTurn === 0 && hp > 0) {
+      const hpAfterProtect = Math.min(input.maxHp, hp + input.eot - input.toxicDamageForTurn(++ticks))
+
+      recovered += hpAfterProtect - hp
+      hp = hpAfterProtect
+    }
+
     if (!input.continuesUse[index]) useAtFullHp = hp === input.maxHp
 
     const fullHpRow = input.fullHpRows[index]
@@ -55,7 +64,7 @@ export function walkHpPath(input: HpPathInput, rollIndex: number): HpPath {
       if (hp <= 0) {
         turns.push({ hp: 0, recovered })
       } else {
-        const turnEot = input.eot - input.toxicDamageForTurn(turns.length + 1)
+        const turnEot = input.eot - input.toxicDamageForTurn(++ticks)
 
         const hpAfterEot = Math.min(input.maxHp, hp + turnEot)
 

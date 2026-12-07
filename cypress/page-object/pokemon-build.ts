@@ -727,6 +727,10 @@ export class PokemonBuild {
     this.container().find(`[data-cy="optimize-mode-${mode.toLowerCase()}"]`).should("have.class", "selected")
   }
 
+  optimizerSuccessTailIs(label: string) {
+    this.container().find('[data-cy="optimizer-success-tail"]').should("have.text", label)
+  }
+
   optimizeModeToggleIsHidden() {
     this.container().find('[data-cy="optimize-mode"]').should("not.exist")
   }

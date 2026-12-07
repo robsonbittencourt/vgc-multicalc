@@ -7,6 +7,7 @@ export class Side {
   isLightScreen: boolean
   isProtected: boolean
   isSeeded: boolean
+  isAlternatingProtect: boolean
   isSaltCured: boolean
   isTailwind: boolean
   isHelpingHand: boolean
@@ -26,6 +27,7 @@ export class Side {
     this.isLightScreen = !!side.isLightScreen
     this.isProtected = !!side.isProtected
     this.isSeeded = !!side.isSeeded
+    this.isAlternatingProtect = !!side.isAlternatingProtect
     this.isSaltCured = !!side.isSaltCured
     this.isTailwind = !!side.isTailwind
     this.isHelpingHand = !!side.isHelpingHand

@@ -273,6 +273,10 @@ describe("Hazards on the attacker side", { testIsolation: false }, () => {
     rightPokemonBuild.importPokemon(poke["baxcalibur"])
   })
 
+  after(() => {
+    field.zeroSpikesAttacker()
+  })
+
   it("Should add the chip damage of one layer of Spikes", () => {
     field.oneSpikesAttacker()
 
@@ -313,6 +317,10 @@ describe("Hazards on the defender side", { testIsolation: false }, () => {
     visitApp()
     leftPokemonBuild.importPokemon(poke["raichu-alola"])
     rightPokemonBuild.importPokemon(poke["vaporeon"])
+  })
+
+  after(() => {
+    field.zeroSpikesDefender()
   })
 
   it("Should add the chip damage of one layer of Spikes", () => {
@@ -361,6 +369,49 @@ describe("Hazards on the defender side", { testIsolation: false }, () => {
     leftDamageResult.cause2HKO().afterLeechSeedDamage()
 
     field.leechSeedDefender()
+  })
+})
+
+describe("Alternating Protect", { testIsolation: false }, () => {
+  before(() => {
+    visitApp()
+    leftPokemonBuild.importPokemon(poke["rillaboom"])
+    rightPokemonBuild.importPokemon(poke["dondozo"])
+    rightPokemonBuild.selectStatsModifier("def", "+2")
+  })
+
+  it("Should heal the defender twice between hits when it alternates Protect", () => {
+    field.isActiveOption("grassy-terrain")
+    leftDamageResult.haveChanceOfToCause2HKO(46.5).withoutProtects()
+
+    field.alternatingProtectDefender()
+
+    leftDamageResult.cause3HKO().withProtects(2)
+
+    field.alternatingProtectDefender()
+  })
+
+  it("Should tell the SP Optimizer of both sides that the defender alternates Protect", () => {
+    rightPokemonBuild.optimizerSuccessTailIs("of the time")
+
+    field.alternatingProtectDefender()
+
+    rightPokemonBuild.optimizerSuccessTailIs("of the time with alternating Protect")
+    leftPokemonBuild.selectOptimizeMode("Damage")
+    leftPokemonBuild.optimizerSuccessTailIs("of the time against alternating Protect")
+
+    leftPokemonBuild.selectOptimizeMode("Bulk")
+    leftPokemonBuild.optimizerSuccessTailIs("of the time")
+
+    field.alternatingProtectDefender()
+  })
+
+  it("Should ignore the Protect turns of the attacking side", () => {
+    field.alternatingProtectAttacker()
+
+    leftDamageResult.haveChanceOfToCause2HKO(46.5).withoutProtects()
+
+    field.alternatingProtectAttacker()
   })
 })
 

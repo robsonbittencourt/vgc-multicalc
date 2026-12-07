@@ -15,6 +15,7 @@ import { isStaminaActive, landsTargetDefensiveDrop, readsDefensiveStage } from "
 import { afterHits, defenderReactsToHit } from "@calc/engine/hit-reactions"
 import { Combatants } from "@calc/engine/prepare-combatants"
 import { HpPathInput, rowsAlongPath, turnsUntilKO, walkHpPath } from "@calc/engine/hp-path"
+import { protectsText } from "@calc/engine/ko-chance"
 import { ProgressiveDefensiveDamage } from "@calc/engine/progressive-defensive-damage"
 import { FIRST_HIT_ONLY_ABILITIES } from "@calc/engine/target-hp"
 import { effectiveSelfStatChange } from "@calc/engine/self-stat-change"
@@ -70,6 +71,7 @@ export class MultiResult {
     const berry = this.berryOf(defender)
 
     const data: AfterTurnData[] = []
+    const ticksPerTurn = this.alternatingProtect() ? 2 : 1
     let currentHP = defender.currentHp()
     let berryConsumed = false
 
@@ -82,18 +84,26 @@ export class MultiResult {
     const hasTypeBerry = damagesWithoutBerryAtIndex.some(d => d !== null)
 
     for (let i = 1; i <= 10; i++) {
+      let protectDelta = 0
+
+      if (ticksPerTurn === 2 && i > 1) {
+        const hpAfterProtect = Math.min(currentHP + totalEotDamage - this.toxicDamageForTurn(2 * i - 2), defender.maxHp())
+        protectDelta = hpAfterProtect - currentHP
+        currentHP = hpAfterProtect
+      }
+
       const turnDamages = i === 1 || !hasTypeBerry ? damagesAtIndex : damagesWithoutBerryAtIndex.map((d, idx) => d ?? damagesAtIndex[idx])
       const turn = applyTurnDamage(currentHP, turnDamages, defender.maxHp(), berry, berryConsumed)
       currentHP = turn.hp
       berryConsumed = turn.berryConsumed
-      let turnValue = turn.recovered
+      let turnValue = protectDelta + turn.recovered
 
       if (currentHP <= 0) {
         data.push({ turn: i, residualDelta: turnValue, hp: 0 })
         break
       }
 
-      const turnEotDamage = totalEotDamage - this.toxicDamageForTurn(i)
+      const turnEotDamage = totalEotDamage - this.toxicDamageForTurn(ticksPerTurn * (i - 1) + 1)
 
       const hpAfterEot = Math.min(currentHP + turnEotDamage, defender.maxHp())
       turnValue += hpAfterEot - currentHP
@@ -107,6 +117,10 @@ export class MultiResult {
     }
 
     return new AfterTurnResult(data)
+  }
+
+  private alternatingProtect(): boolean {
+    return this.results[0].field.defenderSide.isAlternatingProtect
   }
 
   private berryOf(defender: Pokemon): TurnBerry {
@@ -130,7 +144,8 @@ export class MultiResult {
       toxicDamageForTurn: turn => this.toxicDamageForTurn(turn),
       berryRecovery: berry.recovery,
       berryThreshold: berry.threshold,
-      itemLoss: simulator.itemLoss(turns)
+      itemLoss: simulator.itemLoss(turns),
+      alternatingProtect: this.alternatingProtect()
     }
   }
 
@@ -178,7 +193,7 @@ export class MultiResult {
     const rows = setup.hasProgressiveBoosts ? setup.progressiveFullHpRows.slice(0, hits * setup.rowsPerTurn) : this.repeatedBaseDamages(setup, hits)
     const noBerry = rows.map(() => 0)
 
-    return computeMultiHitKOChance(rows, target.currentHp() + recovery, healingEot, target.maxHp() + recovery, noBerry, noBerry, setup.rowsPerTurn, setup.toxicCounter).chance
+    return computeMultiHitKOChance(rows, target.currentHp() + recovery, healingEot, target.maxHp() + recovery, noBerry, noBerry, setup.rowsPerTurn, setup.toxicCounter, [], [], [], this.alternatingProtect()).chance
   }
 
   private maxBerryRecovery(target: Pokemon): number {
@@ -208,7 +223,8 @@ export class MultiResult {
       maxDamage += Math.max(...row)
     }
 
-    const maxHealing = maxBerryRecovery + hits * Math.max(0, this.currentEotDamage())
+    const eotTicks = this.alternatingProtect() ? 2 * hits - 1 : hits
+    const maxHealing = maxBerryRecovery + eotTicks * Math.max(0, this.currentEotDamage())
 
     return maxDamage >= target.currentHp() + maxHealing
   }
@@ -306,11 +322,12 @@ export class MultiResult {
         toxicCounter,
         setup.damageAfterBerryByRow,
         setup.progressiveFullHpRows,
-        setup.progressiveContinuesUse
+        setup.progressiveContinuesUse,
+        this.alternatingProtect()
       )
     }
 
-    return computeMultiHitKOChance(this.repeatedBaseDamages(setup, turn), target.currentHp(), eotDamage, target.maxHp(), currentBerryRecovery, currentBerryThreshold, setup.rowsPerTurn, toxicCounter)
+    return computeMultiHitKOChance(this.repeatedBaseDamages(setup, turn), target.currentHp(), eotDamage, target.maxHp(), currentBerryRecovery, currentBerryThreshold, setup.rowsPerTurn, toxicCounter, [], [], [], this.alternatingProtect())
   }
 
   getHKO(): string {
@@ -320,9 +337,11 @@ export class MultiResult {
     if (!ko) return this.turns > 1 ? "not a KO" : "10HKO or more"
 
     const { setup, turn, result } = ko
-    const koText = this.turns > 1 ? `KO in ${turn} turns` : turn === 1 ? "OHKO" : `${turn}HKO`
+    const eotAffectsKO = this.eotAffectsKO(setup, turn, target, result.chance)
+    const showsProtects = eotAffectsKO && this.alternatingProtect() && turn > 1
+    const koText = this.turns > 1 ? `KO in ${turn} ${showsProtects ? "uses" : "turns"}` : turn === 1 ? "OHKO" : `${turn}HKO`
     const berryText = result.berryConsumed ? ` after ${target.item} recovery` : ""
-    const eotText = this.eotAffectsKO(setup, turn, target, result.chance) ? ` after ${serializeEndOfTurnTexts(this.eot.texts)}` : ""
+    const eotText = eotAffectsKO ? ` after ${serializeEndOfTurnTexts(this.eot.texts)}${showsProtects ? protectsText(turn) : ""}` : ""
 
     if (result.chance === 1) {
       return `guaranteed ${koText}${berryText}${eotText}`

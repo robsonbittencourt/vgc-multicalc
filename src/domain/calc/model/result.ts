@@ -123,6 +123,7 @@ export class Result {
     const berryHP = this._berryHP ?? berry.recovery
 
     const data: AfterTurnData[] = []
+    const ticksPerTurn = this.field.defenderSide.isAlternatingProtect ? 2 : 1
     let currentHP = hp
     let berryConsumed = false
 
@@ -130,6 +131,14 @@ export class Result {
       let minDamageTotal = 0
 
       for (let i = 1; i <= 10; i++) {
+        let protectDelta = 0
+
+        if (ticksPerTurn === 2 && i > 1) {
+          const hpAfterProtect = Math.min(currentHP + eot - this.toxicDamageForTurn(2 * i - 2), this.defender.maxHp())
+          protectDelta = hpAfterProtect - currentHP
+          currentHP = hpAfterProtect
+        }
+
         const turnDamage = this.damageOnTurn(i, currentHP === this.defender.maxHp())
         const turnHits = rollsAtIndex(turnDamage, rollIndex)
         minDamageTotal += damageRange(turnDamage)[0]
@@ -137,21 +146,21 @@ export class Result {
         const turn = applyTurnDamage(currentHP, turnHits, this.defender.maxHp(), { recovery: berryHP, threshold: berry.threshold }, berryConsumed)
         currentHP = turn.hp
         berryConsumed = turn.berryConsumed
-        let turnValue = turn.recovered
+        let turnValue = protectDelta + turn.recovered
 
         if (currentHP <= 0) {
           data.push({ turn: i, residualDelta: turnValue, hp: 0 })
           break
         }
 
-        const minHPAfterMove = hp - minDamageTotal + (eot > 0 ? eot : 0) * (i - 1)
+        const minHPAfterMove = hp - minDamageTotal + (eot > 0 ? eot : 0) * (i - 1) * ticksPerTurn
 
         if (minHPAfterMove <= 0) {
           data.push({ turn: i, residualDelta: turnValue, hp: Math.max(0, currentHP) })
           break
         }
 
-        const turnEot = eot - this.toxicDamageForTurn(i)
+        const turnEot = eot - this.toxicDamageForTurn(ticksPerTurn * (i - 1) + 1)
 
         const hpAfterEot = Math.min(currentHP + turnEot, this.defender.maxHp())
         turnValue += hpAfterEot - currentHP
@@ -208,7 +217,8 @@ export class Result {
       eot: getEndOfTurn(this.attacker, afterFirstHit.defender, this.move, afterFirstHit.field).damage,
       toxicDamageForTurn: turn => this.toxicDamageForTurn(turn),
       berryRecovery: berry.recovery,
-      berryThreshold: berry.threshold
+      berryThreshold: berry.threshold,
+      alternatingProtect: this.field.defenderSide.isAlternatingProtect
     })
   }
 

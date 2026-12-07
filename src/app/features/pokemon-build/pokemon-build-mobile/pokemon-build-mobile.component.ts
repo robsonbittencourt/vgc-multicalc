@@ -25,6 +25,7 @@ import { KoThreshold, OptimizationStatus, TargetCoverage } from "@multicalc/sp-o
 import { FeatureFlagsStore } from "@store/feature-flags-store"
 import { SegmentedControlComponent, SegmentedOption } from "@shared/segmented-control/segmented-control.component"
 import { OptimizationCost, SpOptimizer } from "@features/pokemon-build/sp-optimizer/sp-optimizer"
+import { alternatingProtectSides } from "@features/pokemon-build/utils/alternating-protect"
 import { GUARANTEED_SUCCESS } from "@features/pokemon-build/utils/success-chance"
 import { SpOptimizerPanelMobileComponent } from "@features/pokemon-build/sp-optimizer/sp-optimizer-panel-mobile/sp-optimizer-panel-mobile.component"
 
@@ -187,6 +188,7 @@ export class PokemonBuildMobileComponent {
     isSupported: () => this.isOptimizationSupported(),
     canOptimizeBulk: () => this.canOptimizeBulk(),
     canOptimizeDamage: () => this.canOptimizeDamage(),
+    alternatingProtect: () => alternatingProtectSides(this.fieldStore.field(), this.menuStore.oneVsOneActivated(), this.isRightSide()),
     successChance: this.optimizerSuccessChance
   })
 

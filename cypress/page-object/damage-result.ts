@@ -112,6 +112,18 @@ export class DamageResult {
     return this
   }
 
+  withProtects(protects: number) {
+    this.baseElement().contains(`with ${protects} ${protects === 1 ? "Protect" : "Protects"} (${2 * protects + 1} turns)`)
+    return this
+  }
+
+  withoutProtects() {
+    this.baseElement()
+      .invoke("text")
+      .should("not.match", /with \d+ Protects?/)
+    return this
+  }
+
   moveChipIsDisabled(position: number) {
     this.baseElement()
       .find('[data-cy="moves"] mat-chip-option')

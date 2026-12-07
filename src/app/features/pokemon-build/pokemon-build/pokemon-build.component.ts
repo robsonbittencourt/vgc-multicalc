@@ -33,6 +33,7 @@ import { KoThreshold, OptimizationStatus, SurvivalThreshold, TargetCoverage } fr
 import { FeatureFlagsStore } from "@store/feature-flags-store"
 import { SegmentedControlComponent, SegmentedOption } from "@shared/segmented-control/segmented-control.component"
 import { OptimizationCost, SpOptimizer } from "@features/pokemon-build/sp-optimizer/sp-optimizer"
+import { alternatingProtectSides } from "@features/pokemon-build/utils/alternating-protect"
 import { GUARANTEED_SUCCESS } from "@features/pokemon-build/utils/success-chance"
 import { SpOptimizerPanelComponent } from "@features/pokemon-build/sp-optimizer/sp-optimizer-panel/sp-optimizer-panel.component"
 
@@ -216,6 +217,7 @@ export class PokemonBuildComponent {
     isSupported: () => this.isOptimizationSupported(),
     canOptimizeBulk: () => this.canOptimizeBulk(),
     canOptimizeDamage: () => this.canOptimizeDamage(),
+    alternatingProtect: () => alternatingProtectSides(this.fieldStore.field(), this.menuStore.oneVsOneActivated(), this.reverse()),
     successChance: this.optimizerSuccessChance
   })
 
