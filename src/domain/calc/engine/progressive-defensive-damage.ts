@@ -201,10 +201,14 @@ export class ProgressiveDefensiveDamage {
 
     const recomputed = calculateDamage(attacker, defender, move, this.fieldAt(input.field, state, atFullHp), true)
 
-    const subArrays = new DamageDistribution(recomputed.damage).subArrays()
+    const subArrays = typeof recomputed.damage === "number" ? this.filledLike(resultIndex, recomputed.damage) : new DamageDistribution(recomputed.damage).subArrays()
     this.recomputeDamageCache.set(cacheKey, subArrays)
 
     return subArrays
+  }
+
+  private filledLike(resultIndex: number, damage: number): number[][] {
+    return new DamageDistribution(this.results[resultIndex].damage).subArrays().map(row => row.map(() => damage))
   }
 
   private fieldAt(field: Field, state: DefensiveBoosts, atFullHp: boolean): Field {

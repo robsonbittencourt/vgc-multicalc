@@ -520,3 +520,19 @@ describe("Defender reactions between hits — remaining HP when Knock Off remove
     expect(result.damageWithRemainingUntilTurn(1, 0)).toEqual(85)
   })
 })
+
+describe("Defender reactions between hits — Wandering Spirit against a single attacker", () => {
+  it("keeps every roll of the later hits after the swapped ability makes the target immune", () => {
+    const ceruledge = new Pokemon("Ceruledge", { nature: "Adamant", sps: { atk: 32 }, ability: "Flash Fire" } as never)
+    const runerigus = new Pokemon("Runerigus", { ability: "Wandering Spirit" } as never)
+
+    const result = calculate(ceruledge, runerigus, new Move("Bitter Blade"), field())
+
+    expect(result.damage).toEqual([60, 61, 61, 63, 63, 64, 64, 66, 66, 67, 67, 69, 69, 70, 70, 72])
+    expect(result.koChance().chance).toBe(0)
+    expect(result.koChanceWithin(1)).toBe(0)
+    expect(result.koChanceWithin(3)).toBe(0)
+    expect(result.survivesHits(3)).toBe(true)
+    expect(result.description()).toContain("60-72 (45.1 - 54.1%)")
+  })
+})

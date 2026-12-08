@@ -125,17 +125,13 @@ export class DamageCalc {
       multiResult.getHKO(),
       multiResult.rangePercentage().max,
       this.formatDescription(multiResult.description(), useSpsMode),
-      this.sixteenRolls(multiResult.rollsFor(0)),
+      multiResult.rollsFor(0),
       secondAttackerOrdered,
-      this.sixteenRolls(multiResult.rollsFor(1)),
+      multiResult.rollsFor(1),
       firstResult.afterTurn().residualHpInTurn(1),
       this.moveType(firstResult.move),
       multiResult.hitsToKo()
     )
-  }
-
-  private sixteenRolls(rolls: number[][]): number[][] {
-    return rolls.map(row => (row.length === 1 ? Array(RollLevelConfig.ROLLS_NUMBER).fill(row[0]) : row))
   }
 
   protected prepareOrderedPair(attacker: Pokemon, secondAttacker: Pokemon, target: Pokemon, field: Field, rightIsDefender: boolean) {
