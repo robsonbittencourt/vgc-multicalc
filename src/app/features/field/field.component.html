@@ -5,7 +5,7 @@
         @if (oneVsOne()) {
           <label>Left</label>
         } @else {
-          <label>Attacker</label>
+          <label>{{ attackerLabel }}</label>
         }
       </div>
       @if (!onlySpeed() && oneVsOne()) {
@@ -156,7 +156,7 @@
         @if (oneVsOne()) {
           <label>Right</label>
         } @else {
-          <label>Defender</label>
+          <label>{{ defenderLabel }}</label>
         }
       </div>
       @if (!onlySpeed()) {

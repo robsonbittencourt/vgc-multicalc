@@ -98,7 +98,7 @@ describe("initialFieldState", () => {
     const stored = { champions: { field: oldField } }
     localStorage.setItem("userData", JSON.stringify(stored))
 
-    const result = initialFieldState("multi")
+    const result = initialFieldState("team-vs-many")
     expect(result.weather).toBeNull()
   })
 
@@ -106,13 +106,37 @@ describe("initialFieldState", () => {
     const stored = {
       champions: {
         fields: {
-          multi: { weather: "Rain" as Weather }
+          "many-vs-team": { weather: "Rain" as Weather }
         }
       }
     }
     localStorage.setItem("userData", JSON.stringify(stored))
 
-    const result = initialFieldState("multi")
+    const result = initialFieldState("many-vs-team")
     expect(result.weather).toBe("Rain")
+  })
+
+  it("loads the field saved before the multi calc screens were split into Team vs Many", () => {
+    localStorage.setItem("userData", JSON.stringify({ champions: { fields: { multi: { weather: "Sun" as Weather } } } }))
+
+    const result = initialFieldState("team-vs-many")
+
+    expect(result.weather).toBe("Sun")
+  })
+
+  it("prefers the Team vs Many field over the one saved before the screens were split", () => {
+    localStorage.setItem("userData", JSON.stringify({ champions: { fields: { multi: { weather: "Sun" as Weather }, "team-vs-many": { weather: "Sand" as Weather } } } }))
+
+    const result = initialFieldState("team-vs-many")
+
+    expect(result.weather).toBe("Sand")
+  })
+
+  it("does not load the field saved before the screens were split into Many vs Team", () => {
+    localStorage.setItem("userData", JSON.stringify({ champions: { fields: { multi: { weather: "Sun" as Weather } } } }))
+
+    const result = initialFieldState("many-vs-team")
+
+    expect(result).toEqual(mockDefault)
   })
 })

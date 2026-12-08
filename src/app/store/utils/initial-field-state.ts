@@ -1,10 +1,11 @@
 import { FieldState } from "@store/field-store"
 import { readGameData } from "./user-data-storage"
+import { contextFieldData } from "@store/utils/context-field-data"
 import { FieldSide } from "@multicalc/model"
 
 export function initialFieldState(context: string): FieldState {
   const gameData = readGameData()
-  let fieldUserData = gameData?.fields?.[context]
+  let fieldUserData = contextFieldData(gameData?.fields, context)
 
   if (context === "simple" && !fieldUserData && gameData?.field) {
     fieldUserData = gameData.field

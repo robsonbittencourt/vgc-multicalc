@@ -4,7 +4,6 @@ import { CalcStore } from "@store/calc-store"
 import { CustomSet } from "@store/custom-set"
 import { FieldStore } from "@store/field-store"
 import { MenuStore } from "@store/menu-store"
-import { FIELD_CONTEXT } from "@store/tokens/field-context.token"
 import { FieldComponent } from "@features/field/field.component"
 import { TeamComponent } from "@features/team/team/team.component"
 import { TeamsDesktopComponent } from "@features/team/teams-desktop/teams-desktop.component"
@@ -24,7 +23,7 @@ type OptimizedSpread = { sps: Stats; nature: string | null }
   selector: "app-multi-calc",
   templateUrl: "./multi-calc.component.html",
   styleUrls: ["./multi-calc.component.scss"],
-  providers: [DamageResultOrderService, FieldStore, AutomaticFieldService, { provide: FIELD_CONTEXT, useValue: "multi" }],
+  providers: [DamageResultOrderService, FieldStore, AutomaticFieldService],
   imports: [TeamComponent, TeamsDesktopComponent, FieldComponent, TargetPokemonComponent],
   host: {
     "[class.side-by-side]": "menuStore.multiCalcLayout() === 'side-by-side'"

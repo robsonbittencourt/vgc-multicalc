@@ -61,10 +61,48 @@ describe("Labels of the sides", () => {
     field.sideLabelsAre(["Left", "Both", "Right"])
   })
 
-  it("Should name the sides Attacker and Defender in the multi calc", () => {
+  it("Should name your team as the attacker in Team vs Many", () => {
     header.openTeamVsMany()
 
-    field.sideLabelsAre(["Attacker", "Both", "Defender"])
+    field.sideLabelsAre(["Your Team - Attacker", "Both", "Opponents - Defender"])
+  })
+
+  it("Should name the opponents as the attacker in Many vs Team", () => {
+    header.openManyVsTeam()
+
+    field.sideLabelsAre(["Opponents - Attacker", "Both", "Your Team - Defender"])
+  })
+
+  it("Should name your team as the attacker in Speed Calc", () => {
+    header.openSpeedCalc()
+
+    field.sideLabelsAre(["Your Team - Attacker", "Both", "Opponents - Defender"])
+  })
+})
+
+describe("Field of each multi calc screen", () => {
+  it("Should keep the Team vs Many field out of Many vs Team", () => {
+    header.openTeamVsMany()
+    field.criticalHitAttacker()
+    field.rain()
+
+    header.openManyVsTeam()
+
+    field.isNotActiveOption("critical-hit-attacker")
+    field.isNotActiveOption("rain")
+  })
+
+  it("Should keep the Many vs Team field out of Team vs Many", () => {
+    header.openManyVsTeam()
+    field.criticalHitAttacker()
+
+    header.openTeamVsMany()
+
+    field.isNotActiveOption("critical-hit-attacker")
+
+    header.openManyVsTeam()
+
+    field.isActiveOption("critical-hit-attacker")
   })
 })
 

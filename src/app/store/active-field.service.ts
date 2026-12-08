@@ -1,4 +1,5 @@
 import { Injectable, signal } from "@angular/core"
+import { contextFieldData } from "@store/utils/context-field-data"
 
 @Injectable({ providedIn: "root" })
 export class ActiveFieldService {
@@ -6,6 +7,6 @@ export class ActiveFieldService {
   readonly initialFieldData = signal<Record<string, any> | null>(null)
 
   fieldDataFor(context: string): any {
-    return this.initialFieldData()?.[context] ?? null
+    return contextFieldData(this.initialFieldData(), context)
   }
 }

@@ -8,6 +8,7 @@ import { HeaderComponent } from "@layout/header/header.component"
 import { MenuStore } from "@store/menu-store"
 import { DeviceDetectorService } from "@app/services/device-detector.service"
 import { JsonLdService } from "@app/services/json-ld.service"
+import { FIELD_CONTEXT } from "@store/tokens/field-context.token"
 
 const TITLE = "Pokémon Damage Calculator — Team vs Many"
 const DESCRIPTION = "Calculate damage from one Pokémon against multiple targets at once. Multi-target damage calculator for Pokémon Champions and VGC Doubles."
@@ -17,6 +18,7 @@ const URL = "https://vgcmulticalc.com/team-vs-many/"
 @Component({
   selector: "app-team-vs-many-route",
   styleUrls: ["./route-container.scss"],
+  providers: [{ provide: FIELD_CONTEXT, useValue: "team-vs-many" }],
   template: `
     <div class="container">
       @if (isDesktop()) {

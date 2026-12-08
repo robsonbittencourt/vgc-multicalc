@@ -1554,6 +1554,70 @@ describe("Field Store", () => {
     })
   })
 
+  describe("Field of each multi calc screen", () => {
+    const calcStoreStub = { toggleProtosynthesis: () => void 0, toggleQuarkDrive: () => void 0, seedItems: () => "", syncTerrainSeeds: () => void 0 }
+
+    const buildStoreFor = (context: string, sharedFields?: Record<string, any>) => {
+      TestBed.resetTestingModule()
+      TestBed.configureTestingModule({
+        providers: [provideZonelessChangeDetection(), FieldStore, ActiveFieldService, { provide: CalcStore, useValue: calcStoreStub }, { provide: FIELD_CONTEXT, useValue: context }]
+      })
+
+      if (sharedFields) {
+        TestBed.inject(ActiveFieldService).initialFieldData.set(sharedFields)
+      }
+
+      return TestBed.inject(FieldStore)
+    }
+
+    beforeEach(() => {
+      localStorage.clear()
+    })
+
+    it("should open Team vs Many with the field saved before the screens were split", () => {
+      localStorage.setItem("userData", JSON.stringify({ champions: { fields: { multi: { weather: "Rain", attackerSide: { isCriticalHit: true } } } } }))
+
+      const teamVsMany = buildStoreFor("team-vs-many")
+
+      expect(teamVsMany.weather()).toBe("Rain")
+      expect(teamVsMany.attackerSide().isCriticalHit).toBe(true)
+    })
+
+    it("should open Many vs Team empty even when a field was saved before the screens were split", () => {
+      localStorage.setItem("userData", JSON.stringify({ champions: { fields: { multi: { weather: "Rain", attackerSide: { isCriticalHit: true } } } } }))
+
+      const manyVsTeam = buildStoreFor("many-vs-team")
+
+      expect(manyVsTeam.weather()).toBeNull()
+      expect(manyVsTeam.attackerSide().isCriticalHit).toBe(false)
+    })
+
+    it("should save a change in Many vs Team only under its own key", () => {
+      localStorage.setItem("userData", JSON.stringify({ champions: { fields: { "team-vs-many": { weather: "Sand" } } } }))
+
+      const manyVsTeam = buildStoreFor("many-vs-team")
+      manyVsTeam.toggleAttackerCriticalHit()
+
+      TestBed.tick()
+
+      const fields = JSON.parse(localStorage.getItem("userData")!).champions.fields
+      expect(fields["many-vs-team"].attackerSide.isCriticalHit).toBe(true)
+      expect(fields["team-vs-many"]).toEqual({ weather: "Sand" })
+    })
+
+    it("should open Team vs Many with the field of a link shared before the screens were split", () => {
+      const teamVsMany = buildStoreFor("team-vs-many", { multi: { weather: "Snow" } })
+
+      expect(teamVsMany.weather()).toBe("Snow")
+    })
+
+    it("should open Many vs Team empty from a link shared before the screens were split", () => {
+      const manyVsTeam = buildStoreFor("many-vs-team", { multi: { weather: "Snow" } })
+
+      expect(manyVsTeam.weather()).toBeNull()
+    })
+  })
+
   describe("Paradox abilities follow the effective field", () => {
     let calcStoreMock: { toggleProtosynthesis: Mock; toggleQuarkDrive: Mock; seedItems: () => string; syncTerrainSeeds: Mock }
     let paradoxStore: FieldStore
