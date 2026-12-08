@@ -51,6 +51,46 @@ describe("CachedDamageCalc", () => {
     expect(reused.koChanceWithin(2)).toBe(1)
   })
 
+  it("should keep every hit of a multi-hit move when the damage comes from the cache", () => {
+    const calc = new CachedDamageCalc()
+    const aerodactyl = new Pokemon("Aerodactyl-Mega", {
+      nature: "Jolly",
+      item: "Aerodactylite",
+      ability: new Ability("Tough Claws"),
+      sps: { atk: 25 },
+      moveSet: new MoveSet(new Move("Dual Wingbeat"), new Move("Protect"), new Move("Protect"), new Move("Protect"))
+    })
+    const rillaboom = () => new Pokemon("Rillaboom", { nature: "Impish", sps: { hp: 6 } })
+    const field = new Field()
+
+    calc.calculateResult(aerodactyl, rillaboom(), aerodactyl.move, field, true)
+    const reused = calc.calculateResult(aerodactyl, rillaboom(), aerodactyl.move, field, true)
+
+    expect(reused.survivesHits(1, 0)).toBe(true)
+    expect(reused.koChanceWithin(1, 0)).toBe(0)
+    expect(reused.koChanceWithin(1, 7)).toBe(0.9375)
+  })
+
+  it("should keep every hit of a multi-hit move in a pair when the damage comes from the cache", () => {
+    const calc = new CachedDamageCalc()
+    const aerodactyl = new Pokemon("Aerodactyl-Mega", {
+      nature: "Jolly",
+      item: "Aerodactylite",
+      ability: new Ability("Tough Claws"),
+      sps: { atk: 25 },
+      moveSet: new MoveSet(new Move("Dual Wingbeat"), new Move("Protect"), new Move("Protect"), new Move("Protect"))
+    })
+    const pichu = new Pokemon("Pichu", { moveSet: new MoveSet(new Move("Thunder Shock"), new Move("Protect"), new Move("Protect"), new Move("Protect")) })
+    const rillaboom = () => new Pokemon("Rillaboom", { nature: "Impish", sps: { hp: 6 } })
+    const field = new Field()
+
+    calc.calcDamageValueForTwoAttackers(aerodactyl, pichu, rillaboom(), field, true)
+    const reused = calc.calcDamageValueForTwoAttackers(aerodactyl, pichu, rillaboom(), field, true)
+
+    expect(reused.results[0].survivesHits(1, 0)).toBe(true)
+    expect(reused.results[0].koChanceWithin(1, 0)).toBe(0)
+  })
+
   it("should not reuse the second hit of a pair computed against another HP", () => {
     const calc = new CachedDamageCalc()
     const kartana = new Pokemon("Kartana", { nature: "Adamant", item: "Choice Band", sps: { atk: 32 }, moveSet: new MoveSet(new Move("Leaf Blade"), new Move("Protect"), new Move("Protect"), new Move("Protect")) })

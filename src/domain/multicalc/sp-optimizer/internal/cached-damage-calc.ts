@@ -74,7 +74,7 @@ export class CachedDamageCalc extends DamageCalc {
 
     this.singleCache.set(key, {
       calcAttacker: prep.calcAttacker,
-      moveCalc: prep.moveCalc,
+      moveCalc: result.move,
       calcField: prep.calcField,
       damage: result.damage,
       rawDesc: result.rawDesc,
@@ -109,8 +109,8 @@ export class CachedDamageCalc extends DamageCalc {
 
     const [firstResult, secondResult] = multiResult.results
     this.doubleCache.set(key, {
-      prepOne: { calcAttacker: prepOne.calcAttacker, moveCalc: prepOne.moveCalc, calcField: prepOne.calcField },
-      prepTwo: { calcAttacker: prepTwo.calcAttacker, moveCalc: prepTwo.moveCalc, calcField: prepTwo.calcField },
+      prepOne: { calcAttacker: prepOne.calcAttacker, moveCalc: firstResult.move, calcField: prepOne.calcField },
+      prepTwo: { calcAttacker: prepTwo.calcAttacker, moveCalc: secondResult.move, calcField: prepTwo.calcField },
       first: { damage: firstResult.damage, rawDesc: firstResult.rawDesc },
       second: { damage: secondResult.damage, rawDesc: secondResult.rawDesc },
       eot: multiResult.eot,
