@@ -33,6 +33,7 @@ export class MovesTableComponent {
   haveFocus = input.required<boolean>()
   moveIndex = input<number>(0)
   isMobile = input<boolean>(false)
+  fillHeight = input<boolean>(false)
 
   moveSelected = output<string>()
   firstMoveFromList = output<string>()

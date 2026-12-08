@@ -190,6 +190,24 @@
   border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
 }
 
+.build-body {
+  display: grid;
+}
+
+.build-body > * {
+  grid-area: 1 / 1;
+  min-width: 0;
+}
+
+.build-body > :not(.stats-block) {
+  display: flex;
+  flex-direction: column;
+}
+
+.stats-hidden {
+  visibility: hidden;
+}
+
 .sps-titles {
   display: grid;
   column-gap: var(--space-xl);

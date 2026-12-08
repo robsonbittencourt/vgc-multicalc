@@ -14,6 +14,22 @@
   flex-direction: column;
 }
 
+:host(.fill-height) {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+}
+
+:host(.fill-height) .container,
+:host(.fill-height) .entries-list,
+:host(.fill-height) .scroll-area {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+}
+
 :host(.mobile) .container {
   flex: 1;
   overflow: hidden;

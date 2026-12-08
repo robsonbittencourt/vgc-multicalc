@@ -16,7 +16,7 @@ import { TemplateRef } from "@angular/core"
   imports: [CommonModule, ScrollingModule, MatTooltip, MatIcon, TypeComboBoxComponent, HiddenDirective, PokemonSpriteComponent],
   templateUrl: "./filterable-table.component.html",
   styleUrls: ["./filterable-table.component.scss"],
-  host: { "[class.mobile]": "isMobile()" }
+  host: { "[class.mobile]": "isMobile()", "[class.fill-height]": "fillHeight()" }
 })
 export class FilterableTableComponent<T extends Record<string, any>> implements AfterViewInit {
   filterService = inject(TableDataFilterService)
@@ -29,6 +29,7 @@ export class FilterableTableComponent<T extends Record<string, any>> implements 
   initialValue = input<string>()
   isMobile = input<boolean>(false)
   itemSize = input<number>(45)
+  fillHeight = input<boolean>(false)
 
   entrySelected = output<string>()
   firstListEntry = output<string>()
@@ -53,7 +54,6 @@ export class FilterableTableComponent<T extends Record<string, any>> implements 
   expanded = signal(false)
   isHoverEnabled = signal(true)
 
-  tableHeight = computed(() => (this.expanded() ? "600px" : "300px"))
   showExpandIcon = computed(() => !this.isMobile() && this.currentView() === "table" && this.viewData().length > 6)
 
   filteredAndSortedData = computed(() => {
@@ -406,8 +406,12 @@ export class FilterableTableComponent<T extends Record<string, any>> implements 
       const expandedHeight = "630px"
       const defaultHeight = this.activeFilters().length > 0 ? "22em" : "24em"
 
+      if (this.expanded()) return { height: expandedHeight }
+
+      if (this.fillHeight()) return { flex: "1", minHeight: "0" }
+
       return {
-        height: this.expanded() ? expandedHeight : defaultHeight
+        height: defaultHeight
       }
     }
 

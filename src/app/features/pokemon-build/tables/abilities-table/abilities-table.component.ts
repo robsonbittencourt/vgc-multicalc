@@ -23,6 +23,7 @@ export class AbilitiesTableComponent implements OnInit {
   dataFilter = input.required<string>()
   haveFocus = input.required<boolean>()
   isMobile = input<boolean>(false)
+  fillHeight = input<boolean>(false)
 
   abilitySelected = output<string>()
   firstAbilityFromList = output<string>()

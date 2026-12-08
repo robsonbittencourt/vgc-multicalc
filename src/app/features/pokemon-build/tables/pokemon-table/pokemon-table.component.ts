@@ -24,6 +24,7 @@ export class PokemonTableComponent {
   dataFilter = input.required<string>()
   haveFocus = input.required<boolean>()
   isMobile = input<boolean>(false)
+  fillHeight = input<boolean>(false)
 
   pokemonSelected = output<string>()
   firstPokemonFromList = output<string>()

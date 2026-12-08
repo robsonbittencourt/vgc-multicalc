@@ -6,6 +6,7 @@
   [initialValue]="initialEntryId()"
   [haveFocus]="haveFocus()"
   [isMobile]="isMobile()"
+  [fillHeight]="fillHeight()"
   [itemSize]="isMobile() ? 65 : 45"
   (entrySelected)="pokemonSelected.emit($event)"
   (firstListEntry)="firstPokemonFromList.emit($event)"

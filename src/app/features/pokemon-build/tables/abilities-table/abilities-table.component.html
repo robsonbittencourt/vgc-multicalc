@@ -6,6 +6,7 @@
   [initialValue]="pokemon().ability.name"
   [haveFocus]="haveFocus()"
   [isMobile]="isMobile()"
+  [fillHeight]="fillHeight()"
   [itemSize]="isMobile() ? 65 : 45"
   (entrySelected)="abilitySelected.emit($event)"
   (firstListEntry)="firstAbilityFromList.emit($event)"

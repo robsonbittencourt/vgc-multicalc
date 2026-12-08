@@ -27,6 +27,7 @@ export class ItemsTableComponent {
   dataFilter = input.required<string>()
   haveFocus = input.required<boolean>()
   isMobile = input<boolean>(false)
+  fillHeight = input<boolean>(false)
 
   itemSelected = output<string>()
   firstItemFromList = output<string>()

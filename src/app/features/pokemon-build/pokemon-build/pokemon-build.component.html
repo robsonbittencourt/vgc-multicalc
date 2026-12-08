@@ -199,93 +199,106 @@
   </div>
 }
 
-@if (showEvsTable()) {
-  <div class="sps-titles" [ngStyle]="gridTemplateColumns()" [animate.enter]="shouldAnimate() ? 'fade-in' : null">
-    <label class="base-title">Base</label>
-    <label class="modifier-title">Mod.</label>
-    <label class="sps-title">{{ optimizer.spLabel() }}</label>
-    <label class="stats-title">Stat</label>
-    @if (this.hasModifiedStat()) {
-      <label class="mod-title">Mod</label>
-    }
-  </div>
-
-  <div class="sps" [animate.enter]="shouldAnimate() ? 'fade-in' : null">
-    <app-sp-slider [pokemonId]="editingId()" [sp]="pokemon().sps.hp" [modifiedStat]="modifiedHp()" [hasModifiedStat]="hasModifiedStat()" [isOptimized]="optimizer.isHpOptimized()" data-cy="stat-hp" stat="hp" />
-    <app-sp-slider [pokemonId]="editingId()" [sp]="pokemon().sps.atk" [modifiedStat]="modifiedAtk()" [hasModifiedStat]="hasModifiedStat()" [isOptimized]="optimizer.isAtkOptimized()" data-cy="stat-atk" stat="atk" />
-    <app-sp-slider [pokemonId]="editingId()" [sp]="pokemon().sps.def" [modifiedStat]="modifiedDef()" [hasModifiedStat]="hasModifiedStat()" [isOptimized]="optimizer.isDefOptimized()" data-cy="stat-def" stat="def" />
-    <app-sp-slider [pokemonId]="editingId()" [sp]="pokemon().sps.spa" [modifiedStat]="modifiedSpa()" [hasModifiedStat]="hasModifiedStat()" [isOptimized]="optimizer.isSpaOptimized()" data-cy="stat-spa" stat="spa" />
-    <app-sp-slider [pokemonId]="editingId()" [sp]="pokemon().sps.spd" [modifiedStat]="modifiedSpd()" [hasModifiedStat]="hasModifiedStat()" [isOptimized]="optimizer.isSpdOptimized()" data-cy="stat-spd" stat="spd" />
-    <app-sp-slider [pokemonId]="editingId()" [sp]="pokemon().sps.spe" [modifiedStat]="modifiedSpe()" [hasModifiedStat]="hasModifiedStat()" data-cy="stat-spe" stat="spe" />
-
-    <div class="remaining-sps" [ngStyle]="totalsGridColumns()">
-      <label class="totals-label">BST</label>
-      <label class="bst-value-label">{{ pokemon().bst }}</label>
-
-      <label class="remaining-label">{{ remainingLabel() }}</label>
-      <div class="remaining-budget" [ngClass]="{ 'budget-empty': noPointsLeft() }">
-        <label data-cy="remaining-sps">{{ remainingPoints() }}</label>
-        <label class="budget-max">/ {{ maxPoints() }}</label>
+<div class="build-body">
+  @if (!isAddMode()) {
+    <div class="stats-block" [class.stats-hidden]="!showEvsTable()" [class.fade-in]="showEvsTable() && shouldAnimate()">
+      <div class="sps-titles" [ngStyle]="gridTemplateColumns()">
+        <label class="base-title">Base</label>
+        <label class="modifier-title">Mod.</label>
+        <label class="sps-title">{{ optimizer.spLabel() }}</label>
+        <label class="stats-title">Stat</label>
+        @if (this.hasModifiedStat()) {
+          <label class="mod-title">Mod</label>
+        }
       </div>
 
-      <button mat-stroked-button class="clear-sps-button" (click)="clearSps()" data-cy="clear-sps">Clear {{ optimizer.spLabel() }}</button>
+      <div class="sps">
+        <app-sp-slider [pokemonId]="editingId()" [sp]="pokemon().sps.hp" [modifiedStat]="modifiedHp()" [hasModifiedStat]="hasModifiedStat()" [isOptimized]="optimizer.isHpOptimized()" data-cy="stat-hp" stat="hp" />
+        <app-sp-slider [pokemonId]="editingId()" [sp]="pokemon().sps.atk" [modifiedStat]="modifiedAtk()" [hasModifiedStat]="hasModifiedStat()" [isOptimized]="optimizer.isAtkOptimized()" data-cy="stat-atk" stat="atk" />
+        <app-sp-slider [pokemonId]="editingId()" [sp]="pokemon().sps.def" [modifiedStat]="modifiedDef()" [hasModifiedStat]="hasModifiedStat()" [isOptimized]="optimizer.isDefOptimized()" data-cy="stat-def" stat="def" />
+        <app-sp-slider [pokemonId]="editingId()" [sp]="pokemon().sps.spa" [modifiedStat]="modifiedSpa()" [hasModifiedStat]="hasModifiedStat()" [isOptimized]="optimizer.isSpaOptimized()" data-cy="stat-spa" stat="spa" />
+        <app-sp-slider [pokemonId]="editingId()" [sp]="pokemon().sps.spd" [modifiedStat]="modifiedSpd()" [hasModifiedStat]="hasModifiedStat()" [isOptimized]="optimizer.isSpdOptimized()" data-cy="stat-spd" stat="spd" />
+        <app-sp-slider [pokemonId]="editingId()" [sp]="pokemon().sps.spe" [modifiedStat]="modifiedSpe()" [hasModifiedStat]="hasModifiedStat()" data-cy="stat-spe" stat="spe" />
 
-      @if (showEvsSpsToggle()) {
-        <app-segmented-control class="points-mode" ariaLabel="Stat point unit" data-cy="sps-evs-toggle" [options]="pointsModeOptions" [value]="store.useSpsMode()" (valueChange)="setSpsMode($event)" />
+        <div class="remaining-sps" [ngStyle]="totalsGridColumns()">
+          <label class="totals-label">BST</label>
+          <label class="bst-value-label">{{ pokemon().bst }}</label>
+
+          <label class="remaining-label">{{ remainingLabel() }}</label>
+          <div class="remaining-budget" [ngClass]="{ 'budget-empty': noPointsLeft() }">
+            <label data-cy="remaining-sps">{{ remainingPoints() }}</label>
+            <label class="budget-max">/ {{ maxPoints() }}</label>
+          </div>
+
+          <button mat-stroked-button class="clear-sps-button" (click)="clearSps()" data-cy="clear-sps">Clear {{ optimizer.spLabel() }}</button>
+
+          @if (showEvsSpsToggle()) {
+            <app-segmented-control class="points-mode" ariaLabel="Stat point unit" data-cy="sps-evs-toggle" [options]="pointsModeOptions" [value]="store.useSpsMode()" (valueChange)="setSpsMode($event)" />
+          }
+
+          <div class="combo-nature">
+            <app-nature-combo-box [pokemonId]="editingId()" [leftLabel]="true" />
+          </div>
+        </div>
+      </div>
+
+      @if (isOptimizationSupported()) {
+        <app-sp-optimizer-panel
+          [optimizer]="optimizer"
+          [editingId]="editingId()"
+          [optimizationImpossible]="optimizationImpossible()"
+          [combinedAttackers]="combinedAttackers()"
+          (optimize)="optimizeSps()"
+          (apply)="applyOptimization()"
+          (discard)="discardOptimization()" />
       }
-
-      <div class="combo-nature">
-        <app-nature-combo-box [pokemonId]="editingId()" [leftLabel]="true" />
-      </div>
     </div>
-  </div>
-
-  @if (isOptimizationSupported()) {
-    <app-sp-optimizer-panel
-      [animate.enter]="shouldAnimate() ? 'fade-in' : null"
-      [optimizer]="optimizer"
-      [editingId]="editingId()"
-      [optimizationImpossible]="optimizationImpossible()"
-      [combinedAttackers]="combinedAttackers()"
-      (optimize)="optimizeSps()"
-      (apply)="applyOptimization()"
-      (discard)="discardOptimization()" />
   }
-}
 
-@if (showPokemonTable()) {
-  <app-pokemon-table
-    [pokemonId]="editingId()"
-    [dataFilter]="pokemonDataFilter()"
-    [haveFocus]="tableWasActive()"
-    (escapeWasPressed)="showDefaultView()"
-    (pokemonSelected)="pokemonSelected($event)"
-    (firstPokemonFromList)="firstPokemonFromList.set($event)"
-    (customSetSelected)="customSetSelected($event)"
-    (customSetEditRequested)="onCustomSetEditRequested($event)" />
-}
+  @if (showPokemonTable()) {
+    <app-pokemon-table
+      [pokemonId]="editingId()"
+      [dataFilter]="pokemonDataFilter()"
+      [haveFocus]="tableWasActive()"
+      [fillHeight]="!isAddMode()"
+      (escapeWasPressed)="showDefaultView()"
+      (pokemonSelected)="pokemonSelected($event)"
+      (firstPokemonFromList)="firstPokemonFromList.set($event)"
+      (customSetSelected)="customSetSelected($event)"
+      (customSetEditRequested)="onCustomSetEditRequested($event)" />
+  }
 
-@if (showItemsTable()) {
-  <app-items-table [pokemonId]="editingId()" [dataFilter]="itemDataFilter()" [haveFocus]="tableWasActive()" (escapeWasPressed)="showDefaultView()" (itemSelected)="itemSelected($event)" (firstItemFromList)="firstItemFromList.set($event)" />
-}
+  @if (showItemsTable()) {
+    <app-items-table
+      [pokemonId]="editingId()"
+      [dataFilter]="itemDataFilter()"
+      [haveFocus]="tableWasActive()"
+      [fillHeight]="!isAddMode()"
+      (escapeWasPressed)="showDefaultView()"
+      (itemSelected)="itemSelected($event)"
+      (firstItemFromList)="firstItemFromList.set($event)" />
+  }
 
-@if (showAbilitiesTable()) {
-  <app-abilities-table
-    [pokemonId]="editingId()"
-    [dataFilter]="abilityDataFilter()"
-    [haveFocus]="tableWasActive()"
-    (escapeWasPressed)="showDefaultView()"
-    (abilitySelected)="abilitySelected($event)"
-    (firstAbilityFromList)="firstAbilityFromList.set($event)" />
-}
+  @if (showAbilitiesTable()) {
+    <app-abilities-table
+      [pokemonId]="editingId()"
+      [dataFilter]="abilityDataFilter()"
+      [haveFocus]="tableWasActive()"
+      [fillHeight]="!isAddMode()"
+      (escapeWasPressed)="showDefaultView()"
+      (abilitySelected)="abilitySelected($event)"
+      (firstAbilityFromList)="firstAbilityFromList.set($event)" />
+  }
 
-@if (showMovesTable()) {
-  <app-moves-table
-    [pokemonId]="editingId()"
-    [dataFilter]="moveDataFilter()"
-    [haveFocus]="tableWasActive()"
-    [moveIndex]="activeMoveIndex() ?? 0"
-    (escapeWasPressed)="showDefaultView()"
-    (moveSelected)="moveSelected($event)"
-    (firstMoveFromList)="firstMoveFromList.set($event)" />
-}
+  @if (showMovesTable()) {
+    <app-moves-table
+      [pokemonId]="editingId()"
+      [dataFilter]="moveDataFilter()"
+      [haveFocus]="tableWasActive()"
+      [fillHeight]="!isAddMode()"
+      [moveIndex]="activeMoveIndex() ?? 0"
+      (escapeWasPressed)="showDefaultView()"
+      (moveSelected)="moveSelected($event)"
+      (firstMoveFromList)="firstMoveFromList.set($event)" />
+  }
+</div>
