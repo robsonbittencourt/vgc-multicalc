@@ -112,3 +112,11 @@ app-pokemon-sprite {
 .total-cell {
   font-weight: 600;
 }
+
+.type-header,
+.type-cell,
+.total-header,
+.total-cell {
+  width: 1%;
+  white-space: nowrap;
+}
