@@ -565,7 +565,8 @@ export function computeMultiHitKOChance(
   damageAfterBerryByRow: (number[] | undefined)[] = [],
   damageAtFullHpByRow: number[][] = [],
   continuesUse: boolean[] = [],
-  alternatingProtect = false
+  alternatingProtect = false,
+  toxicMaxHP = maxHP
 ): KOChanceResult {
   let state: HPState = new Map<number, number>()
   let stateBerry: HPState = new Map<number, number>()
@@ -612,7 +613,7 @@ export function computeMultiHitKOChance(
         let toxicDamage = 0
 
         if (toxicCounter > 0) {
-          toxicDamage = toxicDamageAtStage(toxicCounter, maxHP)
+          toxicDamage = toxicDamageAtStage(toxicCounter, toxicMaxHP)
           toxicCounter++
         }
 

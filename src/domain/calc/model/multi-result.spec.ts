@@ -33,6 +33,16 @@ describe("MultiResult", () => {
       expect([0, 3, 4].map(hits => combined.koChanceWithin(hits))).toEqual([0, 0, 1])
     })
 
+    it("ignores the toxic damage of a Poison Heal defender", () => {
+      const gliscor = (status: "tox" | "psn") => new Pokemon("Gliscor", { sps: { hp: 32 }, ability: "Poison Heal", status, toxicCounter: 3 })
+      const combined = (status: "tox" | "psn") =>
+        calculateMulti(new Pokemon("Rillaboom", { sps: { atk: 32 } }), new Pokemon("Pikachu", { sps: { atk: 32 } }), new Move("Body Slam"), new Move("Body Slam"), gliscor(status), new Field({ gameType: "Doubles" }))
+
+      expect(combined("tox").getHKO()).toEqual("0.1% chance to 3HKO after Poison Heal")
+      expect([1, 2, 3].map(hits => combined("tox").koChanceWithin(hits))).toEqual([0, 0, 0.0000073909759521484375])
+      expect([1, 2, 3].map(hits => combined("psn").koChanceWithin(hits))).toEqual([0, 0, 0.0000073909759521484375])
+    })
+
     it("drains the HP over turns with the growing toxic residual", () => {
       const defender = new Pokemon("Blissey", { sps: { hp: 32, def: 32 }, status: "tox", toxicCounter: 1 })
 
@@ -43,6 +53,17 @@ describe("MultiResult", () => {
         { turn: 2, residualDelta: -44, hp: 204 },
         { turn: 3, residualDelta: -66, hp: 92 }
       ])
+    })
+  })
+
+  describe("koChanceLowerBound", () => {
+    it("never rises above the KO chance when a badly poisoned defender holds a Sitrus Berry", () => {
+      const dondozo = new Pokemon("Dondozo", { sps: { hp: 0, def: 32, spd: 32 }, nature: "Impish", item: "Sitrus Berry", status: "tox", toxicCounter: 1 })
+
+      const combined = calculateMulti(new Pokemon("Incineroar", { sps: { atk: 32 } }), new Pokemon("Pikachu", { sps: { atk: 32 } }), new Move("Flare Blitz"), new Move("Body Slam"), dondozo, new Field({ gameType: "Doubles" }))
+
+      expect(combined.koChanceWithin(3)).toEqual(0)
+      expect(combined.koChanceLowerBound(3, 15)).toEqual(0)
     })
   })
 
@@ -86,7 +107,7 @@ describe("MultiResult", () => {
 
       const afterTurn = afterTurnOf(defender)
 
-      expect(afterTurn.afterTurnData).toEqual([{ turn: 1, residualDelta: -20, hp: -8 }])
+      expect(afterTurn.afterTurnData).toEqual([{ turn: 1, residualDelta: -12, hp: 0 }])
     })
 
     it("stops on the turn the defender faints from toxic damage", () => {
@@ -94,7 +115,7 @@ describe("MultiResult", () => {
 
       const afterTurn = afterTurnOf(defender)
 
-      expect(afterTurn.afterTurnData).toEqual([{ turn: 1, residualDelta: -20, hp: -18 }])
+      expect(afterTurn.afterTurnData).toEqual([{ turn: 1, residualDelta: -2, hp: 0 }])
     })
 
     it("leaves the defender alone while the toxic counter has not started", () => {

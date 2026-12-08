@@ -76,4 +76,43 @@ describe("MultiResult.afterTurn", () => {
 
     expect(afterTurn.afterTurnData.length).toBeGreaterThan(0)
   })
+
+  it("caps the end of turn recovery at the max HP before the toxic damage", () => {
+    const defender = new Pokemon("Blissey", { sps: { hp: 32, def: 32 }, nature: "Bold", item: "Leftovers", status: "tox", toxicCounter: 1 })
+
+    const result = calculateMulti(new Pokemon("Happiny"), new Pokemon("Pichu"), new Move("Tackle"), new Move("Tackle"), defender, new Field({ gameType: "Doubles", terrain: "Grassy" }))
+
+    expect(result.afterTurn().afterTurnData.slice(0, 4)).toEqual([
+      { turn: 1, residualDelta: 7, hp: 340 },
+      { turn: 2, residualDelta: 0, hp: 311 },
+      { turn: 3, residualDelta: -22, hp: 260 },
+      { turn: 4, residualDelta: -44, hp: 187 }
+    ])
+  })
+
+  it("caps the end of turn recovery at the max HP before the toxic damage for a Stamina defender", () => {
+    const defender = new Pokemon("Mudsdale", { sps: { hp: 32, def: 32 }, nature: "Impish", item: "Leftovers", ability: "Stamina", abilityOn: true, status: "tox", toxicCounter: 1 })
+
+    const result = calculateMulti(new Pokemon("Happiny"), new Pokemon("Pichu"), new Move("Tackle"), new Move("Tackle"), defender, new Field({ gameType: "Doubles", terrain: "Grassy" }))
+
+    expect(result.afterTurn().afterTurnData[0]).toEqual({ turn: 1, residualDelta: 0, hp: 195 })
+  })
+
+  it("limits the end of turn damage to the HP left when it knocks out", () => {
+    const rillaboom = new Pokemon("Rillaboom", { sps: { atk: 32 }, nature: "Adamant" })
+    const defender = new Pokemon("Dondozo", { sps: { hp: 32 }, curHP: 245 })
+
+    const result = calculateMulti(rillaboom, new Pokemon("Pichu"), new Move("Wood Hammer"), new Move("Tackle"), defender, new Field({ gameType: "Doubles", defenderSide: { isSeeded: true } }))
+
+    expect(result.afterTurn().afterTurnData).toEqual([{ turn: 1, residualDelta: -6, hp: 0 }])
+    expect(result.damageWithRemainingUntilTurn(1)).toEqual(245)
+  })
+
+  it("limits the end of turn damage to the HP left when it knocks out a Stamina defender", () => {
+    const defender = new Pokemon("Mudsdale", { sps: { hp: 32 }, ability: "Stamina", abilityOn: true, curHP: 40 })
+
+    const result = calculateMulti(new Pokemon("Pikachu"), new Pokemon("Pichu"), new Move("Tackle"), new Move("Tackle"), defender, new Field({ gameType: "Doubles", defenderSide: { isSeeded: true } }))
+
+    expect(result.afterTurn().afterTurnData).toEqual([{ turn: 1, residualDelta: -20, hp: 0 }])
+  })
 })

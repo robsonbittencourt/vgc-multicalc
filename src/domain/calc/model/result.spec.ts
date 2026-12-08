@@ -209,6 +209,31 @@ describe("Result", () => {
       ])
     })
 
+    it("caps the end of turn recovery at the max HP before the toxic damage", () => {
+      const attacker = new Pokemon("Happiny")
+      const defender = new Pokemon("Blissey", { sps: { hp: 32, def: 32 }, nature: "Bold", item: "Leftovers", status: "tox", toxicCounter: 1 })
+      const result = calculate(attacker, defender, new Move("Tackle"), new Field({ gameType: "Doubles" }))
+
+      const afterTurn = result.afterTurn()
+
+      expect(afterTurn.afterTurnData.slice(0, 4)).toEqual([
+        { turn: 1, residualDelta: -10, hp: 340 },
+        { turn: 2, residualDelta: -22, hp: 306 },
+        { turn: 3, residualDelta: -44, hp: 250 },
+        { turn: 4, residualDelta: -66, hp: 172 }
+      ])
+    })
+
+    it("limits the end of turn damage to the HP left when it knocks out", () => {
+      const attacker = new Pokemon("Rillaboom", { sps: { atk: 32 }, nature: "Adamant" })
+      const defender = new Pokemon("Dondozo", { sps: { hp: 32 }, curHP: 240 })
+      const result = calculate(attacker, defender, new Move("Wood Hammer"), new Field({ gameType: "Doubles", defenderSide: { isSeeded: true } }))
+
+      const afterTurn = result.afterTurn()
+
+      expect(afterTurn.afterTurnData).toEqual([{ turn: 1, residualDelta: -10, hp: 0 }])
+    })
+
     it("caps the berry recovery at the defender max HP", () => {
       const attacker = new Pokemon("Pikachu", { sps: { atk: 0 }, nature: "Bold" })
       const defender = new Pokemon("Blissey", { sps: { hp: 32, def: 32 }, item: "Sitrus Berry", curHP: 190 })

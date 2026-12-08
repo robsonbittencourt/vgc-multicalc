@@ -70,9 +70,9 @@ describe("Alternating Protect — one Protect turn between hits", () => {
     const result = calculate(new Pokemon("Happiny"), blissey, new Move("Tackle"), field(true))
 
     expect(result.afterTurn().afterTurnData).toEqual([
-      { turn: 1, residualDelta: -44, hp: 306 },
-      { turn: 2, residualDelta: -154, hp: 140 },
-      { turn: 3, residualDelta: -242, hp: 0 }
+      { turn: 1, residualDelta: -54, hp: 296 },
+      { turn: 2, residualDelta: -154, hp: 130 },
+      { turn: 3, residualDelta: -118, hp: 0 }
     ])
   })
 

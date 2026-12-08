@@ -87,7 +87,7 @@ export class MultiResult {
       let protectDelta = 0
 
       if (ticksPerTurn === 2 && i > 1) {
-        const hpAfterProtect = Math.min(currentHP + totalEotDamage - this.toxicDamageForTurn(2 * i - 2), defender.maxHp())
+        const hpAfterProtect = Math.max(0, Math.min(currentHP + totalEotDamage, defender.maxHp()) - this.toxicDamageForTurn(2 * i - 2))
         protectDelta = hpAfterProtect - currentHP
         currentHP = hpAfterProtect
       }
@@ -103,9 +103,7 @@ export class MultiResult {
         break
       }
 
-      const turnEotDamage = totalEotDamage - this.toxicDamageForTurn(ticksPerTurn * (i - 1) + 1)
-
-      const hpAfterEot = Math.min(currentHP + turnEotDamage, defender.maxHp())
+      const hpAfterEot = Math.max(0, Math.min(currentHP + totalEotDamage, defender.maxHp()) - this.toxicDamageForTurn(ticksPerTurn * (i - 1) + 1))
       turnValue += hpAfterEot - currentHP
       currentHP = hpAfterEot
 
@@ -193,7 +191,7 @@ export class MultiResult {
     const rows = setup.hasProgressiveBoosts ? setup.progressiveFullHpRows.slice(0, hits * setup.rowsPerTurn) : this.repeatedBaseDamages(setup, hits)
     const noBerry = rows.map(() => 0)
 
-    return computeMultiHitKOChance(rows, target.currentHp() + recovery, healingEot, target.maxHp() + recovery, noBerry, noBerry, setup.rowsPerTurn, setup.toxicCounter, [], [], [], this.alternatingProtect()).chance
+    return computeMultiHitKOChance(rows, target.currentHp() + recovery, healingEot, target.maxHp() + recovery, noBerry, noBerry, setup.rowsPerTurn, setup.toxicCounter, [], [], [], this.alternatingProtect(), target.maxHp()).chance
   }
 
   private maxBerryRecovery(target: Pokemon): number {
@@ -286,7 +284,7 @@ export class MultiResult {
       progressiveBerryRecovery,
       damageAfterBerryByRow,
       rowsPerTurn: baseDamages.length,
-      toxicCounter: target.status === "tox" ? target.toxicCounter : 0,
+      toxicCounter: target.hasStatus("tox") && !target.hasAbility("Magic Guard", "Poison Heal") ? target.toxicCounter : 0,
       hasProgressiveBoosts,
       progressiveDamages: progressiveDamages.map(row => truncateToRoll(row, rollIndex)),
       progressiveContinuesUse: hasProgressiveBoosts ? this.progressiveSimulator().continuesUse(progressiveTurns) : [],

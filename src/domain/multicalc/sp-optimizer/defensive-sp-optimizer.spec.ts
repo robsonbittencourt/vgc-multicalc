@@ -1386,6 +1386,30 @@ describe("DefensiveSpOptimizer", () => {
         expect(poisoned.sps).toEqual({ hp: 12, atk: 0, def: 31, spa: 0, spd: 0, spe: 0 })
         expect(badlyPoisoned.sps).toEqual({ hp: 2, atk: 0, def: 26, spa: 0, spd: 0, spe: 0 })
       })
+
+      it("should survive a combined attack with Poison Heal as well badly poisoned as poisoned", () => {
+        const woodHammerRillaboom = new Pokemon("Rillaboom", { nature: "Adamant", moveSet: new MoveSet(new Move("Wood Hammer"), new Move(""), new Move(""), new Move("")), sps: { atk: 32 } })
+        const flareBlitzIncineroar = new Pokemon("Incineroar", { nature: "Adamant", moveSet: new MoveSet(new Move("Flare Blitz"), new Move(""), new Move(""), new Move("")), sps: { atk: 32 } })
+        const gliscor = (status: Status) => new Pokemon("Gliscor", { nature: "Impish", ability: new Ability("Poison Heal"), status, toxicCounter: 3 })
+
+        const poisoned = service.optimize(gliscor(Status.POISON), [new Target(woodHammerRillaboom, flareBlitzIncineroar)], new Field(), false, false, 2)
+        const badlyPoisoned = service.optimize(gliscor(Status.BADLY_POISON), [new Target(woodHammerRillaboom, flareBlitzIncineroar)], new Field(), false, false, 2)
+
+        expect(poisoned.status).toBe("success")
+        expect(poisoned.sps).toEqual({ hp: 23, atk: 0, def: 16, spa: 0, spd: 0, spe: 0 })
+        expect(badlyPoisoned.status).toBe("success")
+        expect(badlyPoisoned.sps).toEqual({ hp: 23, atk: 0, def: 16, spa: 0, spd: 0, spe: 0 })
+      })
+
+      it("should reach the lowest KO chance against a combined attack while badly poisoned with a Sitrus Berry", () => {
+        const flareBlitzIncineroar = new Pokemon("Incineroar", { nature: "Adamant", moveSet: new MoveSet(new Move("Flare Blitz"), new Move(""), new Move(""), new Move("")), sps: { atk: 32 } })
+        const bodySlamPikachu = new Pokemon("Pikachu", { nature: "Adamant", moveSet: new MoveSet(new Move("Body Slam"), new Move(""), new Move(""), new Move("")), sps: { atk: 32 } })
+        const snorlax = new Pokemon("Snorlax", { nature: "Impish", item: "Sitrus Berry", status: Status.BADLY_POISON, toxicCounter: 1 })
+
+        const result = service.optimize(snorlax, [new Target(flareBlitzIncineroar, bodySlamPikachu)], new Field(), false, false, 3)
+
+        expect(result).toMatchObject({ status: "best-effort", sps: { hp: 32, atk: 0, def: 32, spa: 0, spd: 0, spe: 0 }, koChance: 0.1998138427734375 })
+      })
     })
 
     describe("refinement with residual recovery via optimize", () => {

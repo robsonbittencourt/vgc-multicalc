@@ -31,7 +31,7 @@ export function walkHpPath(input: HpPathInput, rollIndex: number): HpPath {
 
   input.rows.forEach((row, index) => {
     if (input.alternatingProtect && index > 0 && index % input.rowsPerTurn === 0 && hp > 0) {
-      const hpAfterProtect = Math.min(input.maxHp, hp + input.eot - input.toxicDamageForTurn(++ticks))
+      const hpAfterProtect = Math.max(0, Math.min(input.maxHp, hp + input.eot) - input.toxicDamageForTurn(++ticks))
 
       recovered += hpAfterProtect - hp
       hp = hpAfterProtect
@@ -64,9 +64,7 @@ export function walkHpPath(input: HpPathInput, rollIndex: number): HpPath {
       if (hp <= 0) {
         turns.push({ hp: 0, recovered })
       } else {
-        const turnEot = input.eot - input.toxicDamageForTurn(++ticks)
-
-        const hpAfterEot = Math.min(input.maxHp, hp + turnEot)
+        const hpAfterEot = Math.max(0, Math.min(input.maxHp, hp + input.eot) - input.toxicDamageForTurn(++ticks))
 
         turns.push({ hp: hpAfterEot, recovered: recovered + hpAfterEot - hp })
         hp = hpAfterEot

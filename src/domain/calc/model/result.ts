@@ -134,7 +134,7 @@ export class Result {
         let protectDelta = 0
 
         if (ticksPerTurn === 2 && i > 1) {
-          const hpAfterProtect = Math.min(currentHP + eot - this.toxicDamageForTurn(2 * i - 2), this.defender.maxHp())
+          const hpAfterProtect = Math.max(0, Math.min(currentHP + eot, this.defender.maxHp()) - this.toxicDamageForTurn(2 * i - 2))
           protectDelta = hpAfterProtect - currentHP
           currentHP = hpAfterProtect
         }
@@ -160,13 +160,11 @@ export class Result {
           break
         }
 
-        const turnEot = eot - this.toxicDamageForTurn(ticksPerTurn * (i - 1) + 1)
-
-        const hpAfterEot = Math.min(currentHP + turnEot, this.defender.maxHp())
+        const hpAfterEot = Math.max(0, Math.min(currentHP + eot, this.defender.maxHp()) - this.toxicDamageForTurn(ticksPerTurn * (i - 1) + 1))
         turnValue += hpAfterEot - currentHP
         currentHP = hpAfterEot
 
-        data.push({ turn: i, residualDelta: turnValue, hp: Math.max(0, currentHP) })
+        data.push({ turn: i, residualDelta: turnValue, hp: currentHP })
 
         if (currentHP <= 0 || minHPAfterMove + eot <= 0) {
           break
