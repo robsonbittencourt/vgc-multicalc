@@ -98,24 +98,24 @@ describe("DefensiveSpOptimizer — edge and fallback paths", () => {
     expect(result).toEqual({ sps: { hp: 9, atk: 0, def: 32, spa: 0, spd: 0, spe: 0 }, nature: null, status: "success", coverage: { covered: 3, total: 3, outOfReach: 0, bestTargetName: null, bestTargetKoChance: 0 } })
   })
 
-  it("breaks the nature tie toward the Def-boosting nature when it protects at least as many attackers", () => {
+  it("keeps the current nature when a Def-boosting nature protects no more attackers and saves no SPs", () => {
     const attacker = (name: string, moveName: string) => new Pokemon(name, { moveSet: new MoveSet(new Move(moveName), new Move(""), new Move(""), new Move("")), sps: { atk: 32, spa: 32 } })
     const defender = new Pokemon("Incineroar", { item: "Sitrus Berry" })
     const targets = [new Target(attacker("Landorus", "Earthquake")), new Target(attacker("Chi-Yu", "Overheat"))]
 
     const result = service.optimize(defender, targets, new Field(), true, false, 2)
 
-    expect(result).toEqual({ sps: { hp: 0, atk: 0, def: 0, spa: 0, spd: 0, spe: 0 }, nature: "Bold", status: "not-needed", coverage: { covered: 2, total: 2, outOfReach: 0, bestTargetName: null, bestTargetKoChance: 0 } })
+    expect(result).toEqual({ sps: { hp: 0, atk: 0, def: 0, spa: 0, spd: 0, spe: 0 }, nature: null, status: "not-needed", coverage: { covered: 2, total: 2, outOfReach: 0, bestTargetName: null, bestTargetKoChance: 0 } })
   })
 
-  it("breaks the nature tie toward the SpD-boosting nature when it protects more attackers", () => {
+  it("keeps the current nature when a SpD-boosting nature protects no more attackers and saves no SPs", () => {
     const attacker = (name: string, moveName: string) => new Pokemon(name, { moveSet: new MoveSet(new Move(moveName), new Move(""), new Move(""), new Move("")), sps: { atk: 32, spa: 32 } })
     const defender = new Pokemon("Garchomp", { item: "Assault Vest" })
     const targets = [new Target(attacker("Koraidon", "Collision Course")), new Target(attacker("Miraidon", "Electro Drift"))]
 
     const result = service.optimize(defender, targets, new Field(), true, false, 4)
 
-    expect(result).toEqual({ sps: { hp: 0, atk: 0, def: 0, spa: 0, spd: 0, spe: 0 }, nature: "Calm", status: "not-needed", coverage: { covered: 1, total: 2, outOfReach: 1, bestTargetName: "Koraidon", bestTargetKoChance: 1 } })
+    expect(result).toEqual({ sps: { hp: 0, atk: 0, def: 0, spa: 0, spd: 0, spe: 0 }, nature: null, status: "not-needed", coverage: { covered: 1, total: 2, outOfReach: 1, bestTargetName: "Koraidon", bestTargetKoChance: 1 } })
   })
 
   describe("nature recommendations", () => {
@@ -134,9 +134,9 @@ describe("DefensiveSpOptimizer — edge and fallback paths", () => {
 
     it("recommends Careful for a special attacker when the defender's own moves are physical", () => {
       const defender = new Pokemon("Incineroar", { item: "Leftovers", moveSet: physicalMoves() })
-      const targets = [new Target(attacker("Koraidon", "Collision Course")), new Target(attacker("Flutter Mane", "Moonblast"))]
+      const targets = [new Target(attacker("Flutter Mane", "Moonblast"))]
 
-      const result = service.optimize(defender, targets, new Field(), true, false, 2)
+      const result = service.optimize(defender, targets, new Field(), true, false, 3)
 
       expect(result.nature).toBe("Careful")
     })
@@ -152,18 +152,18 @@ describe("DefensiveSpOptimizer — edge and fallback paths", () => {
 
     it("recommends Calm for a special attacker when the defender's own moves are special", () => {
       const defender = new Pokemon("Incineroar", { item: "Leftovers", moveSet: specialMoves() })
-      const targets = [new Target(attacker("Koraidon", "Collision Course")), new Target(attacker("Flutter Mane", "Moonblast"))]
+      const targets = [new Target(attacker("Flutter Mane", "Moonblast"))]
 
-      const result = service.optimize(defender, targets, new Field(), true, false, 2)
+      const result = service.optimize(defender, targets, new Field(), true, false, 3)
 
       expect(result.nature).toBe("Calm")
     })
 
     it("never recommends a nature that raises one defence without lowering the other", () => {
       const defender = new Pokemon("Incineroar", { item: "Leftovers", moveSet: physicalMoves() })
-      const targets = [new Target(attacker("Koraidon", "Collision Course")), new Target(attacker("Flutter Mane", "Moonblast"))]
+      const targets = [new Target(attacker("Flutter Mane", "Moonblast"))]
 
-      const result = service.optimize(defender, targets, new Field(), true, false, 2)
+      const result = service.optimize(defender, targets, new Field(), true, false, 3)
 
       expect(["Impish", "Bold", "Careful", "Calm"]).toContain(result.nature)
     })

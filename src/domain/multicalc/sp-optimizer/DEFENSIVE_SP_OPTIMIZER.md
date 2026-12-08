@@ -109,15 +109,17 @@ Three concepts, one search engine:
 
 ```mermaid
 flowchart TD
-    Start([optimize]) --> Classify[AttackerSelector:<br/>classify threats, discard impossible,<br/>pick nature and strongest per category]
+    Start([optimize]) --> Natures[Nature candidates:<br/>current, plus Def and SpD natures<br/>with updateNature]
+    Natures --> Classify[AttackerSelector, per nature:<br/>classify threats, discard impossible,<br/>pick strongest per category]
     Classify --> Plans[Degradation plans:<br/>ordered subsets of threats]
     Plans --> Search[SpreadSearch.minimalSpread<br/>per plan]
     Search --> Score[Score each spread:<br/>coverage, then cost, then HP]
     Score --> Full{Covers every<br/>possible threat?}
-    Full -->|Yes| Reserved[Apply reserved SPs]
+    Full -->|Yes| Pick[Best nature:<br/>coverage, then cost, then HP]
     Full -->|No| Enrich[Enrich: add an uncovered threat<br/>to the winning plan and re-search]
-    Enrich --> Reserved
-    Plans -->|no plan yields a spread| BestEffort[Best effort:<br/>lowest KO chance, then cost, then HP]
+    Enrich --> Pick
+    Pick --> Reserved[Apply reserved SPs]
+    Plans -->|no nature yields a spread| BestEffort[Best effort:<br/>lowest KO chance, then cost, then HP]
     BestEffort --> Reserved
     Reserved --> End([OptimizationResult])
 ```
@@ -243,7 +245,13 @@ The defender's converted `PokemonCalc` is deliberately **not** cached here. `Sur
 - **impossible**: dies even at max investment — excluded from strongest selection and constraints.
 - **trivial/immune**: survives at 0 SPs — no constraint, still "possible".
 
-The strongest attacker per category is the highest one-turn damage among non-impossible attackers. With `updateNature = true`, Def- and SpD-boosting natures are compared by total survivable count (max damage as tiebreaker). Only the strongest survivable pair becomes a constraint; weaker pairs are not modeled.
+The strongest attacker per category is the highest one-turn damage among non-impossible attackers. Only the strongest survivable pair becomes a constraint; weaker pairs are not modeled. The pair is chosen once, against the defender with its current nature.
+
+## Nature Choice
+
+With `updateNature = true` the candidates are the current nature, the Def-boosting nature and the SpD-boosting nature (Impish and Careful when the defender has more physical than special moves, Bold and Calm otherwise); a defensive nature the defender already has is not repeated. Each candidate runs the whole search — classification, plans, `SpreadSearch` — and the winner is the one whose spread protects the most threats, then costs the fewest SPs, then has the most HP. Ties keep the current nature, reported as `nature: null`.
+
+The nature used to be picked before the search, by counting the attackers each nature survives at the maximum-bulk probes. That count ignores the 66 SP budget: two natures can survive the same attackers one at a time while only one of them fits them all in one spread. Archaludon Bold with Assault Vest against Sneasler (Close Combat) and Camerupt-Mega (Earth Power) protects both with `30 HP / 1 Def / 31 SpD`; Calm survives each one alone at the probes, was picked on the damage tiebreak, and protects only one. Turning `updateNature` on can therefore never protect fewer threats, or spend more SPs for the same threats, than leaving it off.
 
 `findStrongestDoubleTarget` screens pairs against a defender holding **32 HP / 32 Def / 32 SpD** — 96 SPs, a spread no real Pokémon can have. That is deliberate: it is an upper bound on bulk, used only to discard pairs that are hopeless even in the best case. Being over-generous only lets a hopeless pair through, and `SpreadSearch` then fails to find a spread for it and the degradation plans drop it — the cost is wasted work, never a wrong answer.
 

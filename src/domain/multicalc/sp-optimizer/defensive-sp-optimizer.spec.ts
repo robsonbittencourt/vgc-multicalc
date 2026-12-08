@@ -1191,6 +1191,81 @@ describe("DefensiveSpOptimizer", () => {
 
         expect(result).toEqual({ sps: { hp: 0, atk: 0, def: 0, spa: 0, spd: 0, spe: 0 }, nature: null, status: "impossible", coverage: { covered: 0, total: 1, outOfReach: 1, bestTargetName: "Heatran", bestTargetKoChance: 1 } })
       })
+
+      it("should keep the current nature when updating it would protect fewer attackers", () => {
+        const defender = new Pokemon("Archaludon", {
+          nature: "Bold",
+          item: "Assault Vest",
+          ability: new Ability("Stamina"),
+          moveSet: new MoveSet(new Move("Electro Shot"), new Move("Dragon Pulse"), new Move("Snarl"), new Move("Protect"))
+        })
+        const sneasler = new Pokemon("Sneasler", {
+          nature: "Adamant",
+          item: "White Herb",
+          ability: new Ability("Unburden"),
+          moveSet: new MoveSet(new Move("Close Combat"), new Move(""), new Move(""), new Move("")),
+          sps: { hp: 2, atk: 32, spe: 32 }
+        })
+        const camerupt = new Pokemon("Camerupt-Mega", {
+          nature: "Quiet",
+          item: "Cameruptite",
+          ability: new Ability("Sheer Force"),
+          moveSet: new MoveSet(new Move("Earth Power"), new Move(""), new Move(""), new Move("")),
+          sps: { hp: 32, def: 2, spa: 32 }
+        })
+        const targets = [new Target(sneasler), new Target(camerupt)]
+
+        const result = service.optimize(defender, targets, new Field(), true)
+
+        expect(result.nature).toBeNull()
+        expect(result.sps).toEqual({ hp: 30, atk: 0, def: 1, spa: 0, spd: 31, spe: 0 })
+        expect(result.coverage.covered).toBe(2)
+      })
+
+      it("should keep a special defense nature when switching to a defense nature would protect fewer attackers", () => {
+        const defender = new Pokemon("Archaludon", {
+          nature: "Calm",
+          item: "Assault Vest",
+          ability: new Ability("Stamina"),
+          moveSet: new MoveSet(new Move("Electro Shot"), new Move("Dragon Pulse"), new Move("Snarl"), new Move("Protect"))
+        })
+        const armarouge = new Pokemon("Armarouge", {
+          nature: "Modest",
+          item: "Focus Sash",
+          ability: new Ability("Weak Armor"),
+          moveSet: new MoveSet(new Move("Armor Cannon"), new Move(""), new Move(""), new Move("")),
+          sps: { hp: 2, spa: 32, spe: 32 }
+        })
+        const torkoal = new Pokemon("Torkoal", {
+          nature: "Modest",
+          item: "Charcoal",
+          ability: new Ability("Drought"),
+          moveSet: new MoveSet(new Move("Eruption"), new Move(""), new Move(""), new Move("")),
+          sps: { hp: 32, spa: 32, spd: 2 }
+        })
+        const staraptor = new Pokemon("Staraptor-Mega", {
+          nature: "Jolly",
+          item: "Staraptite",
+          ability: new Ability("Contrary"),
+          moveSet: new MoveSet(new Move("Close Combat"), new Move(""), new Move(""), new Move("")),
+          sps: { hp: 29, atk: 1, spd: 4, spe: 32 }
+        })
+        const samurott = new Pokemon("Samurott-Hisui", {
+          nature: "Adamant",
+          item: "Life Orb",
+          ability: new Ability("Sharpness"),
+          moveSet: new MoveSet(new Move("Sacred Sword"), new Move(""), new Move(""), new Move("")),
+          sps: { hp: 17, atk: 22, spe: 27 }
+        })
+        const targets = [new Target(armarouge), new Target(torkoal), new Target(staraptor), new Target(samurott)]
+        const field = new Field({ weather: "Sun", attackerSide: new FieldSide({ isHelpingHand: true }) })
+
+        const result = service.optimize(defender, targets, field, true)
+
+        expect(result.nature).toBeNull()
+        expect(result.sps).toEqual({ hp: 20, atk: 0, def: 0, spa: 0, spd: 31, spe: 0 })
+        expect(result.coverage.covered).toBe(2)
+      })
     })
 
     describe("reserved offensive SPs shrink the search budget", () => {
@@ -2439,7 +2514,7 @@ describe("DefensiveSpOptimizer", () => {
         expect(result.sps).toEqual({ hp: 19, atk: 0, def: 0, spa: 0, spd: 32, spe: 0 })
       })
 
-      it("should break an exact damage tie between nature scenarios by survivable count when both categories attack", () => {
+      it("should pick the nature whose spread costs fewer SPs when both categories attack", () => {
         const rillaboom = new Pokemon("Rillaboom", { nature: "Adamant", moveSet: new MoveSet(new Move("Wood Hammer"), new Move(""), new Move(""), new Move("")), sps: { atk: 32 } })
         const ragingBolt = new Pokemon("Raging Bolt", { nature: "Modest", moveSet: new MoveSet(new Move("Thunderbolt"), new Move(""), new Move(""), new Move("")), sps: { spa: 8 } })
         const defender = new Pokemon("Dondozo")
@@ -2449,11 +2524,11 @@ describe("DefensiveSpOptimizer", () => {
         const result = service.optimize(defender, targets, field, true)
 
         expect(result.status).toBe("success")
-        expect(result.nature).toBe("Bold")
-        expect(result.sps).toEqual({ hp: 0, atk: 0, def: 0, spa: 0, spd: 12, spe: 0 })
+        expect(result.nature).toBe("Calm")
+        expect(result.sps).toEqual({ hp: 6, atk: 0, def: 0, spa: 0, spd: 2, spe: 0 })
       })
 
-      it("should resolve an exact damage tie toward the SpD nature when only special attackers are present", () => {
+      it("should keep the current nature when a special attacker needs no investment", () => {
         const amoonguss = new Pokemon("Amoonguss", { nature: "Calm", moveSet: new MoveSet(new Move("Pollen Puff"), new Move(""), new Move(""), new Move("")), sps: { spa: 9 } })
         const defender = new Pokemon("Corviknight")
         const targets = [new Target(amoonguss)]
@@ -2462,11 +2537,11 @@ describe("DefensiveSpOptimizer", () => {
         const result = service.optimize(defender, targets, field, true)
 
         expect(result.status).toBe("not-needed")
-        expect(result.nature).toBe("Calm")
+        expect(result.nature).toBeNull()
         expect(result.sps).toEqual({ hp: 0, atk: 0, def: 0, spa: 0, spd: 0, spe: 0 })
       })
 
-      it("should resolve an exact damage tie toward the Def nature when only physical attackers are present", () => {
+      it("should keep the current nature when a physical attacker needs no investment", () => {
         const clefairy = new Pokemon("Clefairy", { nature: "Bold", moveSet: new MoveSet(new Move("Knock Off"), new Move(""), new Move(""), new Move("")), sps: { atk: 0 } })
         const defender = new Pokemon("Ting-Lu")
         const targets = [new Target(clefairy)]
@@ -2475,7 +2550,7 @@ describe("DefensiveSpOptimizer", () => {
         const result = service.optimize(defender, targets, field, true)
 
         expect(result.status).toBe("not-needed")
-        expect(result.nature).toBe("Bold")
+        expect(result.nature).toBeNull()
         expect(result.sps).toEqual({ hp: 0, atk: 0, def: 0, spa: 0, spd: 0, spe: 0 })
       })
 
@@ -2492,7 +2567,7 @@ describe("DefensiveSpOptimizer", () => {
         expect(result.sps).toEqual({ hp: 21, atk: 0, def: 31, spa: 0, spd: 0, spe: 0 })
       })
 
-      it("should break a full-total tie between Def and SpD nature scenarios by comparing physical vs special survivable counts", () => {
+      it("should keep the current nature when every attacker of both categories is already survived", () => {
         const defender = new Pokemon("Amoonguss", { moveSet: new MoveSet(new Move("Play Rough"), new Move("Moonblast"), new Move(""), new Move("")) })
         const weakPhys = new Pokemon("Great Tusk", { nature: "Adamant", moveSet: new MoveSet(new Move("Headlong Rush"), new Move(""), new Move(""), new Move("")), sps: { atk: 1 } })
         const weakSpec = new Pokemon("Miraidon", { nature: "Modest", moveSet: new MoveSet(new Move("Electro Drift"), new Move(""), new Move(""), new Move("")), sps: { spa: 1 } })
@@ -2504,7 +2579,7 @@ describe("DefensiveSpOptimizer", () => {
         const result = service.optimize(defender, targets, field, true)
 
         expect(result.status).toBe("not-needed")
-        expect(result.nature).toBe("Bold")
+        expect(result.nature).toBeNull()
         expect(result.sps).toEqual({ hp: 0, atk: 0, def: 0, spa: 0, spd: 0, spe: 0 })
       })
     })

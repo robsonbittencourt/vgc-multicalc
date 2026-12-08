@@ -126,7 +126,7 @@ describe("SP optimizers with an accepted success chance", () => {
 
     describe("changing the nature", () => {
       it("should change the nature and protect both attackers when 90% survival is accepted", () => {
-        const defender = new Pokemon("Amoonguss", { nature: "Sassy", item: "Rocky Helmet" })
+        const defender = new Pokemon("Amoonguss", { nature: "Hardy", item: "Rocky Helmet" })
 
         const result = optimizer.optimize(defender, [new Target(chienPao()), new Target(chiYu())], new Field(), true, false, 2, HIGH_ROLL, true, 0.9)
 

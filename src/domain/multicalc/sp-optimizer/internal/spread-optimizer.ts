@@ -24,6 +24,13 @@ type Choice = {
   plan: Threat[]
 }
 
+type NatureChoice = {
+  spread: Stats
+  nature: string | null
+  choice: Choice
+  coverage: TargetCoverage & { bestTargetKoChance: number }
+}
+
 export class SpreadOptimizer {
   private damageCalc = new CachedDamageCalc()
   private memo = new SurvivalMemo()
@@ -54,32 +61,41 @@ export class SpreadOptimizer {
       return this.nothingToProtect(defender, this.coverageOf(allThreats, defender, ctx, defender.sps), floors)
     }
 
-    const doubleTarget = hasDoubleTarget ? this.attackerSelector.findStrongestDoubleTarget(defender, targets, field, threshold, rollIndex, rightIsDefender) : null
-
-    const priority = physicalAttackers.length > 0 || specialAttackers.length > 0 ? this.attackerSelector.determinePriority(physicalAttackers, specialAttackers, defender, field, updateNature, threshold, rollIndex, rightIsDefender) : null
-
-    const nature = priority?.natureUsed ?? null
-    const target = nature ? defender.clone({ nature }) : defender
-
-    const pair = doubleTarget ? new Threat(this.damageCalc, doubleTarget.attacker1, doubleTarget.attacker2, this.memo) : null
-    const possibleSingles = this.possibleSingleThreats(singleAttackers, priority)
-    const possibleThreats = pair ? [...possibleSingles, pair] : possibleSingles
-
     const budget = reservedSps ? MAX_SPS - reservedSps.atk - reservedSps.spa - reservedSps.spe : MAX_SPS
+    const doubleTarget = hasDoubleTarget ? this.attackerSelector.findStrongestDoubleTarget(defender, targets, field, threshold, rollIndex, rightIsDefender) : null
+    const pair = doubleTarget ? new Threat(this.damageCalc, doubleTarget.attacker1, doubleTarget.attacker2, this.memo) : null
+    const natures = budget >= 0 ? this.natureCandidates(defender, updateNature) : []
+    let best: NatureChoice | null = null
 
-    if (budget >= 0) {
-      const search = new SpreadSearch(target, ctx, budget, floors)
-      const choice = this.bestChoice(this.plans(priority, pair), search, possibleThreats)
+    for (const nature of natures) {
+      const target = nature ? defender.clone({ nature }) : defender
+      const choice = this.choiceFor(target, singleAttackers, physicalAttackers, specialAttackers, pair, ctx, budget, floors)
 
-      if (choice) {
-        const spread = this.withReservedSps(choice.spread, reservedSps)
-        const coverage = this.coverageOf(allThreats, target, ctx, spread)
+      if (!choice) continue
 
-        return { sps: spread, nature, status: this.statusFor(choice.spread, floors), coverage }
+      const spread = this.withReservedSps(choice.spread, reservedSps)
+      const coverage = this.coverageOf(allThreats, target, ctx, spread)
+      const candidate = { spread, nature, choice: { ...choice, coverage: coverage.covered }, coverage }
+
+      if (!best || this.isBetter(candidate.choice, best.choice)) {
+        best = candidate
       }
     }
 
+    if (best) {
+      return { sps: best.spread, nature: best.nature, status: this.statusFor(best.choice.spread, floors), coverage: best.coverage }
+    }
+
     return this.bestEffort(defender, targets, allThreats, [...physicalAttackers, ...specialAttackers], ctx, budget, reservedSps, floors, updateNature)
+  }
+
+  private choiceFor(target: Pokemon, singleAttackers: Pokemon[], physicalAttackers: Pokemon[], specialAttackers: Pokemon[], pair: Threat | null, ctx: SurvivalContext, budget: number, floors: DefensiveFloors): Choice | null {
+    const priority = physicalAttackers.length > 0 || specialAttackers.length > 0 ? this.attackerSelector.determinePriority(physicalAttackers, specialAttackers, target, ctx.field, ctx.threshold, ctx.rollIndex, ctx.rightIsDefender) : null
+    const possibleSingles = this.possibleSingleThreats(singleAttackers, priority)
+    const possibleThreats = pair ? [...possibleSingles, pair] : possibleSingles
+    const search = new SpreadSearch(target, ctx, budget, floors)
+
+    return this.bestChoice(this.plans(priority, pair), search, possibleThreats)
   }
 
   private bestEffort(
@@ -175,7 +191,7 @@ export class SpreadOptimizer {
 
     const { defNature, spdNature } = this.attackerSelector.defensiveNatures(defender)
 
-    return [null, defNature, spdNature]
+    return [null, ...[defNature, spdNature].filter(nature => nature !== defender.nature)]
   }
 
   private nothingToProtect(defender: Pokemon, coverage: TargetCoverage, floors: DefensiveFloors): OptimizationResult {
