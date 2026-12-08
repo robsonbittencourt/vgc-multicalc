@@ -146,6 +146,20 @@ describe("State Mapper", () => {
     })
   })
 
+  describe("terrain seed mark", () => {
+    it("should carry the seed boosted stat from state to Pokémon", () => {
+      const state: PokemonState = { ...pikachuState, item: "Psychic Seed", seedBoostedStat: "spd" }
+
+      expect(stateToPokemon(state).seedBoostedStat).toBe("spd")
+    })
+
+    it("should carry the seed boosted stat from Pokémon to state", () => {
+      const rillaboom = new Pokemon("Rillaboom", { id: "456", item: "Grassy Seed", seedBoostedStat: "def" })
+
+      expect(pokemonToState(rillaboom).seedBoostedStat).toBe("def")
+    })
+  })
+
   describe("Battle Bond", () => {
     it("should carry the Battle Bond from state to Pokémon", () => {
       const greninjaState: PokemonState = { ...pikachuState, name: "Greninja-Bond", ability: "Battle Bond", battleBondActive: true }

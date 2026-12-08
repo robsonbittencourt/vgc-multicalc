@@ -583,6 +583,17 @@ describe("Pokemon", () => {
       })
     })
 
+    describe("terrain seed mark", () => {
+      it("should keep the seed boosted stat when cloned", () => {
+        const pokemon = new Pokemon("Rillaboom", { item: "Grassy Seed", boosts: { def: 1 }, seedBoostedStat: "def" })
+
+        const clone = pokemon.clone()
+
+        expect(clone.seedBoostedStat).toBe("def")
+        expect(clone.boosts.def).toBe(1)
+      })
+    })
+
     describe("Battle Bond", () => {
       it("should not have the Battle Bond active by default", () => {
         expect(new Pokemon("Greninja-Bond").battleBondActive).toBe(false)

@@ -220,6 +220,14 @@ describe("User Data Mapper", () => {
     it("should return an empty map when there is no shared data", () => {
       expect(buildSharedFields(null)).toEqual({})
     })
+    it("should keep the seed boosted stat in user data", () => {
+      const seeded: PokemonState = { ...pikachuState, item: "Electric Seed", seedBoostedStat: "def" }
+
+      const result = buildUserData(seeded, pikachuState, [], [], "MC", "high", "high", "high", "high")
+
+      expect(result.leftPokemon.seedBoostedStat).toBe("def")
+      expect(result.rightPokemon.seedBoostedStat).toBeUndefined()
+    })
   })
 
   describe("buildState", () => {
@@ -254,6 +262,20 @@ describe("User Data Mapper", () => {
       expect(result.leftPokemonState.bonusBoosts).toEqual({ atk: -1, def: 0, spa: 0, spd: 0, spe: 0 })
       expect(result.leftPokemonState.evs).toEqual({ hp: 4, atk: 0, def: 0, spa: 252, spd: 0, spe: 252 })
       expect(result.leftPokemonState.ivs).toEqual({ hp: 26, atk: 27, def: 28, spa: 29, spd: 30, spe: 31 })
+    })
+
+    it("should restore the seed boosted stat from user data", () => {
+      const userData = {
+        leftPokemon: { ...pikachuUserData, item: "Electric Seed", seedBoostedStat: "def" },
+        rightPokemon: charmanderUserData,
+        teams: [],
+        targets: []
+      }
+
+      const result = buildState(userData) as CalcState
+
+      expect(result.leftPokemonState.seedBoostedStat).toBe("def")
+      expect(result.rightPokemonState.seedBoostedStat).toBeUndefined()
     })
 
     it("should build the paste link of each team from user data", () => {

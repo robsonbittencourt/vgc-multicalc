@@ -4,7 +4,7 @@ import { TestBed } from "@angular/core/testing"
 import { ActiveFieldService } from "./active-field.service"
 import { FieldStore } from "./field-store"
 import { FIELD_CONTEXT } from "./tokens/field-context.token"
-import { Field, FieldSide } from "@multicalc/model"
+import { Field, FieldSide, Pokemon } from "@multicalc/model"
 import { GameType } from "@multicalc/types"
 import { CalcStore } from "./calc-store"
 
@@ -1844,6 +1844,60 @@ describe("Field Store", () => {
       TestBed.tick()
 
       expect(integratedCalc.leftPokemon().boosts.spd).toBe(1)
+    })
+
+    it("should keep the Grassy Seed boost applied once when the page is reloaded", () => {
+      const pokemonId = integratedCalc.leftPokemonState().id
+      integratedCalc.item(pokemonId, "Grassy Seed")
+      integratedField.toggleGrassyTerrain()
+      TestBed.tick()
+
+      TestBed.resetTestingModule()
+      TestBed.configureTestingModule({
+        providers: [provideZonelessChangeDetection(), CalcStore, FieldStore, ActiveFieldService, { provide: FIELD_CONTEXT, useValue: "simple" }]
+      })
+      const reloadedCalc = TestBed.inject(CalcStore)
+      TestBed.inject(FieldStore)
+      TestBed.tick()
+
+      expect(reloadedCalc.leftPokemon().boosts.def).toBe(1)
+    })
+
+    it("should apply the Grassy Seed boost to a Pokémon imported into a slot that already held the same seed", () => {
+      const pokemonId = integratedCalc.leftPokemonState().id
+      integratedCalc.item(pokemonId, "Grassy Seed")
+      integratedField.toggleGrassyTerrain()
+      TestBed.tick()
+
+      integratedCalc.changePokemon(pokemonId, new Pokemon("Rillaboom", { item: "Grassy Seed" }))
+      TestBed.tick()
+
+      expect(integratedCalc.leftPokemon().boosts.def).toBe(1)
+    })
+
+    it("should release the boost of an imported Pokémon when the terrain goes away", () => {
+      const pokemonId = integratedCalc.leftPokemonState().id
+      integratedField.toggleGrassyTerrain()
+      TestBed.tick()
+
+      integratedCalc.changePokemon(pokemonId, new Pokemon("Rillaboom", { item: "Grassy Seed" }))
+      TestBed.tick()
+      integratedField.toggleGrassyTerrain()
+      TestBed.tick()
+
+      expect(integratedCalc.leftPokemon().boosts.def).toBe(0)
+    })
+
+    it("should keep the Psychic Seed boost applied once on each team member when one of them is duplicated", () => {
+      const memberId = integratedCalc.team().teamMembers[0].pokemon.id
+      integratedCalc.item(memberId, "Psychic Seed")
+      integratedField.togglePsychicTerrain()
+      TestBed.tick()
+
+      integratedCalc.replaceActiveTeam(integratedCalc.team().duplicateMember(memberId))
+      TestBed.tick()
+
+      expect(integratedCalc.team().teamMembers.map(member => member.pokemon.boosts.spd)).toEqual([1, 0, 0, 0, 1])
     })
   })
 })

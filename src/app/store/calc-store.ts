@@ -492,7 +492,7 @@ export class CalcStore extends signalStore(
 
   readonly seedItems = computed(() =>
     this.allPokemon()
-      .map(pokemon => `${pokemon.id}:${pokemon.item}`)
+      .map(pokemon => `${pokemon.id}:${pokemon.item}:${pokemon.seedBoostedStat}`)
       .join("|")
   )
 

@@ -98,6 +98,7 @@ function buildPokemonToUserData(pokemon: PokemonState) {
     toxicCounter: pokemon.toxicCounter,
     boosts: pokemon.boosts,
     bonusBoosts: pokemon.bonusBoosts,
+    seedBoostedStat: pokemon.seedBoostedStat,
     ivs: pokemon.ivs,
     moveSet: [pokemon.moveSet[0].name, pokemon.moveSet[1].name, pokemon.moveSet[2].name, pokemon.moveSet[3].name]
   }
@@ -128,6 +129,7 @@ function buildPokemonState(pokemon: any): PokemonState {
     moveSet: [{ name: pokemon.moveSet[0] }, { name: pokemon.moveSet[1] }, { name: pokemon.moveSet[2] }, { name: pokemon.moveSet[3] }],
     boosts: pokemon.boosts,
     bonusBoosts: pokemon.bonusBoosts,
+    seedBoostedStat: pokemon.seedBoostedStat,
     evs: pokemon.evs,
     ivs: pokemon.ivs,
     hpPercentage: pokemon.hpPercentage,
