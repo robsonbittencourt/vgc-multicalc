@@ -5,6 +5,7 @@ export const FEEDBACK_STATUS_API = "/api/feedback/status"
 
 const REPLY_STATUSES: FeedbackReplyStatus[] = ["implemented", "answered"]
 const REPLY_IMAGE_PATTERN = /^[\w-]+\.(png|jpg|jpeg|webp)$/
+const MAX_REPLY_IMAGES = 3
 
 export type FeedbackReplyStatus = "implemented" | "answered"
 
@@ -15,11 +16,12 @@ export interface FeedbackTicket {
   checkedAt: number
 }
 
+export type FeedbackReplyBlock = { kind: "text"; text: string } | { kind: "image"; src: string }
+
 export interface FeedbackReply {
   ticket: FeedbackTicket
   status: FeedbackReplyStatus
-  message: string
-  image?: string
+  blocks: FeedbackReplyBlock[]
 }
 
 export function newFeedbackTicket(id: string, message: string, now: number): FeedbackTicket {
@@ -61,14 +63,29 @@ export function isFeedbackTicketDue(ticket: FeedbackTicket, now: number): boolea
 export function parseFeedbackReply(value: unknown): Omit<FeedbackReply, "ticket"> | null {
   if (!value || typeof value !== "object") return null
 
-  const { status, message, image } = value as Record<string, unknown>
+  const { status, blocks } = value as Record<string, unknown>
 
   if (!REPLY_STATUSES.includes(status as FeedbackReplyStatus)) return null
-  if (typeof message !== "string" || !message.trim()) return null
+  if (!Array.isArray(blocks)) return null
 
-  const reply = { status: status as FeedbackReplyStatus, message: message.trim() }
+  const replyBlocks = keepFirstImages(blocks.flatMap(parseReplyBlock))
 
-  if (typeof image !== "string" || !REPLY_IMAGE_PATTERN.test(image)) return reply
+  if (!replyBlocks.some(block => block.kind === "text")) return null
 
-  return { ...reply, image: `${FEEDBACK_STATUS_API}/${image}` }
+  return { status: status as FeedbackReplyStatus, blocks: replyBlocks }
+}
+
+function parseReplyBlock(value: unknown): FeedbackReplyBlock[] {
+  const { text, image } = (value ?? {}) as Record<string, unknown>
+
+  if (typeof text === "string" && text.trim()) return [{ kind: "text", text: text.trim() }]
+  if (typeof image === "string" && REPLY_IMAGE_PATTERN.test(image)) return [{ kind: "image", src: `${FEEDBACK_STATUS_API}/${image}` }]
+
+  return []
+}
+
+function keepFirstImages(blocks: FeedbackReplyBlock[]): FeedbackReplyBlock[] {
+  let images = 0
+
+  return blocks.filter(block => block.kind === "text" || ++images <= MAX_REPLY_IMAGES)
 }

@@ -68,26 +68,58 @@ describe("isFeedbackTicketDue", () => {
 })
 
 describe("parseFeedbackReply", () => {
-  it("should read an implemented reply and trim its message", () => {
-    expect(parseFeedbackReply({ status: "implemented", message: "  Tailwind now doubles Speed in version 2.8.  " })).toEqual({ status: "implemented", message: "Tailwind now doubles Speed in version 2.8." })
-  })
+  const IMAGE = "3f2b8c1e-7d4a-4f6b-9e21-5a8c0d4b7e19-1.png"
 
-  it("should read an answered reply", () => {
-    expect(parseFeedbackReply({ status: "answered", message: "This is not a bug." })).toEqual({ status: "answered", message: "This is not a bug." })
-  })
-
-  it("should point the image to the replies folder", () => {
-    expect(parseFeedbackReply({ status: "implemented", message: "Done.", image: "3f2b8c1e-7d4a-4f6b-9e21-5a8c0d4b7e19.png" })).toEqual({
+  it("should read an implemented reply and trim each paragraph", () => {
+    expect(parseFeedbackReply({ status: "implemented", blocks: [{ text: "  Hi!  " }, { text: " Tailwind now doubles Speed in version 2.8.\n" }] })).toEqual({
       status: "implemented",
-      message: "Done.",
-      image: "/api/feedback/status/3f2b8c1e-7d4a-4f6b-9e21-5a8c0d4b7e19.png"
+      blocks: [
+        { kind: "text", text: "Hi!" },
+        { kind: "text", text: "Tailwind now doubles Speed in version 2.8." }
+      ]
     })
   })
 
-  it("should keep the reply without an image that is not a file name of the replies folder", () => {
-    expect(parseFeedbackReply({ status: "answered", message: "Not a bug.", image: "https://example.com/tracker.gif" })).toEqual({ status: "answered", message: "Not a bug." })
-    expect(parseFeedbackReply({ status: "answered", message: "Not a bug.", image: "../../pastes/abc.png" })).toEqual({ status: "answered", message: "Not a bug." })
-    expect(parseFeedbackReply({ status: "answered", message: "Not a bug.", image: 7 })).toEqual({ status: "answered", message: "Not a bug." })
+  it("should read an answered reply", () => {
+    expect(parseFeedbackReply({ status: "answered", blocks: [{ text: "This is not a bug." }] })).toEqual({ status: "answered", blocks: [{ kind: "text", text: "This is not a bug." }] })
+  })
+
+  it("should keep each image between the paragraphs, pointing to the replies folder", () => {
+    expect(parseFeedbackReply({ status: "implemented", blocks: [{ text: "Done." }, { image: IMAGE }, { text: "Thanks!" }] })).toEqual({
+      status: "implemented",
+      blocks: [
+        { kind: "text", text: "Done." },
+        { kind: "image", src: `/api/feedback/status/${IMAGE}` },
+        { kind: "text", text: "Thanks!" }
+      ]
+    })
+  })
+
+  it("should keep only the first 3 images", () => {
+    const blocks = [{ image: "a-1.png" }, { text: "Done." }, { image: "a-2.jpg" }, { image: "a-3.webp" }, { image: "a-4.png" }, { text: "Thanks!" }]
+
+    expect(parseFeedbackReply({ status: "implemented", blocks })).toEqual({
+      status: "implemented",
+      blocks: [
+        { kind: "image", src: "/api/feedback/status/a-1.png" },
+        { kind: "text", text: "Done." },
+        { kind: "image", src: "/api/feedback/status/a-2.jpg" },
+        { kind: "image", src: "/api/feedback/status/a-3.webp" },
+        { kind: "text", text: "Thanks!" }
+      ]
+    })
+  })
+
+  it("should drop an image that is not a file name of the replies folder", () => {
+    const blocks = [{ text: "Not a bug." }, { image: "https://example.com/tracker.gif" }, { image: "../../pastes/abc.png" }, { image: 7 }]
+
+    expect(parseFeedbackReply({ status: "answered", blocks })).toEqual({ status: "answered", blocks: [{ kind: "text", text: "Not a bug." }] })
+  })
+
+  it("should drop blank paragraphs and blocks that are neither text nor image", () => {
+    const blocks = [null, 7, "loose text", { text: "   " }, { text: 42 }, { video: "a.mp4" }, { text: "Not a bug." }]
+
+    expect(parseFeedbackReply({ status: "answered", blocks })).toEqual({ status: "answered", blocks: [{ kind: "text", text: "Not a bug." }] })
   })
 
   it("should refuse a value that is not an object", () => {
@@ -96,11 +128,16 @@ describe("parseFeedbackReply", () => {
   })
 
   it("should refuse an unknown status", () => {
-    expect(parseFeedbackReply({ status: "rejected", message: "No" })).toBeNull()
+    expect(parseFeedbackReply({ status: "rejected", blocks: [{ text: "No" }] })).toBeNull()
   })
 
-  it("should refuse a missing or blank message", () => {
-    expect(parseFeedbackReply({ status: "answered", message: 42 })).toBeNull()
-    expect(parseFeedbackReply({ status: "answered", message: "   " })).toBeNull()
+  it("should refuse a reply without blocks", () => {
+    expect(parseFeedbackReply({ status: "answered", message: "This is not a bug." })).toBeNull()
+    expect(parseFeedbackReply({ status: "answered", blocks: { text: "This is not a bug." } })).toBeNull()
+  })
+
+  it("should refuse a reply without any paragraph", () => {
+    expect(parseFeedbackReply({ status: "answered", blocks: [] })).toBeNull()
+    expect(parseFeedbackReply({ status: "implemented", blocks: [{ image: IMAGE }, { text: "  " }] })).toBeNull()
   })
 })

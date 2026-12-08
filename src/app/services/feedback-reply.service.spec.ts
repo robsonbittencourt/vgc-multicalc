@@ -77,12 +77,12 @@ describe("FeedbackReplyService", () => {
       const service = setup()
       const answered = ticket("3f2b8c1e-7d4a-4f6b-9e21-5a8c0d4b7e19")
       save(answered)
-      const fetchSpy = vi.spyOn(globalThis, "fetch").mockResolvedValue(reply({ status: "implemented", message: " Tailwind now doubles Speed. " }))
+      const fetchSpy = vi.spyOn(globalThis, "fetch").mockResolvedValue(reply({ status: "implemented", blocks: [{ text: " Tailwind now doubles Speed. " }] }))
 
       await service.check(NOW)
 
       expect(fetchSpy).toHaveBeenCalledWith("/api/feedback/status/3f2b8c1e-7d4a-4f6b-9e21-5a8c0d4b7e19.json", { cache: "no-cache" })
-      expect(service.replies()).toEqual([{ ticket: answered, status: "implemented", message: "Tailwind now doubles Speed." }])
+      expect(service.replies()).toEqual([{ ticket: answered, status: "implemented", blocks: [{ kind: "text", text: "Tailwind now doubles Speed." }] }])
       expect(saved()).toEqual([answered])
     })
 
@@ -136,7 +136,7 @@ describe("FeedbackReplyService", () => {
       save(ticket("offline"), ticket("invalid"))
       vi.spyOn(globalThis, "fetch")
         .mockRejectedValueOnce(new TypeError("Failed to fetch"))
-        .mockResolvedValueOnce(reply({ status: "rejected", message: "No" }))
+        .mockResolvedValueOnce(reply({ status: "rejected", blocks: [{ text: "No" }] }))
 
       await service.check(NOW)
 
@@ -186,7 +186,7 @@ describe("FeedbackReplyService", () => {
       const service = setup()
       const answered = ticket("answered")
       save(answered)
-      vi.spyOn(globalThis, "fetch").mockResolvedValue(reply({ status: "answered", message: "This is not a bug." }))
+      vi.spyOn(globalThis, "fetch").mockResolvedValue(reply({ status: "answered", blocks: [{ text: "This is not a bug." }] }))
       await service.check(NOW)
 
       service.hide()
@@ -201,7 +201,7 @@ describe("FeedbackReplyService", () => {
       const service = setup()
       const pending = ticket("pending", { checkedAt: NOW - HOUR })
       save(ticket("answered"), pending)
-      vi.spyOn(globalThis, "fetch").mockResolvedValue(reply({ status: "answered", message: "This is not a bug." }))
+      vi.spyOn(globalThis, "fetch").mockResolvedValue(reply({ status: "answered", blocks: [{ text: "This is not a bug." }] }))
       await service.check(NOW)
 
       service.dismiss()

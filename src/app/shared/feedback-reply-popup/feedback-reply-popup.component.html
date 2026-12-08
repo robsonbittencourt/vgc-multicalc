@@ -10,9 +10,12 @@
           <p class="excerpt">
             <span class="excerpt-label">You Wrote:</span> <span data-cy="feedback-reply-excerpt">“{{ reply.ticket.excerpt }}”</span>
           </p>
-          <p class="message" data-cy="feedback-reply-message">{{ reply.message }}</p>
-          @if (reply.image) {
-            <img class="preview-image" [src]="reply.image" alt="Reply image" data-cy="feedback-reply-image" />
+          @for (block of reply.blocks; track $index) {
+            @if (block.kind === "text") {
+              <p class="message" data-cy="feedback-reply-block">{{ block.text }}</p>
+            } @else {
+              <img class="preview-image" [src]="block.src" alt="Reply image" data-cy="feedback-reply-block" />
+            }
           }
         </section>
       }

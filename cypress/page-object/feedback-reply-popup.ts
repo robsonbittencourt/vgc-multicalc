@@ -17,8 +17,10 @@ export function feedbackTicket(id: string, excerpt: string, { sentDaysAgo = 1, c
   return { id, sentAt: now - sentDaysAgo * DAY, excerpt, checkedAt: now - checkedHoursAgo * HOUR }
 }
 
+export type ReplyBlock = { text: string } | { image: string }
+
 export class FeedbackReplyPopup {
-  replyWith(ticket: string, reply: { status: string; message: string; image?: string }): FeedbackReplyPopup {
+  replyWith(ticket: string, reply: { status: string; blocks: ReplyBlock[] }): FeedbackReplyPopup {
     cy.intercept("GET", `/api/feedback/status/${ticket}.json`, { statusCode: 200, body: reply }).as(`status-${ticket}`)
     return this
   }
@@ -77,17 +79,18 @@ export class FeedbackReplyPopup {
 
   replyIs(index: number, expected: { excerpt: string; message: string }): FeedbackReplyPopup {
     cy.get('[data-cy="feedback-reply"]').eq(index).find('[data-cy="feedback-reply-excerpt"]').should("have.text", `“${expected.excerpt}”`)
-    cy.get('[data-cy="feedback-reply"]').eq(index).find('[data-cy="feedback-reply-message"]').should("have.text", expected.message)
-    return this
+    return this.blocksAre(index, [{ text: expected.message }])
   }
 
-  imageIs(index: number, src: string): FeedbackReplyPopup {
-    cy.get('[data-cy="feedback-reply"]').eq(index).find('[data-cy="feedback-reply-image"]').should("have.attr", "src", src)
-    return this
-  }
+  blocksAre(index: number, expected: ReplyBlock[]): FeedbackReplyPopup {
+    cy.get('[data-cy="feedback-reply"]')
+      .eq(index)
+      .find('[data-cy="feedback-reply-block"]')
+      .should(blocks => {
+        const shown = blocks.toArray().map(block => (block.tagName === "IMG" ? { image: block.getAttribute("src") } : { text: block.textContent?.trim() }))
 
-  hasNoImage(index: number): FeedbackReplyPopup {
-    cy.get('[data-cy="feedback-reply"]').eq(index).find('[data-cy="feedback-reply-image"]').should("not.exist")
+        expect(shown).to.deep.eq(expected)
+      })
     return this
   }
 

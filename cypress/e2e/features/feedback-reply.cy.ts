@@ -13,39 +13,41 @@ const INTIMIDATE_EXCERPT = "Intimidate is not applied to Charizard"
 
 describe("Reply to a feedback", () => {
   it("Should show an implemented feedback and forget it after Don't show again", () => {
-    popup.replyWith(TAILWIND, { status: "implemented", message: "Tailwind now doubles Speed in every calc." }).visitWithTickets(feedbackTicket(TAILWIND, TAILWIND_EXCERPT))
+    popup.replyWith(TAILWIND, { status: "implemented", blocks: [{ text: "Tailwind now doubles Speed in every calc." }] }).visitWithTickets(feedbackTicket(TAILWIND, TAILWIND_EXCERPT))
 
     popup.isVisible().titleIs("Reply to Your Feedback").replyCountIs(1).isImplemented(0).replyIs(0, { excerpt: TAILWIND_EXCERPT, message: "Tailwind now doubles Speed in every calc." })
 
-    popup.hasNoImage(0).dismissForever().isHidden().storedTicketsAre([])
+    popup.dismissForever().isHidden().storedTicketsAre([])
 
     popup.reopenSite().isHidden()
   })
 
   it("Should hide on Close but come back on the next visit", () => {
-    popup.replyWith(TAILWIND, { status: "implemented", message: "Tailwind now doubles Speed in every calc." }).visitWithTickets(feedbackTicket(TAILWIND, TAILWIND_EXCERPT))
+    popup.replyWith(TAILWIND, { status: "implemented", blocks: [{ text: "Tailwind now doubles Speed in every calc." }] }).visitWithTickets(feedbackTicket(TAILWIND, TAILWIND_EXCERPT))
 
     popup.isVisible().close().isHidden().storedTicketsAre([TAILWIND])
 
     popup.reopenSite().isVisible()
   })
 
-  it("Should show the image of the reply", () => {
-    popup.replyWith(TAILWIND, { status: "implemented", message: "Tailwind now doubles Speed in every calc.", image: `${TAILWIND}.png` }).visitWithTickets(feedbackTicket(TAILWIND, TAILWIND_EXCERPT))
+  it("Should show the images between the paragraphs", () => {
+    const blocks = [{ text: "Tailwind now doubles Speed in every calc." }, { image: `${TAILWIND}-1.png` }, { text: "It also shows in the Speed Calc." }, { image: `${TAILWIND}-2.png` }]
 
-    popup.isVisible().imageIs(0, `/api/feedback/status/${TAILWIND}.png`)
+    popup.replyWith(TAILWIND, { status: "implemented", blocks }).visitWithTickets(feedbackTicket(TAILWIND, TAILWIND_EXCERPT))
+
+    popup.isVisible().blocksAre(0, [{ text: "Tailwind now doubles Speed in every calc." }, { image: `/api/feedback/status/${TAILWIND}-1.png` }, { text: "It also shows in the Speed Calc." }, { image: `/api/feedback/status/${TAILWIND}-2.png` }])
   })
 
   it("Should show an answer without the Implemented label", () => {
-    popup.replyWith(TAILWIND, { status: "answered", message: "Tailwind only doubles the Speed of your own side." }).visitWithTickets(feedbackTicket(TAILWIND, TAILWIND_EXCERPT))
+    popup.replyWith(TAILWIND, { status: "answered", blocks: [{ text: "Tailwind only doubles the Speed of your own side." }] }).visitWithTickets(feedbackTicket(TAILWIND, TAILWIND_EXCERPT))
 
     popup.isVisible().isAnswered(0).replyIs(0, { excerpt: TAILWIND_EXCERPT, message: "Tailwind only doubles the Speed of your own side." })
   })
 
   it("Should show every reply in the same popup", () => {
     popup
-      .replyWith(TAILWIND, { status: "implemented", message: "Tailwind now doubles Speed in every calc." })
-      .replyWith(INTIMIDATE, { status: "answered", message: "Charizard has Blaze, so Intimidate applies as expected." })
+      .replyWith(TAILWIND, { status: "implemented", blocks: [{ text: "Tailwind now doubles Speed in every calc." }] })
+      .replyWith(INTIMIDATE, { status: "answered", blocks: [{ text: "Charizard has Blaze, so Intimidate applies as expected." }] })
       .visitWithTickets(feedbackTicket(TAILWIND, TAILWIND_EXCERPT), feedbackTicket(INTIMIDATE, INTIMIDATE_EXCERPT))
 
     popup.isVisible().titleIs("Replies to Your Feedback").replyCountIs(2).isImplemented(0).isAnswered(1)
@@ -76,7 +78,7 @@ describe("Reply to a feedback", () => {
   })
 
   it("Should wait for the What's New popup to close", () => {
-    popup.replyWith(TAILWIND, { status: "implemented", message: "Tailwind now doubles Speed in every calc." }).visitWithTicketsAndAnnouncement(feedbackTicket(TAILWIND, TAILWIND_EXCERPT))
+    popup.replyWith(TAILWIND, { status: "implemented", blocks: [{ text: "Tailwind now doubles Speed in every calc." }] }).visitWithTicketsAndAnnouncement(feedbackTicket(TAILWIND, TAILWIND_EXCERPT))
 
     announcement.isVisible()
     popup.wasAsked(TAILWIND).isHidden()
@@ -89,7 +91,7 @@ describe("Reply to a feedback", () => {
 
 describe("Reply to a feedback on mobile", MOBILE_SUITE, () => {
   it("Should show the reply", () => {
-    popup.replyWith(TAILWIND, { status: "implemented", message: "Tailwind now doubles Speed in every calc." }).visitWithTickets(feedbackTicket(TAILWIND, TAILWIND_EXCERPT))
+    popup.replyWith(TAILWIND, { status: "implemented", blocks: [{ text: "Tailwind now doubles Speed in every calc." }] }).visitWithTickets(feedbackTicket(TAILWIND, TAILWIND_EXCERPT))
 
     popup.isVisible().replyIs(0, { excerpt: TAILWIND_EXCERPT, message: "Tailwind now doubles Speed in every calc." }).close().isHidden()
   })
