@@ -35,6 +35,8 @@ import { SegmentedControlComponent, SegmentedOption } from "@shared/segmented-co
 import { OptimizationCost, SpOptimizer } from "@features/pokemon-build/sp-optimizer/sp-optimizer"
 import { alternatingProtectSides } from "@features/pokemon-build/utils/alternating-protect"
 import { GUARANTEED_SUCCESS } from "@features/pokemon-build/utils/success-chance"
+import { basePowerLabel } from "@features/pokemon-build/utils/base-power-label"
+import { DamageCalc } from "@multicalc/damage-calc"
 import { SpOptimizerPanelComponent } from "@features/pokemon-build/sp-optimizer/sp-optimizer-panel/sp-optimizer-panel.component"
 
 @Component({
@@ -72,6 +74,7 @@ export class PokemonBuildComponent {
 
   pokemonId = input<string>()
   reverse = input<boolean>(false)
+  basePowers = input<(number | undefined)[]>()
   hasFocus = input<boolean>(true)
   optimizationStatus = input<OptimizationStatus | "idle">("idle")
   optimizationKoChance = input<number | null>(null)
@@ -169,6 +172,16 @@ export class PokemonBuildComponent {
     return id != undefined ? this.store.findNullablePokemonById(id) : undefined
   })
   pokemon = computed(() => this.resolvedPokemon()!)
+
+  private damageCalc = new DamageCalc()
+
+  basePowerLabels = computed(() => {
+    const basePowers = this.basePowers()
+    const pokemon = this.pokemon()
+    const field = this.fieldStore.field()
+
+    return pokemon.moveSet.moves.map((move, index) => basePowerLabel(basePowers ? basePowers[index] : this.damageCalc.basePower(pokemon, move, field)))
+  })
   homeSpritePath = computed(() => this.spriteService.homePath(this.pokemon().name))
   isAddMode = computed(() => this.resolvedPokemon() == undefined)
   selectPokemonLabel = SELECT_POKEMON_LABEL

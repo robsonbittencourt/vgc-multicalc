@@ -34,6 +34,9 @@ export class SimpleCalcComponent {
   leftDamageResults = computed(() => this.simpleCalcService.damageAllAttacks(this.store.leftPokemon(), this.store.rightPokemon(), this.fieldStore.field(), true, this.store.useSpsMode()))
   rightDamageResults = computed(() => this.simpleCalcService.damageAllAttacks(this.store.rightPokemon(), this.store.leftPokemon(), this.fieldStore.field(), false, this.store.useSpsMode()))
 
+  leftBasePowers = computed(() => this.leftDamageResults().map(result => result.basePower))
+  rightBasePowers = computed(() => this.rightDamageResults().map(result => result.basePower))
+
   leftDamageResult = computed(() => this.leftDamageResults()[this.store.leftPokemon().activeMoveIndex])
   rightDamageResult = computed(() => this.rightDamageResults()[this.store.rightPokemon().activeMoveIndex])
 

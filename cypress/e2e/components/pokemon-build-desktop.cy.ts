@@ -185,6 +185,72 @@ describe("Item, ability and moves", () => {
   })
 })
 
+describe("Base power of the moves in One vs One", () => {
+  beforeEach(() => {
+    header.openOneVsOne()
+    leftPokemonBuild.importPokemon(poke["ursaluna"])
+    rightPokemonBuild.importPokemon(poke["tyranitar"])
+  })
+
+  it("Should double the base power of Facade when the Pokémon is burned", () => {
+    leftPokemonBuild.burned()
+
+    leftPokemonBuild.moveBpIs(3, "140")
+  })
+
+  it("Should show a dash for a status move", () => {
+    leftPokemonBuild.moveBpIs(4, "—")
+  })
+
+  it("Should use the weight of the target for Low Kick", () => {
+    leftPokemonBuild.selectPokemonByFilter("Dragonite", "Dragonite")
+    leftPokemonBuild.changeAttackOneByFilter("Low Kick", "Low Kick")
+
+    leftPokemonBuild.moveBpIs(1, "120")
+  })
+
+  it("Should follow the remaining HP for Eruption and Reversal", () => {
+    leftPokemonBuild.selectPokemonByFilter("Typhlosion", "Typhlosion")
+    leftPokemonBuild.changeAttackOneByFilter("Eruption", "Eruption")
+    leftPokemonBuild.changeAttackTwoByFilter("Reversal", "Reversal")
+
+    leftPokemonBuild.moveBpIs(1, "150")
+    leftPokemonBuild.moveBpIs(2, "20")
+
+    leftPokemonBuild.hpPercentage(50)
+
+    leftPokemonBuild.moveBpIs(1, "75")
+    leftPokemonBuild.moveBpIs(2, "40")
+  })
+})
+
+describe("Base power of the moves in Team vs Many", () => {
+  const team = new Team()
+  const teamPokemonBuild = new PokemonBuild("your-team")
+
+  beforeEach(() => {
+    header.openTeamVsMany()
+    teamsWidget.importPokepaste(poke["default-team"])
+    team.selectPokemon("Koraidon")
+    teamPokemonBuild.selectPokemonByFilter("Typhlosion", "Typhlosion")
+  })
+
+  it("Should follow the remaining HP for Eruption", () => {
+    teamPokemonBuild.changeAttackOneByFilter("Eruption", "Eruption")
+
+    teamPokemonBuild.hpPercentage(50)
+
+    teamPokemonBuild.moveBpIs(1, "75")
+  })
+
+  it("Should show a dash for a move that depends on each target", () => {
+    teamPokemonBuild.selectPokemonByFilter("Dragonite", "Dragonite")
+    teamPokemonBuild.changeAttackOneByFilter("Low Kick", "Low Kick")
+
+    teamPokemonBuild.moveBpIs(1, "—")
+  })
+})
+
 describe("Actionable ability", () => {
   beforeEach(() => {
     header.openOneVsOne()

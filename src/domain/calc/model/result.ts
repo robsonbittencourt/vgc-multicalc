@@ -15,6 +15,7 @@ import {
 import { afterHits } from "@calc/engine/hit-reactions"
 import { rowsAlongPath } from "@calc/engine/hp-path"
 import { continuesEachUse, LaterHits } from "@calc/engine/ko-chance"
+import { ownBasePower } from "@calc/engine/own-base-power"
 import { Field } from "@calc/model/field"
 import { Move } from "@calc/model/move"
 import { Pokemon } from "@calc/model/pokemon"
@@ -106,6 +107,12 @@ export class Result {
     this.damage = damage as number | number[] | number[][]
     this.rawDesc = rawDesc
     this._berryHP = berryHP
+  }
+
+  basePower(): number | undefined {
+    if (this.rawDesc.moveBP === undefined) return ownBasePower(this.attacker, this.move, this.field)
+
+    return Math.round(this.rawDesc.moveBP) || undefined
   }
 
   afterTurn(rollIndex = DEFAULT_ROLL_INDEX): AfterTurnResult {

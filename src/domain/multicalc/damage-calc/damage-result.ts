@@ -17,6 +17,7 @@ export class DamageResult {
   readonly berryHP?: number
   readonly moveType?: PokemonType
   readonly hitsToKo: number
+  readonly basePower?: number
 
   private totalRolls: number[]
 
@@ -35,7 +36,8 @@ export class DamageResult {
     secondAttackerRolls?: number | number[] | number[][],
     berryHP?: number,
     moveType?: PokemonType,
-    hitsToKo = Infinity
+    hitsToKo = Infinity,
+    basePower?: number
   ) {
     this.id = attacker.id + defender.id
     this.attacker = attacker
@@ -52,6 +54,7 @@ export class DamageResult {
     this.berryHP = berryHP
     this.moveType = moveType
     this.hitsToKo = hitsToKo
+    this.basePower = basePower
   }
 
   damageByRollConfig(config: RollLevelConfig): number {

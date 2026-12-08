@@ -5,14 +5,19 @@ import { Pokemon } from "@calc/model/pokemon"
 import { countBoosts, effectiveWeather, getWeight, isGrounded, isQPActive } from "@calc/engine/stats"
 import { RawDesc } from "@data/types"
 
-export interface BasePowerContext {
+export interface OwnBasePowerContext {
   attacker: Pokemon
-  defender: Pokemon
   move: Move
   field: Field
   description: RawDesc
   hit: number
 }
+
+export interface BasePowerContext extends OwnBasePowerContext {
+  defender: Pokemon
+}
+
+type OwnBasePowerStrategy = (ctx: OwnBasePowerContext) => number
 
 type BasePowerStrategy = (ctx: BasePowerContext) => number
 
@@ -28,46 +33,22 @@ const weightRatioBp: BasePowerStrategy = ({ attacker, defender, description }) =
 
 const statusDoublesBp: BasePowerStrategy = ({ move, defender, description }) => describedBp(description, move.bp * (defender.status ? 2 : 1))
 
-const boostScaledBp: BasePowerStrategy = ({ attacker, description }) => describedBp(description, 20 + 20 * countBoosts(attacker.boosts))
+const boostScaledBp: OwnBasePowerStrategy = ({ attacker, description }) => describedBp(description, 20 + 20 * countBoosts(attacker.boosts))
 
-const currentHpBp: BasePowerStrategy = ({ attacker, description }) => describedBp(description, currentHpBasePower(attacker))
+const currentHpBp: OwnBasePowerStrategy = ({ attacker, description }) => describedBp(description, currentHpBasePower(attacker))
 
-const lastMoveFailedBp: BasePowerStrategy = ({ move, description }) => (move.lastMoveFailed ? describedBp(description, move.bp * 2) : move.bp)
+const lastMoveFailedBp: OwnBasePowerStrategy = ({ move, description }) => (move.lastMoveFailed ? describedBp(description, move.bp * 2) : move.bp)
 
-const targetNotMovedBp: BasePowerStrategy = ({ move, description }) => (move.targetAlreadyMoved ? move.bp : describedBp(description, move.bp * 2))
+const targetNotMovedBp: OwnBasePowerStrategy = ({ move, description }) => (move.targetAlreadyMoved ? move.bp : describedBp(description, move.bp * 2))
 
-const damagedByTargetBp: BasePowerStrategy = ({ move, description }) => (move.damagedByTarget ? describedBp(description, move.bp * 2) : move.bp)
+const damagedByTargetBp: OwnBasePowerStrategy = ({ move, description }) => (move.damagedByTarget ? describedBp(description, move.bp * 2) : move.bp)
 
-const pledgeBp: BasePowerStrategy = ({ move, description }) => (move.allyPledge ? describedBp(description, 150) : move.bp)
+const pledgeBp: OwnBasePowerStrategy = ({ move, description }) => (move.allyPledge ? describedBp(description, 150) : move.bp)
 
-const lowHpBp: BasePowerStrategy = ({ attacker, description }) => describedBp(description, lowHpBasePower(attacker))
+const lowHpBp: OwnBasePowerStrategy = ({ attacker, description }) => describedBp(description, lowHpBasePower(attacker))
 
-const BASE_POWER_STRATEGIES = new Map<string, BasePowerStrategy>([
+const OWN_BASE_POWER_STRATEGIES = new Map<string, OwnBasePowerStrategy>([
   ["Payback", ({ move, description }) => describedBp(description, move.bp * (move.targetAlreadyMoved ? 2 : 1))],
-  [
-    "Electro Ball",
-    ({ attacker, defender, description }) => {
-      const ratio = Math.floor(attacker.stats.spe / defender.stats.spe)
-      const basePower = ratio >= 4 ? 150 : ratio >= 3 ? 120 : ratio >= 2 ? 80 : ratio >= 1 ? 60 : 40
-
-      return describedBp(description, basePower)
-    }
-  ],
-  [
-    "Gyro Ball",
-    ({ attacker, defender, description }) => {
-      const basePower = Math.min(150, Math.floor((25 * defender.stats.spe) / attacker.stats.spe) + 1)
-
-      return describedBp(description, basePower)
-    }
-  ],
-  ["Punishment", ({ defender, description }) => describedBp(description, Math.min(200, 60 + 20 * countBoosts(defender.boosts)))],
-  ["Low Kick", weightBasedBp],
-  ["Grass Knot", weightBasedBp],
-  ["Hex", statusDoublesBp],
-  ["Infernal Parade", statusDoublesBp],
-  ["Heavy Slam", weightRatioBp],
-  ["Heat Crash", weightRatioBp],
   ["Stored Power", boostScaledBp],
   ["Power Trip", boostScaledBp],
   [
@@ -83,8 +64,6 @@ const BASE_POWER_STRATEGIES = new Map<string, BasePowerStrategy>([
   ["Fire Pledge", pledgeBp],
   ["Water Pledge", pledgeBp],
   ["Grass Pledge", pledgeBp],
-  ["Smelling Salts", ({ move, defender, description }) => describedBp(description, move.bp * (defender.hasStatus("par") ? 2 : 1))],
-  ["Wake-Up Slap", ({ move, defender, description }) => describedBp(description, move.bp * (defender.hasStatus("slp") || defender.hasAbility("Comatose") ? 2 : 1))],
   ["Water Shuriken", ({ attacker, description }) => describedBp(description, attacker.named("Greninja-Ash") && attacker.hasAbility("Battle Bond") ? 20 : 15)],
   ["Last Respects", ({ move, attacker, description }) => describedBp(description, move.bp + 50 * (attacker.alliesFainted ?? 0))],
   ["Rage Fist", ({ move, description }) => describedBp(description, move.bp + 50 * move.hitsTaken)],
@@ -101,7 +80,6 @@ const BASE_POWER_STRATEGIES = new Map<string, BasePowerStrategy>([
   ],
   ["Nature Power", ({ field, description }) => describedBp(description, field.hasTerrain("Misty") ? 95 : field.terrain ? 90 : 80)],
   ["Terrain Pulse", ({ move, attacker, field, description }) => describedBp(description, move.bp * (isGrounded(attacker, field) && field.terrain ? 2 : 1))],
-  ["Rising Voltage", ({ move, defender, field, description }) => describedBp(description, move.bp * (isGrounded(defender, field) && field.hasTerrain("Electric") ? 2 : 1))],
   [
     "Fling",
     ({ attacker, description }) => {
@@ -113,7 +91,6 @@ const BASE_POWER_STRATEGIES = new Map<string, BasePowerStrategy>([
   ["Eruption", currentHpBp],
   ["Water Spout", currentHpBp],
   ["Dragon Energy", currentHpBp],
-  ["Barb Barrage", ({ move, defender, description }) => describedBp(description, move.bp * (defender.hasStatus("psn", "tox") ? 2 : 1))],
   [
     "Psyblade",
     ({ move, field, description }) => {
@@ -147,14 +124,55 @@ const BASE_POWER_STRATEGIES = new Map<string, BasePowerStrategy>([
 
       return basePower
     }
+  ]
+])
+
+const TARGET_BASE_POWER_STRATEGIES = new Map<string, BasePowerStrategy>([
+  [
+    "Electro Ball",
+    ({ attacker, defender, description }) => {
+      const ratio = Math.floor(attacker.stats.spe / defender.stats.spe)
+      const basePower = ratio >= 4 ? 150 : ratio >= 3 ? 120 : ratio >= 2 ? 80 : ratio >= 1 ? 60 : 40
+
+      return describedBp(description, basePower)
+    }
   ],
+  [
+    "Gyro Ball",
+    ({ attacker, defender, description }) => {
+      const basePower = Math.min(150, Math.floor((25 * defender.stats.spe) / attacker.stats.spe) + 1)
+
+      return describedBp(description, basePower)
+    }
+  ],
+  ["Punishment", ({ defender, description }) => describedBp(description, Math.min(200, 60 + 20 * countBoosts(defender.boosts)))],
+  ["Low Kick", weightBasedBp],
+  ["Grass Knot", weightBasedBp],
+  ["Hex", statusDoublesBp],
+  ["Infernal Parade", statusDoublesBp],
+  ["Heavy Slam", weightRatioBp],
+  ["Heat Crash", weightRatioBp],
+  ["Smelling Salts", ({ move, defender, description }) => describedBp(description, move.bp * (defender.hasStatus("par") ? 2 : 1))],
+  ["Wake-Up Slap", ({ move, defender, description }) => describedBp(description, move.bp * (defender.hasStatus("slp") || defender.hasAbility("Comatose") ? 2 : 1))],
+  ["Rising Voltage", ({ move, defender, field, description }) => describedBp(description, move.bp * (isGrounded(defender, field) && field.hasTerrain("Electric") ? 2 : 1))],
+  ["Barb Barrage", ({ move, defender, description }) => describedBp(description, move.bp * (defender.hasStatus("psn", "tox") ? 2 : 1))],
   ["Hard Press", ({ defender, description }) => describedBp(description, remainingHpRatioBasePower(defender, 100))],
   ["Crush Grip", ({ defender, description }) => describedBp(description, remainingHpRatioBasePower(defender, 120))],
   ["Wring Out", ({ defender, description }) => describedBp(description, remainingHpRatioBasePower(defender, 120))]
 ])
 
 export function getBasePower(ctx: BasePowerContext): number {
-  const strategy = BASE_POWER_STRATEGIES.get(ctx.move.name)
+  const strategy = OWN_BASE_POWER_STRATEGIES.get(ctx.move.name) ?? TARGET_BASE_POWER_STRATEGIES.get(ctx.move.name)
+
+  return strategy ? strategy(ctx) : ctx.move.bp
+}
+
+export function dependsOnTarget(move: Move): boolean {
+  return TARGET_BASE_POWER_STRATEGIES.has(move.name)
+}
+
+export function getOwnBasePower(ctx: OwnBasePowerContext): number {
+  const strategy = OWN_BASE_POWER_STRATEGIES.get(ctx.move.name)
 
   return strategy ? strategy(ctx) : ctx.move.bp
 }
@@ -177,7 +195,7 @@ export function applyTeraBasePowerFloor(ctx: BasePowerContext, basePower: number
 }
 
 function hasVariableBasePower(move: Move): boolean {
-  return (move.bp === 0 || move.bp === 150) && BASE_POWER_STRATEGIES.has(move.name)
+  return (move.bp === 0 || move.bp === 150) && (OWN_BASE_POWER_STRATEGIES.has(move.name) || dependsOnTarget(move))
 }
 
 function remainingHpRatioBasePower(defender: Pokemon, maxBasePower: number): number {

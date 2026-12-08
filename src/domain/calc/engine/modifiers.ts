@@ -27,36 +27,47 @@ export interface ModifierContext {
 
 type ModifierRule = (ctx: ModifierContext) => number | undefined
 
+type OwnConditionalBp = { modifier: number; applies: (attacker: Pokemon, field: Field) => boolean }
+
+const weakensSolarMove = (attacker: Pokemon, field: Field) => field.hasWeather("Rain", "Heavy Rain", "Sand", "Snow") && !attacker.hasAbility("Mega Sol")
+
+const OWN_CONDITIONAL_BP = new Map<string, OwnConditionalBp>([
+  ["Facade", { modifier: 8192, applies: attacker => attacker.hasStatus("brn", "par", "psn", "tox") }],
+  ["Lash Out", { modifier: 8192, applies: attacker => hasLoweredStat(attacker) }],
+  ["Expanding Force", { modifier: 6144, applies: (attacker, field) => isGrounded(attacker, field) && field.hasTerrain("Psychic") }],
+  ["Misty Explosion", { modifier: 6144, applies: (attacker, field) => isGrounded(attacker, field) && field.hasTerrain("Misty") }],
+  ["Grav Apple", { modifier: 6144, applies: (_attacker, field) => field.isGravity }],
+  ["Solar Beam", { modifier: 2048, applies: weakensSolarMove }],
+  ["Solar Blade", { modifier: 2048, applies: weakensSolarMove }]
+])
+
+export function ownConditionalBpModifier(attacker: Pokemon, move: Move, field: Field): number | undefined {
+  const conditional = OWN_CONDITIONAL_BP.get(move.name)
+
+  return conditional?.applies(attacker, field) ? conditional.modifier : undefined
+}
+
 const conditionalBpMoveRule: ModifierRule = ({ move, attacker, defender, field, description, basePower, hit }) => {
-  if (move.named("Facade") && attacker.hasStatus("brn", "par", "psn", "tox")) {
-    description.moveBP = (description.moveBP ?? move.bp) * 2
-    return 8192
-  } else if (move.named("Venoshock") && defender.hasStatus("psn", "tox")) {
-    description.moveBP = (description.moveBP ?? move.bp) * 2
-    return 8192
-  } else if (move.named("Lash Out") && hasLoweredStat(attacker)) {
+  const ownModifier = ownConditionalBpModifier(attacker, move, field)
+
+  if (ownModifier !== undefined) {
+    description.moveBP = (basePower * ownModifier) / 4096
+
+    if (move.named("Expanding Force")) move.target = "allAdjacentFoes"
+    if (move.named("Solar Beam", "Solar Blade")) description.weather = field.weather
+
+    return ownModifier
+  }
+
+  if (move.named("Venoshock") && defender.hasStatus("psn", "tox")) {
     description.moveBP = (description.moveBP ?? move.bp) * 2
     return 8192
   } else if (move.named("Brine") && defender.currentHp() * 2 <= defender.maxHp()) {
     description.moveBP = (description.moveBP ?? move.bp) * 2
     return 8192
-  } else if (move.named("Expanding Force") && isGrounded(attacker, field) && field.hasTerrain("Psychic")) {
-    move.target = "allAdjacentFoes"
-    description.moveBP = basePower * 1.5
-    return 6144
   } else if (move.named("Knock Off") && !resistedKnockOff(defender, hit)) {
     description.moveBP = basePower * 1.5
     return 6144
-  } else if (move.named("Misty Explosion") && isGrounded(attacker, field) && field.hasTerrain("Misty")) {
-    description.moveBP = basePower * 1.5
-    return 6144
-  } else if (move.named("Grav Apple") && field.isGravity) {
-    description.moveBP = basePower * 1.5
-    return 6144
-  } else if (move.named("Solar Beam", "Solar Blade") && field.hasWeather("Rain", "Heavy Rain", "Sand", "Snow") && !attacker.hasAbility("Mega Sol")) {
-    description.moveBP = basePower / 2
-    description.weather = field.weather
-    return 2048
   } else if (move.named("Collision Course", "Electro Drift")) {
     if (rawTypeEffectiveness(attacker, defender, move, field) >= 2) {
       description.moveBP = basePower * (5461 / 4096)

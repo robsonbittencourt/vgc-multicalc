@@ -15,7 +15,7 @@ import { Field } from "@multicalc/model/field"
 import { Move } from "@multicalc/model/move"
 import { Pokemon } from "@multicalc/model/pokemon"
 import { SpeedCalc } from "@multicalc/speed-calc"
-import { calculate, calculateMulti, Move as MoveCalc, Result, MultiResult } from "@calc"
+import { basePowerWithoutTarget, calculate, calculateMulti, Move as MoveCalc, Result, MultiResult } from "@calc"
 import { spToEv } from "@multicalc/utils"
 import { PokemonType, PokemonTypes } from "@multicalc/types"
 import { RollLevelConfig } from "./roll-level-config"
@@ -93,7 +93,8 @@ export class DamageCalc {
         undefined,
         result.afterTurn().residualHpInTurn(1),
         this.moveType(result.move),
-        ko.hitsToKo
+        ko.hitsToKo,
+        result.basePower()
       )
     })
   }
@@ -205,11 +206,31 @@ export class DamageCalc {
     return damage.flat().some(roll => roll > 0)
   }
 
+  basePower(attacker: Pokemon, move: Move, field: Field): number | undefined {
+    const calcAttacker = fromExisting(attacker, true)
+    calcAttacker.alliesFainted = +move.alliesFainted
+
+    return basePowerWithoutTarget(calcAttacker, this.toMoveCalc(move), this.fieldMapper.toCalc(field, true))
+  }
+
   protected prepareCalculation(attacker: Pokemon, target: Pokemon, move: Move, field: Field, rightIsDefender: boolean, secondAttacker?: Pokemon) {
     const calcField = this.fieldMapper.toCalc(field, rightIsDefender)
 
-    const moveCalc = new MoveCalc(move.name)
+    const moveCalc = this.toMoveCalc(move)
     moveCalc.isCrit = rightIsDefender ? field.attackerSide.isCriticalHit : field.defenderSide.isCriticalHit
+
+    const calcAttacker = fromExisting(attacker, true)
+    const calcTarget = fromExisting(target, true)
+
+    calcAttacker.alliesFainted = +move.alliesFainted
+
+    this.adjusters.forEach(a => a.adjust(calcAttacker, calcTarget, move, moveCalc, calcField, secondAttacker, field))
+
+    return { calcAttacker, calcTarget, moveCalc, calcField }
+  }
+
+  private toMoveCalc(move: Move): MoveCalc {
+    const moveCalc = new MoveCalc(move.name)
     moveCalc.isStellarFirstUse = true
     moveCalc.hits = +move.hits
     moveCalc.hitsTaken = +move.hitsTaken
@@ -221,14 +242,7 @@ export class DamageCalc {
     moveCalc.damagedByTarget = move.damagedByTarget
     moveCalc.timesUsed = +move.timesUsed > 1 ? (this.usesInARow ?? +move.timesUsed) : 1
 
-    const calcAttacker = fromExisting(attacker, true)
-    const calcTarget = fromExisting(target, true)
-
-    calcAttacker.alliesFainted = +move.alliesFainted
-
-    this.adjusters.forEach(a => a.adjust(calcAttacker, calcTarget, move, moveCalc, calcField, secondAttacker, field))
-
-    return { calcAttacker, calcTarget, moveCalc, calcField }
+    return moveCalc
   }
 
   koChanceForOneAttacker(attacker: Pokemon, target: Pokemon, field: Field, rightIsDefender = true): string {

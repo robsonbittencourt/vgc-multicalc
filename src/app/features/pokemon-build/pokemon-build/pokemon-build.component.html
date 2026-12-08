@@ -190,9 +190,9 @@
     <div class="bps" [ngClass]="{ 'reversed-bps': reverse() }">
       <label class="bp-label">BP</label>
 
-      @for (move of pokemon().moveSet.moves; track $index) {
+      @for (label of basePowerLabels(); track $index) {
         <div class="move-bp">
-          <label>{{ move.bp }}</label>
+          <label>{{ label }}</label>
         </div>
       }
     </div>

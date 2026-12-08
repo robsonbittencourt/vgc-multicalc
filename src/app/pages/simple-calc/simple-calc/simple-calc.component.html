@@ -27,6 +27,7 @@
   <app-pokemon-build
     #leftPokemonBuild
     [pokemonId]="store.leftPokemon().id"
+    [basePowers]="leftBasePowers()"
     [hasFocus]="activeSide() === 'left'"
     [optimizedEvs]="leftOptimizedEvs()"
     [optimizedNature]="leftOptimizedNature()"
@@ -52,6 +53,7 @@
   <app-pokemon-build
     #rightPokemonBuild
     [pokemonId]="store.rightPokemon().id"
+    [basePowers]="rightBasePowers()"
     [hasFocus]="activeSide() === 'right'"
     [reverse]="true"
     [optimizedEvs]="rightOptimizedEvs()"
