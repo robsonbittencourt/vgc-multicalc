@@ -189,28 +189,26 @@
   display: grid;
   column-gap: var(--filterable-table-column-gap, 0);
   align-items: stretch;
+  cursor: pointer;
   transition:
     box-shadow 0.3s ease,
     background-color 0.3s ease;
 }
 
-.entry:hover {
-  background-color: var(--filterable-table-active-line);
-  box-shadow: var(--shadow-sm);
-  cursor: pointer;
+@media (hover: hover) {
+  .entry:not(.entry-active, .disable-hover):hover {
+    background-color: var(--filterable-table-active-line);
+    box-shadow: var(--shadow-sm);
+
+    .frozen-cell {
+      background-color: var(--filterable-table-active-line);
+    }
+  }
 }
 
 .entry-active {
   background-color: var(--filterable-table-selected-line);
   box-shadow: var(--shadow-sm);
-
-  &:hover {
-    background-color: var(--filterable-table-selected-line);
-  }
-
-  .entry-cell {
-    background-color: var(--filterable-table-selected-line);
-  }
 
   .frozen-cell {
     background-color: var(--filterable-table-selected-line);
@@ -240,14 +238,6 @@
   background-color: var(--filterable-table-header);
   left: 0;
   z-index: 3;
-}
-
-.entry:hover .frozen-cell {
-  background-color: var(--filterable-table-active-line);
-}
-
-.entry.entry-active .frozen-cell {
-  background-color: var(--filterable-table-selected-line);
 }
 
 .image-column {
@@ -421,12 +411,6 @@ app-pokemon-sprite.image-icon {
 .cdk-virtual-scroll-viewport::-webkit-scrollbar-thumb {
   background-color: var(--filterable-table-header);
   border-radius: var(--radius-sm);
-}
-
-.disable-hover:hover {
-  background: none !important;
-  box-shadow: none !important;
-  cursor: default;
 }
 
 :focus {
