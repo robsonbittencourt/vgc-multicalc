@@ -122,11 +122,42 @@ export async function reserveDailySlot(store, key, limit) {
 }
 
 export function feedbackText(feedback, userAgent) {
-  const agent = String(userAgent ?? "")
-    .replace(CONTROL_CHARACTERS, " ")
-    .slice(0, MAX_USER_AGENT_LENGTH)
+  const agent = cleanUserAgent(userAgent)
 
   return `${feedback.message}\n\nContact: ${feedback.contact || "-"}\nTicket: ${feedback.ticket || "-"}\nImages: ${feedback.images.length}\nUser agent: ${agent || "-"}\n`
+}
+
+function cleanUserAgent(userAgent) {
+  return String(userAgent ?? "")
+    .replace(CONTROL_CHARACTERS, " ")
+    .slice(0, MAX_USER_AGENT_LENGTH)
+}
+
+export function feedbackObjects(feedback, userAgent, date) {
+  const folder = `feedback/messages/${feedback.ticket}`
+  const images = feedback.images.map((image, index) => ({ key: `${folder}/image-${index + 1}.${image.extension}`, body: image.data, contentType: image.type }))
+  const record = {
+    ticket: feedback.ticket,
+    date: date.toISOString(),
+    message: feedback.message,
+    contact: feedback.contact,
+    userAgent: cleanUserAgent(userAgent),
+    images: images.map(image => image.key.slice(folder.length + 1))
+  }
+
+  return [{ key: `${folder}/feedback.json`, body: JSON.stringify(record, null, 2), contentType: "application/json; charset=utf-8" }, ...images]
+}
+
+export async function saveFeedback(store, objects) {
+  const [record, ...images] = objects
+
+  if (!(await store.putNew(record))) return false
+
+  for (const image of images) {
+    await store.putNew(image)
+  }
+
+  return true
 }
 
 export function buildRawEmail({ from, to, feedback, userAgent, date, boundary }) {

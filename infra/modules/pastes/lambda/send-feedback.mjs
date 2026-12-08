@@ -1,4 +1,4 @@
-import { randomBytes } from "node:crypto"
+import { randomBytes, randomUUID } from "node:crypto"
 import { requestLimiter } from "./core.mjs"
 import { FEEDBACK_REQUESTS_PER_WINDOW, FEEDBACK_WINDOW_MS } from "./feedback-core.mjs"
 import { sendFeedbackHandler } from "./feedback-handlers.mjs"
@@ -12,6 +12,7 @@ const sendFeedback = withRejectionLog(
     now: () => new Date(),
     allowRequest: requestLimiter(FEEDBACK_REQUESTS_PER_WINDOW, FEEDBACK_WINDOW_MS),
     newBoundary: () => `feedback-${randomBytes(12).toString("hex")}`,
+    newTicket: () => randomUUID(),
     dailyLimit: Number(process.env.FEEDBACK_DAILY_LIMIT),
     from: process.env.FEEDBACK_SENDER,
     to: process.env.FEEDBACK_RECIPIENT

@@ -30,6 +30,18 @@ export function s3FeedbackStore(bucket) {
 
         throw error
       }
+    },
+
+    async putNew({ key, body, contentType }) {
+      try {
+        await s3.send(new PutObjectCommand({ Bucket: bucket, Key: key, Body: body, ContentType: contentType, IfNoneMatch: "*" }))
+
+        return true
+      } catch (error) {
+        if (error.$metadata?.httpStatusCode === 412 || error.$metadata?.httpStatusCode === 409) return false
+
+        throw error
+      }
     }
   }
 }

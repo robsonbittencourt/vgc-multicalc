@@ -38,6 +38,11 @@ data "aws_iam_policy_document" "send_feedback" {
   }
 
   statement {
+    actions   = ["s3:PutObject"]
+    resources = ["${aws_s3_bucket.pastes.arn}/feedback/messages/*"]
+  }
+
+  statement {
     actions   = ["s3:ListBucket"]
     resources = [aws_s3_bucket.pastes.arn]
   }
@@ -130,6 +135,19 @@ resource "aws_s3_bucket_lifecycle_configuration" "pastes" {
 
     expiration {
       days = 7
+    }
+  }
+
+  rule {
+    id     = "expire-feedback-messages"
+    status = "Enabled"
+
+    filter {
+      prefix = "feedback/messages/"
+    }
+
+    expiration {
+      days = 180
     }
   }
 

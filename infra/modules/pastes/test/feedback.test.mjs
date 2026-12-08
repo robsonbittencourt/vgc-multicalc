@@ -2,7 +2,7 @@ import assert from "node:assert/strict"
 import { describe, it } from "node:test"
 import { createHash } from "node:crypto"
 import { leadingZeroBits, sha256Hex, STAMP_BITS, stampDay } from "../lambda/core.mjs"
-import { buildRawEmail, feedbackCountKey, feedbackText, MAX_IMAGES_BYTES, reserveDailySlot, validateFeedback } from "../lambda/feedback-core.mjs"
+import { buildRawEmail, feedbackCountKey, feedbackObjects, feedbackText, MAX_IMAGES_BYTES, reserveDailySlot, saveFeedback, validateFeedback } from "../lambda/feedback-core.mjs"
 import { sendFeedbackHandler } from "../lambda/feedback-handlers.mjs"
 
 const NOW = new Date("2026-12-04T15:42:07.000Z")
@@ -11,6 +11,7 @@ const JPEG = Buffer.from([0xff, 0xd8, 0xff, 0xe0, 0x00, 0x10, 0x4a, 0x46])
 const WEBP = Buffer.concat([Buffer.from("RIFF", "latin1"), Buffer.from([0x24, 0x00, 0x00, 0x00]), Buffer.from("WEBPVP8 ", "latin1")])
 const GIF = Buffer.from("GIF89a", "latin1")
 const TICKET = "3f2b8c1e-7d4a-4f6b-9e21-5a8c0d4b7e19"
+const GENERATED_TICKET = "9a1d5e7c-2b4f-4c8a-b6e3-0f7d9c2a5b81"
 
 function body(value) {
   return JSON.stringify(value)
@@ -25,14 +26,23 @@ function mintStamp(text, date) {
   }
 }
 
-function memoryStore(counts = {}, conflicts = 0) {
+function memoryStore(counts = {}, conflicts = 0, objects = {}) {
   const values = new Map(Object.entries(counts))
+  const stored = new Map(Object.entries(objects))
   const puts = []
   let pendingConflicts = conflicts
 
   return {
     values,
+    stored,
     puts,
+    async putNew({ key, body, contentType }) {
+      if (stored.has(key)) return false
+
+      stored.set(key, { body, contentType })
+
+      return true
+    },
     async getCount(key) {
       return values.has(key) ? { count: values.get(key), version: `v${values.get(key)}` } : { count: 0, version: null }
     },
@@ -252,13 +262,63 @@ describe("buildRawEmail", () => {
   })
 })
 
+describe("feedbackObjects", () => {
+  it("lays out the record and the images of a ticket", () => {
+    const feedback = {
+      message: "Bug",
+      contact: "",
+      ticket: TICKET,
+      images: [
+        { type: "image/jpeg", extension: "jpg", data: JPEG },
+        { type: "image/webp", extension: "webp", data: WEBP }
+      ]
+    }
+
+    const objects = feedbackObjects(feedback, "Agent\u0007X", NOW)
+
+    assert.deepEqual(
+      objects.map(object => [object.key, object.contentType]),
+      [
+        [`feedback/messages/${TICKET}/feedback.json`, "application/json; charset=utf-8"],
+        [`feedback/messages/${TICKET}/image-1.jpg`, "image/jpeg"],
+        [`feedback/messages/${TICKET}/image-2.webp`, "image/webp"]
+      ]
+    )
+    assert.deepEqual(JSON.parse(objects[0].body), { ticket: TICKET, date: "2026-12-04T15:42:07.000Z", message: "Bug", contact: "", userAgent: "Agent X", images: ["image-1.jpg", "image-2.webp"] })
+  })
+})
+
+describe("saveFeedback", () => {
+  it("writes nothing else when the record of the ticket already exists", async () => {
+    const store = memoryStore({}, 0, { "a/feedback.json": { body: "old" } })
+
+    const saved = await saveFeedback(store, [
+      { key: "a/feedback.json", body: "new", contentType: "application/json" },
+      { key: "a/image-1.png", body: PNG, contentType: "image/png" }
+    ])
+
+    assert.equal(saved, false)
+    assert.deepEqual([...store.stored.keys()], ["a/feedback.json"])
+  })
+})
+
 describe("sendFeedbackHandler", () => {
   const FEEDBACK = body({ message: "Please add Gen 3", contact: "fan@example.com", ticket: TICKET, images: [PNG.toString("base64")] })
   const HEADERS = { "x-paste-stamp": mintStamp(FEEDBACK, NOW), "cloudfront-viewer-address": "203.0.113.7:51234", "user-agent": "Mozilla/5.0" }
 
   function setup({ store = memoryStore(), allowRequest = () => true } = {}) {
     const sent = []
-    const handler = sendFeedbackHandler({ store, sendEmail: async raw => sent.push(raw), now: () => NOW, allowRequest, newBoundary: () => "b1", dailyLimit: 5, from: "feedback@vgcmulticalc.com", to: "owner@example.com" })
+    const handler = sendFeedbackHandler({
+      store,
+      sendEmail: async raw => sent.push(raw),
+      now: () => NOW,
+      allowRequest,
+      newBoundary: () => "b1",
+      newTicket: () => GENERATED_TICKET,
+      dailyLimit: 5,
+      from: "feedback@vgcmulticalc.com",
+      to: "owner@example.com"
+    })
 
     return { handler, sent, store }
   }
@@ -274,6 +334,41 @@ describe("sendFeedbackHandler", () => {
     assert.equal(decodeTextPart(sent[0]), `Please add Gen 3\n\nContact: fan@example.com\nTicket: ${TICKET}\nImages: 1\nUser agent: Mozilla/5.0\n`)
     assert.match(sent[0], /Reply-To: fan@example\.com/)
     assert.equal(store.values.get("feedback/count/2026-12-04"), 1)
+  })
+
+  it("stores the feedback and its images under the ticket before sending the email", async () => {
+    const { handler, store } = setup()
+
+    await handler({ method: "POST", path: "/api/feedback", headers: HEADERS, body: FEEDBACK })
+
+    const record = store.stored.get(`feedback/messages/${TICKET}/feedback.json`)
+    assert.equal(record.contentType, "application/json; charset=utf-8")
+    assert.deepEqual(JSON.parse(record.body), { ticket: TICKET, date: "2026-12-04T15:42:07.000Z", message: "Please add Gen 3", contact: "fan@example.com", userAgent: "Mozilla/5.0", images: ["image-1.png"] })
+    assert.deepEqual(store.stored.get(`feedback/messages/${TICKET}/image-1.png`), { body: PNG, contentType: "image/png" })
+  })
+
+  it("stores a feedback without ticket under a new one and mails it", async () => {
+    const withoutTicket = body({ message: "Old client" })
+    const { handler, sent, store } = setup()
+
+    const response = await handler({ method: "POST", path: "/api/feedback", headers: { ...HEADERS, "x-paste-stamp": mintStamp(withoutTicket, NOW) }, body: withoutTicket })
+
+    assert.equal(response.statusCode, 201)
+    assert.equal(JSON.parse(store.stored.get(`feedback/messages/${GENERATED_TICKET}/feedback.json`).body).message, "Old client")
+    assert.match(decodeTextPart(sent[0]), new RegExp(`Ticket: ${GENERATED_TICKET}`))
+  })
+
+  it("refuses a ticket that was already used without sending the email", async () => {
+    const original = { body: "{}", contentType: "application/json; charset=utf-8" }
+    const { handler, sent, store } = setup({ store: memoryStore({}, 0, { [`feedback/messages/${TICKET}/feedback.json`]: original }) })
+
+    const response = await handler({ method: "POST", path: "/api/feedback", headers: HEADERS, body: FEEDBACK })
+
+    assert.equal(response.statusCode, 409)
+    assert.deepEqual(JSON.parse(response.body), { error: "Ticket already used" })
+    assert.equal(sent.length, 0)
+    assert.equal(store.stored.get(`feedback/messages/${TICKET}/feedback.json`), original)
+    assert.equal(store.stored.has(`feedback/messages/${TICKET}/image-1.png`), false)
   })
 
   it("only accepts POST", async () => {
