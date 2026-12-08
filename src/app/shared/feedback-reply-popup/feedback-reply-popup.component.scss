@@ -4,10 +4,23 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: var(--space-sm);
+  gap: var(--space-lg);
 
   & + & {
     margin-top: var(--space-lg);
+  }
+}
+
+.group {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-sm);
+
+  & + & {
+    align-self: stretch;
+    padding-top: var(--space-lg);
+    border-top: 1px solid var(--border-subtle);
   }
 }
 
@@ -18,17 +31,14 @@
   font-weight: 500;
 }
 
-.excerpt,
-.message {
+.group-label {
   color: var(--text);
-  margin: 0;
-  line-height: 1.5;
-}
-
-.excerpt-label {
   font-weight: 500;
 }
 
 .message {
+  color: var(--text);
+  margin: 0;
+  line-height: 1.5;
   white-space: pre-line;
 }
