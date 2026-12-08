@@ -3,6 +3,8 @@ import { inject, Injectable, PLATFORM_ID, signal } from "@angular/core"
 import { activeFeedbackTickets, FEEDBACK_STATUS_API, FeedbackReply, FeedbackTicket, isFeedbackTicketDue, parseFeedbackReply, readFeedbackTickets } from "@app/services/feedback-ticket"
 
 const TICKETS_KEY = "feedbackTickets"
+const FORCED_CHECK_KEY = "feedbackRepliesForced"
+const FORCED_CHECK_VERSION = "1"
 
 type CheckedTicket = {
   ticket: FeedbackTicket
@@ -24,15 +26,17 @@ export class FeedbackReplyService {
   async check(now = Date.now()) {
     if (!isPlatformBrowser(this.platformId)) return
 
-    const checked = await Promise.all(activeFeedbackTickets(this.load(), now).map(ticket => this.checkTicket(ticket, now)))
+    const forced = this.read(FORCED_CHECK_KEY) !== FORCED_CHECK_VERSION
+    const checked = await Promise.all(activeFeedbackTickets(this.load(), now).map(ticket => this.checkTicket(ticket, now, forced)))
     const updated = new Map(checked.map(result => [result.ticket.id, result.ticket]))
 
     this.save(activeFeedbackTickets(this.load(), now).map(ticket => updated.get(ticket.id) ?? ticket))
+    this.write(FORCED_CHECK_KEY, FORCED_CHECK_VERSION)
     this.replies.set(checked.flatMap(result => (result.reply ? [result.reply] : [])))
   }
 
-  private async checkTicket(ticket: FeedbackTicket, now: number): Promise<CheckedTicket> {
-    if (!isFeedbackTicketDue(ticket, now)) return { ticket }
+  private async checkTicket(ticket: FeedbackTicket, now: number, forced: boolean): Promise<CheckedTicket> {
+    if (!forced && !isFeedbackTicketDue(ticket, now)) return { ticket }
 
     const reply = await this.fetchReply(ticket.id)
 
@@ -63,16 +67,24 @@ export class FeedbackReplyService {
   }
 
   private load(): FeedbackTicket[] {
-    try {
-      return readFeedbackTickets(localStorage.getItem(TICKETS_KEY))
-    } catch {
-      return []
-    }
+    return readFeedbackTickets(this.read(TICKETS_KEY))
   }
 
   private save(tickets: FeedbackTicket[]) {
+    this.write(TICKETS_KEY, JSON.stringify(tickets))
+  }
+
+  private read(key: string): string | null {
     try {
-      localStorage.setItem(TICKETS_KEY, JSON.stringify(tickets))
+      return localStorage.getItem(key)
+    } catch {
+      return null
+    }
+  }
+
+  private write(key: string, value: string) {
+    try {
+      localStorage.setItem(key, value)
     } catch {
       return
     }

@@ -7,6 +7,7 @@ const NOW = Date.parse("2026-12-05T18:20:00.000Z")
 const HOUR = 3600000
 const DAY = 24 * HOUR
 const KEY = "feedbackTickets"
+const FORCED_KEY = "feedbackRepliesForced"
 
 function ticket(id: string, overrides: Partial<FeedbackTicket> = {}): FeedbackTicket {
   return { id, sentAt: NOW - DAY, excerpt: `Feedback ${id}`, checkedAt: NOW - 9 * HOUR, ...overrides }
@@ -35,6 +36,7 @@ function setup(platform = "browser"): FeedbackReplyService {
 describe("FeedbackReplyService", () => {
   beforeEach(() => {
     localStorage.clear()
+    localStorage.setItem(FORCED_KEY, "1")
   })
 
   afterEach(() => {
@@ -118,6 +120,35 @@ describe("FeedbackReplyService", () => {
 
       expect(fetchSpy).not.toHaveBeenCalled()
       expect(saved()).toEqual([recent])
+    })
+
+    it("should ask once for every ticket, even checked less than 8 hours ago, when this version never forced a check", async () => {
+      const service = setup()
+      localStorage.setItem(FORCED_KEY, "0")
+      const answered = ticket("answered", { checkedAt: NOW - 5 * HOUR })
+      save(answered, ticket("pending", { checkedAt: NOW - HOUR }))
+      const fetchSpy = vi
+        .spyOn(globalThis, "fetch")
+        .mockResolvedValueOnce(reply({ status: "answered", blocks: [{ text: "Fixed in the last update." }] }))
+        .mockResolvedValueOnce(NOT_FOUND)
+
+      await service.check(NOW)
+
+      expect(fetchSpy).toHaveBeenCalledTimes(2)
+      expect(service.replies()).toEqual([{ ticket: answered, status: "answered", blocks: [{ kind: "text", text: "Fixed in the last update." }] }])
+      expect(saved()).toEqual([answered, ticket("pending", { checkedAt: NOW })])
+      expect(localStorage.getItem(FORCED_KEY)).toBe("1")
+    })
+
+    it("should record the forced check even without tickets", async () => {
+      const service = setup()
+      localStorage.removeItem(FORCED_KEY)
+      const fetchSpy = vi.spyOn(globalThis, "fetch")
+
+      await service.check(NOW)
+
+      expect(fetchSpy).not.toHaveBeenCalled()
+      expect(localStorage.getItem(FORCED_KEY)).toBe("1")
     })
 
     it("should drop a ticket older than 180 days without asking", async () => {
