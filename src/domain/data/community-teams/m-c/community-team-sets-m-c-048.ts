@@ -1200,5 +1200,405 @@ export const COMMUNITY_TEAM_SETS: CommunityTeamSets = {
       },
       moves: ["Hyper Voice", "Hyper Beam", "Quick Attack", "Detect"]
     }
+  ],
+  MC40: [
+    {
+      ability: "Thermal Exchange",
+      nature: "Adamant",
+      sps: {
+        hp: 21,
+        atk: 16,
+        def: 3,
+        spa: 0,
+        spd: 0,
+        spe: 26
+      },
+      moves: ["Glaive Rush", "Icicle Spear", "Ice Shard", "Protect"]
+    },
+    {
+      ability: "Lightning Rod",
+      nature: "Timid",
+      sps: {
+        hp: 25,
+        atk: 0,
+        def: 11,
+        spa: 2,
+        spd: 0,
+        spe: 28
+      },
+      moves: ["Zap Cannon", "Focus Blast", "Fake Out", "Protect"]
+    },
+    {
+      ability: "Intimidate",
+      nature: "Adamant",
+      sps: {
+        hp: 31,
+        atk: 3,
+        def: 3,
+        spa: 0,
+        spd: 29,
+        spe: 0
+      },
+      moves: ["Flare Blitz", "Extreme Speed", "Howl", "Protect"]
+    },
+    {
+      ability: "Grassy Surge",
+      nature: "Adamant",
+      sps: {
+        hp: 32,
+        atk: 15,
+        def: 0,
+        spa: 0,
+        spd: 19,
+        spe: 0
+      },
+      moves: ["Wood Hammer", "Grassy Glide", "High Horsepower", "Fake Out"]
+    },
+    {
+      ability: "Poison Touch",
+      nature: "Adamant",
+      sps: {
+        hp: 2,
+        atk: 32,
+        def: 0,
+        spa: 0,
+        spd: 0,
+        spe: 32
+      },
+      moves: ["Close Combat", "Poison Jab", "Fake Out", "Coaching"]
+    },
+    {
+      ability: "Defiant",
+      nature: "Adamant",
+      sps: {
+        hp: 32,
+        atk: 29,
+        def: 2,
+        spa: 0,
+        spd: 2,
+        spe: 1
+      },
+      moves: ["Kowtow Cleave", "Sucker Punch", "Low Kick", "Iron Head"]
+    }
+  ],
+  MC39: [
+    {
+      ability: "Blaze",
+      nature: "Timid",
+      sps: {
+        hp: 2,
+        atk: 0,
+        def: 0,
+        spa: 32,
+        spd: 0,
+        spe: 32
+      },
+      moves: ["Heat Wave", "Expanding Force", "Protect", "Focus Blast"]
+    },
+    {
+      ability: "Sand Stream",
+      nature: "Adamant",
+      sps: {
+        hp: 32,
+        atk: 32,
+        def: 2,
+        spa: 0,
+        spd: 0,
+        spe: 0
+      },
+      moves: ["Knock Off", "Rock Slide", "Low Kick", "Protect"]
+    },
+    {
+      ability: "Mold Breaker",
+      nature: "Adamant",
+      sps: {
+        hp: 0,
+        atk: 32,
+        def: 0,
+        spa: 0,
+        spd: 2,
+        spe: 32
+      },
+      moves: ["High Horsepower", "Iron Head", "Swords Dance", "Protect"]
+    },
+    {
+      ability: "Unburden",
+      nature: "Jolly",
+      sps: {
+        hp: 2,
+        atk: 32,
+        def: 0,
+        spa: 0,
+        spd: 0,
+        spe: 32
+      },
+      moves: ["Gunk Shot", "Fake Out", "Close Combat", "Coaching"]
+    },
+    {
+      ability: "Psychic Surge",
+      nature: "Timid",
+      sps: {
+        hp: 2,
+        atk: 0,
+        def: 0,
+        spa: 32,
+        spd: 0,
+        spe: 32
+      },
+      moves: ["Expanding Force", "Trick", "Protect", "Gravity"]
+    },
+    {
+      ability: "Mirror Armor",
+      nature: "Careful",
+      sps: {
+        hp: 31,
+        atk: 11,
+        def: 1,
+        spa: 0,
+        spd: 15,
+        spe: 8
+      },
+      moves: ["Bulk Up", "Power Trip", "Roost", "Brave Bird"]
+    }
+  ],
+  MC38: [
+    {
+      ability: "Flower Veil",
+      nature: "Timid",
+      sps: {
+        hp: 32,
+        atk: 0,
+        def: 2,
+        spa: 0,
+        spd: 0,
+        spe: 32
+      },
+      moves: ["Protect", "Moonblast", "Dazzling Gleam", "Calm Mind"]
+    },
+    {
+      ability: "Rough Skin",
+      nature: "Timid",
+      sps: {
+        hp: 18,
+        atk: 0,
+        def: 0,
+        spa: 32,
+        spd: 0,
+        spe: 16
+      },
+      moves: ["Protect", "Draco Meteor", "Flamethrower", "Power Gem"]
+    },
+    {
+      ability: "Levitate",
+      nature: "Bold",
+      sps: {
+        hp: 32,
+        atk: 0,
+        def: 17,
+        spa: 17,
+        spd: 0,
+        spe: 0
+      },
+      moves: ["Overheat", "Thunderbolt", "Electroweb", "Will-O-Wisp"]
+    },
+    {
+      ability: "Overgrow",
+      nature: "Adamant",
+      sps: {
+        hp: 32,
+        atk: 11,
+        def: 15,
+        spa: 0,
+        spd: 0,
+        spe: 8
+      },
+      moves: ["Wood Hammer", "Headlong Rush", "Earthquake", "Wide Guard"]
+    },
+    {
+      ability: "Poison Touch",
+      nature: "Jolly",
+      sps: {
+        hp: 2,
+        atk: 32,
+        def: 0,
+        spa: 0,
+        spd: 0,
+        spe: 32
+      },
+      moves: ["Protect", "Fake Out", "Poison Jab", "Close Combat"]
+    },
+    {
+      ability: "Defiant",
+      nature: "Adamant",
+      sps: {
+        hp: 32,
+        atk: 15,
+        def: 0,
+        spa: 0,
+        spd: 19,
+        spe: 0
+      },
+      moves: ["Protect", "Kowtow Cleave", "Sucker Punch", "Iron Head"]
+    }
+  ],
+  MC37: [
+    {
+      ability: "Inner Focus",
+      nature: "Modest",
+      sps: {
+        hp: 2,
+        atk: 0,
+        def: 0,
+        spa: 32,
+        spd: 0,
+        spe: 32
+      },
+      moves: ["Aura Sphere", "Steel Beam", "Protect", "Flash Cannon"]
+    },
+    {
+      ability: "Intimidate",
+      nature: "Modest",
+      sps: {
+        hp: 2,
+        atk: 0,
+        def: 0,
+        spa: 32,
+        spd: 0,
+        spe: 32
+      },
+      moves: ["Hyper Voice", "Protect", "Draco Meteor", "Tailwind"]
+    },
+    {
+      ability: "Intimidate",
+      nature: "Adamant",
+      sps: {
+        hp: 32,
+        atk: 7,
+        def: 10,
+        spa: 0,
+        spd: 10,
+        spe: 7
+      },
+      moves: ["Fake Out", "Throat Chop", "Flare Blitz", "Parting Shot"]
+    },
+    {
+      ability: "Adaptability",
+      nature: "Adamant",
+      sps: {
+        hp: 0,
+        atk: 32,
+        def: 0,
+        spa: 0,
+        spd: 2,
+        spe: 32
+      },
+      moves: ["Liquidation", "Last Respects", "Aqua Jet", "Protect"]
+    },
+    {
+      ability: "Grassy Surge",
+      nature: "Adamant",
+      sps: {
+        hp: 32,
+        atk: 6,
+        def: 7,
+        spa: 0,
+        spd: 12,
+        spe: 9
+      },
+      moves: ["U-turn", "Grassy Glide", "Wood Hammer", "Fake Out"]
+    },
+    {
+      ability: "Pixilate",
+      nature: "Modest",
+      sps: {
+        hp: 13,
+        atk: 0,
+        def: 22,
+        spa: 23,
+        spd: 0,
+        spe: 8
+      },
+      moves: ["Hyper Voice", "Quick Attack", "Hyper Beam", "Detect"]
+    }
+  ],
+  MC36: [
+    {
+      ability: "Intimidate",
+      nature: "Hasty",
+      sps: {
+        hp: 15,
+        atk: 18,
+        def: 0,
+        spa: 0,
+        spd: 1,
+        spe: 32
+      },
+      moves: ["Protect", "Tailwind", "Double-Edge", "Hyper Voice"]
+    },
+    {
+      ability: "Intimidate",
+      nature: "Impish",
+      sps: {
+        hp: 32,
+        atk: 0,
+        def: 10,
+        spa: 0,
+        spd: 11,
+        spe: 13
+      },
+      moves: ["Throat Chop", "Flare Blitz", "Fake Out", "Parting Shot"]
+    },
+    {
+      ability: "Adaptability",
+      nature: "Adamant",
+      sps: {
+        hp: 0,
+        atk: 32,
+        def: 2,
+        spa: 0,
+        spd: 0,
+        spe: 32
+      },
+      moves: ["Protect", "Liquidation", "Last Respects", "Aqua Jet"]
+    },
+    {
+      ability: "Grassy Surge",
+      nature: "Adamant",
+      sps: {
+        hp: 30,
+        atk: 5,
+        def: 1,
+        spa: 0,
+        spd: 4,
+        spe: 26
+      },
+      moves: ["Fake Out", "Wood Hammer", "Grass Knot", "U-turn"]
+    },
+    {
+      ability: "Unburden",
+      nature: "Adamant",
+      sps: {
+        hp: 21,
+        atk: 1,
+        def: 12,
+        spa: 0,
+        spd: 0,
+        spe: 32
+      },
+      moves: ["Dire Claw", "Close Combat", "Swords Dance", "Protect"]
+    },
+    {
+      ability: "Defiant",
+      nature: "Adamant",
+      sps: {
+        hp: 32,
+        atk: 32,
+        def: 1,
+        spa: 0,
+        spd: 0,
+        spe: 1
+      },
+      moves: ["Sucker Punch", "Swords Dance", "Protect", "Kowtow Cleave"]
+    }
   ]
 }

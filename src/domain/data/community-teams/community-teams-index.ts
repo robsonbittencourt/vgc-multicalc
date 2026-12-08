@@ -2,6 +2,21 @@ import { CommunityTeamsRegulation } from "@data/community-teams/community-team-d
 
 export const COMMUNITY_TEAM_REGULATIONS: CommunityTeamsRegulation[] = [
   {
+    id: "M-D",
+    teams: () => import("@data/community-teams/m-d/community-teams-m-d").then(m => m.COMMUNITY_TEAMS),
+    setsBlocks: [
+      () => import("@data/community-teams/m-d/community-team-sets-m-d-001").then(m => m.COMMUNITY_TEAM_SETS),
+      () => import("@data/community-teams/m-d/community-team-sets-m-d-002").then(m => m.COMMUNITY_TEAM_SETS),
+      () => import("@data/community-teams/m-d/community-team-sets-m-d-003").then(m => m.COMMUNITY_TEAM_SETS),
+      () => import("@data/community-teams/m-d/community-team-sets-m-d-004").then(m => m.COMMUNITY_TEAM_SETS),
+      () => import("@data/community-teams/m-d/community-team-sets-m-d-005").then(m => m.COMMUNITY_TEAM_SETS),
+      () => import("@data/community-teams/m-d/community-team-sets-m-d-006").then(m => m.COMMUNITY_TEAM_SETS),
+      () => import("@data/community-teams/m-d/community-team-sets-m-d-007").then(m => m.COMMUNITY_TEAM_SETS),
+      () => import("@data/community-teams/m-d/community-team-sets-m-d-008").then(m => m.COMMUNITY_TEAM_SETS),
+      () => import("@data/community-teams/m-d/community-team-sets-m-d-009").then(m => m.COMMUNITY_TEAM_SETS)
+    ]
+  },
+  {
     id: "M-C",
     teams: () => import("@data/community-teams/m-c/community-teams-m-c").then(m => m.COMMUNITY_TEAMS),
     setsBlocks: [
@@ -52,7 +67,9 @@ export const COMMUNITY_TEAM_REGULATIONS: CommunityTeamsRegulation[] = [
       () => import("@data/community-teams/m-c/community-team-sets-m-c-045").then(m => m.COMMUNITY_TEAM_SETS),
       () => import("@data/community-teams/m-c/community-team-sets-m-c-046").then(m => m.COMMUNITY_TEAM_SETS),
       () => import("@data/community-teams/m-c/community-team-sets-m-c-047").then(m => m.COMMUNITY_TEAM_SETS),
-      () => import("@data/community-teams/m-c/community-team-sets-m-c-048").then(m => m.COMMUNITY_TEAM_SETS)
+      () => import("@data/community-teams/m-c/community-team-sets-m-c-048").then(m => m.COMMUNITY_TEAM_SETS),
+      () => import("@data/community-teams/m-c/community-team-sets-m-c-049").then(m => m.COMMUNITY_TEAM_SETS),
+      () => import("@data/community-teams/m-c/community-team-sets-m-c-050").then(m => m.COMMUNITY_TEAM_SETS)
     ]
   },
   {

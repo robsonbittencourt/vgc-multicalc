@@ -37191,5 +37191,1518 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
         item: "Fairy Feather"
       }
     ]
+  },
+  {
+    id: "MC40",
+    description: "BTrickroomZ's Raichu-Y Baxcalibur Team",
+    player: "Yuta Ishigaki",
+    handle: "btrickroomz",
+    regulation: "M-C",
+    date: "2026-09-10",
+    replicaCode: "UW1XVELLVG",
+    pasteId: "cmakVQM547",
+    hasSps: true,
+    setsBlock: 47,
+    members: [
+      {
+        name: "Baxcalibur-Mega",
+        item: "Baxcalibrite"
+      },
+      {
+        name: "Raichu-Mega-Y",
+        item: "Raichunite Y"
+      },
+      {
+        name: "Arcanine",
+        item: "Sitrus Berry"
+      },
+      {
+        name: "Rillaboom",
+        item: "Miracle Seed"
+      },
+      {
+        name: "Sneasler",
+        item: "Focus Sash"
+      },
+      {
+        name: "Kingambit",
+        item: "Chople Berry"
+      }
+    ]
+  },
+  {
+    id: "MC39",
+    description: "BrokenLegge's Delphox Gravity Team",
+    player: "BrokenLegge",
+    handle: "brokenlegge",
+    regulation: "M-C",
+    date: "2026-09-10",
+    replicaCode: "8WLWWDY6B5",
+    pasteId: "7XRJ4OsIaZ",
+    hasSps: true,
+    setsBlock: 47,
+    members: [
+      {
+        name: "Delphox-Mega",
+        item: "Delphoxite"
+      },
+      {
+        name: "Tyranitar-Mega",
+        item: "Tyranitarite"
+      },
+      {
+        name: "Excadrill",
+        item: "Focus Sash"
+      },
+      {
+        name: "Sneasler",
+        item: "White Herb"
+      },
+      {
+        name: "Indeedee",
+        item: "Choice Scarf"
+      },
+      {
+        name: "Corviknight",
+        item: "Psychic Seed"
+      }
+    ]
+  },
+  {
+    id: "MC38",
+    description: "danyul_yt's Garchomp-Z Torterra Team",
+    player: "danyul_yt",
+    handle: "danyul_yt",
+    regulation: "M-C",
+    date: "2026-09-10",
+    replicaCode: "2K3CSBQEER",
+    pasteId: "fecKWZuYK9",
+    hasSps: true,
+    setsBlock: 47,
+    members: [
+      {
+        name: "Floette-Mega",
+        item: "Floettite"
+      },
+      {
+        name: "Garchomp-Mega-Z",
+        item: "Garchompite Z"
+      },
+      {
+        name: "Rotom-Heat",
+        item: "Sitrus Berry"
+      },
+      {
+        name: "Torterra",
+        item: "Life Orb"
+      },
+      {
+        name: "Sneasler",
+        item: "Focus Sash"
+      },
+      {
+        name: "Kingambit",
+        item: "Chople Berry"
+      }
+    ]
+  },
+  {
+    id: "MC37",
+    description: "gio_kuma's Salamence Lucario-Z Team",
+    player: "gio_kuma",
+    handle: "gio_kuma",
+    regulation: "M-C",
+    date: "2026-09-10",
+    replicaCode: "RAEJQG0B3G",
+    pasteId: "yDwd46ZtS8",
+    hasSps: true,
+    setsBlock: 47,
+    members: [
+      {
+        name: "Lucario-Mega-Z",
+        item: "Lucarionite Z"
+      },
+      {
+        name: "Salamence-Mega",
+        item: "Salamencite"
+      },
+      {
+        name: "Incineroar",
+        item: "Sitrus Berry"
+      },
+      {
+        name: "Basculegion",
+        item: "Focus Sash"
+      },
+      {
+        name: "Rillaboom",
+        item: "Miracle Seed"
+      },
+      {
+        name: "Sylveon",
+        item: "Fairy Feather"
+      }
+    ]
+  },
+  {
+    id: "MC36",
+    description: "ragimali's Salamence Kingambit Team",
+    player: "ragimali",
+    handle: "ragimali",
+    regulation: "M-C",
+    date: "2026-09-10",
+    replicaCode: "C52NYCU9HN",
+    pasteId: "TTHgJHcnZj",
+    hasSps: true,
+    setsBlock: 47,
+    members: [
+      {
+        name: "Salamence-Mega",
+        item: "Salamencite"
+      },
+      {
+        name: "Incineroar",
+        item: "Sitrus Berry"
+      },
+      {
+        name: "Basculegion",
+        item: "Focus Sash"
+      },
+      {
+        name: "Rillaboom",
+        item: "Occa Berry"
+      },
+      {
+        name: "Sneasler",
+        item: "Grassy Seed"
+      },
+      {
+        name: "Kingambit",
+        item: "Life Orb"
+      }
+    ]
+  },
+  {
+    id: "MC35",
+    description: "tempo777's Salamence Floette Team",
+    player: "tempo777",
+    handle: "tempo777",
+    regulation: "M-C",
+    date: "2026-09-10",
+    replicaCode: "NR841LHXVR",
+    pasteId: "L5CZevXOoO",
+    hasSps: true,
+    setsBlock: 48,
+    members: [
+      {
+        name: "Floette-Mega",
+        item: "Floettite"
+      },
+      {
+        name: "Salamence-Mega",
+        item: "Salamencite"
+      },
+      {
+        name: "Incineroar",
+        item: "Sitrus Berry"
+      },
+      {
+        name: "Rillaboom",
+        item: "Miracle Seed"
+      },
+      {
+        name: "Sneasler",
+        item: "White Herb"
+      },
+      {
+        name: "Gholdengo",
+        item: "Life Orb"
+      }
+    ]
+  },
+  {
+    id: "MC34",
+    description: "pab's Salamence Floette Team",
+    player: "pab",
+    handle: "pablogh651",
+    regulation: "M-C",
+    date: "2026-09-09",
+    replicaCode: "WC5SUN2MB4",
+    pasteId: "k4sEOumSHk",
+    hasSps: true,
+    setsBlock: 48,
+    members: [
+      {
+        name: "Floette-Mega",
+        item: "Floettite"
+      },
+      {
+        name: "Salamence-Mega",
+        item: "Salamencite"
+      },
+      {
+        name: "Basculegion",
+        item: "Life Orb"
+      },
+      {
+        name: "Rillaboom",
+        item: "Miracle Seed"
+      },
+      {
+        name: "Sneasler",
+        item: "Grassy Seed"
+      },
+      {
+        name: "Kingambit",
+        item: "Focus Sash"
+      }
+    ]
+  },
+  {
+    id: "MC33",
+    description: "Desu's Gardevoir Volcarona Team",
+    player: "Nico Davide Cognetta",
+    handle: "desuvgc",
+    regulation: "M-C",
+    date: "2026-09-09",
+    replicaCode: "NMU2YLKG68",
+    pasteId: "S2h0vhNE2N",
+    hasSps: true,
+    setsBlock: 48,
+    members: [
+      {
+        name: "Gardevoir-Mega",
+        item: "Gardevoirite"
+      },
+      {
+        name: "Volcarona",
+        item: "Sitrus Berry"
+      },
+      {
+        name: "Basculegion",
+        item: "Choice Scarf"
+      },
+      {
+        name: "Aerodactyl",
+        item: "Focus Sash"
+      },
+      {
+        name: "Sneasler",
+        item: "Psychic Seed"
+      },
+      {
+        name: "Indeedee-F",
+        item: "Colbur Berry"
+      }
+    ]
+  },
+  {
+    id: "MC32",
+    description: "Owen's Salamence Sand Team",
+    player: "Owen",
+    handle: "og_albina",
+    regulation: "M-C",
+    date: "2026-09-09",
+    replicaCode: "QLYBXTEE22",
+    pasteId: "lTlaDdpa3i",
+    hasSps: true,
+    setsBlock: 48,
+    members: [
+      {
+        name: "Salamence-Mega",
+        item: "Salamencite"
+      },
+      {
+        name: "Tyranitar-Mega",
+        item: "Tyranitarite"
+      },
+      {
+        name: "Excadrill",
+        item: "Focus Sash"
+      },
+      {
+        name: "Sneasler",
+        item: "Psychic Seed"
+      },
+      {
+        name: "Indeedee",
+        item: "Choice Scarf"
+      },
+      {
+        name: "Gholdengo",
+        item: "Life Orb"
+      }
+    ]
+  },
+  {
+    id: "MC31",
+    description: "Ling's Gardevoir Charizard-Y Team",
+    player: "Ling",
+    handle: "yukirinli0724j0",
+    regulation: "M-C",
+    date: "2026-09-09",
+    replicaCode: "X70LJN39KX",
+    pasteId: "pRjV8tOeDv",
+    hasSps: true,
+    setsBlock: 48,
+    members: [
+      {
+        name: "Charizard-Mega-Y",
+        item: "Charizardite Y"
+      },
+      {
+        name: "Gardevoir-Mega",
+        item: "Gardevoirite"
+      },
+      {
+        name: "Incineroar",
+        item: "Life Orb"
+      },
+      {
+        name: "Torkoal",
+        item: "Charcoal"
+      },
+      {
+        name: "Indeedee-F",
+        item: "Psychic Seed"
+      },
+      {
+        name: "Garchomp",
+        item: "Choice Scarf"
+      }
+    ]
+  },
+  {
+    id: "MC30",
+    description: "Emir's Golisopod Kommo-o Team",
+    player: "Emir Abdulovski",
+    handle: "emirnent",
+    regulation: "M-C",
+    date: "2026-09-09",
+    replicaCode: "NSHM408ED8",
+    pasteId: "bllW9NVlbY",
+    hasSps: true,
+    setsBlock: 48,
+    members: [
+      {
+        name: "Floette-Mega",
+        item: "Floettite"
+      },
+      {
+        name: "Golisopod-Mega",
+        item: "Golisopite"
+      },
+      {
+        name: "Incineroar",
+        item: "Sitrus Berry"
+      },
+      {
+        name: "Basculegion",
+        item: "Choice Scarf"
+      },
+      {
+        name: "Rillaboom",
+        item: "Miracle Seed"
+      },
+      {
+        name: "Kommo-o",
+        item: "Leftovers"
+      }
+    ]
+  },
+  {
+    id: "MC29",
+    description: "cona's Staraptor Armarouge Team",
+    player: "Hiroshi Onishi",
+    handle: "cona_5757",
+    regulation: "M-C",
+    date: "2026-09-09",
+    replicaCode: "AYEM7B94B4",
+    pasteId: "8CCrs8Ba5v",
+    hasSps: true,
+    setsBlock: 48,
+    members: [
+      {
+        name: "Golisopod-Mega",
+        item: "Golisopite"
+      },
+      {
+        name: "Staraptor-Mega",
+        item: "Staraptite"
+      },
+      {
+        name: "Armarouge",
+        item: "Life Orb"
+      },
+      {
+        name: "Basculegion",
+        item: "Focus Sash"
+      },
+      {
+        name: "Sneasler",
+        item: "White Herb"
+      },
+      {
+        name: "Indeedee-F",
+        item: "Psychic Seed"
+      }
+    ]
+  },
+  {
+    id: "MC28",
+    description: "beebee10222's Golisopod Indeedee-F Team",
+    player: "beebee10222",
+    handle: "beebee10222",
+    regulation: "M-C",
+    date: "2026-09-09",
+    replicaCode: "1P115WNFVN",
+    pasteId: "TXl6pnxgsM",
+    hasSps: true,
+    setsBlock: 48,
+    members: [
+      {
+        name: "Golisopod-Mega",
+        item: "Golisopite"
+      },
+      {
+        name: "Basculegion",
+        item: "Life Orb"
+      },
+      {
+        name: "Pelipper",
+        item: "Sitrus Berry"
+      },
+      {
+        name: "Glimmora",
+        item: "Focus Sash"
+      },
+      {
+        name: "Indeedee-F",
+        item: "Psychic Seed"
+      },
+      {
+        name: "Hydreigon",
+        item: "Choice Scarf"
+      }
+    ]
+  },
+  {
+    id: "MC27",
+    description: "Argos' Golisopod Salazzle Team",
+    player: "Argos",
+    handle: "riccardoggo",
+    regulation: "M-C",
+    date: "2026-09-09",
+    replicaCode: "82KKN0KR3X",
+    pasteId: "JX1g6y6HL9",
+    hasSps: true,
+    setsBlock: 48,
+    members: [
+      {
+        name: "Golisopod-Mega",
+        item: "Golisopite"
+      },
+      {
+        name: "Salazzle",
+        item: "Charcoal"
+      },
+      {
+        name: "Milotic",
+        item: "Leftovers"
+      },
+      {
+        name: "Rillaboom",
+        item: "Sitrus Berry"
+      },
+      {
+        name: "Ninetales-Alola",
+        item: "Never-Melt Ice"
+      },
+      {
+        name: "Hydreigon",
+        item: "Choice Scarf"
+      }
+    ]
+  },
+  {
+    id: "MC26",
+    description: "Tsuyu's Floette Gholdengo Team",
+    player: "Seowon Kim",
+    handle: "tsuyuvgc",
+    regulation: "M-C",
+    date: "2026-09-09",
+    replicaCode: "42P0DQ6YN6",
+    pasteId: "Y9F12fwjM2",
+    hasSps: true,
+    setsBlock: 48,
+    members: [
+      {
+        name: "Floette-Mega",
+        item: "Floettite"
+      },
+      {
+        name: "Salamence-Mega",
+        item: "Salamencite"
+      },
+      {
+        name: "Incineroar",
+        item: "Sitrus Berry"
+      },
+      {
+        name: "Rillaboom",
+        item: "Miracle Seed"
+      },
+      {
+        name: "Sneasler",
+        item: "White Herb"
+      },
+      {
+        name: "Gholdengo",
+        item: "Life Orb"
+      }
+    ]
+  },
+  {
+    id: "MC25",
+    description: "homura_kurenai_'s Salamence Basculegion Team",
+    player: "homura_kurenai_",
+    handle: "homura_kurenai_",
+    regulation: "M-C",
+    date: "2026-09-09",
+    replicaCode: "R7TCSGXGPP",
+    pasteId: "X2JiGXJ1Ch",
+    hasSps: true,
+    setsBlock: 48,
+    members: [
+      {
+        name: "Floette-Mega",
+        item: "Floettite"
+      },
+      {
+        name: "Salamence-Mega",
+        item: "Salamencite"
+      },
+      {
+        name: "Incineroar",
+        item: "Bright Powder"
+      },
+      {
+        name: "Basculegion",
+        item: "Choice Scarf"
+      },
+      {
+        name: "Rillaboom",
+        item: "Miracle Seed"
+      },
+      {
+        name: "Kingambit",
+        item: "Life Orb"
+      }
+    ]
+  },
+  {
+    id: "MC24",
+    description: "U_DonPM's Armarouge Indeedee-F Team",
+    player: "U_DonPM",
+    handle: "don70016112",
+    regulation: "M-C",
+    date: "2026-09-09",
+    replicaCode: "XRT8JKBYJ4",
+    pasteId: "48W2oaqWpT",
+    hasSps: true,
+    setsBlock: 48,
+    members: [
+      {
+        name: "Salamence-Mega",
+        item: "Salamencite"
+      },
+      {
+        name: "Tyranitar-Mega",
+        item: "Tyranitarite"
+      },
+      {
+        name: "Armarouge",
+        item: "Focus Sash"
+      },
+      {
+        name: "Excadrill",
+        item: "Life Orb"
+      },
+      {
+        name: "Sneasler",
+        item: "White Herb"
+      },
+      {
+        name: "Indeedee-F",
+        item: "Colbur Berry"
+      }
+    ]
+  },
+  {
+    id: "MC23",
+    description: "Uch's Salamence Gholdengo Team",
+    player: "Uch",
+    handle: "mokomokouch",
+    regulation: "M-C",
+    date: "2026-09-09",
+    replicaCode: "ME57NV296N",
+    pasteId: "DJrxrjZGNi",
+    hasSps: true,
+    setsBlock: 48,
+    members: [
+      {
+        name: "Floette-Mega",
+        item: "Floettite"
+      },
+      {
+        name: "Salamence-Mega",
+        item: "Salamencite"
+      },
+      {
+        name: "Incineroar",
+        item: "Sitrus Berry"
+      },
+      {
+        name: "Rillaboom",
+        item: "Miracle Seed"
+      },
+      {
+        name: "Sneasler",
+        item: "Focus Sash"
+      },
+      {
+        name: "Gholdengo",
+        item: "Life Orb"
+      }
+    ]
+  },
+  {
+    id: "MC22",
+    description: "PiyoLily145's Golisopod Rillaboom Team",
+    player: "PiyoLily145",
+    handle: "piyolily145",
+    regulation: "M-C",
+    date: "2026-09-09",
+    replicaCode: "MAYNFW4V79",
+    pasteId: "Bl7SesMIWA",
+    hasSps: true,
+    setsBlock: 48,
+    members: [
+      {
+        name: "Golisopod-Mega",
+        item: "Golisopite"
+      },
+      {
+        name: "Salamence-Mega",
+        item: "Salamencite"
+      },
+      {
+        name: "Incineroar",
+        item: "Leftovers"
+      },
+      {
+        name: "Basculegion",
+        item: "Life Orb"
+      },
+      {
+        name: "Rillaboom",
+        item: "Miracle Seed"
+      },
+      {
+        name: "Farigiraf",
+        item: "Sitrus Berry"
+      }
+    ]
+  },
+  {
+    id: "MC21",
+    description: "gravity030's Salamence Delphox Team",
+    player: "gravity030",
+    handle: "gravity030",
+    regulation: "M-C",
+    date: "2026-09-09",
+    replicaCode: "F7H4HCA3VN",
+    pasteId: "oU05tRvAoF",
+    hasSps: true,
+    setsBlock: 48,
+    members: [
+      {
+        name: "Delphox-Mega",
+        item: "Delphoxite"
+      },
+      {
+        name: "Salamence-Mega",
+        item: "Salamencite"
+      },
+      {
+        name: "Glimmora",
+        item: "Focus Sash"
+      },
+      {
+        name: "Whimsicott",
+        item: "Life Orb"
+      },
+      {
+        name: "Kingambit",
+        item: "Chople Berry"
+      },
+      {
+        name: "Garchomp",
+        item: "Choice Scarf"
+      }
+    ]
+  },
+  {
+    id: "MC20",
+    description: "WyatVGC's Salamence Kingambit Team",
+    player: "Wyatt McDonald",
+    handle: "wyatvgc",
+    regulation: "M-C",
+    date: "2026-09-09",
+    replicaCode: "4FDTHFE83V",
+    pasteId: "U9Kd3WAJnT",
+    hasSps: true,
+    setsBlock: 48,
+    members: [
+      {
+        name: "Floette-Mega",
+        item: "Floettite"
+      },
+      {
+        name: "Salamence-Mega",
+        item: "Salamencite"
+      },
+      {
+        name: "Incineroar",
+        item: "Sitrus Berry"
+      },
+      {
+        name: "Rillaboom",
+        item: "Miracle Seed"
+      },
+      {
+        name: "Sneasler",
+        item: "Grassy Seed"
+      },
+      {
+        name: "Kingambit",
+        item: "Chople Berry"
+      }
+    ]
+  },
+  {
+    id: "MC19",
+    description: "indigo_telecas' Charizard-Y Sylveon Team",
+    player: "indigo_telecas",
+    handle: "indigo_telecas",
+    regulation: "M-C",
+    date: "2026-09-09",
+    pasteId: "10xRYL45Am",
+    hasSps: true,
+    setsBlock: 48,
+    members: [
+      {
+        name: "Charizard-Mega-Y",
+        item: "Charizardite Y"
+      },
+      {
+        name: "Salamence-Mega",
+        item: "Salamencite"
+      },
+      {
+        name: "Basculegion",
+        item: "Focus Sash"
+      },
+      {
+        name: "Rillaboom",
+        item: "Miracle Seed"
+      },
+      {
+        name: "Sneasler",
+        item: "Grassy Seed"
+      },
+      {
+        name: "Sylveon",
+        item: "Fairy Feather"
+      }
+    ]
+  },
+  {
+    id: "MC18",
+    description: "Elise's Salamence Rillaboom Team",
+    player: "Naoyuki Matsuhashi",
+    handle: "eripompudding",
+    regulation: "M-C",
+    date: "2026-09-09",
+    replicaCode: "MS5HHGYW2K",
+    pasteId: "Bm6N0TjaoK",
+    hasSps: true,
+    setsBlock: 48,
+    members: [
+      {
+        name: "Floette-Mega",
+        item: "Floettite"
+      },
+      {
+        name: "Salamence-Mega",
+        item: "Salamencite"
+      },
+      {
+        name: "Incineroar",
+        item: "Sitrus Berry"
+      },
+      {
+        name: "Basculegion",
+        item: "Life Orb"
+      },
+      {
+        name: "Rillaboom",
+        item: "Occa Berry"
+      },
+      {
+        name: "Sneasler",
+        item: "Grassy Seed"
+      }
+    ]
+  },
+  {
+    id: "MC17",
+    description: "Apex__Dragon's Floette Rillaboom Team",
+    player: "Apex__Dragon",
+    handle: "apex__dragon",
+    regulation: "M-C",
+    date: "2026-09-09",
+    replicaCode: "2ELKCGFLT9",
+    pasteId: "xQ3qiRZx9C",
+    hasSps: true,
+    setsBlock: 48,
+    members: [
+      {
+        name: "Floette-Mega",
+        item: "Floettite"
+      },
+      {
+        name: "Salamence-Mega",
+        item: "Salamencite"
+      },
+      {
+        name: "Basculegion",
+        item: "Life Orb"
+      },
+      {
+        name: "Rillaboom",
+        item: "Miracle Seed"
+      },
+      {
+        name: "Sneasler",
+        item: "Focus Sash"
+      },
+      {
+        name: "Kingambit",
+        item: "Chople Berry"
+      }
+    ]
+  },
+  {
+    id: "MC16",
+    description: "rioreumi's Salamence Torkoal Team",
+    player: "rioreumi",
+    handle: "rioreumi",
+    regulation: "M-C",
+    date: "2026-09-09",
+    replicaCode: "KF5PSWX862",
+    pasteId: "1GhvWzCvPf",
+    hasSps: true,
+    setsBlock: 48,
+    members: [
+      {
+        name: "Golisopod-Mega",
+        item: "Golisopite"
+      },
+      {
+        name: "Salamence-Mega",
+        item: "Salamencite"
+      },
+      {
+        name: "Torkoal",
+        item: "Charcoal"
+      },
+      {
+        name: "Rillaboom",
+        item: "Life Orb"
+      },
+      {
+        name: "Sneasler",
+        item: "Focus Sash"
+      },
+      {
+        name: "Farigiraf",
+        item: "Sitrus Berry"
+      }
+    ]
+  },
+  {
+    id: "MC15",
+    description: "metalderk's Baxcalibur Golisopod Team",
+    player: "metalderk",
+    handle: "derkpkmn",
+    regulation: "M-C",
+    date: "2026-09-09",
+    replicaCode: "LT6EMR54YS",
+    pasteId: "DxcL5ZL8fx",
+    hasSps: true,
+    setsBlock: 49,
+    members: [
+      {
+        name: "Baxcalibur-Mega",
+        item: "Baxcalibrite"
+      },
+      {
+        name: "Golisopod-Mega",
+        item: "Golisopite"
+      },
+      {
+        name: "Incineroar",
+        item: "Chople Berry"
+      },
+      {
+        name: "Pelipper",
+        item: "Sitrus Berry"
+      },
+      {
+        name: "Sneasler",
+        item: "White Herb"
+      },
+      {
+        name: "Farigiraf",
+        item: "Colbur Berry"
+      }
+    ]
+  },
+  {
+    id: "MC14",
+    description: "Sahil's Golisopod Charizard-Y Team",
+    player: "Sahil",
+    handle: "shaikhvgc786",
+    regulation: "M-C",
+    date: "2026-09-09",
+    replicaCode: "LQ9WRH3FVL",
+    pasteId: "K7KwnatHuG",
+    hasSps: true,
+    setsBlock: 49,
+    members: [
+      {
+        name: "Charizard-Mega-Y",
+        item: "Charizardite Y"
+      },
+      {
+        name: "Golisopod-Mega",
+        item: "Golisopite"
+      },
+      {
+        name: "Torkoal",
+        item: "Charcoal"
+      },
+      {
+        name: "Indeedee-F",
+        item: "Psychic Seed"
+      },
+      {
+        name: "Farigiraf",
+        item: "Sitrus Berry"
+      },
+      {
+        name: "Hatterene",
+        item: "Life Orb"
+      }
+    ]
+  },
+  {
+    id: "MC13",
+    description: "Elm's Baxcalibur Floette Team",
+    player: "Motochika Nabeshima",
+    handle: "elm_motochika",
+    regulation: "M-C",
+    date: "2026-09-09",
+    replicaCode: "0GFR19MANX",
+    pasteId: "e9XqkGH1wJ",
+    hasSps: true,
+    setsBlock: 49,
+    members: [
+      {
+        name: "Baxcalibur-Mega",
+        item: "Baxcalibrite"
+      },
+      {
+        name: "Floette-Mega",
+        item: "Floettite"
+      },
+      {
+        name: "Incineroar",
+        item: "Chople Berry"
+      },
+      {
+        name: "Basculegion",
+        item: "Life Orb"
+      },
+      {
+        name: "Rillaboom",
+        item: "Sitrus Berry"
+      },
+      {
+        name: "Sneasler",
+        item: "Grassy Seed"
+      }
+    ]
+  },
+  {
+    id: "MC12",
+    description: "Xena's Gardevoir Typhlosion-Hisui Team",
+    player: "Xena",
+    handle: "Xenagaming248",
+    regulation: "M-C",
+    date: "2026-09-09",
+    replicaCode: "2CEKEHREVC",
+    pasteId: "yjtfMktK9s",
+    hasSps: true,
+    setsBlock: 49,
+    members: [
+      {
+        name: "Gardevoir-Mega",
+        item: "Gardevoirite"
+      },
+      {
+        name: "Salamence-Mega",
+        item: "Salamencite"
+      },
+      {
+        name: "Torkoal",
+        item: "Charcoal"
+      },
+      {
+        name: "Typhlosion-Hisui",
+        item: "Choice Scarf"
+      },
+      {
+        name: "Sneasler",
+        item: "Focus Sash"
+      },
+      {
+        name: "Indeedee-F",
+        item: "Wide Lens"
+      }
+    ]
+  },
+  {
+    id: "MC11",
+    description: "Panda's Salamence Tailwind Team",
+    player: "Justin Tang",
+    handle: "unironicpanda",
+    regulation: "M-C",
+    date: "2026-09-09",
+    pasteId: "4PE1Q9WPpM",
+    hasSps: true,
+    setsBlock: 49,
+    members: [
+      {
+        name: "Floette-Mega",
+        item: "Floettite"
+      },
+      {
+        name: "Salamence-Mega",
+        item: "Salamencite"
+      },
+      {
+        name: "Basculegion",
+        item: "Life Orb"
+      },
+      {
+        name: "Sneasler",
+        item: "Focus Sash"
+      },
+      {
+        name: "Kingambit",
+        item: "Chople Berry"
+      },
+      {
+        name: "Garchomp",
+        item: "Choice Scarf"
+      }
+    ]
+  },
+  {
+    id: "MC10",
+    description: "Panda's Terrain Pulse Blastoise Team",
+    player: "Justin Tang",
+    handle: "unironicpanda",
+    regulation: "M-C",
+    date: "2026-09-09",
+    pasteId: "juNtKeLabp",
+    hasSps: true,
+    setsBlock: 49,
+    members: [
+      {
+        name: "Blastoise-Mega",
+        item: "Blastoisinite"
+      },
+      {
+        name: "Floette-Mega",
+        item: "Floettite"
+      },
+      {
+        name: "Incineroar",
+        item: "Sitrus Berry"
+      },
+      {
+        name: "Rillaboom",
+        item: "Miracle Seed"
+      },
+      {
+        name: "Sneasler",
+        item: "Grassy Seed"
+      },
+      {
+        name: "Indeedee-F",
+        item: "Rocky Helmet"
+      }
+    ]
+  },
+  {
+    id: "MC9",
+    description: "Panda's Coaching Baxcalibur Team",
+    player: "Justin Tang",
+    handle: "unironicpanda",
+    regulation: "M-C",
+    date: "2026-09-09",
+    pasteId: "MCQRKeUMUC",
+    hasSps: true,
+    setsBlock: 49,
+    members: [
+      {
+        name: "Baxcalibur-Mega",
+        item: "Baxcalibrite"
+      },
+      {
+        name: "Froslass-Mega",
+        item: "Froslassite"
+      },
+      {
+        name: "Basculegion",
+        item: "Life Orb"
+      },
+      {
+        name: "Rillaboom",
+        item: "Miracle Seed"
+      },
+      {
+        name: "Sneasler",
+        item: "Focus Sash"
+      },
+      {
+        name: "Kingambit",
+        item: "Black Glasses"
+      }
+    ]
+  },
+  {
+    id: "MC8",
+    description: "Panda's Hatterene Trick Room Team",
+    player: "Justin Tang",
+    handle: "unironicpanda",
+    regulation: "M-C",
+    date: "2026-09-09",
+    pasteId: "ZIhmFIJ7hl",
+    hasSps: true,
+    setsBlock: 49,
+    members: [
+      {
+        name: "Charizard-Mega-Y",
+        item: "Charizardite Y"
+      },
+      {
+        name: "Incineroar",
+        item: "White Herb"
+      },
+      {
+        name: "Torkoal",
+        item: "Charcoal"
+      },
+      {
+        name: "Indeedee-F",
+        item: "Rocky Helmet"
+      },
+      {
+        name: "Farigiraf",
+        item: "Sitrus Berry"
+      },
+      {
+        name: "Hatterene",
+        item: "Life Orb"
+      }
+    ]
+  },
+  {
+    id: "MC7",
+    description: "Panda's Gardevoir Psyspam Team",
+    player: "Justin Tang",
+    handle: "unironicpanda",
+    regulation: "M-C",
+    date: "2026-09-09",
+    pasteId: "iVZcEW9Fxy",
+    hasSps: true,
+    setsBlock: 49,
+    members: [
+      {
+        name: "Charizard-Mega-Y",
+        item: "Charizardite Y"
+      },
+      {
+        name: "Gardevoir-Mega",
+        item: "Gardevoirite"
+      },
+      {
+        name: "Basculegion",
+        item: "Choice Scarf"
+      },
+      {
+        name: "Venusaur",
+        item: "Focus Sash"
+      },
+      {
+        name: "Sneasler",
+        item: "Psychic Seed"
+      },
+      {
+        name: "Indeedee-F",
+        item: "Colbur Berry"
+      }
+    ]
+  },
+  {
+    id: "MC6",
+    description: "Panda's Psyspam Sand Team",
+    player: "Justin Tang",
+    handle: "unironicpanda",
+    regulation: "M-C",
+    date: "2026-09-09",
+    pasteId: "qfHN2aGFYr",
+    hasSps: true,
+    setsBlock: 49,
+    members: [
+      {
+        name: "Tyranitar-Mega",
+        item: "Tyranitarite"
+      },
+      {
+        name: "Excadrill",
+        item: "Focus Sash"
+      },
+      {
+        name: "Sneasler",
+        item: "Psychic Seed"
+      },
+      {
+        name: "Indeedee",
+        item: "Choice Scarf"
+      },
+      {
+        name: "Corviknight",
+        item: "Leftovers"
+      },
+      {
+        name: "Hydreigon",
+        item: "Haban Berry"
+      }
+    ]
+  },
+  {
+    id: "MC5",
+    description: "koyuki's Salamence Sneasler Team",
+    player: "koyuki",
+    handle: "yuki_pkmon",
+    regulation: "M-C",
+    date: "2026-09-09",
+    replicaCode: "37GME3HHVL",
+    pasteId: "5G26cUONeG",
+    hasSps: true,
+    setsBlock: 49,
+    members: [
+      {
+        name: "Floette-Mega",
+        item: "Floettite"
+      },
+      {
+        name: "Salamence-Mega",
+        item: "Salamencite"
+      },
+      {
+        name: "Incineroar",
+        item: "Sitrus Berry"
+      },
+      {
+        name: "Basculegion",
+        item: "Life Orb"
+      },
+      {
+        name: "Rillaboom",
+        item: "Miracle Seed"
+      },
+      {
+        name: "Sneasler",
+        item: "Focus Sash"
+      }
+    ]
+  },
+  {
+    id: "MC4",
+    description: "Kurotama's Golisopod Tyranitar Team",
+    player: "Ryosuke Hamasato",
+    handle: "bale_tottenham",
+    regulation: "M-C",
+    date: "2026-09-09",
+    replicaCode: "JY0YN6MLE6",
+    pasteId: "DOzypq3okD",
+    hasSps: true,
+    setsBlock: 49,
+    members: [
+      {
+        name: "Golisopod-Mega",
+        item: "Golisopite"
+      },
+      {
+        name: "Tyranitar-Mega",
+        item: "Tyranitarite"
+      },
+      {
+        name: "Incineroar",
+        item: "Sitrus Berry"
+      },
+      {
+        name: "Milotic",
+        item: "Leftovers"
+      },
+      {
+        name: "Sneasler",
+        item: "White Herb"
+      },
+      {
+        name: "Sinistcha",
+        item: "Colbur Berry"
+      }
+    ]
+  },
+  {
+    id: "MC3",
+    description: "ausma's Golisopod Rain Team",
+    player: "ausma",
+    handle: "ausmacon",
+    regulation: "M-C",
+    date: "2026-09-09",
+    replicaCode: "7CS28A03AE",
+    pasteId: "ytJM9FiJ3R",
+    hasSps: true,
+    setsBlock: 49,
+    members: [
+      {
+        name: "Golisopod-Mega",
+        item: "Golisopite"
+      },
+      {
+        name: "Basculegion",
+        item: "Choice Scarf"
+      },
+      {
+        name: "Politoed",
+        item: "Sitrus Berry"
+      },
+      {
+        name: "Lycanroc-Dusk",
+        item: "Focus Sash"
+      },
+      {
+        name: "Sinistcha",
+        item: "Kasib Berry"
+      },
+      {
+        name: "Archaludon",
+        item: "Leftovers"
+      }
+    ]
+  },
+  {
+    id: "MC2",
+    description: "garganaci's Salamence Floette Team",
+    player: "garganaci",
+    handle: "garganaci",
+    regulation: "M-C",
+    date: "2026-09-09",
+    replicaCode: "6D7MH3RT8D",
+    pasteId: "DPx5ZvwiN0",
+    hasSps: true,
+    setsBlock: 49,
+    members: [
+      {
+        name: "Floette-Mega",
+        item: "Floettite"
+      },
+      {
+        name: "Salamence-Mega",
+        item: "Salamencite"
+      },
+      {
+        name: "Basculegion",
+        item: "Life Orb"
+      },
+      {
+        name: "Rillaboom",
+        item: "Miracle Seed"
+      },
+      {
+        name: "Sneasler",
+        item: "Grassy Seed"
+      },
+      {
+        name: "Kingambit",
+        item: "Focus Sash"
+      }
+    ]
+  },
+  {
+    id: "MC1",
+    description: "Shmon's Gardevoir Gallade Team",
+    player: "Simon Van Der Borght",
+    handle: "shmonstah",
+    regulation: "M-C",
+    date: "2026-09-09",
+    replicaCode: "JACB614WLG",
+    pasteId: "WW22xxTPJl",
+    hasSps: true,
+    setsBlock: 49,
+    members: [
+      {
+        name: "Gardevoir-Mega",
+        item: "Gardevoirite"
+      },
+      {
+        name: "Torkoal",
+        item: "Charcoal"
+      },
+      {
+        name: "Basculegion",
+        item: "Choice Scarf"
+      },
+      {
+        name: "Gallade",
+        item: "White Herb"
+      },
+      {
+        name: "Indeedee-F",
+        item: "Colbur Berry"
+      },
+      {
+        name: "Hatterene",
+        item: "Life Orb"
+      }
+    ]
   }
 ]

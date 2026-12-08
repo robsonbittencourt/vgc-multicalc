@@ -24,7 +24,7 @@ describe("CommunityTeamsRepository", () => {
 
     const teams = await repository.teams(bundled.id)
 
-    expect(repository.regulationIds()).toEqual([...COMMUNITY_TEAM_REGULATIONS.map(regulation => regulation.id), "M-D"])
+    expect(repository.regulationIds()).toEqual(COMMUNITY_TEAM_REGULATIONS.map(regulation => regulation.id))
     expect(repository.currentRegulation).toBe("M-D")
     expect(teams.length).toBeGreaterThan(0)
     expect(teams).toEqual(await bundled.teams())

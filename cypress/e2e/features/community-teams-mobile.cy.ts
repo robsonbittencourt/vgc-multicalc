@@ -111,6 +111,6 @@ describe("Submit and remove a community team on mobile", MOBILE_SUITE, () => {
 
     deletedTeam().its("url").should("contain", `/api/teams/${SUBMITTED_PASTE_ID}`)
     snackbar.messageIs("Team removed")
-    teams.regulationEmptyIsShown()
+    teams.emptyResultIsShown()
   })
 })
