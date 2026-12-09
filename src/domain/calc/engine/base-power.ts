@@ -53,7 +53,11 @@ const OWN_BASE_POWER_STRATEGIES = new Map<string, OwnBasePowerStrategy>([
   ["Power Trip", boostScaledBp],
   [
     "Acrobatics",
-    ({ move, attacker, field, description }) => describedBp(description, move.bp * (attacker.hasItem("Flying Gem") || (!attacker.item && !attacker.disabledItem) || (isQPActive(attacker, field) && attacker.hasItem("Booster Energy")) ? 2 : 1))
+    ({ move, attacker, field, description }) =>
+      describedBp(
+        description,
+        move.bp * (attacker.hasItem("Flying Gem") || (!attacker.item && !attacker.disabledItem) || (attacker.hasAbility("Unburden") && attacker.abilityOn) || (isQPActive(attacker, field) && attacker.hasItem("Booster Energy")) ? 2 : 1)
+      )
   ],
   ["Assurance", ({ move, description }) => (move.targetDamaged ? describedBp(description, move.bp * 2) : move.bp * (move.isParentalBondChild ? 2 : 1))],
   ["Round", ({ move, description }) => (move.allyUsedRound ? describedBp(description, move.bp * 2) : move.bp)],

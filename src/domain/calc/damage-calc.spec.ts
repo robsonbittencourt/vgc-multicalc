@@ -209,6 +209,32 @@ describe("Damage Calc Service (new)", () => {
       expect((result.damage as number[])[15]).toEqual(86)
     })
 
+    it("Acrobatics: doubles BP when Unburden is active even with an item selected", () => {
+      const attacker = new Pokemon("Sneasler", { sps: { atk: 32 }, nature: "Adamant", ability: "Unburden", item: "White Herb", abilityOn: true })
+      const defender = new Pokemon("Incineroar", {})
+      const move = new Move("Acrobatics")
+      const field = new Field({ gameType: "Doubles" })
+
+      const result = calculate(attacker, defender, move, field)
+
+      expect(result.description()).toEqual("32+ Atk Sneasler Acrobatics (110 BP) vs. 0 HP / 0 Def Incineroar: 76-90 (44.7 - 52.9%) -- 27.3% chance to 2HKO")
+      expect((result.damage as number[])[0]).toEqual(76)
+      expect((result.damage as number[])[15]).toEqual(90)
+    })
+
+    it("Acrobatics: keeps BP when Unburden is inactive and an item is held", () => {
+      const attacker = new Pokemon("Sneasler", { sps: { atk: 32 }, nature: "Adamant", ability: "Unburden", item: "White Herb", abilityOn: false })
+      const defender = new Pokemon("Incineroar", {})
+      const move = new Move("Acrobatics")
+      const field = new Field({ gameType: "Doubles" })
+
+      const result = calculate(attacker, defender, move, field)
+
+      expect(result.description()).toEqual("32+ Atk Sneasler Acrobatics (55 BP) vs. 0 HP / 0 Def Incineroar: 39-46 (22.9 - 27%) -- 40.7% chance to 4HKO")
+      expect((result.damage as number[])[0]).toEqual(39)
+      expect((result.damage as number[])[15]).toEqual(46)
+    })
+
     it("Weather Ball: doubles BP in weather, changes type", () => {
       const attacker = new Pokemon("Charizard-Mega-Y", { sps: { spa: 0 } })
       const defender = new Pokemon("Gardevoir", {})
