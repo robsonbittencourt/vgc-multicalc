@@ -160,6 +160,20 @@ describe("State Mapper", () => {
     })
   })
 
+  describe("ability boosts", () => {
+    it("should carry the applied ability boosts from state to Pokémon", () => {
+      const state: PokemonState = { ...pikachuState, name: "Dondozo", commanderActive: true, abilityBoosts: { atk: 1, def: 2, spa: 2, spd: 0, spe: 2 } }
+
+      expect(stateToPokemon(state).abilityBoosts).toEqual({ atk: 1, def: 2, spa: 2, spd: 0, spe: 2 })
+    })
+
+    it("should carry the applied ability boosts from Pokémon to state", () => {
+      const greninja = new Pokemon("Greninja-Bond", { id: "789", battleBondActive: true, abilityBoosts: { atk: 1, spa: 0, spe: 1 } })
+
+      expect(pokemonToState(greninja).abilityBoosts).toEqual({ atk: 1, spa: 0, spe: 1 })
+    })
+  })
+
   describe("Battle Bond", () => {
     it("should carry the Battle Bond from state to Pokémon", () => {
       const greninjaState: PokemonState = { ...pikachuState, name: "Greninja-Bond", ability: "Battle Bond", battleBondActive: true }

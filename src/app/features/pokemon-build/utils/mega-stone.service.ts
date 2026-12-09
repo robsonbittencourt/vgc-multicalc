@@ -1,6 +1,6 @@
 import { inject, Injectable } from "@angular/core"
 import { getMoveset } from "@data/moveset-data"
-import { CalcStore } from "@store/calc-store"
+import { BATTLE_BOND_BOOSTS, CalcStore, SPECIAL_ORDER_BOOSTS } from "@store/calc-store"
 import { getBaseName, getMegaFormName, isMega, isMegaStone, isMegaStoneCompatible } from "@multicalc/model"
 
 const SPECIAL_ORDER = "Special Order"
@@ -47,12 +47,12 @@ export class MegaStoneService {
       this.store.baseFormAbility(pokemonId, undefined)
 
       if (currentAbility === SPECIAL_ORDER) {
-        this.store.boosts(pokemonId, { atk: 0, def: 0, spa: 0, spd: 0, spe: 0 })
+        this.store.releaseAbilityBoosts(pokemonId, SPECIAL_ORDER_BOOSTS)
       }
 
       if (pokemon.battleBondActive && !this.store.findPokemonById(pokemonId).canHaveBattleBond) {
+        this.store.releaseAbilityBoosts(pokemonId, BATTLE_BOND_BOOSTS)
         this.store.battleBond(pokemonId, false)
-        this.store.boosts(pokemonId, { atk: 0, def: 0, spa: 0, spd: 0, spe: 0 })
       }
 
       if (previousAbility) {
@@ -73,7 +73,7 @@ export class MegaStoneService {
       this.store.ability(pokemonId, megaAbility)
 
       if (megaAbility === SPECIAL_ORDER) {
-        this.store.boosts(pokemonId, { atk: 0, def: 0, spa: 1, spd: 0, spe: 0 })
+        this.store.applyAbilityBoosts(pokemonId, SPECIAL_ORDER_BOOSTS)
       }
 
       if (currentAbility === "Flash Fire") {

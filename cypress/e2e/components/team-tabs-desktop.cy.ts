@@ -126,7 +126,7 @@ describe("Reset when the Pokémon changes", () => {
     dondozo.hpPercentage(50)
     dondozo.activateCommander()
 
-    dondozo.boostsIs(2, 2, 2, 2, 2)
+    dondozo.boostsIs(4, 2, 2, 2, 2)
     dondozo.hpPercentageIs(50)
     dondozo.commanderIsActivated()
 

@@ -496,6 +496,23 @@ export class PokemonBuild {
     this.container().find('[data-cy="commander"]').click({ force: true })
   }
 
+  deactivateCommander() {
+    this.container().find('[data-cy="commander"]').click({ force: true })
+  }
+
+  toggleBattleBond(): PokemonBuild {
+    this.container().find('[data-cy="battle-bond"]').click({ force: true })
+    return this
+  }
+
+  battleBondIsActivated() {
+    this.container().find('[data-cy="battle-bond-activated"]').should("exist")
+  }
+
+  battleBondIsDeactivated() {
+    this.container().find('[data-cy="battle-bond-deactivated"]').should("exist")
+  }
+
   commanderNotActivated() {
     this.closeTable()
     this.container().find('[data-cy="commander-deactivated"]')
@@ -574,6 +591,20 @@ export class PokemonBuild {
     this.boostIs("spa", spa)
     this.boostIs("spd", spd)
     this.boostIs("spe", spe)
+  }
+
+  boostsAre(atk: number, def: number, spa: number, spd: number, spe: number) {
+    this.closeTable()
+    this.exactBoostIs("atk", atk)
+    this.exactBoostIs("def", def)
+    this.exactBoostIs("spa", spa)
+    this.exactBoostIs("spd", spd)
+    this.exactBoostIs("spe", spe)
+  }
+
+  private exactBoostIs(stat: string, statValue: number) {
+    const label = statValue == 0 ? "--" : statValue > 0 ? `+${statValue}` : `${statValue}`
+    this.container().find(`[data-cy="stat-${stat}"]`).find('[data-cy="stat-modifier"]').find(".mat-mdc-select-value-text").should("have.text", label)
   }
 
   private boostIs(stat: string, statValue: number) {

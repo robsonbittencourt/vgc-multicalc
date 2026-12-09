@@ -228,6 +228,15 @@ describe("User Data Mapper", () => {
       expect(result.leftPokemon.seedBoostedStat).toBe("def")
       expect(result.rightPokemon.seedBoostedStat).toBeUndefined()
     })
+
+    it("should keep the applied ability boosts in user data", () => {
+      const dondozo: PokemonState = { ...pikachuState, name: "Dondozo", commanderActive: true, abilityBoosts: { atk: 2, def: 1, spa: 2, spd: 2, spe: 2 } }
+
+      const result = buildUserData(dondozo, pikachuState, [], [], "MC", "high", "high", "high", "high")
+
+      expect(result.leftPokemon.abilityBoosts).toEqual({ atk: 2, def: 1, spa: 2, spd: 2, spe: 2 })
+      expect(result.rightPokemon.abilityBoosts).toBeUndefined()
+    })
   })
 
   describe("buildState", () => {
@@ -276,6 +285,20 @@ describe("User Data Mapper", () => {
 
       expect(result.leftPokemonState.seedBoostedStat).toBe("def")
       expect(result.rightPokemonState.seedBoostedStat).toBeUndefined()
+    })
+
+    it("should restore the applied ability boosts from user data", () => {
+      const userData = {
+        leftPokemon: { ...pikachuUserData, name: "Tatsugiri-Mega", abilityBoosts: { spa: 1 } },
+        rightPokemon: charmanderUserData,
+        teams: [],
+        targets: []
+      }
+
+      const result = buildState(userData) as CalcState
+
+      expect(result.leftPokemonState.abilityBoosts).toEqual({ spa: 1 })
+      expect(result.rightPokemonState.abilityBoosts).toBeUndefined()
     })
 
     it("should build the paste link of each team from user data", () => {

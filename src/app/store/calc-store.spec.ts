@@ -339,23 +339,70 @@ describe("Calc Store", () => {
         expect(store.team().activePokemon()!.boosts).toEqual({ atk: 0, def: 0, spa: 0, spd: 0, spe: 0 })
       })
 
-      it("should turn Pokémon Commander to true when it is false and apply +2 boosts", () => {
+      it("should turn Pokémon Commander to true when it is false and add +2 to every boost", () => {
         store.name(defaultId, "Dondozo")
+        store.boosts(defaultId, { atk: 1, def: -3, spa: 0, spd: 0, spe: 2 })
 
         store.toggleCommanderActive(defaultId)
 
-        expect(store.team().activePokemon()!.commanderActive).toBe(true)
-        expect(store.team().activePokemon()!.boosts).toEqual({ atk: 2, def: 2, spa: 2, spd: 2, spe: 2 })
+        const result = store.team().activePokemon()!
+        expect(result.commanderActive).toBe(true)
+        expect(result.boosts).toEqual({ atk: 3, def: -1, spa: 2, spd: 2, spe: 4 })
+        expect(result.abilityBoosts).toEqual({ atk: 2, def: 2, spa: 2, spd: 2, spe: 2 })
       })
 
-      it("should turn Pokémon Commander to false when it is true and remove any boosts", () => {
+      it("should stop each Commander boost at +6 and keep only what was applied", () => {
         store.name(defaultId, "Dondozo")
-        store.toggleCommanderActive(defaultId)
-        expect(store.team().activePokemon()!.commanderActive).toBe(true)
+        store.boosts(defaultId, { atk: 5, def: 6, spa: 4, spd: 0, spe: 0 })
 
         store.toggleCommanderActive(defaultId)
-        expect(store.team().activePokemon()!.commanderActive).toBe(false)
-        expect(store.team().activePokemon()!.boosts).toEqual({ atk: 0, def: 0, spa: 0, spd: 0, spe: 0 })
+
+        const result = store.team().activePokemon()!
+        expect(result.boosts).toEqual({ atk: 6, def: 6, spa: 6, spd: 2, spe: 2 })
+        expect(result.abilityBoosts).toEqual({ atk: 1, def: 0, spa: 2, spd: 2, spe: 2 })
+      })
+
+      it("should turn Pokémon Commander to false and remove only the boosts it applied", () => {
+        store.name(defaultId, "Dondozo")
+        store.boosts(defaultId, { atk: 5, def: -3, spa: 0, spd: 0, spe: 0 })
+        store.toggleCommanderActive(defaultId)
+
+        store.toggleCommanderActive(defaultId)
+
+        const result = store.team().activePokemon()!
+        expect(result.commanderActive).toBe(false)
+        expect(result.boosts).toEqual({ atk: 5, def: -3, spa: 0, spd: 0, spe: 0 })
+        expect(result.abilityBoosts).toBeUndefined()
+      })
+
+      it("should keep a manual change made with Commander active when turning it off", () => {
+        store.name(defaultId, "Dondozo")
+        store.toggleCommanderActive(defaultId)
+        store.boosts(defaultId, { atk: -3, def: 2, spa: 2, spd: 2, spe: 2 })
+
+        store.toggleCommanderActive(defaultId)
+
+        expect(store.team().activePokemon()!.boosts).toEqual({ atk: -5, def: 0, spa: 0, spd: 0, spe: 0 })
+      })
+
+      it("should stop at -6 when turning Commander off", () => {
+        store.name(defaultId, "Dondozo")
+        store.toggleCommanderActive(defaultId)
+        store.boosts(defaultId, { atk: -5, def: 2, spa: 2, spd: 2, spe: 2 })
+
+        store.toggleCommanderActive(defaultId)
+
+        expect(store.team().activePokemon()!.boosts).toEqual({ atk: -6, def: 0, spa: 0, spd: 0, spe: 0 })
+      })
+
+      it("should remove the full Commander bonus when turning off a Commander saved without the applied boosts", () => {
+        store.name(defaultId, "Dondozo")
+        store.commander(defaultId, true)
+        store.boosts(defaultId, { atk: 3, def: 2, spa: 2, spd: 2, spe: 2 })
+
+        store.toggleCommanderActive(defaultId)
+
+        expect(store.team().activePokemon()!.boosts).toEqual({ atk: 1, def: 0, spa: 0, spd: 0, spe: 0 })
       })
 
       it("should do nothing when try to apply Battle Bond but Pokémon cannot have it", () => {
@@ -367,22 +414,48 @@ describe("Calc Store", () => {
         expect(store.team().activePokemon()!.boosts).toEqual({ atk: 0, def: 0, spa: 0, spd: 0, spe: 0 })
       })
 
-      it("should turn Pokémon Battle Bond to true when it is false and apply +1 Atk, SpA and Spe", () => {
+      it("should turn Pokémon Battle Bond to true when it is false and add +1 to Atk, SpA and Spe", () => {
         store.name(defaultId, "Greninja-Bond")
+        store.boosts(defaultId, { atk: -1, def: 3, spa: 6, spd: 0, spe: 2 })
 
         store.toggleBattleBondActive(defaultId)
 
-        expect(store.team().activePokemon()!.battleBondActive).toBe(true)
-        expect(store.team().activePokemon()!.boosts).toEqual({ atk: 1, def: 0, spa: 1, spd: 0, spe: 1 })
+        const result = store.team().activePokemon()!
+        expect(result.battleBondActive).toBe(true)
+        expect(result.boosts).toEqual({ atk: 0, def: 3, spa: 6, spd: 0, spe: 3 })
+        expect(result.abilityBoosts).toEqual({ atk: 1, spa: 0, spe: 1 })
       })
 
-      it("should turn Pokémon Battle Bond to false when it is true and remove any boosts", () => {
+      it("should turn Pokémon Battle Bond to false and remove only the boosts it applied", () => {
         store.name(defaultId, "Greninja-Mega")
+        store.boosts(defaultId, { atk: -1, def: 3, spa: 6, spd: 0, spe: 2 })
         store.toggleBattleBondActive(defaultId)
-        expect(store.team().activePokemon()!.battleBondActive).toBe(true)
 
         store.toggleBattleBondActive(defaultId)
-        expect(store.team().activePokemon()!.battleBondActive).toBe(false)
+
+        const result = store.team().activePokemon()!
+        expect(result.battleBondActive).toBe(false)
+        expect(result.boosts).toEqual({ atk: -1, def: 3, spa: 6, spd: 0, spe: 2 })
+        expect(result.abilityBoosts).toBeUndefined()
+      })
+
+      it("should keep a manual change made with Battle Bond active when turning it off", () => {
+        store.name(defaultId, "Greninja-Bond")
+        store.toggleBattleBondActive(defaultId)
+        store.boosts(defaultId, { atk: 1, def: -2, spa: 1, spd: 0, spe: 4 })
+
+        store.toggleBattleBondActive(defaultId)
+
+        expect(store.team().activePokemon()!.boosts).toEqual({ atk: 0, def: -2, spa: 0, spd: 0, spe: 3 })
+      })
+
+      it("should remove the full Battle Bond bonus when turning off a Battle Bond saved without the applied boosts", () => {
+        store.name(defaultId, "Greninja-Bond")
+        store.battleBond(defaultId, true)
+        store.boosts(defaultId, { atk: 1, def: 0, spa: 1, spd: 0, spe: 1 })
+
+        store.toggleBattleBondActive(defaultId)
+
         expect(store.team().activePokemon()!.boosts).toEqual({ atk: 0, def: 0, spa: 0, spd: 0, spe: 0 })
       })
 
@@ -1817,6 +1890,16 @@ describe("Calc Store", () => {
 
         expect(result.ability.name).toBe("Special Order")
         expect(result.boosts).toEqual({ atk: 0, def: 0, spa: 1, spd: 0, spe: 0 })
+        expect(result.abilityBoosts).toEqual({ spa: 1 })
+      })
+
+      it("should forget the applied ability boosts when loading another Pokémon", () => {
+        store.name(defaultId, "Dondozo")
+        store.toggleCommanderActive(defaultId)
+
+        store.loadPokemonInfo(defaultId, "Incineroar")
+
+        expect(store.findPokemonById(defaultId).abilityBoosts).toBeUndefined()
       })
 
       it("should reset previous stats boosts state", () => {

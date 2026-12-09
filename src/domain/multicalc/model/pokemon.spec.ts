@@ -594,6 +594,17 @@ describe("Pokemon", () => {
       })
     })
 
+    describe("ability boosts", () => {
+      it("should keep the applied ability boosts when cloned", () => {
+        const pokemon = new Pokemon("Tatsugiri-Mega", { boosts: { spa: 3 }, abilityBoosts: { spa: 1 } })
+
+        const clone = pokemon.clone()
+
+        expect(clone.abilityBoosts).toEqual({ spa: 1 })
+        expect(clone.boosts.spa).toBe(3)
+      })
+    })
+
     describe("Battle Bond", () => {
       it("should not have the Battle Bond active by default", () => {
         expect(new Pokemon("Greninja-Bond").battleBondActive).toBe(false)

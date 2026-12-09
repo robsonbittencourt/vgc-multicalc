@@ -60,6 +60,7 @@ export type PokemonState = {
   hpPercentage: number
   automaticAbilityOn: boolean
   seedBoostedStat?: string
+  abilityBoosts?: Partial<Stats>
   higherStat?: string
   overrideTypes?: string[]
   baseFormAbility?: string
@@ -107,6 +108,9 @@ export type CalcState = {
 
 const MAX_BOOST = 6
 const MIN_BOOST = -6
+export const COMMANDER_BOOSTS: Partial<Stats> = { atk: 2, def: 2, spa: 2, spd: 2, spe: 2 }
+export const BATTLE_BOND_BOOSTS: Partial<Stats> = { atk: 1, spa: 1, spe: 1 }
+export const SPECIAL_ORDER_BOOSTS: Partial<Stats> = { spa: 1 }
 const PASTE_FIELDS: (keyof PokemonState)[] = ["name", "item", "ability", "nature", "teraType", "evs", "ivs", "baseFormAbility"]
 
 @Injectable({ providedIn: "root" })
@@ -575,8 +579,39 @@ export class CalcStore extends signalStore(
     if (pokemon.name != "Dondozo") return
 
     const commanderActive = !pokemon.commanderActive
-    const boosts = commanderActive ? { atk: 2, def: 2, spa: 2, spd: 2, spe: 2 } : { atk: 0, def: 0, spa: 0, spd: 0, spe: 0 }
-    this.updatePokemonById(pokemonId, () => ({ commanderActive, boosts }))
+
+    if (commanderActive) {
+      this.applyAbilityBoosts(pokemonId, COMMANDER_BOOSTS)
+    } else {
+      this.releaseAbilityBoosts(pokemonId, COMMANDER_BOOSTS)
+    }
+
+    this.updatePokemonById(pokemonId, () => ({ commanderActive }))
+  }
+
+  applyAbilityBoosts(pokemonId: string, bonus: Partial<Stats>) {
+    const boosts = { ...this.findPokemonById(pokemonId).boosts }
+    const abilityBoosts: Partial<Stats> = {}
+
+    for (const stat of Object.keys(bonus) as (keyof Stats)[]) {
+      const boosted = Math.min(MAX_BOOST, boosts[stat]! + bonus[stat]!)
+      abilityBoosts[stat] = boosted - boosts[stat]!
+      boosts[stat] = boosted
+    }
+
+    this.updatePokemonById(pokemonId, () => ({ boosts, abilityBoosts }))
+  }
+
+  releaseAbilityBoosts(pokemonId: string, nominalBonus: Partial<Stats>) {
+    const pokemon = this.findPokemonById(pokemonId)
+    const applied = pokemon.abilityBoosts ?? nominalBonus
+    const boosts = { ...pokemon.boosts }
+
+    for (const stat of Object.keys(applied) as (keyof Stats)[]) {
+      boosts[stat] = Math.max(MIN_BOOST, boosts[stat]! - applied[stat]!)
+    }
+
+    this.updatePokemonById(pokemonId, () => ({ boosts, abilityBoosts: undefined }))
   }
 
   battleBond(pokemonId: string, battleBondActive: boolean) {
@@ -589,8 +624,14 @@ export class CalcStore extends signalStore(
     if (!pokemon.canHaveBattleBond) return
 
     const battleBondActive = !pokemon.battleBondActive
-    const boosts = battleBondActive ? { atk: 1, def: 0, spa: 1, spd: 0, spe: 1 } : { atk: 0, def: 0, spa: 0, spd: 0, spe: 0 }
-    this.updatePokemonById(pokemonId, () => ({ battleBondActive, boosts }))
+
+    if (battleBondActive) {
+      this.applyAbilityBoosts(pokemonId, BATTLE_BOND_BOOSTS)
+    } else {
+      this.releaseAbilityBoosts(pokemonId, BATTLE_BOND_BOOSTS)
+    }
+
+    this.updatePokemonById(pokemonId, () => ({ battleBondActive }))
   }
 
   teraType(pokemonId: string, teraType: string) {
@@ -1205,7 +1246,7 @@ export class CalcStore extends signalStore(
   }
 
   private adjustBoosts(pokemonId: string, pokemonName: string) {
-    this.updatePokemonById(pokemonId, () => ({ seedBoostedStat: undefined }))
+    this.updatePokemonById(pokemonId, () => ({ seedBoostedStat: undefined, abilityBoosts: undefined }))
 
     if (pokemonName.startsWith("Zacian")) {
       this.boosts(pokemonId, { atk: 1, def: 0, spa: 0, spd: 0, spe: 0 })
@@ -1218,7 +1259,8 @@ export class CalcStore extends signalStore(
     }
 
     if (getMoveset(pokemonName)?.ability === "Special Order") {
-      this.boosts(pokemonId, { atk: 0, def: 0, spa: 1, spd: 0, spe: 0 })
+      this.boosts(pokemonId, { atk: 0, def: 0, spa: 0, spd: 0, spe: 0 })
+      this.applyAbilityBoosts(pokemonId, SPECIAL_ORDER_BOOSTS)
       return
     }
 

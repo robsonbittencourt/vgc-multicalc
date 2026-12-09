@@ -35,6 +35,7 @@ export class Pokemon {
   readonly higherStat: StatIDExceptHP
   readonly bonusBoosts: Partial<Stats>
   readonly seedBoostedStat?: StatIDExceptHP
+  readonly abilityBoosts?: Partial<Stats>
   readonly isAttacker: boolean
   readonly overrideTypes?: OverrideTypes
   readonly baseFormAbility?: string
@@ -58,6 +59,7 @@ export class Pokemon {
     this.higherStat = options.higherStat ?? higherStat(this.calcPokemon)
     this.bonusBoosts = options.bonusBoosts ?? { atk: 0, def: 0, spa: 0, spd: 0, spe: 0 }
     this.seedBoostedStat = options.seedBoostedStat
+    this.abilityBoosts = options.abilityBoosts
     this.isAttacker = options.isAttacker ?? false
     this.overrideTypes = options.overrideTypes
     this.baseFormAbility = options.baseFormAbility
@@ -399,6 +401,7 @@ export class Pokemon {
       boosts: options.boosts ?? this.boosts,
       bonusBoosts: options.bonusBoosts ?? this.bonusBoosts,
       seedBoostedStat: this.seedBoostedStat,
+      abilityBoosts: this.abilityBoosts,
       status: options.status ?? this.status,
       toxicCounter: options.toxicCounter ?? this.toxicCounter,
       hpPercentage: options.hpPercentage ?? this.hpPercentage,

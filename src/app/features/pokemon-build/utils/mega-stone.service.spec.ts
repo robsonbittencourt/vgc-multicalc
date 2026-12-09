@@ -231,29 +231,96 @@ describe("MegaStoneService", () => {
       expect(result.ability.name).toBe(getMoveset("Heracross")!.ability)
     })
 
-    it("should set +1 spa when mega evolving into Special Order", () => {
+    it("should add +1 spa to the current boosts when mega evolving into Special Order", () => {
       const pokemonId = store.addPokemonToTeam("Tatsugiri-Stretchy")
       store.item(pokemonId, "Tatsugirinite")
-      store.boosts(pokemonId, { atk: 2, def: 0, spa: 0, spd: 0, spe: -1 })
+      store.boosts(pokemonId, { atk: 2, def: 0, spa: 2, spd: 0, spe: -1 })
 
       service.toggleMega(pokemonId, "Tatsugiri-Stretchy", "Tatsugirinite")
 
       const result = store.findPokemonById(pokemonId)
       expect(result.name).toBe("Tatsugiri-Stretchy-Mega")
       expect(result.ability.name).toBe("Special Order")
-      expect(result.boosts).toEqual({ atk: 0, def: 0, spa: 1, spd: 0, spe: 0 })
+      expect(result.boosts).toEqual({ atk: 2, def: 0, spa: 3, spd: 0, spe: -1 })
     })
 
-    it("should reset the boosts when reverting from a Special Order mega", () => {
+    it("should keep spa at +6 when mega evolving into Special Order at the maximum boost", () => {
+      const pokemonId = store.addPokemonToTeam("Tatsugiri")
+      store.item(pokemonId, "Tatsugirinite")
+      store.boosts(pokemonId, { atk: 0, def: 0, spa: 6, spd: 0, spe: 0 })
+
+      service.toggleMega(pokemonId, "Tatsugiri", "Tatsugirinite")
+
+      expect(store.findPokemonById(pokemonId).boosts).toEqual({ atk: 0, def: 0, spa: 6, spd: 0, spe: 0 })
+    })
+
+    it("should remove the Special Order +1 spa and keep the other boosts when reverting", () => {
       const pokemonId = store.addPokemonToTeam("Tatsugiri-Stretchy")
       store.item(pokemonId, "Tatsugirinite")
+      store.boosts(pokemonId, { atk: 2, def: 0, spa: 2, spd: 0, spe: -1 })
       service.toggleMega(pokemonId, "Tatsugiri-Stretchy", "Tatsugirinite")
 
       service.toggleMega(pokemonId, "Tatsugiri-Stretchy-Mega", "Tatsugirinite")
 
       const result = store.findPokemonById(pokemonId)
       expect(result.name).toBe("Tatsugiri-Stretchy")
+      expect(result.boosts).toEqual({ atk: 2, def: 0, spa: 2, spd: 0, spe: -1 })
+      expect(result.abilityBoosts).toBeUndefined()
+    })
+
+    it("should keep spa at +6 when reverting a Special Order that could not raise it", () => {
+      const pokemonId = store.addPokemonToTeam("Tatsugiri")
+      store.item(pokemonId, "Tatsugirinite")
+      store.boosts(pokemonId, { atk: 0, def: 0, spa: 6, spd: 0, spe: 0 })
+      service.toggleMega(pokemonId, "Tatsugiri", "Tatsugirinite")
+
+      service.toggleMega(pokemonId, "Tatsugiri-Mega", "Tatsugirinite")
+
+      expect(store.findPokemonById(pokemonId).boosts).toEqual({ atk: 0, def: 0, spa: 6, spd: 0, spe: 0 })
+    })
+
+    it("should keep a manual spa change made as a mega when reverting from Special Order", () => {
+      const pokemonId = store.addPokemonToTeam("Tatsugiri")
+      store.item(pokemonId, "Tatsugirinite")
+      store.boosts(pokemonId, { atk: 0, def: 0, spa: 1, spd: 0, spe: 0 })
+      service.toggleMega(pokemonId, "Tatsugiri", "Tatsugirinite")
+      store.boosts(pokemonId, { atk: 0, def: 0, spa: 0, spd: 0, spe: 0 })
+
+      service.toggleMega(pokemonId, "Tatsugiri-Mega", "Tatsugirinite")
+
+      expect(store.findPokemonById(pokemonId).boosts).toEqual({ atk: 0, def: 0, spa: -1, spd: 0, spe: 0 })
+    })
+
+    it("should add +1 spa again when mega evolving after the boosts were changed in the base form", () => {
+      const pokemonId = store.addPokemonToTeam("Tatsugiri")
+      store.item(pokemonId, "Tatsugirinite")
+      service.toggleMega(pokemonId, "Tatsugiri", "Tatsugirinite")
+      service.toggleMega(pokemonId, "Tatsugiri-Mega", "Tatsugirinite")
+      store.boosts(pokemonId, { atk: 0, def: 0, spa: -1, spd: 0, spe: 0 })
+
+      service.toggleMega(pokemonId, "Tatsugiri", "Tatsugirinite")
+
+      const result = store.findPokemonById(pokemonId)
       expect(result.boosts).toEqual({ atk: 0, def: 0, spa: 0, spd: 0, spe: 0 })
+      expect(result.abilityBoosts).toEqual({ spa: 1 })
+    })
+
+    it("should keep spa at -6 when reverting from Special Order at the minimum boost", () => {
+      const pokemonId = store.addPokemonToTeam("Tatsugiri-Mega")
+      store.boosts(pokemonId, { atk: 0, def: 0, spa: -6, spd: 0, spe: 0 })
+
+      service.toggleMega(pokemonId, "Tatsugiri-Mega", "Tatsugirinite")
+
+      expect(store.findPokemonById(pokemonId).boosts).toEqual({ atk: 0, def: 0, spa: -6, spd: 0, spe: 0 })
+    })
+
+    it("should remove +1 spa when reverting a Special Order mega saved without the applied boosts", () => {
+      const pokemon = new Pokemon("Tatsugiri-Mega", { boosts: { atk: 0, def: 0, spa: 3, spd: 0, spe: 0 } })
+      store.addTeamMember(pokemon)
+
+      service.toggleMega(pokemon.id, "Tatsugiri-Mega", "Tatsugirinite")
+
+      expect(store.findPokemonById(pokemon.id).boosts).toEqual({ atk: 0, def: 0, spa: 2, spd: 0, spe: 0 })
     })
 
     it("should keep the Battle Bond and its boosts when mega evolving Greninja-Bond", () => {
@@ -284,8 +351,9 @@ describe("MegaStoneService", () => {
       expect(result.boosts).toEqual({ atk: 1, def: 0, spa: 1, spd: 0, spe: 1 })
     })
 
-    it("should turn off the Battle Bond and reset the boosts when reverting a Greninja-Mega chosen directly", () => {
+    it("should turn off the Battle Bond and remove only its boosts when reverting a Greninja-Mega chosen directly", () => {
       const pokemonId = store.addPokemonToTeam("Greninja-Mega")
+      store.boosts(pokemonId, { atk: 0, def: -1, spa: 2, spd: 0, spe: 0 })
       store.toggleBattleBondActive(pokemonId)
 
       service.toggleMega(pokemonId, "Greninja-Mega", "Greninjite")
@@ -293,7 +361,8 @@ describe("MegaStoneService", () => {
       const result = store.findPokemonById(pokemonId)
       expect(result.name).toBe("Greninja")
       expect(result.battleBondActive).toBe(false)
-      expect(result.boosts).toEqual({ atk: 0, def: 0, spa: 0, spd: 0, spe: 0 })
+      expect(result.boosts).toEqual({ atk: 0, def: -1, spa: 2, spd: 0, spe: 0 })
+      expect(result.abilityBoosts).toBeUndefined()
     })
 
     it("should keep the boosts when mega evolving into another ability", () => {
