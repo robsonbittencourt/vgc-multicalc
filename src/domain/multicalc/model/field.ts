@@ -81,6 +81,8 @@ export class FieldSide {
   readonly isSR: boolean
   readonly isSeeded: boolean
   readonly isAlternatingProtect: boolean
+  readonly isAquaRing: boolean
+  readonly isIngrain: boolean
   readonly isProtected: boolean
 
   constructor(
@@ -100,6 +102,8 @@ export class FieldSide {
       isSR?: boolean
       isSeeded?: boolean
       isAlternatingProtect?: boolean
+      isAquaRing?: boolean
+      isIngrain?: boolean
       isProtected?: boolean
     } = {}
   ) {
@@ -118,6 +122,8 @@ export class FieldSide {
     this.isSR = options.isSR ?? false
     this.isSeeded = options.isSeeded ?? false
     this.isAlternatingProtect = options.isAlternatingProtect ?? false
+    this.isAquaRing = options.isAquaRing ?? false
+    this.isIngrain = options.isIngrain ?? false
     this.isProtected = options.isProtected ?? false
   }
 }

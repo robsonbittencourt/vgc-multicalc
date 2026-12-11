@@ -8,6 +8,8 @@ export class Side {
   isProtected: boolean
   isSeeded: boolean
   isAlternatingProtect: boolean
+  isAquaRing: boolean
+  isIngrain: boolean
   isSaltCured: boolean
   isTailwind: boolean
   isHelpingHand: boolean
@@ -28,6 +30,8 @@ export class Side {
     this.isProtected = !!side.isProtected
     this.isSeeded = !!side.isSeeded
     this.isAlternatingProtect = !!side.isAlternatingProtect
+    this.isAquaRing = !!side.isAquaRing
+    this.isIngrain = !!side.isIngrain
     this.isSaltCured = !!side.isSaltCured
     this.isTailwind = !!side.isTailwind
     this.isHelpingHand = !!side.isHelpingHand

@@ -219,6 +219,22 @@ export class Field {
     this.clickOnButton("leech-seed-defender")
   }
 
+  aquaRingAttacker() {
+    this.clickOnButton("aqua-ring-attacker")
+  }
+
+  aquaRingDefender() {
+    this.clickOnButton("aqua-ring-defender")
+  }
+
+  ingrainAttacker() {
+    this.clickOnButton("ingrain-attacker")
+  }
+
+  ingrainDefender() {
+    this.clickOnButton("ingrain-defender")
+  }
+
   alternatingProtectAttacker() {
     this.clickOnButton("alternating-protect-attacker")
   }

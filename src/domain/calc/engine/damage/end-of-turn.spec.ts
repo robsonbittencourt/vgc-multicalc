@@ -93,6 +93,16 @@ describe("Damage — end-of-turn effects in KO chance", () => {
     expect(result.description()).toEqual("32+ Atk Iron Hands Drain Punch vs. 32 HP / 1 Def Amoonguss: 49-58 (22.1 - 26.2%) -- guaranteed 3HKO after Leech Seed damage")
   })
 
+  it("Aqua Ring and Ingrain: both recoveries push the KO out a turn", () => {
+    const attacker = new Pokemon("Iron Hands", { sps: { atk: 32 }, nature: "Adamant" })
+    const defender = new Pokemon("Milotic", { sps: { hp: 32, def: 1 } })
+    const move = new Move("Drain Punch")
+
+    const result = calculate(attacker, defender, move, new Field({ gameType: "Doubles", defenderSide: { isAquaRing: true, isIngrain: true } }))
+
+    expect(result.description()).toEqual("32+ Atk Iron Hands Drain Punch vs. 32 HP / 1 Def Milotic: 90-106 (44.5 - 52.4%) -- guaranteed 3HKO after Aqua Ring and Ingrain recovery")
+  })
+
   it("Sand: chips a non-immune defender each turn", () => {
     const attacker = new Pokemon("Iron Hands", { sps: { atk: 32 }, nature: "Adamant" })
     const defender = new Pokemon("Amoonguss", { sps: { hp: 32, def: 1 } })

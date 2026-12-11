@@ -20,7 +20,7 @@ describe("Damage — recovery and recoil descriptions", () => {
 
     const result = calculate(attacker, defender, move, field())
 
-    expect(result.moveDesc()).toEqual("22.1 - 26.2% (13.9 - 16.1% recovered)")
+    expect(result.moveDesc()).toEqual("22.1 - 26.2% (13.9 - 16.5% recovered)")
   })
 
   it("Shell Bell: heals an eighth of the damage dealt", () => {

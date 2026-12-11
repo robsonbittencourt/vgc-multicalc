@@ -107,6 +107,16 @@ export class DamageResult {
     return this
   }
 
+  afterAquaRingRecovery() {
+    this.baseElement().contains(/Aqua Ring(,| and| recovery)/)
+    return this
+  }
+
+  afterIngrainRecovery() {
+    this.baseElement().contains("Ingrain recovery")
+    return this
+  }
+
   afterLeechSeedDamage() {
     this.baseElement().contains("Leech Seed damage")
     return this

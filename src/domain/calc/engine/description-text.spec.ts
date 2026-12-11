@@ -187,7 +187,32 @@ describe("getRecovery", () => {
 
     const result = calculate(attacker, blissey(), new Move("Tackle"), new Field())
 
-    expect(result.recovery()).toEqual({ recovery: [3, 4], text: "0.9 - 1.2% recovered" })
+    expect(result.recovery()).toEqual({ recovery: [3, 3], text: "0.9 - 0.9% recovered" })
+  })
+
+  it("rounds Shell Bell recovery down to the whole HP", () => {
+    const attacker = new Pokemon("Iron Hands", { sps: { atk: 32 }, nature: "Adamant", item: "Shell Bell" })
+    const defender = new Pokemon("Amoonguss", { sps: { hp: 32, def: 1 } })
+
+    const result = calculate(attacker, defender, new Move("Close Combat"), new Field())
+
+    expect(result.recovery()).toEqual({ recovery: [9, 11], text: "3.9 - 4.8% recovered" })
+  })
+
+  it("recovers at least 1 HP from Shell Bell against a target with less than 8 HP", () => {
+    const defender = new Pokemon("Blissey", { sps: { hp: 32 }, curHP: 5 })
+
+    const result = calculate(garchomp({ item: "Shell Bell" }), defender, new Move("Dragon Claw"), new Field())
+
+    expect(result.recovery()).toEqual({ recovery: [1, 1], text: "0.5 - 0.5% recovered" })
+  })
+
+  it("recovers Shell Bell HP from the combined damage of both Parental Bond hits", () => {
+    const attacker = new Pokemon("Kangaskhan", { sps: { atk: 32 }, nature: "Adamant", item: "Shell Bell", ability: "Parental Bond" })
+
+    const result = calculate(attacker, new Pokemon("Snorlax", { sps: { hp: 32 } }), new Move("Crunch"), new Field())
+
+    expect(result.recovery()).toEqual({ recovery: [8, 10], text: "4.4 - 5.5% recovered" })
   })
 
   it("recovers nothing from Shell Bell when the target is immune to the move", () => {
@@ -226,6 +251,23 @@ describe("getRecovery", () => {
     const result = calculate(garchomp(), blissey(), new Move("Drain Punch"), new Field())
 
     expect(result.recovery()).toEqual({ recovery: [181, 181], text: "98.9 - 98.9% recovered" })
+  })
+
+  it("rounds the Big Root boost of the drained HP to the nearest HP", () => {
+    const attacker = new Pokemon("Iron Hands", { sps: { atk: 32 }, nature: "Adamant", item: "Big Root" })
+    const defender = new Pokemon("Amoonguss", { sps: { hp: 32, def: 1 } })
+
+    const result = calculate(attacker, defender, new Move("Drain Punch"), new Field())
+
+    expect(result.recovery()).toEqual({ recovery: [32, 38], text: "13.9 - 16.5% recovered" })
+  })
+
+  it("boosts the drain of each Parental Bond hit with Big Root", () => {
+    const attacker = new Pokemon("Kangaskhan", { sps: { atk: 32 }, nature: "Adamant", item: "Big Root", ability: "Parental Bond" })
+
+    const result = calculate(attacker, new Pokemon("Snorlax", { sps: { hp: 32 } }), new Move("Drain Punch"), new Field())
+
+    expect(result.recovery()).toEqual({ recovery: [87, 104], text: "48.3 - 57.7% recovered" })
   })
 
   it("increases the drained amount when the attacker holds Big Root", () => {

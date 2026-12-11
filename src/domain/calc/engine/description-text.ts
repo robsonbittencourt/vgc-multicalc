@@ -7,6 +7,7 @@ import { RawDesc, StatID } from "@data/types"
 import { getNatureData } from "@data/nature-data"
 import { getKOChance, LaterHits } from "@calc/engine/ko-chance"
 import { isStaminaActive, readsDefensiveStage } from "@calc/engine/defensive-boost-ladder"
+import { applyMod, MOD_BIG_ROOT } from "@calc/engine/math"
 
 const STAT_DISPLAY_NAMES: Record<StatID, string> = { hp: "HP", atk: "Atk", def: "Def", spa: "SpA", spd: "SpD", spe: "Spe" }
 
@@ -106,11 +107,11 @@ export function getRecovery(attacker: Pokemon, defender: Pokemon, move: Move, da
 
   if (attacker.hasItem("Shell Bell")) {
     for (let i = 0; i < minD.length; i++) {
-      recovery[0] += minD[i] > 0 ? Math.max(Math.round(minD[i] / 8), 1) : 0
-      recovery[1] += maxD[i] > 0 ? Math.max(Math.round(maxD[i] / 8), 1) : 0
+      recovery[0] += minD[i] > 0 ? Math.max(Math.floor(minD[i] / 8), 1) : 0
+      recovery[1] += maxD[i] > 0 ? Math.max(Math.floor(maxD[i] / 8), 1) : 0
     }
 
-    const maxHealing = Math.round(defender.currentHp() / 8)
+    const maxHealing = Math.max(Math.floor(defender.currentHp() / 8), 1)
     recovery[0] = Math.min(recovery[0], maxHealing)
     recovery[1] = Math.min(recovery[1], maxHealing)
   }
@@ -130,7 +131,7 @@ export function getRecovery(attacker: Pokemon, defender: Pokemon, move: Move, da
     let maxDrain = Math.round(defender.currentHp() * percentHealed)
 
     if (attackerHasBigRoot) {
-      maxDrain = Math.trunc((maxDrain * 5324) / 4096)
+      maxDrain = applyMod(maxDrain, MOD_BIG_ROOT)
     }
 
     for (let i = 0; i < minD.length; i++) {
@@ -140,7 +141,7 @@ export function getRecovery(attacker: Pokemon, defender: Pokemon, move: Move, da
         let drained = Math.max(Math.round(range[j] * percentHealed), 1)
 
         if (attackerHasBigRoot) {
-          drained = Math.trunc((drained * 5324) / 4096)
+          drained = applyMod(drained, MOD_BIG_ROOT)
         }
 
         recovery[j] += Math.min(drained, maxDrain)

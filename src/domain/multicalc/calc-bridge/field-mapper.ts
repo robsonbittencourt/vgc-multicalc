@@ -53,6 +53,8 @@ export class FieldMapper {
     calcSide.isSR = fieldSide.isSR
     calcSide.isSeeded = fieldSide.isSeeded
     calcSide.isAlternatingProtect = fieldSide.isAlternatingProtect
+    calcSide.isAquaRing = fieldSide.isAquaRing
+    calcSide.isIngrain = fieldSide.isIngrain
     calcSide.isProtected = fieldSide.isProtected
 
     return calcSide

@@ -21,6 +21,37 @@
   flex: 1 1 0px;
 }
 
+.field-container > div {
+  container-type: inline-size;
+}
+
+.hazards-row {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2xs);
+}
+
+@container (min-width: 20em) {
+  .hazards-row {
+    flex-direction: row;
+    gap: 0;
+  }
+
+  .stealth-rock-group {
+    flex: 1 1 0px;
+    min-width: max-content;
+    border-right: none;
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+  }
+
+  .spikes-group {
+    flex: 4 1 0px;
+    border-top-left-radius: 0;
+    border-bottom-left-radius: 0;
+  }
+}
+
 .max-width {
   width: 100%;
 }

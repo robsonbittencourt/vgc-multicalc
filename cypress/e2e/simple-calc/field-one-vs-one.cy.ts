@@ -370,6 +370,26 @@ describe("Hazards on the defender side", { testIsolation: false }, () => {
 
     field.leechSeedDefender()
   })
+
+  it("Should recover the defender with Aqua Ring and Ingrain on its own side", () => {
+    field.aquaRingDefender()
+    field.ingrainDefender()
+
+    leftDamageResult.afterAquaRingRecovery().afterIngrainRecovery()
+
+    field.aquaRingDefender()
+    field.ingrainDefender()
+  })
+
+  it("Should recover the left Pokémon with Aqua Ring and Ingrain on the left side", () => {
+    field.aquaRingAttacker()
+    field.ingrainAttacker()
+
+    rightDamageResult.afterAquaRingRecovery().afterIngrainRecovery()
+
+    field.aquaRingAttacker()
+    field.ingrainAttacker()
+  })
 })
 
 describe("Alternating Protect", { testIsolation: false }, () => {

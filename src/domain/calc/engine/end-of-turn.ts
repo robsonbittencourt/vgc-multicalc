@@ -1,6 +1,7 @@
 import { Field, Side } from "@calc/model/field"
 import { Move } from "@calc/model/move"
 import { Pokemon } from "@calc/model/pokemon"
+import { applyMod, MOD_BIG_ROOT } from "@calc/engine/math"
 import { isGrounded } from "@calc/engine/stats"
 import { getType } from "@calc/engine/types"
 
@@ -85,6 +86,16 @@ export function getEndOfTurn(attacker: Pokemon, defender: Pokemon, move: Move, f
     texts.push("Sticky Barb damage")
   }
 
+  if (field.defenderSide.isAquaRing && !healBlock) {
+    damage += boostedByBigRoot(defender, Math.floor(defender.maxHp() / 16))
+    texts.push("Aqua Ring recovery")
+  }
+
+  if (field.defenderSide.isIngrain && !healBlock) {
+    damage += boostedByBigRoot(defender, Math.floor(defender.maxHp() / 16))
+    texts.push("Ingrain recovery")
+  }
+
   if (field.defenderSide.isSeeded) {
     if (!defender.hasAbility("Magic Guard")) {
       damage -= Math.floor(defender.maxHp() / 8)
@@ -93,11 +104,7 @@ export function getEndOfTurn(attacker: Pokemon, defender: Pokemon, move: Move, f
   }
 
   if (field.attackerSide.isSeeded && !attacker.hasAbility("Magic Guard")) {
-    let recovery = Math.floor(attacker.maxHp() / 8)
-
-    if (defender.hasItem("Big Root")) {
-      recovery = Math.trunc((recovery * 5324) / 4096)
-    }
+    const recovery = boostedByBigRoot(defender, Math.floor(attacker.maxHp() / 8))
 
     if (attacker.hasAbility("Liquid Ooze")) {
       damage -= recovery
@@ -170,4 +177,8 @@ export function getEndOfTurn(attacker: Pokemon, defender: Pokemon, move: Move, f
   }
 
   return { damage, texts }
+}
+
+function boostedByBigRoot(receiver: Pokemon, recovery: number): number {
+  return receiver.hasItem("Big Root") ? applyMod(recovery, MOD_BIG_ROOT) : recovery
 }

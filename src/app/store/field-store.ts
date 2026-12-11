@@ -571,6 +571,22 @@ export class FieldStore extends signalStore(
     patchState(this, state => ({ defenderSide: { ...state.defenderSide, isAlternatingProtect: !state.defenderSide.isAlternatingProtect } }))
   }
 
+  toggleAttackerAquaRing() {
+    patchState(this, state => ({ attackerSide: { ...state.attackerSide, isAquaRing: !state.attackerSide.isAquaRing } }))
+  }
+
+  toggleDefenderAquaRing() {
+    patchState(this, state => ({ defenderSide: { ...state.defenderSide, isAquaRing: !state.defenderSide.isAquaRing } }))
+  }
+
+  toggleAttackerIngrain() {
+    patchState(this, state => ({ attackerSide: { ...state.attackerSide, isIngrain: !state.attackerSide.isIngrain } }))
+  }
+
+  toggleDefenderIngrain() {
+    patchState(this, state => ({ defenderSide: { ...state.defenderSide, isIngrain: !state.defenderSide.isIngrain } }))
+  }
+
   toggleAttackerStealthRock() {
     patchState(this, state => ({ attackerSide: { ...state.attackerSide, isSR: !state.attackerSide.isSR } }))
   }

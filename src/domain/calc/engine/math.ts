@@ -20,6 +20,7 @@ export const MOD_2X = 8192
 export const MOD_1_5X = 6144
 export const MOD_4_3X = 5461
 export const MOD_1_3X = 5325
+export const MOD_BIG_ROOT = 5324
 export const MOD_1_25X = 5120
 export const MOD_1_2X = 4915
 export const MOD_1_1X = 4506

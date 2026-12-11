@@ -1144,6 +1144,58 @@ describe("Field Store", () => {
       expect(store.field().defenderSide.isAlternatingProtect).toBe(false)
     })
 
+    it("should change attacker Aqua Ring to true when it is false", () => {
+      store.toggleAttackerAquaRing()
+
+      expect(store.field().attackerSide.isAquaRing).toBe(true)
+    })
+
+    it("should change attacker Aqua Ring to false when it is true", () => {
+      store.toggleAttackerAquaRing()
+      store.toggleAttackerAquaRing()
+
+      expect(store.field().attackerSide.isAquaRing).toBe(false)
+    })
+
+    it("should change attacker Ingrain to true when it is false", () => {
+      store.toggleAttackerIngrain()
+
+      expect(store.field().attackerSide.isIngrain).toBe(true)
+    })
+
+    it("should change attacker Ingrain to false when it is true", () => {
+      store.toggleAttackerIngrain()
+      store.toggleAttackerIngrain()
+
+      expect(store.field().attackerSide.isIngrain).toBe(false)
+    })
+
+    it("should change defender Aqua Ring to true when it is false", () => {
+      store.toggleDefenderAquaRing()
+
+      expect(store.field().defenderSide.isAquaRing).toBe(true)
+    })
+
+    it("should change defender Aqua Ring to false when it is true", () => {
+      store.toggleDefenderAquaRing()
+      store.toggleDefenderAquaRing()
+
+      expect(store.field().defenderSide.isAquaRing).toBe(false)
+    })
+
+    it("should change defender Ingrain to true when it is false", () => {
+      store.toggleDefenderIngrain()
+
+      expect(store.field().defenderSide.isIngrain).toBe(true)
+    })
+
+    it("should change defender Ingrain to false when it is true", () => {
+      store.toggleDefenderIngrain()
+      store.toggleDefenderIngrain()
+
+      expect(store.field().defenderSide.isIngrain).toBe(false)
+    })
+
     it("should change attacker Stealth Rock to true when it is false", () => {
       store.toggleAttackerStealthRock()
 

@@ -243,6 +243,8 @@ export interface StateSide {
   isProtected?: boolean
   isSeeded?: boolean
   isAlternatingProtect?: boolean
+  isAquaRing?: boolean
+  isIngrain?: boolean
   isSaltCured?: boolean
   isTailwind?: boolean
   isHelpingHand?: boolean
