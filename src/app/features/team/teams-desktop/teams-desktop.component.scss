@@ -23,6 +23,14 @@
 .help-label {
   font-size: var(--font-size-sm);
   opacity: 0.85;
+
+  &:lang(ja) {
+    word-break: auto-phrase;
+  }
+
+  &:lang(zh) {
+    word-break: normal;
+  }
 }
 
 .team-name-input {

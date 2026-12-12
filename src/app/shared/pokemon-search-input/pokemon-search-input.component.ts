@@ -5,13 +5,17 @@ import { MatIcon } from "@angular/material/icon"
   selector: "app-pokemon-search-input",
   imports: [MatIcon],
   templateUrl: "./pokemon-search-input.component.html",
-  styleUrl: "./pokemon-search-input.component.scss"
+  styleUrl: "./pokemon-search-input.component.scss",
+  host: {
+    "[class.fit-content]": "fitContent()"
+  }
 })
 export class PokemonSearchInputComponent {
   value = input.required<string>()
   ariaLabel = input.required<string>()
   dataCy = input.required<string>()
   searching = input(false)
+  fitContent = input(false)
 
   pressed = output<MouseEvent>()
   cleared = output()

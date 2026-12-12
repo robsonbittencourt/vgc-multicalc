@@ -22,6 +22,7 @@
 
     <div class="attacker-header" [hidden]="overlay.kind() === 'moves' || overlay.kind() === 'abilities' || overlay.kind() === 'items'">
       <app-pokemon-search-input
+        [fitContent]="true"
         #pokemonInput
         [value]="inputDisplay() | localizeName: 'pokemon'"
         [searching]="overlay.kind() === 'pokemon'"
@@ -35,10 +36,12 @@
           <app-close-table-button data-cy="close-pokemon-table" (click)="onClosePokemonTable()" />
         } @else {
           <app-save-set-button [pokemonId]="currentPokemon().id" displayMode="button" (openPokemonTable)="overlay.open('pokemon')" />
-          @if (!store.isEditingCustomSet()) {
-            <app-import-pokemon-button (pokemonImportedEvent)="importPokemon($event)" />
-          }
-          <app-export-pokemon-button [pokemonId]="currentPokemon().id" />
+          <div class="attacker-io">
+            @if (!store.isEditingCustomSet()) {
+              <app-import-pokemon-button (pokemonImportedEvent)="importPokemon($event)" />
+            }
+            <app-export-pokemon-button [pokemonId]="currentPokemon().id" />
+          </div>
         }
       </div>
     </div>

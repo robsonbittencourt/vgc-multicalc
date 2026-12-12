@@ -86,7 +86,7 @@
   .button-group {
     display: flex;
     flex-wrap: wrap;
-    gap: var(--space-xs);
+    gap: 0;
   }
 
   .field-subtitle {
@@ -98,4 +98,21 @@
   .field-container {
     margin-top: var(--space-2xl);
   }
+}
+
+.spikes-group ::ng-deep .mat-button-toggle-label-content {
+  padding: 0 var(--space-sm);
+}
+
+.button-group {
+  row-gap: 0;
+}
+
+.button-group mat-button-toggle {
+  border-top: 1px solid var(--mat-button-toggle-divider-color);
+  margin-top: -1px;
+}
+
+.button-group mat-button-toggle + mat-button-toggle {
+  margin-left: -1px;
 }
