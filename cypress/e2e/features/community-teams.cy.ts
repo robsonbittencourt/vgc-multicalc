@@ -1,11 +1,13 @@
 import { deletedTeam, fakeCommunityTeamsBackend, SUBMITTED_PASTE_ID, submittedTeam, useSignalsSent } from "@cy-support/community-teams-backend"
 import { CommunityTeams } from "@page-object/community-teams"
 import { Header } from "@page-object/header"
+import { PastePage } from "@page-object/paste-page"
 import { Snackbar } from "@page-object/snackbar"
 
 const header = new Header()
 const teams = new CommunityTeams()
 const snackbar = new Snackbar()
+const pastePage = new PastePage()
 
 const RAIN = [
   "Pelipper @ Damp Rock\nAbility: Drizzle\nEVs: 2 HP / 32 SpA\nModest Nature\n- Hurricane\n- Weather Ball\n- Tailwind\n- Protect",
@@ -46,6 +48,15 @@ describe("Community teams list", () => {
 
   it("Should start the side lists empty when nothing was submitted or used", () => {
     teams.recentTeamsAreEmpty().mostViewedIsEmpty()
+  })
+
+  it("Should keep the language chosen in an open team when going back to the list", () => {
+    teams.openFirstRow()
+    pastePage.selectLanguage("es").copyLinkButtonIs("Copiar enlace del paste")
+
+    teams.backToTeams()
+
+    header.selectedLanguageIs("es")
   })
 
   it("Should send one use signal per team per day", () => {

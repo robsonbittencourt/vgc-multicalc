@@ -47,6 +47,32 @@ export class PastePage {
     return this
   }
 
+  selectLanguage(language: string): PastePage {
+    cy.get(`[data-cy="paste-language-${language}"]`).click()
+    return this.selectedLanguageIs(language)
+  }
+
+  selectedLanguageIs(language: string): PastePage {
+    cy.get(`[data-cy="paste-language-${language}"]`).should("have.attr", "aria-pressed", "true")
+    return this
+  }
+
+  selectLanguageOnMobile(label: string): PastePage {
+    cy.get('[data-cy="paste-language-select"] [data-cy="input-select"]').click()
+    cy.get("mat-option").contains(label).click()
+    return this.selectedLanguageOnMobileIs(label)
+  }
+
+  selectedLanguageOnMobileIs(label: string): PastePage {
+    cy.get('[data-cy="paste-language-select"] [data-cy="input-select"]').should("contain.text", label)
+    return this
+  }
+
+  copyLinkButtonIs(label: string): PastePage {
+    cy.get('[data-cy="paste-copy-link"]').should("contain.text", label)
+    return this
+  }
+
   openInCalcAsMyTeam() {
     this.openInNewCalcTab('[data-cy="paste-open-in-calc"]')
   }

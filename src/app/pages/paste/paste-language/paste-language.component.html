@@ -1,0 +1,11 @@
+@if (isDesktop()) {
+  <div class="languages" role="group" [attr.aria-label]="'Language' | t">
+    @for (option of options; track option.value) {
+      <button class="language" type="button" [class.selected]="language() === option.value" [attr.aria-pressed]="language() === option.value" (click)="select(option.value)" [attr.data-cy]="'paste-language-' + option.value">
+        {{ option.label }}
+      </button>
+    }
+  </div>
+} @else {
+  <app-input-select class="language-select" [value]="language()" [allValues]="selectOptions" [translateValues]="false" (valueChange)="select($event)" data-cy="paste-language-select" />
+}

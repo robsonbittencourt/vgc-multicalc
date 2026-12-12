@@ -7,6 +7,7 @@ import { Title } from "@angular/platform-browser"
 import { ActivatedRoute, Router, RouterLink } from "@angular/router"
 import { TeamsService } from "@features/team/teams.service"
 import { buildPasteCards, sharedTeamPokemon, unlockErrorMessage, unreadablePasteMessage } from "@pages/paste/paste-view"
+import { PasteLanguageComponent } from "@pages/paste/paste-language/paste-language.component"
 import { InputComponent } from "@shared/input/input.component"
 import { CopyButtonComponent } from "@shared/copy-button/copy-button.component"
 import { PasteCardComponent } from "@shared/paste-card/paste-card.component"
@@ -22,7 +23,7 @@ import { declaredTera, pasteTeamName, SharedTeam } from "@store/paste/shared-tea
 import { uuid } from "@multicalc/utils"
 import { TranslatePipe } from "@shared/localize/translate.pipe"
 import { LanguageStore } from "@store/language-store"
-import { translateTo } from "@app/i18n/ui-text"
+import { Translate, translateTo } from "@app/i18n/ui-text"
 
 type PasteState = "loading" | "locked" | "ready" | "not-found" | "unavailable" | "unreadable"
 
@@ -30,7 +31,7 @@ type PasteState = "loading" | "locked" | "ready" | "not-found" | "unavailable" |
   selector: "app-paste-page",
   templateUrl: "./paste-page.component.html",
   styleUrl: "./paste-page.component.scss",
-  imports: [MatButton, MatIcon, RouterLink, InputComponent, PasteCardComponent, NgTemplateOutlet, CopyButtonComponent, TranslatePipe]
+  imports: [MatButton, MatIcon, RouterLink, InputComponent, PasteCardComponent, PasteLanguageComponent, NgTemplateOutlet, CopyButtonComponent, TranslatePipe]
 })
 export class PastePageComponent implements OnInit {
   private route = inject(ActivatedRoute)
@@ -53,13 +54,17 @@ export class PastePageComponent implements OnInit {
   pokemon = signal<Pokemon[]>([])
   password = signal("")
   unlocking = signal(false)
-  unlockError = signal("")
-  unreadableMessage = signal("")
+  unlockError = signal<((translate: Translate) => string) | null>(null)
+  unreadableError = signal<unknown>(null)
 
   cards = computed(() => buildPasteCards(this.pokemon(), this.team()?.useSpsMode ?? true, declaredTera(this.team()?.showdown ?? "")))
   teamName = computed(() => (this.team() ? pasteTeamName(this.team()!) : ""))
+  unlockErrorText = computed(() => this.unlockError()?.(this.translate()) ?? "")
+  unreadableMessage = computed(() => unreadablePasteMessage(this.unreadableError(), this.translate()))
+  languageBesideTitle = computed(() => !this.deviceDetector.isDesktop() && !this.titleAction())
   showTera = computed(() => this.featureFlags.teraType())
 
+  private translate = computed(() => translateTo(this.languageStore.language()))
   private id = ""
   private stub: ProtectedPasteStub | null = null
 
@@ -100,7 +105,7 @@ export class PastePageComponent implements OnInit {
     try {
       this.pokemon.set(await sharedTeamPokemon(team))
     } catch (error) {
-      this.unreadableMessage.set(unreadablePasteMessage(error, translateTo(this.languageStore.language())))
+      this.unreadableError.set(error)
       this.state.set("unreadable")
       return
     }
@@ -116,7 +121,7 @@ export class PastePageComponent implements OnInit {
 
   async unlock() {
     this.unlocking.set(true)
-    this.unlockError.set("")
+    this.unlockError.set(null)
 
     try {
       const keys = await derivePasteKeys(this.password(), this.stub!.kdf)
@@ -125,7 +130,7 @@ export class PastePageComponent implements OnInit {
       if (team) {
         await this.show(team)
       } else {
-        this.unlockError.set("Could not open the paste. Try again.")
+        this.unlockError.set(translate => translate("Could not open the paste. Try again."))
       }
     } catch (error) {
       this.unlockError.set(this.unlockFailure(error))
@@ -134,13 +139,13 @@ export class PastePageComponent implements OnInit {
     }
   }
 
-  private unlockFailure(error: unknown): string {
-    if (error instanceof WrongPasswordError) return unlockErrorMessage(true, translateTo(this.languageStore.language()), error.retryAfter)
-    if (error instanceof PasteLockedError) return unlockErrorMessage(false, translateTo(this.languageStore.language()), error.retryAfter)
+  private unlockFailure(error: unknown): (translate: Translate) => string {
+    if (error instanceof WrongPasswordError) return translate => unlockErrorMessage(true, translate, error.retryAfter)
+    if (error instanceof PasteLockedError) return translate => unlockErrorMessage(false, translate, error.retryAfter)
 
     console.error(error)
 
-    return "Could not open the paste. Try again."
+    return translate => translate("Could not open the paste. Try again.")
   }
 
   copyLink() {

@@ -1,0 +1,37 @@
+:host {
+  display: block;
+  flex-shrink: 0;
+}
+
+.languages {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+}
+
+.language {
+  flex-grow: 1;
+  padding: var(--space-sm);
+  background-color: var(--widget-background);
+  color: var(--text);
+  border: none;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  font-family: inherit;
+  font-size: var(--font-size-sm);
+  white-space: nowrap;
+
+  &:hover:not(.selected) {
+    background-color: var(--highlight);
+    color: var(--highlight-contrast);
+  }
+
+  &.selected {
+    background-color: var(--primary);
+    color: var(--primary-contrast);
+  }
+}
+
+.language-select {
+  width: 12em;
+}

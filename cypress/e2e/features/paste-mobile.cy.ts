@@ -55,6 +55,16 @@ describe("Create a paste from the menu on mobile", MOBILE_SUITE, () => {
     pastePage.teamNameIs("Sun Room").pokemonAre(["Incineroar"]).openInCalcAsMyTeamOnMobile()
   })
 
+  it("Should change the language of the paste and keep it after a reload", () => {
+    createPaste.typeText(INCINEROAR).create()
+
+    createPaste.openCreatedPaste().selectedLanguageOnMobileIs("English").selectLanguageOnMobile("日本語").pokemonAre(["ガオガエン"])
+
+    cy.reload()
+
+    pastePage.selectedLanguageOnMobileIs("日本語").pokemonAre(["ガオガエン"])
+  })
+
   it("Should protect the paste with a password", () => {
     createPaste.typeText(INCINEROAR).protectWith("pika").create()
 

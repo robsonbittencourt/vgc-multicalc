@@ -155,3 +155,41 @@ describe("Open a paste in the calc as opponents", () => {
     teamsWidget.teamBoxDoesNotExist("Sun Room")
   })
 })
+
+describe("Change the language of a paste", () => {
+  beforeEach(() => {
+    watchPasteCreation()
+    header.openCreatePaste()
+  })
+
+  it("Should translate the whole page and keep the language after a reload", () => {
+    createPaste.typeText(INCINEROAR).create()
+    createPaste.openCreatedPaste().selectedLanguageIs("en").selectLanguage("ja")
+
+    pastePage.pokemonAre(["ガオガエン"]).cardsContain("ねこだまし").cardsContain("オボンのみ").cardsDoNotContain("Fake Out")
+
+    pastePage.selectLanguage("es").cardsContain("Sorpresa").copyLinkButtonIs("Copiar enlace del paste")
+
+    cy.reload()
+
+    pastePage.selectedLanguageIs("es").cardsContain("Sorpresa").copyLinkButtonIs("Copiar enlace del paste")
+  })
+
+  it("Should open in the language of the site and keep the one chosen in the paste when leaving it", () => {
+    createPaste.typeText(INCINEROAR).create()
+    createPaste.openCreatedPaste()
+    header.selectLanguage("es")
+
+    pastePage.selectedLanguageIs("es").selectLanguage("ja").pokemonAre(["ガオガエン"])
+
+    header.openTeamVsMany()
+    header.selectedLanguageIs("ja")
+  })
+
+  it("Should translate the password screen and its error", () => {
+    createPaste.typeText(INCINEROAR).protectWith("pika").create()
+    createPaste.openCreatedPaste().isLocked().unlock("nope").unlockErrorIs("Wrong password.")
+
+    pastePage.selectLanguage("es").unlockErrorIs("Contraseña incorrecta.").unlock("pika").selectedLanguageIs("es").cardsContain("Sorpresa")
+  })
+})

@@ -10,13 +10,16 @@
       <p class="status" data-cy="paste-loading">{{ "Loading paste..." | t }}</p>
     }
     @case ("locked") {
+      <div class="content">
+        <app-paste-language class="language-row" />
+      </div>
       <form class="unlock" (submit)="$event.preventDefault(); unlock()" data-cy="paste-locked">
         <h1>{{ "This paste is protected" | t }}</h1>
         <p>{{ "Enter the password to view the team." | t }}</p>
         <app-input label="Password" leftLabel type="password" autocomplete="off" [(value)]="password" data-cy="paste-password" />
         <button mat-flat-button class="open-in-calc" type="submit" [disabled]="unlocking() || !password()" data-cy="paste-unlock">{{ (unlocking() ? "Unlocking..." : "Unlock") | t }}</button>
-        @if (unlockError()) {
-          <p class="unlock-error" role="alert" data-cy="paste-unlock-error">{{ unlockError() | t }}</p>
+        @if (unlockErrorText(); as error) {
+          <p class="unlock-error" role="alert" data-cy="paste-unlock-error">{{ error }}</p>
         }
       </form>
     }
@@ -34,7 +37,7 @@
     }
     @case ("unreadable") {
       <div class="status" data-cy="paste-unreadable">
-        <p>{{ unreadableMessage() | t }}</p>
+        <p>{{ unreadableMessage() }}</p>
         <a routerLink="/">{{ "Return to home" | t }}</a>
       </div>
     }
@@ -45,7 +48,13 @@
           @if (titleAction()) {
             <ng-container [ngTemplateOutlet]="titleAction()!" />
           }
+          @if (languageBesideTitle()) {
+            <app-paste-language />
+          }
         </div>
+        @if (!languageBesideTitle()) {
+          <app-paste-language class="language-row" />
+        }
 
         <section class="cards">
           @for (card of cards(); track $index) {

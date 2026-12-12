@@ -61,6 +61,10 @@
   font-size: var(--font-size-2xl);
 }
 
+.language-row {
+  padding-top: var(--space-md);
+}
+
 .actions {
   display: flex;
   flex-wrap: wrap;
