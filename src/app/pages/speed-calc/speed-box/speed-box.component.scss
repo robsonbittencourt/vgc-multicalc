@@ -25,6 +25,10 @@
   --sprite-size: var(--sprite-md);
 }
 
+.pokemon-image label {
+  line-height: 1.2;
+}
+
 .actual {
   background-color: var(--highlight);
 }

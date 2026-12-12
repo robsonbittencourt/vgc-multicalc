@@ -112,7 +112,7 @@ export const UI_TEXTS: Record<string, string> = {
   "Chance to wake up": "Chance de se réveiller",
   "Choice Scarf": "Mouchoir Choix",
   Clear: "Effacer",
-  "Clear {points}": "Effacer les {points}",
+  "Clear {points}": "Effacer {points}",
   Close: "Fermer",
   "Close or use Esc": "Fermer ou utiliser Échap",
   Collapse: "Réduire",

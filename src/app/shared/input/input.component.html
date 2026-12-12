@@ -1,5 +1,5 @@
 <div class="input-column" [ngClass]="{ 'input-row': leftLabel() }">
-  <label>{{ label() | t }}</label>
+  <label>{{ label() | t }}<ng-content select="[labelSuffix]" /></label>
   @if (type() === "password") {
     <div class="password-field">
       <ng-container [ngTemplateOutlet]="field" />

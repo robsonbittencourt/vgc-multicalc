@@ -183,7 +183,8 @@ app-save-set-button {
     width: auto;
   }
 
-  &:has(app-toxic-counter-combo-box) {
+  &:has(app-toxic-counter-combo-box),
+  &:has(.mega-icon-wrapper-mobile) {
     gap: var(--space-sm);
   }
 }
@@ -239,6 +240,10 @@ app-save-set-button {
   gap: var(--space-sm);
   flex: 1 1 0;
   min-width: 0;
+
+  &:has(.mega-icon-wrapper-mobile) {
+    flex-grow: 1.25;
+  }
 }
 
 .mega-icon-wrapper-mobile {
@@ -311,7 +316,7 @@ app-save-set-button {
 }
 
 .combo-status {
-  flex: 1 1 0;
+  flex: 1.125 1 0;
   min-width: 0;
   overflow: hidden;
 }

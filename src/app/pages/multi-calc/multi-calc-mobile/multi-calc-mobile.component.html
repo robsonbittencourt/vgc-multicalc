@@ -7,6 +7,7 @@
     @if (editingPokemon() || addingPokemon()) {
       <div class="attacker-header" [hidden]="overlay.kind() === 'moves' || overlay.kind() === 'abilities' || overlay.kind() === 'items'">
         <app-pokemon-search-input
+          [fitContent]="true"
           #pokemonInput
           [value]="editingPokemonName()"
           [searching]="overlay.kind() === 'pokemon'"
@@ -20,12 +21,14 @@
             <app-close-table-button data-cy="close-pokemon-table" (click)="onClosePokemonTable()" />
           } @else {
             <app-save-set-button [pokemonId]="effectiveEditingId()!" displayMode="button" (openPokemonTable)="overlay.open('pokemon')" />
-            @if (!store.isEditingCustomSet()) {
-              <app-import-pokemon-button [show]="canImportPokemon()" (pokemonImportedEvent)="onHeaderImport($event)" />
-            }
-            @if (!isAddMode()) {
-              <app-export-pokemon-button [pokemonId]="effectiveEditingId()!" />
-            }
+            <div class="attacker-io">
+              @if (!store.isEditingCustomSet()) {
+                <app-import-pokemon-button [show]="canImportPokemon()" (pokemonImportedEvent)="onHeaderImport($event)" />
+              }
+              @if (!isAddMode()) {
+                <app-export-pokemon-button [pokemonId]="effectiveEditingId()!" />
+              }
+            </div>
           }
         </div>
       </div>

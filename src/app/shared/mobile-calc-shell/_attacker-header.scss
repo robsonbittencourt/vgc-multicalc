@@ -2,16 +2,37 @@
   position: relative;
   z-index: 10;
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-end;
   gap: var(--space-sm);
   padding: var(--space-lg) var(--space-md) var(--space-sm) var(--space-md);
   background-color: var(--background);
+
+  > app-pokemon-search-input {
+    flex: 1 0 6em;
+    margin-right: auto;
+  }
+
+  @supports (field-sizing: content) {
+    > app-pokemon-search-input.fit-content {
+      flex: 1 0 auto;
+      min-width: 6em;
+      max-width: none;
+    }
+  }
 }
 
 .attacker-actions {
+  display: contents;
+}
+
+.attacker-io {
   display: flex;
   align-items: center;
   gap: var(--space-sm);
-  flex-shrink: 0;
+
+  &:empty {
+    display: none;
+  }
 }

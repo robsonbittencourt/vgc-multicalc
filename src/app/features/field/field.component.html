@@ -21,7 +21,7 @@
           <mat-button-toggle [checked]="fieldStore.attackerSide().isFriendGuard" (change)="fieldStore.toggleAttackerFriendGuard()" data-cy="friend-guard-attacker">{{ "Friend Guard" | t }}</mat-button-toggle>
         </mat-button-toggle-group>
 
-        <mat-button-toggle-group class="button-group" [hideSingleSelectionIndicator]="true">
+        <mat-button-toggle-group class="button-group spikes-group" [hideSingleSelectionIndicator]="true">
           <mat-button-toggle class="max-width" [checked]="fieldStore.attackerSide().spikes === 3" (change)="fieldStore.toggleAttackerSpikes3()" data-cy="three-spikes-attacker">{{ "3 spikes" | t }}</mat-button-toggle>
           <mat-button-toggle class="max-width" [checked]="fieldStore.attackerSide().spikes === 2" (change)="fieldStore.toggleAttackerSpikes2()" data-cy="two-spikes-attacker">2</mat-button-toggle>
           <mat-button-toggle class="max-width" [checked]="fieldStore.attackerSide().spikes === 1" (change)="fieldStore.toggleAttackerSpikes1()" data-cy="one-spikes-attacker">1</mat-button-toggle>
@@ -177,7 +177,7 @@
           <mat-button-toggle [checked]="fieldStore.defenderSide().isFriendGuard" (change)="fieldStore.toggleDefenderFriendGuard()" data-cy="friend-guard-defender">{{ "Friend Guard" | t }}</mat-button-toggle>
         </mat-button-toggle-group>
 
-        <mat-button-toggle-group class="button-group" [hideSingleSelectionIndicator]="true">
+        <mat-button-toggle-group class="button-group spikes-group" [hideSingleSelectionIndicator]="true">
           <mat-button-toggle class="max-width" [checked]="fieldStore.defenderSide().spikes === 3" (change)="fieldStore.toggleDefenderSpikes3()" data-cy="three-spikes-defender">{{ "3 spikes" | t }}</mat-button-toggle>
           <mat-button-toggle class="max-width" [checked]="fieldStore.defenderSide().spikes === 2" (change)="fieldStore.toggleDefenderSpikes2()" data-cy="two-spikes-defender">2</mat-button-toggle>
           <mat-button-toggle class="max-width" [checked]="fieldStore.defenderSide().spikes === 1" (change)="fieldStore.toggleDefenderSpikes1()" data-cy="one-spikes-defender">1</mat-button-toggle>

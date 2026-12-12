@@ -67,10 +67,11 @@
           (selected)="itemSelectorOnClick()"
           (lostFocus)="itemSelectorLostFocus()"
           [emptyFallbackValue]="withoutItem | localizeName: 'items'"
-          data-cy="item" />
-        @if (hasDuplicateItem()) {
-          <mat-icon class="duplicate-item-warning" [matTooltip]="'This item is already used by another team member' | t" matTooltipPosition="above" [matTooltipShowDelay]="300" data-cy="duplicate-item-warning">warning</mat-icon>
-        }
+          data-cy="item">
+          @if (hasDuplicateItem()) {
+            <mat-icon labelSuffix class="duplicate-item-warning" [matTooltip]="'This item is already used by another team member' | t" matTooltipPosition="above" [matTooltipShowDelay]="300" data-cy="duplicate-item-warning">warning</mat-icon>
+          }
+        </app-input>
       </div>
     </div>
 

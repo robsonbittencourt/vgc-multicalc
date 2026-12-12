@@ -115,3 +115,9 @@ mat-chip-option {
 :host ::ng-deep .mat-mdc-standard-chip .mat-mdc-chip-action-label {
   overflow: hidden;
 }
+
+@media (min-width: 1280px) and (max-width: 1365px) {
+  :host ::ng-deep .typed-chip .mdc-evolution-chip__action--primary {
+    padding-right: var(--space-sm);
+  }
+}
