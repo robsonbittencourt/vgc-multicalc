@@ -11,9 +11,11 @@ import { HowToUseSubpageSeo } from "@pages/how-to-use/how-to-use-subpage/how-to-
   styleUrl: "./how-to-use-teams.component.scss"
 })
 export class HowToUseTeamsComponent extends HowToUseSubpageSeo {
-  protected readonly pageTitle = "Teams — How to Use VGC Multi Calc"
-  protected readonly pageDescription = "Find Pokémon Champions tournament teams with full sets, Stat Points and replica codes, and load them into the calc."
-  protected readonly pageSlug = "teams"
+  protected readonly page = {
+    path: "/how-to-use/teams",
+    title: "Teams — How to Use VGC Multi Calc",
+    description: "Find Pokémon Champions tournament teams with full sets, Stat Points and replica codes, and load them into the calc."
+  }
 
   protected readonly content: HowToUseContent = {
     en: HowToUseTeamsEnComponent,

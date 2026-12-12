@@ -794,5 +794,69 @@ export const UI_TEXTS: Record<string, string> = {
   Implemented: "Implementado",
   "You Wrote": "Você Escreveu",
   Reply: "Resposta",
-  "Reply image": "Imagem da resposta"
+  "Reply image": "Imagem da resposta",
+  "Pokémon Damage Calculator for Champions & VGC — VGC Multi Calc": "Calculadora de dano Pokémon para Champions e VGC — VGC Multi Calc",
+  "Free Pokémon damage calculator for Pokémon Champions and VGC. Calc your whole team against the meta at once, optimize SPs and EVs, and see KO chances. No ads.":
+    "Calculadora de dano Pokémon gratuita para Pokémon Champions e VGC. Calcule seu time inteiro contra o meta de uma vez, otimize SPs e EVs e veja a chance de KO. Sem anúncios.",
+  "Pokémon Damage Calculator — One vs One": "Calculadora de dano Pokémon — Um vs Um",
+  "Classic one-on-one Pokémon damage calculator for Pokémon Champions and VGC. Detailed side-by-side analysis with EVs, Natures, abilities and damage rolls.":
+    "A calculadora de dano Pokémon clássica, um contra um, para Pokémon Champions e VGC. Análise detalhada com EVs, Natures, Abilities e rolls de dano.",
+  "Pokémon Damage Calculator — Team vs Many": "Calculadora de dano Pokémon — Time vs Vários",
+  "Calculate damage from one Pokémon against multiple targets at once. Multi-target damage calculator for Pokémon Champions and VGC Doubles.":
+    "Calcule o dano de um Pokémon contra vários alvos de uma vez. Calculadora de dano com vários alvos para Pokémon Champions e VGC Doubles.",
+  "Pokémon Damage Calculator — Many vs Team": "Calculadora de dano Pokémon — Vários vs Time",
+  "Calculate how much damage multiple Pokémon deal to a single target. Evaluate defensive durability across your entire team for Pokémon Champions and VGC.":
+    "Calcule quanto dano vários Pokémon causam em um único alvo. Avalie a resistência do seu time inteiro para Pokémon Champions e VGC.",
+  "Pokémon Champions Speed Tiers & Speed Calculator for VGC": "Speed tiers e calculadora de Speed do Pokémon Champions para VGC",
+  "Pokémon speed calculator for Pokémon Champions and VGC. Compare speed tiers, Tailwind, Trick Room and nature modifiers to master initiative order.":
+    "Calculadora de Speed para Pokémon Champions e VGC. Compare speed tiers, Tailwind, Trick Room e Natures para dominar a ordem de ação.",
+  "Pokémon Type Calculator for Champions & VGC": "Calculadora de tipos Pokémon para Champions e VGC",
+  "Pokémon type calculator for Pokémon Champions and VGC. Analyze offensive and defensive type coverage against your team.": "Calculadora de tipos Pokémon para Pokémon Champions e VGC. Analise a cobertura de tipos ofensiva e defensiva do seu time.",
+  "Pokémon Move Probability Calculator for Champions & VGC": "Calculadora de probabilidade de golpes Pokémon para Champions e VGC",
+  "Pokémon probability calculator for Pokémon Champions and VGC. Analyze move accuracy, consistency score, secondary effects, and game mechanic probabilities across multiple turns.":
+    "Calculadora de probabilidade para Pokémon Champions e VGC. Analise a precisão dos golpes, a consistência, os efeitos secundários e outras probabilidades do jogo em vários turnos.",
+  "Pokémon Champions VGC Teams — Replica Team Codes & IDs": "Times de Pokémon Champions para VGC — Replica Codes e Team IDs",
+  "Pokémon Champions replica teams from Regionals, Worlds and Global Challenges, with Team IDs, full sets and Stat Points. Open any team in the calc.":
+    "Times de Pokémon Champions de Regionais, Mundiais e Global Challenges, com Team ID, sets completos e Stat Points. Abra qualquer time na calculadora.",
+  "Create a Pokémon Team Paste for Champions & VGC": "Criar um Paste de time Pokémon para Champions e VGC",
+  "Create a shareable paste of your Pokémon Champions or VGC team from Showdown text. Choose SPs or EVs, share an open team sheet or protect it with a password, and open it in the calc.":
+    "Crie um paste do seu time de Pokémon Champions ou VGC a partir do texto do Showdown. Escolha SPs ou EVs, compartilhe o time sem os pontos ou proteja com senha, e abra na calculadora.",
+  "Create a Pokémon VGC Team List PDF": "Criar a Team List de Pokémon VGC em PDF",
+  "Fill the Play! Pokémon VG team list PDF from Showdown text or a PokePaste, VR Pastes or VGC Multi Calc paste link.": "Preencha o PDF da Team List do Play! Pokémon com o texto do Showdown ou um link do PokePaste, VR Pastes ou VGC Multi Calc.",
+  "Send Feedback to VGC Multi Calc": "Enviar feedback para o VGC Multi Calc",
+  "Report a bug or suggest an improvement for VGC Multi Calc, with screenshots.": "Relate um erro ou sugira uma melhoria para o VGC Multi Calc, com capturas de tela.",
+  "How to Use VGC Multi Calc: Guide & Features": "Como usar o VGC Multi Calc: guia e recursos",
+  "Learn how to use VGC Multi Calc: multi-target damage calcs, the SP Optimizer, speed tiers, type coverage, probabilities and tournament teams for Pokémon Champions and VGC.":
+    "Aprenda a usar o VGC Multi Calc: cálculos de dano contra vários alvos, o Otimizador de SP, speed tiers, cobertura de tipos, probabilidades e times de torneio para Pokémon Champions e VGC.",
+  "Learn how to use the One vs One damage calculator to analyze Pokémon matchups side by side, with full builds, moves, items and field state.":
+    "Aprenda a usar a calculadora de dano Um vs Um para analisar confrontos entre Pokémon, com builds completas, golpes, itens e estado do campo.",
+  "Learn how to evaluate your Pokémon's offensive damage against multiple targets at once for Pokémon Champions and VGC Doubles.": "Aprenda a avaliar o dano do seu Pokémon contra vários alvos de uma vez no Pokémon Champions e no VGC Doubles.",
+  "Learn how to test your Pokémon's defensive durability against multiple threats in the Pokémon Champions and VGC metagame.": "Aprenda a testar quanto o seu Pokémon aguenta contra várias ameaças do meta de Pokémon Champions e VGC.",
+  "Import Pokémon and teams from Pokémon Showdown and PokePaste into VGC Multi Calc with exact stats and spreads.": "Importe Pokémon e times do Pokémon Showdown e do PokePaste para o VGC Multi Calc com os stats e spreads exatos.",
+  "Export your sets in Pokémon Showdown format, share your team as a Paste or fill in the tournament Team List.": "Exporte seus sets no formato do Pokémon Showdown, compartilhe seu time como Paste ou preencha a Team List do torneio.",
+  "Learn how the SP Optimizer finds the fewest Stat Points needed to survive key attacks or to reach the KO you want.":
+    "Veja como o Otimizador de SP encontra o mínimo de Stat Points para sobreviver aos ataques importantes ou alcançar o KO que você quer.",
+  "Master VGC speed control: visualize speed tiers and effective Speed with Tailwind, Trick Room and other modifiers.": "Domine o speed control no VGC: speed tiers e Speed real com Tailwind, Trick Room e outros modificadores.",
+  "Use the Probability Calc and Consistency Score to analyze move accuracy and reliability in Pokémon Champions and VGC.":
+    "Use a Calc de Probabilidade e a pontuação de consistência para analisar a precisão e a confiabilidade dos golpes no Pokémon Champions e no VGC.",
+  "Analyze offensive coverage and defensive type matchups against specific teams to find weaknesses and strengths.": "Analise a cobertura ofensiva e defensiva contra times específicos para encontrar fraquezas e pontos fortes.",
+  "Find Pokémon Champions tournament teams with full sets, Stat Points and replica codes, and load them into the calc.": "Encontre times de torneio de Pokémon Champions com sets completos, Stat Points e Replica Codes, e carregue na calculadora.",
+  "Watch a complete video tutorial covering every feature of VGC Multi Calc, from basic damage calculation to advanced tools.":
+    "Assista a um vídeo tutorial completo com todos os recursos do VGC Multi Calc, do cálculo de dano básico às ferramentas avançadas.",
+  Home: "Início",
+  "How to Use": "Como usar",
+  "Speed Calculator": "Calculadora de Speed",
+  "Probability Calculator": "Calculadora de probabilidade",
+  "Type Calculator": "Calculadora de tipos",
+  "One vs One Damage Calculator — How to Use VGC Multi Calc": "Calculadora de dano Um vs Um — Como usar o VGC Multi Calc",
+  "Team vs Many — How to Use VGC Multi Calc": "Time vs Vários — Como usar o VGC Multi Calc",
+  "Many vs Team — How to Use VGC Multi Calc": "Vários vs Time — Como usar o VGC Multi Calc",
+  "Importing Data — How to Use VGC Multi Calc": "Importar Dados — Como usar o VGC Multi Calc",
+  "Exporting & Sharing — How to Use VGC Multi Calc": "Exportar e Compartilhar — Como usar o VGC Multi Calc",
+  "SP Optimizer — How to Use VGC Multi Calc": "Otimizador de SP — Como usar o VGC Multi Calc",
+  "Speed Calc — How to Use VGC Multi Calc": "Calc de Speed — Como usar o VGC Multi Calc",
+  "Probability Calc — How to Use VGC Multi Calc": "Calc de Probabilidade — Como usar o VGC Multi Calc",
+  "Type Calc — How to Use VGC Multi Calc": "Calc de Tipos — Como usar o VGC Multi Calc",
+  "Teams — How to Use VGC Multi Calc": "Times — Como usar o VGC Multi Calc",
+  "Video Tutorial — How to Use VGC Multi Calc": "Vídeo Tutorial — Como usar o VGC Multi Calc"
 }

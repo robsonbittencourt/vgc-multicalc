@@ -6,6 +6,8 @@
 /type-calc
 /probability-calc
 /paste
+/team-list
+/feedback
 /teams
 /how-to-use
 /how-to-use/video

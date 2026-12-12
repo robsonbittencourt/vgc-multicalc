@@ -1,12 +1,15 @@
 import { NgModule } from "@angular/core"
 import { LocationStrategy } from "@angular/common"
-import { RouterModule, Routes } from "@angular/router"
+import { RouteReuseStrategy, RouterModule, Routes } from "@angular/router"
+import { languagePrefix, URL_LANGUAGES } from "@app/i18n/language-path"
 import { PrerenderedTrailingSlashLocationStrategy } from "@app/services/prerendered-trailing-slash-location-strategy"
 import { UserDataResolver } from "@store/user-data/user-data-resolver"
 import { NotFoundPageComponent } from "@layout/not-found-page/not-found-page.component"
+import { languageGuard, rootLanguageGuard } from "@app/routes/language.guard"
+import { LanguageRouteReuseStrategy } from "@app/routes/language-route-reuse-strategy"
 import { pasteImportGuard } from "@app/routes/paste-import.guard"
 
-const appRoutes: Routes = [
+const pages: Routes = [
   { path: "", loadComponent: () => import("@app/routes/home-route.component").then(m => m.HomeRouteComponent) },
   { path: "one-vs-one", loadComponent: () => import("@app/routes/one-vs-one-route.component").then(m => m.OneVsOneRouteComponent) },
   { path: "team-vs-many", canActivate: [pasteImportGuard], loadComponent: () => import("@app/routes/team-vs-many-route.component").then(m => m.TeamVsManyRouteComponent) },
@@ -33,11 +36,23 @@ const appRoutes: Routes = [
       { path: "teams", loadComponent: () => import("@pages/how-to-use/how-to-use-teams/how-to-use-teams.component").then(m => m.HowToUseTeamsComponent) }
     ]
   },
-  { path: "data/:userDataId", loadComponent: () => import("@app/routes/user-data-route.component").then(m => m.UserDataRouteComponent), resolve: { userData: UserDataResolver } },
   { path: "paste", loadComponent: () => import("@app/routes/create-paste-route.component").then(m => m.CreatePasteRouteComponent) },
   { path: "team-list", loadComponent: () => import("@app/routes/team-list-route.component").then(m => m.TeamListRouteComponent) },
-  { path: "feedback", loadComponent: () => import("@app/routes/feedback-route.component").then(m => m.FeedbackRouteComponent) },
-  { path: "paste/:id", loadComponent: () => import("@app/routes/paste-route.component").then(m => m.PasteRouteComponent) },
+  { path: "feedback", loadComponent: () => import("@app/routes/feedback-route.component").then(m => m.FeedbackRouteComponent) }
+]
+
+const appRoutes: Routes = [
+  ...URL_LANGUAGES.map(language => ({ path: languagePrefix(language).slice(1), data: { languageRoot: true, language }, canActivate: [languageGuard], children: pages })),
+  {
+    path: "",
+    data: { languageRoot: true },
+    canActivateChild: [rootLanguageGuard],
+    children: [
+      ...pages,
+      { path: "data/:userDataId", loadComponent: () => import("@app/routes/user-data-route.component").then(m => m.UserDataRouteComponent), resolve: { userData: UserDataResolver } },
+      { path: "paste/:id", loadComponent: () => import("@app/routes/paste-route.component").then(m => m.PasteRouteComponent) }
+    ]
+  },
   { path: "404", component: NotFoundPageComponent },
   { path: "**", component: NotFoundPageComponent }
 ]
@@ -46,6 +61,9 @@ const appRoutes: Routes = [
   declarations: [],
   imports: [RouterModule.forRoot(appRoutes)],
   exports: [RouterModule],
-  providers: [{ provide: LocationStrategy, useClass: PrerenderedTrailingSlashLocationStrategy }]
+  providers: [
+    { provide: LocationStrategy, useClass: PrerenderedTrailingSlashLocationStrategy },
+    { provide: RouteReuseStrategy, useClass: LanguageRouteReuseStrategy }
+  ]
 })
 export class AppRoutingModule {}

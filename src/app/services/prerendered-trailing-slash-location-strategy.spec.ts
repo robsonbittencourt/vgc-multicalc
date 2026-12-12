@@ -110,6 +110,17 @@ describe("PrerenderedTrailingSlashLocationStrategy", () => {
     expect(urls).toEqual(["/speed-calc/", "/how-to-use/", "/how-to-use/video/"])
   })
 
+  it("should add the trailing slash to the pages of a language and to its home", () => {
+    const strategy = setup([
+      { path: "ja", children: APP_ROUTES.filter(route => !route.path?.includes(":")) },
+      { path: "", children: APP_ROUTES }
+    ])
+
+    const urls = ["/ja", "/ja/speed-calc", "/ja/how-to-use/video", "/ja?reg=M-D", "/speed-calc", "/paste/a1B2c3"].map(url => strategy.prepareExternalUrl(url))
+
+    expect(urls).toEqual(["/ja/", "/ja/speed-calc/", "/ja/how-to-use/video/", "/ja/?reg=M-D", "/speed-calc/", "/paste/a1B2c3"])
+  })
+
   it("should replace the browser url with the trailing slash while the router reads it without one", () => {
     setup()
     platformLocation.pathname = "/one-vs-one/"

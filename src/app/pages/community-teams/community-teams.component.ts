@@ -12,6 +12,7 @@ import { calcTeamPokemon, CommunityTeamView, pasteCalcPokemon, toCommunityTeamVi
 import { CommunityTeamSubmitComponent } from "@pages/community-teams/community-team-submit.component"
 import { TeamsService } from "@features/team/teams.service"
 import { CalcStore } from "@store/calc-store"
+import { LanguageUrlService } from "@app/services/language-url.service"
 import { DeviceDetectorService } from "@app/services/device-detector.service"
 import { SnackbarService } from "@app/services/snackbar.service"
 import { CopyButtonComponent } from "@shared/copy-button/copy-button.component"
@@ -96,6 +97,7 @@ const PLACEMENT_LABELS: Record<CommunityTeamPlacement, string> = { all: "", top8
 export class CommunityTeamsComponent {
   private route = inject(ActivatedRoute)
   private router = inject(Router)
+  private languageUrl = inject(LanguageUrlService)
   private location = inject(Location)
   private pasteService = inject(PasteService)
   communityTeams = inject(CommunityTeamsService)
@@ -445,7 +447,7 @@ export class CommunityTeamsComponent {
   eventLink(event: string): string {
     const queryParams = { reg: this.regulation() === this.defaultRegulation ? null : this.regulation(), event }
 
-    return this.location.prepareExternalUrl(this.router.serializeUrl(this.router.createUrlTree(["/teams"], { queryParams })))
+    return this.location.prepareExternalUrl(this.router.serializeUrl(this.router.createUrlTree([this.languageUrl.link("/teams")], { queryParams })))
   }
 
   selectRecentEvent(click: MouseEvent, event: string) {

@@ -1,6 +1,7 @@
 import { Component, inject, OnInit } from "@angular/core"
 import { Meta, Title } from "@angular/platform-browser"
 import { RouterLink } from "@angular/router"
+import { LanguageUrlService } from "@app/services/language-url.service"
 import { TranslatePipe } from "@shared/localize/translate.pipe"
 
 @Component({
@@ -10,6 +11,8 @@ import { TranslatePipe } from "@shared/localize/translate.pipe"
   imports: [RouterLink, TranslatePipe]
 })
 export class NotFoundPageComponent implements OnInit {
+  languageUrl = inject(LanguageUrlService)
+
   private meta = inject(Meta)
   private title = inject(Title)
 

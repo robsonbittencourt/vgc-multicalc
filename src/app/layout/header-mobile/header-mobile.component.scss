@@ -182,6 +182,8 @@ mat-divider {
 
 .menu-item {
   display: flex;
+  color: inherit;
+  text-decoration: none;
   align-items: center;
   gap: var(--space-lg);
   padding: var(--space-sm) var(--space-lg);

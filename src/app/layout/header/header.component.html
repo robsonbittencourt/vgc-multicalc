@@ -3,28 +3,28 @@
     <img class="slowking-icon" src="assets/icons/slowking.png" width="96" height="96" alt="VGC Multicalc" />
     <img class="icon" src="assets/icons/calc-72x72.png" width="72" height="72" alt="" />
     <h1 class="title">
-      <a class="title-link" routerLink="/" (click)="onOneVsOneClick()" data-cy="site-name">{{ "VGC Multi Calc" | t }}</a>
+      <a class="title-link" [routerLink]="languageUrl.link('/')" (click)="onOneVsOneClick()" data-cy="site-name">{{ "VGC Multi Calc" | t }}</a>
     </h1>
     <nav class="menu">
-      <a class="menu-option" [routerLink]="['/one-vs-one']" [ngClass]="{ 'active-menu-option': menuStore.oneVsOneActivated() }" (click)="onOneVsOneClick()" data-cy="one-vs-one">
+      <a class="menu-option" [routerLink]="languageUrl.link('/one-vs-one')" [ngClass]="{ 'active-menu-option': menuStore.oneVsOneActivated() }" (click)="onOneVsOneClick()" data-cy="one-vs-one">
         <span>{{ "One vs One" | t }}</span>
       </a>
-      <a class="menu-option" [routerLink]="['/team-vs-many']" [ngClass]="{ 'active-menu-option': menuStore.oneVsManyActivated() }" data-cy="team-vs-many">
+      <a class="menu-option" [routerLink]="languageUrl.link('/team-vs-many')" [ngClass]="{ 'active-menu-option': menuStore.oneVsManyActivated() }" data-cy="team-vs-many">
         <span>{{ "Team vs Many" | t }}</span>
       </a>
-      <a class="menu-option" [routerLink]="['/many-vs-team']" [ngClass]="{ 'active-menu-option': menuStore.manyVsOneActivated() }" (click)="onManyVsTeamClick()" data-cy="many-vs-team">
+      <a class="menu-option" [routerLink]="languageUrl.link('/many-vs-team')" [ngClass]="{ 'active-menu-option': menuStore.manyVsOneActivated() }" (click)="onManyVsTeamClick()" data-cy="many-vs-team">
         <span>{{ "Many vs Team" | t }}</span>
       </a>
-      <a class="menu-option" [routerLink]="['/speed-calc']" [ngClass]="{ 'active-menu-option': menuStore.speedCalcActivated() }" data-cy="speed-calc">
+      <a class="menu-option" [routerLink]="languageUrl.link('/speed-calc')" [ngClass]="{ 'active-menu-option': menuStore.speedCalcActivated() }" data-cy="speed-calc">
         <span>{{ "Speed Calc" | t }}</span>
       </a>
-      <a class="menu-option" [routerLink]="['/probability-calc']" [ngClass]="{ 'active-menu-option': menuStore.probabilityCalcActivated() }" data-cy="probability-calc">
+      <a class="menu-option" [routerLink]="languageUrl.link('/probability-calc')" [ngClass]="{ 'active-menu-option': menuStore.probabilityCalcActivated() }" data-cy="probability-calc">
         <span>{{ "Probability Calc" | t }}</span>
       </a>
-      <a class="menu-option" [routerLink]="['/type-calc']" [ngClass]="{ 'active-menu-option': menuStore.typeCalcActivated() }" data-cy="type-calc">
+      <a class="menu-option" [routerLink]="languageUrl.link('/type-calc')" [ngClass]="{ 'active-menu-option': menuStore.typeCalcActivated() }" data-cy="type-calc">
         <span>{{ "Type Calc" | t }}</span>
       </a>
-      <a class="menu-option" [routerLink]="['/teams']" [ngClass]="{ 'active-menu-option': menuStore.communityTeamsActivated() }" data-cy="teams">
+      <a class="menu-option" [routerLink]="languageUrl.link('/teams')" [ngClass]="{ 'active-menu-option': menuStore.communityTeamsActivated() }" data-cy="teams">
         <span>{{ "Teams" | t }}</span>
       </a>
     </nav>
@@ -118,7 +118,7 @@
             class="sprite-option"
             [class.selected]="languageStore.language() === option.value"
             [attr.aria-pressed]="languageStore.language() === option.value"
-            (click)="languageStore.updateLanguage(option.value)"
+            (click)="languageUrl.changeLanguage(option.value)"
             [attr.data-cy]="'language-' + option.value">
             <span class="unown-word">
               @for (letter of option.unown; track $index) {

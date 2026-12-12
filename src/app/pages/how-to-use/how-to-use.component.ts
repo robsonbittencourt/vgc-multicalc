@@ -1,16 +1,23 @@
-import { Component, inject, OnDestroy, OnInit } from "@angular/core"
+import { Component, effect, inject, OnDestroy } from "@angular/core"
 import { DOCUMENT } from "@angular/common"
 import { RouterLink } from "@angular/router"
-import { Meta, Title } from "@angular/platform-browser"
 import { MatCardModule } from "@angular/material/card"
 import { MatIconModule } from "@angular/material/icon"
 import { FieldStore } from "@store/field-store"
 import { FIELD_CONTEXT } from "@store/tokens/field-context.token"
 import { AutomaticFieldService } from "@store/automatic-field/automatic-field-service"
+import { LanguageStore } from "@store/language-store"
+import { JsonLdService } from "@app/services/json-ld.service"
+import { PageSeo, usePageSeo } from "@app/services/seo.service"
+import { translateTo } from "@app/i18n/ui-text"
 import { TranslatePipe } from "@shared/localize/translate.pipe"
 
-const TITLE = "How to Use VGC Multi Calc: Guide & Features"
-const DESCRIPTION = "Learn how to use VGC Multi Calc: multi-target damage calcs, the SP Optimizer, speed tiers, type coverage, probabilities and tournament teams for Pokémon Champions and VGC."
+const PAGE: PageSeo = {
+  path: "/how-to-use",
+  title: "How to Use VGC Multi Calc: Guide & Features",
+  description: "Learn how to use VGC Multi Calc: multi-target damage calcs, the SP Optimizer, speed tiers, type coverage, probabilities and tournament teams for Pokémon Champions and VGC.",
+  breadcrumb: { label: "How to Use", path: "/how-to-use" }
+}
 
 const FAQ = [
   {
@@ -32,8 +39,6 @@ const FAQ = [
     answer: "Yes. Pokémon Champions is the default mode, with its Regulations, Mega Evolutions, Stat Points and all available Pokémon, moves, abilities and items. Use the Champions / National Dex switch in the Menu to change modes."
   }
 ]
-const OG_IMAGE = "https://vgcmulticalc.com/assets/icons/calc-512x512.png"
-const URL = "https://vgcmulticalc.com/how-to-use/"
 
 @Component({
   selector: "app-how-to-use",
@@ -42,51 +47,25 @@ const URL = "https://vgcmulticalc.com/how-to-use/"
   styleUrl: "./how-to-use.component.scss",
   providers: [FieldStore, AutomaticFieldService, { provide: FIELD_CONTEXT, useValue: "how-to-use" }]
 })
-export class HowToUseComponent implements OnInit, OnDestroy {
+export class HowToUseComponent implements OnDestroy {
   readonly faq = FAQ
 
   private document = inject(DOCUMENT)
-  private meta = inject(Meta)
-  private title = inject(Title)
+  private jsonLd = inject(JsonLdService)
+  private languageStore = inject(LanguageStore)
 
-  ngOnInit() {
-    this.title.setTitle(TITLE)
-    this.meta.updateTag({ name: "description", content: DESCRIPTION })
-    this.meta.updateTag({ property: "og:title", content: TITLE })
-    this.meta.updateTag({ property: "og:description", content: DESCRIPTION })
-    this.meta.updateTag({ property: "og:url", content: URL })
-    this.meta.updateTag({ property: "og:type", content: "website" })
-    this.meta.updateTag({ property: "og:image", content: OG_IMAGE })
-    this.meta.updateTag({ name: "twitter:card", content: "summary_large_image" })
-    this.meta.updateTag({ name: "twitter:title", content: TITLE })
-    this.meta.updateTag({ name: "twitter:description", content: DESCRIPTION })
-    this.meta.updateTag({ name: "twitter:image", content: OG_IMAGE })
+  constructor() {
+    usePageSeo(() => PAGE)
 
-    let canonical = this.document.querySelector<HTMLLinkElement>('link[rel="canonical"]')
+    effect(() => {
+      const translate = translateTo(this.languageStore.language())
 
-    if (!canonical) {
-      canonical = this.document.createElement("link")
-      canonical.setAttribute("rel", "canonical")
-      this.document.head.appendChild(canonical)
-    }
-
-    canonical.setAttribute("href", URL)
-
-    const faqSchema = {
-      "@context": "https://schema.org",
-      "@type": "FAQPage",
-      mainEntity: FAQ.map(({ question, answer }) => ({ "@type": "Question", name: question, acceptedAnswer: { "@type": "Answer", text: answer } }))
-    }
-
-    const existing = this.document.getElementById("faq-schema")
-
-    if (existing) return
-
-    const script = this.document.createElement("script")
-    script.id = "faq-schema"
-    script.type = "application/ld+json"
-    script.text = JSON.stringify(faqSchema)
-    this.document.head.appendChild(script)
+      this.jsonLd.set("faq-schema", {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        mainEntity: FAQ.map(({ question, answer }) => ({ "@type": "Question", name: translate(question), acceptedAnswer: { "@type": "Answer", text: translate(answer) } }))
+      })
+    })
   }
 
   ngOnDestroy() {

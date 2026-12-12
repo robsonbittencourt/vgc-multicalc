@@ -123,10 +123,14 @@ export class LanguageStore extends signalStore(
   withState<LanguageState>({ language: "en" }),
   withMethods(store => {
     const document = inject(DOCUMENT)
+    let requested: Language = "en"
 
     return {
       async updateLanguage(language: Language) {
+        requested = language
+
         if (!loadedLanguages.has(language)) await loadLanguage(language as Exclude<Language, "en">)
+        if (requested !== language) return
 
         patchState(store, () => ({ language }))
         writeTopLevel({ language })

@@ -57,6 +57,14 @@ describe("Language Store", () => {
     expect(JSON.parse(localStorage.getItem("userData")!)).toEqual({ themeData: { theme: "dark" }, language: "es" })
   })
 
+  it("should keep the last language chosen when an earlier one finishes loading later", async () => {
+    const store = TestBed.inject(LanguageStore)
+
+    await Promise.all([store.updateLanguage("fr"), store.updateLanguage("en")])
+
+    expect([store.language(), JSON.parse(localStorage.getItem("userData")!), document.documentElement.lang]).toEqual(["en", { language: "en" }, "en"])
+  })
+
   it("should load the Latin American Spanish names and texts", async () => {
     const store = TestBed.inject(LanguageStore)
 

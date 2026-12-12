@@ -1,17 +1,17 @@
-import { DOCUMENT } from "@angular/common"
 import { Component, inject, OnInit } from "@angular/core"
-import { Meta, Title } from "@angular/platform-browser"
 import { SimpleCalcComponent } from "@pages/simple-calc/simple-calc/simple-calc.component"
 import { SimpleCalcMobileComponent } from "@pages/simple-calc/simple-calc-mobile/simple-calc-mobile.component"
 import { HeaderMobileComponent } from "@layout/header-mobile/header-mobile.component"
 import { HeaderComponent } from "@layout/header/header.component"
 import { MenuStore } from "@store/menu-store"
 import { DeviceDetectorService } from "@app/services/device-detector.service"
+import { PageSeo, usePageSeo } from "@app/services/seo.service"
 
-const TITLE = "Pokémon Damage Calculator for Champions & VGC — VGC Multi Calc"
-const DESCRIPTION = "Free Pokémon damage calculator for Pokémon Champions and VGC. Calc your whole team against the meta at once, optimize SPs and EVs, and see KO chances. No ads."
-const OG_IMAGE = "https://vgcmulticalc.com/assets/icons/calc-512x512.png"
-const URL = "https://vgcmulticalc.com/"
+const PAGE: PageSeo = {
+  path: "/",
+  title: "Pokémon Damage Calculator for Champions & VGC — VGC Multi Calc",
+  description: "Free Pokémon damage calculator for Pokémon Champions and VGC. Calc your whole team against the meta at once, optimize SPs and EVs, and see KO chances. No ads."
+}
 
 @Component({
   selector: "app-home-route",
@@ -32,40 +32,16 @@ const URL = "https://vgcmulticalc.com/"
 export class HomeRouteComponent implements OnInit {
   private menuStore = inject(MenuStore)
   private deviceDetectorService = inject(DeviceDetectorService)
-  private meta = inject(Meta)
-  private title = inject(Title)
-  private document = inject(DOCUMENT)
+
+  constructor() {
+    usePageSeo(() => PAGE)
+  }
 
   ngOnInit() {
     this.menuStore.enableOneVsOne()
-    this.title.setTitle(TITLE)
-    this.meta.updateTag({ name: "description", content: DESCRIPTION })
-    this.updateSocialTags()
   }
 
   isDesktop(): boolean {
     return this.deviceDetectorService.isDesktop()
-  }
-
-  private updateSocialTags() {
-    this.meta.updateTag({ property: "og:title", content: TITLE })
-    this.meta.updateTag({ property: "og:description", content: DESCRIPTION })
-    this.meta.updateTag({ property: "og:url", content: URL })
-    this.meta.updateTag({ property: "og:type", content: "website" })
-    this.meta.updateTag({ property: "og:image", content: OG_IMAGE })
-    this.meta.updateTag({ name: "twitter:card", content: "summary_large_image" })
-    this.meta.updateTag({ name: "twitter:title", content: TITLE })
-    this.meta.updateTag({ name: "twitter:description", content: DESCRIPTION })
-    this.meta.updateTag({ name: "twitter:image", content: OG_IMAGE })
-
-    let canonical = this.document.querySelector<HTMLLinkElement>('link[rel="canonical"]')
-
-    if (!canonical) {
-      canonical = this.document.createElement("link")
-      canonical.setAttribute("rel", "canonical")
-      this.document.head.appendChild(canonical)
-    }
-
-    canonical.setAttribute("href", URL)
   }
 }

@@ -790,5 +790,68 @@ export const UI_TEXTS: Record<string, string> = {
   Implemented: "対応済み",
   "You Wrote": "あなたのメッセージ",
   Reply: "返信",
-  "Reply image": "返信の画像"
+  "Reply image": "返信の画像",
+  "Pokémon Damage Calculator for Champions & VGC — VGC Multi Calc": "ポケモン ダメージ計算ツール｜ポケモンチャンピオンズ・VGC対応 — VGC Multi Calc",
+  "Free Pokémon damage calculator for Pokémon Champions and VGC. Calc your whole team against the meta at once, optimize SPs and EVs, and see KO chances. No ads.":
+    "Pokémon Champions（ポケモンチャンピオンズ）とVGCに対応した無料のポケモン ダメージ計算ツール。チーム全体と環境のポケモンをまとめて計算し、SP・EVの最適化や確定数・乱数の確認ができます。広告なし。",
+  "Pokémon Damage Calculator — One vs One": "ポケモン ダメージ計算 — 1対1",
+  "Classic one-on-one Pokémon damage calculator for Pokémon Champions and VGC. Detailed side-by-side analysis with EVs, Natures, abilities and damage rolls.":
+    "Pokémon ChampionsとVGCに対応した、定番の1対1ダメージ計算ツール。努力値、性格、特性、乱数を並べて詳しく確認できます。",
+  "Pokémon Damage Calculator — Team vs Many": "ポケモン ダメージ計算 — チーム対多数",
+  "Calculate damage from one Pokémon against multiple targets at once. Multi-target damage calculator for Pokémon Champions and VGC Doubles.":
+    "1匹のポケモンから複数の相手へのダメージをまとめて計算。Pokémon ChampionsとVGCのダブルバトルに対応した一括ダメージ計算ツールです。",
+  "Pokémon Damage Calculator — Many vs Team": "ポケモン ダメージ計算 — 多数対チーム",
+  "Calculate how much damage multiple Pokémon deal to a single target. Evaluate defensive durability across your entire team for Pokémon Champions and VGC.":
+    "複数のポケモンから1匹が受けるダメージをまとめて計算。Pokémon ChampionsとVGCに向けて、チーム全体の耐久を確認できます。",
+  "Pokémon Champions Speed Tiers & Speed Calculator for VGC": "ポケモンチャンピオンズ 素早さリスト・素早さ計算ツール（VGC対応）",
+  "Pokémon speed calculator for Pokémon Champions and VGC. Compare speed tiers, Tailwind, Trick Room and nature modifiers to master initiative order.":
+    "Pokémon ChampionsとVGCに対応した素早さ計算ツール。素早さリスト、おいかぜ、トリックルーム、性格補正を比べて、行動順を把握できます。",
+  "Pokémon Type Calculator for Champions & VGC": "ポケモン タイプ相性計算ツール｜ポケモンチャンピオンズ・VGC対応",
+  "Pokémon type calculator for Pokémon Champions and VGC. Analyze offensive and defensive type coverage against your team.": "Pokémon ChampionsとVGCに対応したタイプ相性計算ツール。チーム全体の攻撃面と防御面の相性を確認できます。",
+  "Pokémon Move Probability Calculator for Champions & VGC": "ポケモン 技の確率計算ツール｜ポケモンチャンピオンズ・VGC対応",
+  "Pokémon probability calculator for Pokémon Champions and VGC. Analyze move accuracy, consistency score, secondary effects, and game mechanic probabilities across multiple turns.":
+    "Pokémon ChampionsとVGCに対応した確率計算ツール。技の命中率、安定度スコア、追加効果など、複数ターンにわたる確率を確認できます。",
+  "Pokémon Champions VGC Teams — Replica Team Codes & IDs": "ポケモンチャンピオンズ VGCチーム一覧 — チームID・レンタルチーム",
+  "Pokémon Champions replica teams from Regionals, Worlds and Global Challenges, with Team IDs, full sets and Stat Points. Open any team in the calc.":
+    "リージョナル大会、世界大会、グローバルチャレンジのPokémon Championsチームを、チームID、セット、能力ポイント付きで掲載。どのチームも計算ツールで開けます。",
+  "Create a Pokémon Team Paste for Champions & VGC": "ポケモンのチームPasteを作成｜ポケモンチャンピオンズ・VGC対応",
+  "Create a shareable paste of your Pokémon Champions or VGC team from Showdown text. Choose SPs or EVs, share an open team sheet or protect it with a password, and open it in the calc.":
+    "ShowdownテキストからPokémon ChampionsやVGCのチームのPasteを作成して共有。SPかEVを選び、ポイントを隠した共有やパスワード保護もでき、計算ツールで開けます。",
+  "Create a Pokémon VGC Team List PDF": "ポケモンVGCのチームリストPDFを作成",
+  "Fill the Play! Pokémon VG team list PDF from Showdown text or a PokePaste, VR Pastes or VGC Multi Calc paste link.": "Showdownテキスト、またはPokePaste・VR Pastes・VGC Multi CalcのPasteリンクから、Play! PokémonのチームリストPDFに入力します。",
+  "Send Feedback to VGC Multi Calc": "VGC Multi Calcにフィードバックを送る",
+  "Report a bug or suggest an improvement for VGC Multi Calc, with screenshots.": "VGC Multi Calcの不具合の報告や改善の提案を、スクリーンショット付きで送れます。",
+  "How to Use VGC Multi Calc: Guide & Features": "VGC Multi Calcの使い方：ガイドと機能",
+  "Learn how to use VGC Multi Calc: multi-target damage calcs, the SP Optimizer, speed tiers, type coverage, probabilities and tournament teams for Pokémon Champions and VGC.":
+    "VGC Multi Calcの使い方ガイド。複数の相手への一括ダメージ計算、SPオプティマイザー、素早さリスト、タイプ相性、確率、大会チームをPokémon ChampionsとVGC向けに解説します。",
+  "Learn how to use the One vs One damage calculator to analyze Pokémon matchups side by side, with full builds, moves, items and field state.":
+    "1対1ダメージ計算の使い方。ビルド、技、持ち物、場の状態を設定して、ポケモン同士の対面を並べて確認できます。",
+  "Learn how to evaluate your Pokémon's offensive damage against multiple targets at once for Pokémon Champions and VGC Doubles.":
+    "自分のポケモンから複数の相手へのダメージをまとめて確認する方法を、Pokémon ChampionsとVGCのダブルバトル向けに解説します。",
+  "Learn how to test your Pokémon's defensive durability against multiple threats in the Pokémon Champions and VGC metagame.": "Pokémon ChampionsとVGCの環境で、自分のポケモンが複数の脅威にどこまで耐えられるかを確認する方法を解説します。",
+  "Import Pokémon and teams from Pokémon Showdown and PokePaste into VGC Multi Calc with exact stats and spreads.": "Pokémon ShowdownやPokePasteのポケモンとチームを、能力値と振り方そのままでVGC Multi Calcに取り込めます。",
+  "Export your sets in Pokémon Showdown format, share your team as a Paste or fill in the tournament Team List.": "セットをPokémon Showdown形式で出力したり、チームをPasteで共有したり、大会のチームリストに入力したりできます。",
+  "Learn how the SP Optimizer finds the fewest Stat Points needed to survive key attacks or to reach the KO you want.":
+    "SPオプティマイザーが、重要な攻撃に耐えるため、または狙った確定数を取るために必要な最小の能力ポイントを見つける仕組みを解説します。",
+  "Master VGC speed control: visualize speed tiers and effective Speed with Tailwind, Trick Room and other modifiers.": "VGCの素早さ操作を把握。素早さリストと、おいかぜやトリックルームなどを含めた実際の素早さを確認できます。",
+  "Use the Probability Calc and Consistency Score to analyze move accuracy and reliability in Pokémon Champions and VGC.": "確率計算と安定度スコアで、Pokémon ChampionsとVGCの技の命中率と安定性を確認できます。",
+  "Analyze offensive coverage and defensive type matchups against specific teams to find weaknesses and strengths.": "特定のチームに対する攻撃面と防御面の相性を確認し、弱点と強みを見つけます。",
+  "Find Pokémon Champions tournament teams with full sets, Stat Points and replica codes, and load them into the calc.": "Pokémon Championsの大会チームを、セット、能力ポイント、チームID付きで探して、計算ツールに読み込めます。",
+  "Watch a complete video tutorial covering every feature of VGC Multi Calc, from basic damage calculation to advanced tools.": "基本のダメージ計算から高度なツールまで、VGC Multi Calcの全機能を紹介する動画チュートリアルです。",
+  Home: "ホーム",
+  "How to Use": "使い方",
+  "Speed Calculator": "素早さ計算",
+  "Probability Calculator": "確率計算",
+  "Type Calculator": "タイプ計算",
+  "One vs One Damage Calculator — How to Use VGC Multi Calc": "1対1ダメージ計算 — VGC Multi Calcの使い方",
+  "Team vs Many — How to Use VGC Multi Calc": "チーム対多数 — VGC Multi Calcの使い方",
+  "Many vs Team — How to Use VGC Multi Calc": "多数対チーム — VGC Multi Calcの使い方",
+  "Importing Data — How to Use VGC Multi Calc": "データのインポート — VGC Multi Calcの使い方",
+  "Exporting & Sharing — How to Use VGC Multi Calc": "エクスポートと共有 — VGC Multi Calcの使い方",
+  "SP Optimizer — How to Use VGC Multi Calc": "SPオプティマイザー — VGC Multi Calcの使い方",
+  "Speed Calc — How to Use VGC Multi Calc": "素早さ計算 — VGC Multi Calcの使い方",
+  "Probability Calc — How to Use VGC Multi Calc": "確率計算 — VGC Multi Calcの使い方",
+  "Type Calc — How to Use VGC Multi Calc": "タイプ計算 — VGC Multi Calcの使い方",
+  "Teams — How to Use VGC Multi Calc": "チーム — VGC Multi Calcの使い方",
+  "Video Tutorial — How to Use VGC Multi Calc": "動画チュートリアル — VGC Multi Calcの使い方"
 }

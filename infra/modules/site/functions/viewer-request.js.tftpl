@@ -1,6 +1,7 @@
 var APEX_HOST = "${apex_host}"
 var WWW_HOST = "${www_host}"
 var PRERENDERED_ROUTES = ${prerendered_routes}
+var LANGUAGE_PREFIX = /^\/(es|es-419|ja|fr|de|it|ko|zh-hans|zh-hant|pt-br)(?=\/|$)/
 var CLIENT_ONLY_PREFIXES = ["/data/"]
 var MOVED_ROUTES = { "/how-to-use/ev-optimization": "/how-to-use/sp-optimizer/", "/how-to-use/ev-optimization/": "/how-to-use/sp-optimizer/" }
 
@@ -17,7 +18,7 @@ function handler(event) {
     return redirect(MOVED_ROUTES[uri] + serializeQuery(request.querystring))
   }
 
-  if (PRERENDERED_ROUTES.indexOf(uri) !== -1) {
+  if (isPrerendered(uri)) {
     return redirect(uri + "/" + serializeQuery(request.querystring))
   }
 
@@ -46,6 +47,12 @@ function redirect(location) {
     statusDescription: "Moved Permanently",
     headers: { location: { value: location } }
   }
+}
+
+function isPrerendered(uri) {
+  var path = uri.replace(LANGUAGE_PREFIX, "")
+
+  return PRERENDERED_ROUTES.indexOf(path) !== -1 || (path === "" && uri !== "")
 }
 
 function isClientOnly(uri) {

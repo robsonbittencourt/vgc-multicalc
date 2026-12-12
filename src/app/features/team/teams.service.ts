@@ -5,6 +5,7 @@ import { Router } from "@angular/router"
 import { CalcStore } from "@store/calc-store"
 import { Team, Pokemon } from "@multicalc/model"
 import { DeviceDetectorService } from "@app/services/device-detector.service"
+import { LanguageUrlService } from "@app/services/language-url.service"
 import { PasteOverlayService } from "@app/services/paste-overlay.service"
 import { SnackbarService } from "@app/services/snackbar.service"
 import { FeatureFlagsStore } from "@store/feature-flags-store"
@@ -25,6 +26,7 @@ export class TeamsService {
   private snackBar = inject(SnackbarService)
   private dialog = inject(MatDialog)
   private router = inject(Router)
+  private languageUrl = inject(LanguageUrlService)
   private featureFlags = inject(FeatureFlagsStore)
   private deviceDetector = inject(DeviceDetectorService)
   private pasteOverlay = inject(PasteOverlayService)
@@ -53,7 +55,7 @@ export class TeamsService {
     const pasteDraft = await buildPasteDraft(team.id, team.name, pokemon, shouldUseSps, this.featureFlags.teraType())
 
     if (this.deviceDetector.isDesktop()) {
-      this.router.navigate(["paste"], { state: { pasteDraft } })
+      this.router.navigate([this.languageUrl.link("paste")], { state: { pasteDraft } })
       return
     }
 

@@ -2,6 +2,7 @@ import { DOCUMENT, isPlatformBrowser } from "@angular/common"
 import { Component, inject, input, OnInit, PLATFORM_ID, ViewEncapsulation } from "@angular/core"
 import { Router } from "@angular/router"
 import { MatIconModule } from "@angular/material/icon"
+import { LanguageUrlService } from "@app/services/language-url.service"
 import { TranslatePipe } from "@shared/localize/translate.pipe"
 
 @Component({
@@ -31,6 +32,7 @@ import { TranslatePipe } from "@shared/localize/translate.pipe"
 })
 export class HowToUseSubpageComponent implements OnInit {
   private router = inject(Router)
+  private languageUrl = inject(LanguageUrlService)
   private document = inject(DOCUMENT)
   private platformId = inject(PLATFORM_ID)
 
@@ -44,6 +46,6 @@ export class HowToUseSubpageComponent implements OnInit {
   }
 
   onBack() {
-    this.router.navigate(["/how-to-use"])
+    this.router.navigate([this.languageUrl.link("/how-to-use")])
   }
 }

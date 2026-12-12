@@ -81,6 +81,22 @@ export class HeaderMobile {
     return this
   }
 
+  selectLanguage(language: string): HeaderMobile {
+    this.openMenu()
+    cy.get(`[data-cy=language-${language}]`).click({ force: true })
+    cy.get(`[data-cy=language-${language}]`).should("have.class", "active-menu-option")
+    this.touchMenuOverlay()
+    this.menuIsClosed()
+
+    return this
+  }
+
+  pathIs(path: string): HeaderMobile {
+    cy.location("pathname").should("eq", path)
+
+    return this
+  }
+
   selectThemeFromMenu(themeName: string): HeaderMobile {
     cy.get(".menu-item").contains(themeName).click({ force: true })
     return this

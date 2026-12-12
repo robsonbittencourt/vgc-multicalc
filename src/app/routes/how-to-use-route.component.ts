@@ -4,7 +4,6 @@ import { HeaderMobileComponent } from "@layout/header-mobile/header-mobile.compo
 import { HeaderComponent } from "@layout/header/header.component"
 import { MenuStore } from "@store/menu-store"
 import { DeviceDetectorService } from "@app/services/device-detector.service"
-import { JsonLdService } from "@app/services/json-ld.service"
 
 @Component({
   selector: "app-how-to-use-route",
@@ -24,18 +23,9 @@ import { JsonLdService } from "@app/services/json-ld.service"
 export class HowToUseRouteComponent implements OnInit {
   private menuStore = inject(MenuStore)
   private deviceDetectorService = inject(DeviceDetectorService)
-  private jsonLd = inject(JsonLdService)
 
   ngOnInit() {
     this.menuStore.enableHowToUse()
-    this.jsonLd.set("breadcrumb", {
-      "@context": "https://schema.org",
-      "@type": "BreadcrumbList",
-      itemListElement: [
-        { "@type": "ListItem", position: 1, name: "Home", item: "https://vgcmulticalc.com/" },
-        { "@type": "ListItem", position: 2, name: "How to Use", item: "https://vgcmulticalc.com/how-to-use/" }
-      ]
-    })
   }
 
   isDesktop(): boolean {

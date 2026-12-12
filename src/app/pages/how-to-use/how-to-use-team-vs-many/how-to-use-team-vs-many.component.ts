@@ -11,9 +11,11 @@ import { HowToUseSubpageSeo } from "@pages/how-to-use/how-to-use-subpage/how-to-
   styleUrl: "./how-to-use-team-vs-many.component.scss"
 })
 export class HowToUseTeamVsManyComponent extends HowToUseSubpageSeo {
-  protected readonly pageTitle = "Team vs Many — How to Use VGC Multi Calc"
-  protected readonly pageDescription = "Learn how to evaluate your Pokémon's offensive damage against multiple targets at once for Pokémon Champions and VGC Doubles."
-  protected readonly pageSlug = "team-vs-many"
+  protected readonly page = {
+    path: "/how-to-use/team-vs-many",
+    title: "Team vs Many — How to Use VGC Multi Calc",
+    description: "Learn how to evaluate your Pokémon's offensive damage against multiple targets at once for Pokémon Champions and VGC Doubles."
+  }
 
   protected readonly content: HowToUseContent = {
     en: HowToUseTeamVsManyEnComponent,

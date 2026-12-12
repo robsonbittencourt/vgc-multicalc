@@ -1,18 +1,18 @@
-import { DOCUMENT } from "@angular/common"
 import { Component, inject, OnInit } from "@angular/core"
-import { Meta, Title } from "@angular/platform-browser"
 import { TypeCalcComponent } from "@pages/type-calc/type-calc/type-calc.component"
 import { TypeCalcMobileComponent } from "@pages/type-calc/type-calc-mobile/type-calc-mobile.component"
 import { HeaderMobileComponent } from "@layout/header-mobile/header-mobile.component"
 import { HeaderComponent } from "@layout/header/header.component"
 import { MenuStore } from "@store/menu-store"
 import { DeviceDetectorService } from "@app/services/device-detector.service"
-import { JsonLdService } from "@app/services/json-ld.service"
+import { PageSeo, usePageSeo } from "@app/services/seo.service"
 
-const TITLE = "Pokémon Type Calculator for Champions & VGC"
-const DESCRIPTION = "Pokémon type calculator for Pokémon Champions and VGC. Analyze offensive and defensive type coverage against your team."
-const OG_IMAGE = "https://vgcmulticalc.com/assets/icons/calc-512x512.png"
-const URL = "https://vgcmulticalc.com/type-calc/"
+const PAGE: PageSeo = {
+  path: "/type-calc",
+  title: "Pokémon Type Calculator for Champions & VGC",
+  description: "Pokémon type calculator for Pokémon Champions and VGC. Analyze offensive and defensive type coverage against your team.",
+  breadcrumb: { label: "Type Calculator", path: "/type-calc" }
+}
 
 @Component({
   selector: "app-type-calc-route",
@@ -33,49 +33,16 @@ const URL = "https://vgcmulticalc.com/type-calc/"
 export class TypeCalcRouteComponent implements OnInit {
   private menuStore = inject(MenuStore)
   private deviceDetectorService = inject(DeviceDetectorService)
-  private meta = inject(Meta)
-  private title = inject(Title)
-  private document = inject(DOCUMENT)
-  private jsonLd = inject(JsonLdService)
+
+  constructor() {
+    usePageSeo(() => PAGE)
+  }
 
   ngOnInit() {
     this.menuStore.enableTypeCalc()
-    this.title.setTitle(TITLE)
-    this.meta.updateTag({ name: "description", content: DESCRIPTION })
-    this.updateSocialTags()
-    this.jsonLd.set("breadcrumb", {
-      "@context": "https://schema.org",
-      "@type": "BreadcrumbList",
-      itemListElement: [
-        { "@type": "ListItem", position: 1, name: "Home", item: "https://vgcmulticalc.com/" },
-        { "@type": "ListItem", position: 2, name: "Type Calculator", item: URL }
-      ]
-    })
   }
 
   isDesktop(): boolean {
     return this.deviceDetectorService.isDesktop()
-  }
-
-  private updateSocialTags() {
-    this.meta.updateTag({ property: "og:title", content: TITLE })
-    this.meta.updateTag({ property: "og:description", content: DESCRIPTION })
-    this.meta.updateTag({ property: "og:url", content: URL })
-    this.meta.updateTag({ property: "og:type", content: "website" })
-    this.meta.updateTag({ property: "og:image", content: OG_IMAGE })
-    this.meta.updateTag({ name: "twitter:card", content: "summary_large_image" })
-    this.meta.updateTag({ name: "twitter:title", content: TITLE })
-    this.meta.updateTag({ name: "twitter:description", content: DESCRIPTION })
-    this.meta.updateTag({ name: "twitter:image", content: OG_IMAGE })
-
-    let canonical = this.document.querySelector<HTMLLinkElement>('link[rel="canonical"]')
-
-    if (!canonical) {
-      canonical = this.document.createElement("link")
-      canonical.setAttribute("rel", "canonical")
-      this.document.head.appendChild(canonical)
-    }
-
-    canonical.setAttribute("href", URL)
   }
 }

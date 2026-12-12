@@ -3,6 +3,7 @@ import { InputSelectComponent } from "@shared/input-select/input-select.componen
 import { TranslatePipe } from "@shared/localize/translate.pipe"
 import { Language } from "@data/i18n/localized-names"
 import { DeviceDetectorService } from "@app/services/device-detector.service"
+import { LanguageUrlService } from "@app/services/language-url.service"
 import { LANGUAGE_OPTIONS, LanguageStore } from "@store/language-store"
 
 @Component({
@@ -13,6 +14,7 @@ import { LANGUAGE_OPTIONS, LanguageStore } from "@store/language-store"
 })
 export class PasteLanguageComponent {
   private languageStore = inject(LanguageStore)
+  private languageUrl = inject(LanguageUrlService)
   private deviceDetector = inject(DeviceDetectorService)
 
   readonly options = LANGUAGE_OPTIONS
@@ -24,6 +26,6 @@ export class PasteLanguageComponent {
   }
 
   select(language: string) {
-    this.languageStore.updateLanguage(language as Language)
+    this.languageUrl.changeLanguage(language as Language)
   }
 }

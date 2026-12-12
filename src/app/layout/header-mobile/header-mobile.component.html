@@ -3,7 +3,7 @@
     <img class="slowking-icon" src="assets/icons/slowking.png" width="96" height="96" fetchpriority="high" alt="VGC Multicalc" />
     <img class="icon" src="assets/icons/calc-72x72.png" width="72" height="72" alt="" />
     <h1 class="title">
-      <a class="title-link" routerLink="/" [replaceUrl]="true" (click)="store.updateSecondAttacker('')" data-cy="site-name">{{ "VGC Multi Calc" | t }}</a>
+      <a class="title-link" [routerLink]="languageUrl.link('/')" [replaceUrl]="true" (click)="store.updateSecondAttacker('')" data-cy="site-name">{{ "VGC Multi Calc" | t }}</a>
     </h1>
   </div>
   <div class="right-header">
@@ -103,14 +103,19 @@
 
     <span class="menu-title">{{ "Language" | t }}</span>
     @for (option of languageOptions; track option.value) {
-      <div class="menu-item" [ngClass]="{ 'active-menu-option': languageStore.language() === option.value, pressed: pressedItemId() === 'language-' + option.value }" (click)="setLanguage(option.value)" [attr.data-cy]="'language-' + option.value">
+      <a
+        class="menu-item"
+        [ngClass]="{ 'active-menu-option': languageStore.language() === option.value, pressed: pressedItemId() === 'language-' + option.value }"
+        [attr.href]="languageUrl.href(option.value)"
+        (click)="openInApp($event) && setLanguage(option.value)"
+        [attr.data-cy]="'language-' + option.value">
         <div class="pokemon-image-container language-slot">
           @for (letter of option.unown; track $index) {
             <img class="pokemon-image unown" src="assets/sprites/menu/unown-{{ letter }}.webp" height="200" loading="lazy" alt="" />
           }
         </div>
         <span>{{ option.label }}</span>
-      </div>
+      </a>
     }
 
     <mat-divider></mat-divider>

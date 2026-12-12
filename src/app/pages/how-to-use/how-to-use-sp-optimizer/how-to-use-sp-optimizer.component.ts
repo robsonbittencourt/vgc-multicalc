@@ -11,9 +11,11 @@ import { HowToUseSubpageSeo } from "@pages/how-to-use/how-to-use-subpage/how-to-
   styleUrl: "./how-to-use-sp-optimizer.component.scss"
 })
 export class HowToUseSpOptimizerComponent extends HowToUseSubpageSeo {
-  protected readonly pageTitle = "SP Optimizer — How to Use VGC Multi Calc"
-  protected readonly pageDescription = "Learn how the SP Optimizer finds the fewest Stat Points needed to survive key attacks or to reach the KO you want."
-  protected readonly pageSlug = "sp-optimizer"
+  protected readonly page = {
+    path: "/how-to-use/sp-optimizer",
+    title: "SP Optimizer — How to Use VGC Multi Calc",
+    description: "Learn how the SP Optimizer finds the fewest Stat Points needed to survive key attacks or to reach the KO you want."
+  }
 
   protected readonly content: HowToUseContent = {
     en: HowToUseSpOptimizerEnComponent,

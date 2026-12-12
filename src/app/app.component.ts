@@ -5,6 +5,7 @@ import { MatIconRegistry } from "@angular/material/icon"
 import { DomSanitizer } from "@angular/platform-browser"
 import { AnnouncementPopupComponent } from "@shared/announcement-popup/announcement-popup.component"
 import { FeedbackReplyPopupComponent } from "@shared/feedback-reply-popup/feedback-reply-popup.component"
+import { splitLanguagePath } from "@app/i18n/language-path"
 import { AppUpdateService } from "@app/services/app-update.service"
 import { ChunkErrorRecoveryService } from "@app/services/chunk-error-recovery.service"
 import { FeedbackReplyService } from "@app/services/feedback-reply.service"
@@ -68,7 +69,7 @@ export class AppComponent implements OnInit {
 }
 
 function isPastePath(url: string): boolean {
-  const path = url.split(/[?#]/)[0]
+  const path = splitLanguagePath(url).path.split(/[?#]/)[0]
 
   return path === "/paste" || path.startsWith("/paste/")
 }

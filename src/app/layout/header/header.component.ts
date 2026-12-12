@@ -9,6 +9,7 @@ import { CalcStore } from "@store/calc-store"
 import { MenuStore } from "@store/menu-store"
 import { LANGUAGE_OPTIONS, LanguageStore } from "@store/language-store"
 import { buildSharedUserData } from "@store/utils/user-data-mapper"
+import { LanguageUrlService } from "@app/services/language-url.service"
 import { SnackbarService } from "@app/services/snackbar.service"
 import { ThemeService } from "@app/services/theme.service"
 import { Router } from "@angular/router"
@@ -33,6 +34,7 @@ export class HeaderComponent {
   menuStore = inject(MenuStore)
   themeService = inject(ThemeService)
   languageStore = inject(LanguageStore)
+  languageUrl = inject(LanguageUrlService)
   languageOptions = LANGUAGE_OPTIONS
   private snackBar = inject(SnackbarService)
   private router = inject(Router)
@@ -74,21 +76,21 @@ export class HeaderComponent {
 
   openCreatePaste() {
     this.closeMenu()
-    this.router.navigate(["paste"])
+    this.router.navigate([this.languageUrl.link("paste")])
   }
 
   openTeamList() {
     this.closeMenu()
-    this.router.navigate(["team-list"])
+    this.router.navigate([this.languageUrl.link("team-list")])
   }
 
   enableHowToUse() {
     this.closeMenu()
-    this.router.navigate(["how-to-use"])
+    this.router.navigate([this.languageUrl.link("how-to-use")])
   }
 
   openFeedback() {
     this.closeMenu()
-    this.router.navigate(["feedback"])
+    this.router.navigate([this.languageUrl.link("feedback")])
   }
 }

@@ -72,6 +72,12 @@ export class Header {
     cy.url().should("include", path)
   }
 
+  pathIs(path: string): Header {
+    cy.location("pathname").should("eq", path)
+
+    return this
+  }
+
   openMenu(): Header {
     cy.get("body").then($body => {
       if ($body.find('[data-cy="header-drawer"]').length === 0) {

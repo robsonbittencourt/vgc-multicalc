@@ -21,6 +21,7 @@
     "lint": "ng lint",
     "formatter": "npx prettier . --check",
     "i18n:check": "node scripts/check-i18n.mjs",
+    "seo:check": "node scripts/check-seo.mjs",
     "check": "npm run lint && npm run formatter && npm run i18n:check",
     "cy:run": "cypress run --browser chrome",
     "e2e-parallel": "E2E_RUN_ID=$(date +%Y-%m-%d_%H-%M-%S) cypress-parallel -s cy:run -t 4 -d cypress/e2e -p cypress/reporters/multi-reporter.json"

@@ -11,9 +11,11 @@ import { HowToUseSubpageSeo } from "@pages/how-to-use/how-to-use-subpage/how-to-
   styleUrl: "./how-to-use-import.component.scss"
 })
 export class HowToUseImportComponent extends HowToUseSubpageSeo {
-  protected readonly pageTitle = "Importing Data — How to Use VGC Multi Calc"
-  protected readonly pageDescription = "Import Pokémon and teams from Pokémon Showdown and PokePaste into VGC Multi Calc with exact stats and spreads."
-  protected readonly pageSlug = "import-data"
+  protected readonly page = {
+    path: "/how-to-use/import-data",
+    title: "Importing Data — How to Use VGC Multi Calc",
+    description: "Import Pokémon and teams from Pokémon Showdown and PokePaste into VGC Multi Calc with exact stats and spreads."
+  }
 
   protected readonly content: HowToUseContent = {
     en: HowToUseImportEnComponent,

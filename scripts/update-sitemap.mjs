@@ -5,6 +5,7 @@ import { dirname, resolve } from "node:path"
 
 const __dirname = dirname(fileURLToPath(import.meta.url))
 const sitemapPath = resolve(__dirname, "../dist/browser/sitemap.xml")
+const languagePathSource = readFileSync(resolve(__dirname, "../src/app/i18n/language-path.ts"), "utf8")
 
 const routeSources = {
   "https://vgcmulticalc.com/": ["src/app/pages/multi-calc", "src/app/pages/simple-calc", "src/app/layout", "src/app/index.html"],
@@ -46,5 +47,9 @@ for (const [loc, paths] of Object.entries(routeSources)) {
   sitemap = sitemap.replace(blockRegex, `$1${date}$2`)
 }
 
+const languages = [...languagePathSource.match(/URL_LANGUAGES[^=]*= \[([^\]]+)\]/)[1].matchAll(/"([^"]+)"/g)].map(match => match[1].toLowerCase())
+
+sitemap = sitemap.replace(/[ ]*<url>[\s\S]*?<\/url>\n/g, block => block + languages.map(language => block.replace("https://vgcmulticalc.com/", `https://vgcmulticalc.com/${language}/`)).join(""))
+
 writeFileSync(sitemapPath, sitemap)
-console.log("sitemap.xml lastmod updated")
+console.log(`sitemap.xml updated with ${sitemap.match(/<url>/g).length} urls`)

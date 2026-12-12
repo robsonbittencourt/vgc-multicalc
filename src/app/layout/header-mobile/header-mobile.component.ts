@@ -9,6 +9,7 @@ import { LANGUAGE_OPTIONS, LanguageStore } from "@store/language-store"
 import { MenuStore } from "@store/menu-store"
 import { Language } from "@data/i18n/localized-names"
 import { buildSharedUserData } from "@store/utils/user-data-mapper"
+import { LanguageUrlService } from "@app/services/language-url.service"
 import { SnackbarService } from "@app/services/snackbar.service"
 import { Color, Theme, ThemeService } from "@app/services/theme.service"
 import { uuid } from "@multicalc/utils"
@@ -30,6 +31,7 @@ export class HeaderMobileComponent implements OnDestroy {
   menuStore = inject(MenuStore)
   themeService = inject(ThemeService)
   languageStore = inject(LanguageStore)
+  languageUrl = inject(LanguageUrlService)
   languageOptions = LANGUAGE_OPTIONS
   pwaInstall = inject(PwaInstallService)
   headerVisibility = inject(HeaderVisibilityService)
@@ -70,7 +72,7 @@ export class HeaderMobileComponent implements OnDestroy {
   }
 
   pageLink(path: string): string {
-    return this.location.prepareExternalUrl(`/${path}`)
+    return this.location.prepareExternalUrl(this.languageUrl.link(`/${path}`))
   }
 
   openInApp(click: MouseEvent): boolean {
@@ -101,7 +103,7 @@ export class HeaderMobileComponent implements OnDestroy {
   }
 
   private switchScreen(path: string) {
-    this.router.navigate([path], { replaceUrl: true })
+    this.router.navigate([this.languageUrl.link(path)], { replaceUrl: true })
   }
 
   enableOneVsMany() {
@@ -132,19 +134,19 @@ export class HeaderMobileComponent implements OnDestroy {
   }
 
   enableHowToUse() {
-    this.updateMenuWithFeedback("howToUse", () => this.router.navigate(["how-to-use"]))
+    this.updateMenuWithFeedback("howToUse", () => this.router.navigate([this.languageUrl.link("how-to-use")]))
   }
 
   enableFeedback() {
-    this.updateMenuWithFeedback("feedback", () => this.router.navigate(["feedback"]))
+    this.updateMenuWithFeedback("feedback", () => this.router.navigate([this.languageUrl.link("feedback")]))
   }
 
   enableCreatePaste() {
-    this.updateMenuWithFeedback("createPaste", () => this.router.navigate(["paste"]))
+    this.updateMenuWithFeedback("createPaste", () => this.router.navigate([this.languageUrl.link("paste")]))
   }
 
   enableTeamList() {
-    this.updateMenuWithFeedback("teamList", () => this.router.navigate(["team-list"]))
+    this.updateMenuWithFeedback("teamList", () => this.router.navigate([this.languageUrl.link("team-list")]))
   }
 
   setTheme(themeName: Theme) {
@@ -156,7 +158,7 @@ export class HeaderMobileComponent implements OnDestroy {
   }
 
   setLanguage(language: Language) {
-    this.updateMenuWithFeedback(`language-${language}`, () => this.languageStore.updateLanguage(language), false)
+    this.updateMenuWithFeedback(`language-${language}`, () => this.languageUrl.changeLanguage(language), false)
   }
 
   async shareCalcs() {

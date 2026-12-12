@@ -13,6 +13,7 @@ import { CopyButtonComponent } from "@shared/copy-button/copy-button.component"
 import { PasteCardComponent } from "@shared/paste-card/paste-card.component"
 import { Pokemon } from "@multicalc/model"
 import { DeviceDetectorService } from "@app/services/device-detector.service"
+import { LanguageUrlService } from "@app/services/language-url.service"
 import { PasteLockedError, PasteService, WrongPasswordError } from "@app/services/paste.service"
 import { SnackbarService } from "@app/services/snackbar.service"
 import { FeatureFlagsStore } from "@store/feature-flags-store"
@@ -45,6 +46,8 @@ export class PastePageComponent implements OnInit {
   private title = inject(Title)
   private document = inject(DOCUMENT)
   private languageStore = inject(LanguageStore)
+
+  languageUrl = inject(LanguageUrlService)
 
   pasteId = input<string>()
   titleAction = input<TemplateRef<unknown>>()
@@ -172,7 +175,7 @@ export class PastePageComponent implements OnInit {
     if (this.deviceDetector.isDesktop() && this.openInNewTab(team, asOpponents)) return
 
     this.teamsService.importPasteTeam(this.pokemon(), team, asOpponents)
-    this.router.navigate(["/team-vs-many"])
+    this.router.navigate([this.languageUrl.link("/team-vs-many")])
   }
 
   private openInNewTab(team: SharedTeam, asOpponents: boolean): boolean {
@@ -180,7 +183,7 @@ export class PastePageComponent implements OnInit {
 
     savePasteHandoff(localStorage, id, { team, asOpponents }, Date.now())
 
-    const url = this.router.serializeUrl(this.router.createUrlTree(["/team-vs-many"], { queryParams: { [PASTE_IMPORT_PARAM]: id } }))
+    const url = this.router.serializeUrl(this.router.createUrlTree([this.languageUrl.link("/team-vs-many")], { queryParams: { [PASTE_IMPORT_PARAM]: id } }))
     const calcTab = this.document.defaultView!.open(url, "_blank")
 
     if (calcTab) {

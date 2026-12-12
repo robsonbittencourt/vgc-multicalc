@@ -1,7 +1,12 @@
+import { goToTeamVsManyMobile, MOBILE_SUITE } from "@cy-support/setup"
+import { BottomNav } from "@page-object/bottom-nav"
 import { Header } from "@page-object/header"
+import { HeaderMobile } from "@page-object/header-mobile"
 import { PokemonBuild } from "@page-object/pokemon-build"
 
 const header = new Header()
+const headerMobile = new HeaderMobile()
+const bottomNav = new BottomNav()
 const leftPokemonBuild = new PokemonBuild("left-pokemon")
 
 describe("Language", () => {
@@ -53,5 +58,50 @@ describe("Language", () => {
     cy.reload()
 
     leftPokemonBuild.attackIs(1, "Puño Fuego")
+  })
+})
+
+describe("Language in the url", () => {
+  it("Should open the site in the language of the url", () => {
+    cy.visit("/ja/one-vs-one/")
+
+    header.selectedLanguageIs("ja")
+  })
+
+  it("Should change the url keeping the page and its data", () => {
+    leftPokemonBuild.changeAttackOneByFilter("fire pu", "Fire Punch")
+
+    header.openOneVsOne().selectLanguage("es").pathIs("/es/one-vs-one/")
+    leftPokemonBuild.attackIs(1, "Puño Fuego")
+
+    header.selectLanguage("en").pathIs("/one-vs-one/")
+    leftPokemonBuild.attackIs(1, "Fire Punch")
+  })
+
+  it("Should keep the language in the links of the menu", () => {
+    header.selectLanguage("pt-BR")
+
+    header.openSpeedCalc().pathIs("/pt-br/speed-calc/")
+  })
+
+  it("Should keep the chosen language when going back to a page opened in another one", () => {
+    header.selectLanguage("es").openSpeedCalc().openTypeCalc().selectLanguage("ja").pathIs("/ja/type-calc/")
+
+    cy.go("back")
+
+    header.pathIs("/ja/speed-calc/").selectedLanguageIs("ja")
+  })
+})
+
+describe("Language in the url on mobile", MOBILE_SUITE, () => {
+  it("Should stay on the same tab and go back to the main one in the chosen language", () => {
+    goToTeamVsManyMobile()
+    bottomNav.goTo("Modifiers")
+
+    headerMobile.selectLanguage("fr").pathIs("/fr/team-vs-many/")
+    bottomNav.activeTabIs("Modificateurs")
+
+    headerMobile.androidBack().pathIs("/fr/team-vs-many/")
+    bottomNav.activeTabIs("Résultats")
   })
 })

@@ -12,9 +12,11 @@ import { HowToUseSubpageSeo } from "@pages/how-to-use/how-to-use-subpage/how-to-
   styleUrl: "./how-to-use-probability.component.scss"
 })
 export class HowToUseProbabilityComponent extends HowToUseSubpageSeo {
-  protected readonly pageTitle = "Probability Calc — How to Use VGC Multi Calc"
-  protected readonly pageDescription = "Use the Probability Calc and Consistency Score to analyze move accuracy and reliability in Pokémon Champions and VGC."
-  protected readonly pageSlug = "probability-calc"
+  protected readonly page = {
+    path: "/how-to-use/probability-calc",
+    title: "Probability Calc — How to Use VGC Multi Calc",
+    description: "Use the Probability Calc and Consistency Score to analyze move accuracy and reliability in Pokémon Champions and VGC."
+  }
 
   protected readonly content: HowToUseContent = {
     en: HowToUseProbabilityEnComponent,
