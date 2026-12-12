@@ -62,6 +62,15 @@ describe("By Pokémon", () => {
     opponents.lengthIs(1)
     opponents.exists("Rillaboom")
   })
+
+  it("Should find the Pokémon by the English name in another language", () => {
+    header.selectLanguage("ja")
+
+    opponents.filterByPokemonTyping("archal", "ブリジュラス")
+
+    opponents.doesNotExists("Aerodactyl")
+    opponents.exists("Archaludon")
+  })
 })
 
 describe("By set", () => {
@@ -139,7 +148,7 @@ describe("By set", () => {
     opponents.doesNotExists("Aerodactyl")
   })
 
-  it("Should filter by the Japanese name typed in hiragana", () => {
+  it("Should filter by the Japanese name typed in hiragana and by the English name", () => {
     team.add("Archaludon")
     customSet.saveSet()
     customSet.renameSet("Bulky")
@@ -159,6 +168,14 @@ describe("By set", () => {
 
     opponents.doesNotExists("Tyranitar")
     opponents.exists("Archaludon")
+
+    opponents.clearSetFilter()
+    opponents.exists("Tyranitar")
+
+    opponents.typeSetFilter("tyranitar")
+
+    opponents.doesNotExists("Archaludon")
+    opponents.exists("Tyranitar")
   })
 })
 

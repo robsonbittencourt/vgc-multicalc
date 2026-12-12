@@ -161,13 +161,24 @@ export class InputAutocompleteComponent implements OnInit {
 
     const filterValue = this.normalizeValue(value)
 
-    const startsWithMatch = values.filter(v => this.normalizeValue(this.labelOf(v)).startsWith(filterValue)).sort((a, b) => this.normalizeValue(this.labelOf(a)).length - this.normalizeValue(this.labelOf(b)).length)
+    const label = (item: KeyValuePair) => this.normalizeValue(this.labelOf(item))
+    const englishName = (item: KeyValuePair) => this.normalizeValue(item.value)
 
-    const containsMatch = values
-      .filter(v => !this.normalizeValue(this.labelOf(v)).startsWith(filterValue) && this.normalizeValue(this.labelOf(v)).includes(filterValue))
-      .sort((a, b) => this.normalizeValue(this.labelOf(a)).length - this.normalizeValue(this.labelOf(b)).length)
+    const criteria = [
+      { nameOf: label, matches: (item: KeyValuePair) => label(item).startsWith(filterValue) },
+      { nameOf: englishName, matches: (item: KeyValuePair) => englishName(item).startsWith(filterValue) },
+      { nameOf: label, matches: (item: KeyValuePair) => label(item).includes(filterValue) },
+      { nameOf: englishName, matches: (item: KeyValuePair) => englishName(item).includes(filterValue) }
+    ]
 
-    return [...startsWithMatch, ...containsMatch]
+    const relevance = values.map(item => ({ item, position: criteria.findIndex(criterion => criterion.matches(item)) }))
+
+    return criteria.flatMap(({ nameOf }, position) =>
+      relevance
+        .filter(entry => entry.position === position)
+        .map(entry => entry.item)
+        .sort((a, b) => nameOf(a).length - nameOf(b).length)
+    )
   }
 
   private normalizeValue(value: string): string {

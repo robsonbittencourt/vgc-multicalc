@@ -263,8 +263,12 @@ export class Opponent {
   }
 
   filterByPokemon(pokemonName: string) {
-    cy.get('[data-cy="pokemon-filter"]').find("input").click({ force: true }).type(pokemonName)
-    cy.get("mat-option").contains(pokemonName).click({ force: true })
+    this.filterByPokemonTyping(pokemonName, pokemonName)
+  }
+
+  filterByPokemonTyping(text: string, optionLabel: string) {
+    cy.get('[data-cy="pokemon-filter"]').find("input").click({ force: true }).type(text)
+    cy.get("mat-option").contains(optionLabel).click({ force: true })
   }
 
   clearPokemonFilter() {

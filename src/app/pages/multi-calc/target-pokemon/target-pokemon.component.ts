@@ -6,7 +6,7 @@ import { MatButton } from "@angular/material/button"
 import { MatDialog } from "@angular/material/dialog"
 import { MatIcon } from "@angular/material/icon"
 import { MatSlideToggle } from "@angular/material/slide-toggle"
-import { InputAutocompleteComponent } from "@shared/input-autocomplete/input-autocomplete.component"
+import { InputAutocompleteComponent, KeyValuePair } from "@shared/input-autocomplete/input-autocomplete.component"
 import { InputSelectComponent } from "@shared/input-select/input-select.component"
 import { SegmentedControlComponent, SegmentedOption } from "@shared/segmented-control/segmented-control.component"
 import { STAT_MODIFIERS } from "@shared/input-select/stat-modifiers"
@@ -157,7 +157,7 @@ export class TargetPokemonComponent {
   readonly setNameByPokemonId = computed(() => {
     const customSets = this.store.customSetsByPokemon()
     const language = this.languageStore.language()
-    const map = new Map<string, string>()
+    const map = new Map<string, KeyValuePair>()
 
     for (const result of this.damageResults()) {
       for (const pokemon of this.cardPokemons(result)) {
@@ -166,7 +166,10 @@ export class TargetPokemonComponent {
         const matched = sets.find(s => setsMatch(s.state, state))
 
         if (matched) {
-          map.set(pokemon.id, `${pokemonDisplayName(pokemon.name, language)} - ${matched.setName}`)
+          map.set(pokemon.id, {
+            key: `${pokemonDisplayName(pokemon.name, language)} - ${matched.setName}`,
+            value: `${pokemonDisplayName(pokemon.name, "en")} - ${matched.setName}`
+          })
         }
       }
     }
@@ -174,7 +177,7 @@ export class TargetPokemonComponent {
     return map
   })
 
-  readonly availableSetNames = computed(() => [...new Set(this.setNameByPokemonId().values())].sort())
+  readonly availableSetNames = computed(() => [...new Map([...this.setNameByPokemonId().values()].map(set => [set.key, set])).values()].sort((a, b) => a.key.localeCompare(b.key)))
 
   filteredDamageResults = computed(() => {
     const filter = this.cardsFilter().toLocaleLowerCase()
@@ -195,9 +198,9 @@ export class TargetPokemonComponent {
       const setNameById = this.setNameByPokemonId()
       results = results.filter(result =>
         this.cardPokemons(result).some(pokemon => {
-          const setName = setNameById.get(pokemon.id)
+          const set = setNameById.get(pokemon.id)
 
-          return setName != undefined && searchText(setName).includes(normalizedSetFilter)
+          return set != undefined && [set.key, set.value].some(name => searchText(name).includes(normalizedSetFilter))
         })
       )
     }

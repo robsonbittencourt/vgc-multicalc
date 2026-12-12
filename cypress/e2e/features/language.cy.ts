@@ -68,6 +68,14 @@ describe("Language", () => {
     leftPokemonBuild.abilityIs("Cœur Noble")
   })
 
+  it("Should search by the English name in another language", () => {
+    header.selectLanguage("ja")
+
+    leftPokemonBuild.changeAttackOneByFilter("overhe", "Overheat")
+
+    leftPokemonBuild.attackIs(1, "オーバーヒート")
+  })
+
   it("Should go back to the English names", () => {
     header.selectLanguage("es")
     leftPokemonBuild.changeAttackOneByFilter("puño fu", "Fire Punch")

@@ -91,14 +91,28 @@ export class TableDataFilterService<T extends Record<string, any>> {
 
     if (!filterValue) return values
 
-    const priority = values.filter(v => this.matchesStartsWith(this.labelOf(v), filterValue))
-    const secondary = values.filter(v => !this.matchesStartsWith(this.labelOf(v), filterValue) && this.matchesContains(this.labelOf(v), filterValue))
+    const label = (item: T) => this.labelOf(item)
+    const englishName = (item: T) => item["name"] as string
 
-    return [...this.orderByRelevance(priority), ...this.orderByRelevance(secondary)]
+    const criteria = [
+      { nameOf: label, matches: (item: T) => this.matchesStartsWith(label(item), filterValue) },
+      { nameOf: englishName, matches: (item: T) => this.matchesStartsWith(englishName(item), filterValue) },
+      { nameOf: label, matches: (item: T) => this.matchesContains(label(item), filterValue) },
+      { nameOf: englishName, matches: (item: T) => this.matchesContains(englishName(item), filterValue) }
+    ]
+
+    const relevance = values.map(item => ({ item, position: criteria.findIndex(criterion => criterion.matches(item)) }))
+
+    return criteria.flatMap(({ nameOf }, position) =>
+      this.orderByRelevance(
+        relevance.filter(entry => entry.position === position).map(entry => entry.item),
+        nameOf
+      )
+    )
   }
 
-  private orderByRelevance(values: T[]): T[] {
-    return [...values].sort((a, b) => this.normalizeValue(this.labelOf(a)).localeCompare(this.normalizeValue(this.labelOf(b))))
+  private orderByRelevance(values: T[], nameOf: (item: T) => string): T[] {
+    return [...values].sort((a, b) => this.normalizeValue(nameOf(a)).localeCompare(this.normalizeValue(nameOf(b))))
   }
 
   private labelOf(value: T): string {

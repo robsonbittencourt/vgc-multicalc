@@ -133,14 +133,6 @@ describe("TableDataFilterService", () => {
         expect(result[0].data.map(i => i.name)).toEqual(["Trick Room"])
       })
 
-      it("Given an English name that is not the label, When filtering by it, Then the item is not found", () => {
-        const data: TableData<Item>[] = [{ group: "", data: [{ name: "Trick Room", label: "Espacio Raro" }] }]
-
-        const result = service.filterDataByInput(data, [], "trick")
-
-        expect(result[0].data).toEqual([])
-      })
-
       it("Given several items matching the filter, When filtering, Then they are ordered by their label", () => {
         const data: TableData<Item>[] = [
           {
@@ -156,6 +148,59 @@ describe("TableDataFilterService", () => {
         const result = service.filterDataByInput(data, [], "cabe")
 
         expect(result[0].data.map(i => i.label)).toEqual(["Cabeza de Hierro", "Cabezazo Zen"])
+      })
+    })
+
+    describe("English names in another language", () => {
+      const translatedData = (entries: [string, string][]): TableData<Item>[] => [{ group: "", data: entries.map(([name, label]) => ({ name, label })) }]
+
+      it("Given translated labels, When filtering by the English name, Then returns the item", () => {
+        const data = translatedData([
+          ["Fake Out", "ねこだまし"],
+          ["Protect", "まもる"]
+        ])
+
+        const result = service.filterDataByInput(data, [], "fake out")
+
+        expect(result[0].data.map(i => i.name)).toEqual(["Fake Out"])
+      })
+
+      it("Given matches in both languages, When filtering, Then orders by start before content and by label before English name", () => {
+        const data = translatedData([
+          ["Mud-Slap", "Ataque A"],
+          ["Sludge Bomb", "Bomba Lodo"],
+          ["Bombardment", "Cañón"],
+          ["Egg Bomb", "Huevo"],
+          ["Seed Flare", "Semilla Bomba"]
+        ])
+
+        const result = service.filterDataByInput(data, [], "bomb")
+
+        expect(result[0].data.map(i => i.name)).toEqual(["Sludge Bomb", "Bombardment", "Seed Flare", "Egg Bomb"])
+      })
+
+      it("Given items found by the English name, When filtering, Then orders them by the English name", () => {
+        const data = translatedData([
+          ["Thunderbolt", "10まんボルト"],
+          ["Thunder Wave", "でんじは"],
+          ["Thunder", "かみなり"]
+        ])
+
+        const result = service.filterDataByInput(data, [], "thunder")
+
+        expect(result[0].data.map(i => i.name)).toEqual(["Thunder", "Thunder Wave", "Thunderbolt"])
+      })
+
+      it("Given a translated Mega label, When typing the English name in the order of the game, Then returns that Mega", () => {
+        const data = translatedData([
+          ["Charizard", "リザードン"],
+          ["Charizard-Mega-X", "リザードン-メガ-Ｘ"],
+          ["Charizard-Mega-Y", "リザードン-メガ-Ｙ"]
+        ])
+
+        const result = service.filterDataByInput(data, [], "mega charizard x")
+
+        expect(result[0].data.map(i => i.name)).toEqual(["Charizard-Mega-X"])
       })
     })
 
