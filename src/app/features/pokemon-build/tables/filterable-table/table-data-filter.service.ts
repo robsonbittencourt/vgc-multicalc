@@ -2,7 +2,7 @@ import { Injectable } from "@angular/core"
 import { ActiveFilter, ColumnConfig, TableData } from "./filtered-table-types"
 import { searchText } from "@shared/localize/search-text"
 
-const MEGA = /-(mega|メガ)/
+const MEGA = /-(mega|メガ|메가|超级|超級)/
 
 @Injectable({
   providedIn: "root"

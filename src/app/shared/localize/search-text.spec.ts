@@ -25,6 +25,30 @@ describe("searchText", () => {
     expect(typed).toEqual(["Eléctrico", "Éclair", "Überreste"].map(searchText))
   })
 
+  it("should match the typographic apostrophe with the ones typed on a keyboard", () => {
+    const typed = ["attacco d'ala", "attacco d‘ala", "attacco d`ala", "attacco d´ala"].map(searchText)
+
+    expect(typed).toEqual(Array(4).fill(searchText("Attacco d’Ala")))
+  })
+
+  it("should match the French ligature typed as two letters", () => {
+    const typed = ["voeu", "oeil compose"].map(searchText)
+
+    expect(typed).toEqual(["Vœu", "Œil Composé"].map(searchText))
+  })
+
+  it("should match the German sharp s typed as two letters", () => {
+    const typed = searchText("windstoss")
+
+    expect(typed).toBe(searchText("Windstoß"))
+  })
+
+  it("should match the Chinese middle dot with the Japanese one", () => {
+    const typed = searchText("卡璞·鸣鸣")
+
+    expect(typed).toBe(searchText("卡璞・鸣鸣"))
+  })
+
   it("should keep the voiced marks of Japanese names", () => {
     const voiced = searchText("ガブリアス")
 

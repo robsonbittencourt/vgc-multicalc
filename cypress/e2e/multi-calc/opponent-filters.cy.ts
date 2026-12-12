@@ -138,6 +138,28 @@ describe("By set", () => {
     opponents.exists("Tyranitar")
     opponents.doesNotExists("Aerodactyl")
   })
+
+  it("Should filter by the Japanese name typed in hiragana", () => {
+    team.add("Archaludon")
+    customSet.saveSet()
+    customSet.renameSet("Bulky")
+    customSet.exitEditMode()
+
+    team.add("Tyranitar")
+    customSet.saveSet()
+    customSet.renameSet("Bulky")
+    customSet.exitEditMode()
+
+    opponents.deleteAll()
+    opponents.add("Archaludon")
+    opponents.add("Tyranitar")
+    header.selectLanguage("ja")
+
+    opponents.typeSetFilter("ぶりじゅらす")
+
+    opponents.doesNotExists("Tyranitar")
+    opponents.exists("Archaludon")
+  })
 })
 
 describe("Team as opponents", () => {

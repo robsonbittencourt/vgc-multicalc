@@ -42,6 +42,32 @@ describe("Language", () => {
     leftPokemonBuild.attackIs(1, "オーバーヒート")
   })
 
+  it("Should search a Korean Mega typed in the order of the game", () => {
+    header.selectLanguage("ko")
+
+    leftPokemonBuild.selectPokemonByFilter("메가리자몽", "Charizard-Mega-X")
+
+    leftPokemonBuild.nameIs("리자몽-메가-X")
+  })
+
+  it("Should search a German item typed without the sharp s", () => {
+    leftPokemonBuild.selectPokemon("Incineroar")
+    header.selectLanguage("de")
+
+    leftPokemonBuild.selectItemByFilter("heiss-orb", "Flame Orb")
+
+    leftPokemonBuild.itemIs("Heiß-Orb")
+  })
+
+  it("Should search a French ability typed without the ligature", () => {
+    leftPokemonBuild.selectPokemon("Lucario")
+    header.selectLanguage("fr")
+
+    leftPokemonBuild.selectAbilityByFilter("coeur noble", "Justified")
+
+    leftPokemonBuild.abilityIs("Cœur Noble")
+  })
+
   it("Should go back to the English names", () => {
     header.selectLanguage("es")
     leftPokemonBuild.changeAttackOneByFilter("puño fu", "Fire Punch")

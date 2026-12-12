@@ -54,6 +54,7 @@ import { MobileCalcShellComponent } from "@shared/mobile-calc-shell/mobile-calc-
 import { PokemonSearchInputComponent } from "@shared/pokemon-search-input/pokemon-search-input.component"
 import { CloseTableButtonComponent } from "@shared/close-table-button/close-table-button.component"
 import { localizedOptions } from "@shared/localize/localized-options"
+import { searchText } from "@shared/localize/search-text"
 import { LanguageStore } from "@store/language-store"
 import { pokemonDisplayName } from "@data/i18n/localized-names"
 import { LocalizeNamePipe } from "@shared/localize/localize-name.pipe"
@@ -418,13 +419,13 @@ export class MultiCalcMobileComponent implements OnDestroy {
     }
 
     if (setFilter) {
-      const normalizedSetFilter = setFilter.toLocaleLowerCase()
+      const normalizedSetFilter = searchText(setFilter)
       const setNameById = this.setNameByPokemonId()
       results = results.filter(result =>
         this.cardPokemons(result).some(pokemon => {
           const setName = setNameById.get(pokemon.id)
 
-          return setName != undefined && setName.toLocaleLowerCase().includes(normalizedSetFilter)
+          return setName != undefined && searchText(setName).includes(normalizedSetFilter)
         })
       )
     }

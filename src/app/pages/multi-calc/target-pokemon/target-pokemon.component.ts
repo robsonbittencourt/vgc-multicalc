@@ -30,6 +30,7 @@ import { MULTI_CALC_VIEW_OPTIONS } from "@pages/multi-calc/ko-columns/multi-calc
 import { PokemonCardComponent } from "@pages/multi-calc/pokemon-card/pokemon-card.component"
 import { MultiCalcService } from "@pages/multi-calc/multi-calc.service"
 import { localizedOptions } from "@shared/localize/localized-options"
+import { searchText } from "@shared/localize/search-text"
 import { LanguageStore } from "@store/language-store"
 import { pokemonDisplayName } from "@data/i18n/localized-names"
 import { TranslatePipe } from "@shared/localize/translate.pipe"
@@ -190,13 +191,13 @@ export class TargetPokemonComponent {
     }
 
     if (setFilter) {
-      const normalizedSetFilter = setFilter.toLocaleLowerCase()
+      const normalizedSetFilter = searchText(setFilter)
       const setNameById = this.setNameByPokemonId()
       results = results.filter(result =>
         this.cardPokemons(result).some(pokemon => {
           const setName = setNameById.get(pokemon.id)
 
-          return setName != undefined && setName.toLocaleLowerCase().includes(normalizedSetFilter)
+          return setName != undefined && searchText(setName).includes(normalizedSetFilter)
         })
       )
     }

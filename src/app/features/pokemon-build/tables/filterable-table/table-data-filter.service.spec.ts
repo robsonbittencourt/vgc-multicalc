@@ -212,6 +212,27 @@ describe("TableDataFilterService", () => {
         expect(result[0].data.map(i => i.name)).toEqual(["Charizard-Mega-X"])
       })
 
+      it.each([
+        { language: "Korean", base: "리자몽", mega: "메가", query: "메가리자몽x" },
+        { language: "Simplified Chinese", base: "喷火龙", mega: "超级", query: "超级喷火龙x" },
+        { language: "Traditional Chinese", base: "噴火龍", mega: "超級", query: "超級噴火龍x" }
+      ])("Given a $language Mega label, When typing the game order without a separator, Then returns that Mega", ({ base, mega, query }) => {
+        const data: TableData<Item>[] = [
+          {
+            group: "",
+            data: [
+              { name: "Charizard", label: base },
+              { name: "Charizard-Mega-X", label: `${base}-${mega}-X` },
+              { name: "Charizard-Mega-Y", label: `${base}-${mega}-Y` }
+            ]
+          }
+        ]
+
+        const result = service.filterDataByInput(data, [], query)
+
+        expect(result[0].data.map(i => i.name)).toEqual(["Charizard-Mega-X"])
+      })
+
       it("Given a Mega Pokémon, When filtering by the base name, Then returns both the base and the Mega", () => {
         const data = makeData(["Charizard-Mega-X", "Charizard-Mega-Y", "Charizard"])
 
