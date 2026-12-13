@@ -2,9 +2,9 @@
 
 <div class="subsection">
   <h3 class="subsection-title">運作方式</h3>
-  <app-how-to-use-figure [image]="images.survive" alt="熾焰咆哮虎的SP最佳化器結果">熾焰咆哮虎對環境中的攻擊方：用52點SP承受60隻中的53隻。</app-how-to-use-figure>
+  <app-how-to-use-figure [image]="images.survive" alt="熾焰咆哮虎的SP最佳化器結果">熾焰咆哮虎對環境中的攻擊方：用58點SP承受60隻中的50隻。</app-how-to-use-figure>
   <p class="desktop-only">
-    面板位於配置的能力值下方，可以讀成一句話：<strong>用最少的SP承受攻擊方，使其需要2發才能擊倒</strong>，或<strong>在1發內擊倒目標</strong>。選擇目標和門檻，點選<strong>最佳化</strong>檢視結果。<strong>套用</strong>會把新的分配寫入配置，<strong>放棄</strong>則保留原來的分配。
+    面板位於配置的能力值下方，可以讀成一句話：<strong>用最少的SP，以100%的機率承受攻擊方，使其需要2發才能擊倒</strong>，或<strong>以100%的機率在1發內擊倒目標</strong>。選擇目標和門檻，點選<strong>最佳化</strong>檢視結果。<strong>套用</strong>會把新的分配寫入配置，<strong>放棄</strong>則保留原來的分配。
   </p>
   <p class="mobile-only">面板位於配置的能力值下方。選擇門檻，點選<strong>最佳化</strong>檢視結果。<strong>套用</strong>會把新的分配寫入配置，<strong>放棄</strong>則保留原來的分配。</p>
 
@@ -46,6 +46,7 @@
   <ul class="subsection-list columns-2">
     <li><strong>保留SP：</strong>已經分配的SP保持不變，最佳化器只會在此基礎上追加。</li>
     <li><strong>改變性格：</strong>可以換成能節省SP的性格，例如承受時用大膽或溫和，擊倒時用固執或內斂。</li>
+    <li><strong>100%的機率：</strong>分配需要成功的機率。選擇或輸入較低的機率，可以承擔一些風險來節省SP。低於100%時，亂數等級會停用。</li>
     <li><strong>亂數等級：</strong>最佳化器使用計算的亂數等級。<strong>高</strong>覆蓋所有亂數，<strong>中</strong>和<strong>低</strong>會排除較高的亂數。</li>
     <li><strong>連續使用次數：</strong>連續使用的招式會計入每次使用造成的能力變化。</li>
   </ul>

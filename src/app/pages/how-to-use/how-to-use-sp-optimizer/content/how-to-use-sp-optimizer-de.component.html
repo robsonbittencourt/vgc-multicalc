@@ -5,10 +5,11 @@
 
 <div class="subsection">
   <h3 class="subsection-title">So funktioniert es</h3>
-  <app-how-to-use-figure [image]="images.survive" alt="Ergebnis des SP-Optimierers für Fuegro">Fuegro gegen die Meta-Angreifer: Es übersteht 53 von 60 mit 52 SP.</app-how-to-use-figure>
+  <app-how-to-use-figure [image]="images.survive" alt="Ergebnis des SP-Optimierers für Fuegro">Fuegro gegen die Meta-Angreifer: Es übersteht 50 von 60 mit 58 SP.</app-how-to-use-figure>
   <p class="desktop-only">
-    Das Panel befindet sich unter den Statuswerten des Builds und liest sich wie ein Satz: <strong>Möglichst wenige SP ausgeben zum Überstehen des 2HKO des Angreifers</strong> oder <strong>zum KO des Ziels per OHKO</strong>. Wähle Ziel und Schwelle,
-    klicke auf <strong>Optimieren</strong> und prüfe das Ergebnis. <strong>Anwenden</strong> schreibt die neue Verteilung in den Build, <strong>Verwerfen</strong> behält die alte.
+    Das Panel befindet sich unter den Statuswerten des Builds und liest sich wie ein Satz: <strong>Möglichst wenige SP ausgeben zum Überstehen des 2HKO des Angreifers in 100% der Fälle</strong> oder
+    <strong>zum KO des Ziels per OHKO in 100% der Fälle</strong>. Wähle Ziel und Schwelle, klicke auf <strong>Optimieren</strong> und prüfe das Ergebnis. <strong>Anwenden</strong> schreibt die neue Verteilung in den Build,
+    <strong>Verwerfen</strong> behält die alte.
   </p>
   <p class="mobile-only">
     Das Panel befindet sich unter den Statuswerten des Builds. Wähle die Schwelle, tippe auf <strong>Optimieren</strong> und prüfe das Ergebnis. <strong>Anwenden</strong> schreibt die neue Verteilung in den Build, <strong>Verwerfen</strong> behält
@@ -53,6 +54,7 @@
   <ul class="subsection-list columns-2">
     <li><strong>unter Beibehaltung der SP:</strong> Die bereits verteilten SP bleiben, und der Optimierer fügt nur weitere hinzu.</li>
     <li><strong>mit Wesenswechsel:</strong> Der Optimierer darf zu einem Wesen wechseln, das SP spart, etwa Kühn oder Still zum Überstehen oder Hart oder Mäßig für ein KO.</li>
+    <li><strong>in 100% der Fälle:</strong> Wie oft die Verteilung funktionieren muss. Wähle oder tippe eine niedrigere Chance, um etwas Risiko einzugehen und weniger SP auszugeben. Unter 100% ist die Roll-Stufe deaktiviert.</li>
     <li><strong>Roll-Stufe:</strong> Der Optimierer nutzt die Roll-Stufe der Berechnung. <strong>Hoch</strong> deckt alle Rolls ab, <strong>Mittel</strong> und <strong>Niedrig</strong> ignorieren die höchsten.</li>
     <li><strong>Einsätze in Folge:</strong> Mehrfach nacheinander eingesetzte Attacken werden mit den Statuswertänderungen jedes Einsatzes berechnet.</li>
   </ul>

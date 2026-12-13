@@ -2,9 +2,9 @@
 
 <div class="subsection">
   <h3 class="subsection-title">运作方式</h3>
-  <app-how-to-use-figure [image]="images.survive" alt="炽焰咆哮虎的SP优化器结果">炽焰咆哮虎对环境中的攻击方：用52点SP承受60只中的53只。</app-how-to-use-figure>
+  <app-how-to-use-figure [image]="images.survive" alt="炽焰咆哮虎的SP优化器结果">炽焰咆哮虎对环境中的攻击方：用58点SP承受60只中的50只。</app-how-to-use-figure>
   <p class="desktop-only">
-    面板位于配置的能力值下方，可以读成一句话：<strong>用最少的SP承受攻击方，使其需要2发才能击倒</strong>，或<strong>在1发内击倒目标</strong>。选择目标和门槛，点击<strong>优化</strong>查看结果。<strong>应用</strong>会把新的分配写入配置，<strong>放弃</strong>则保留原来的分配。
+    面板位于配置的能力值下方，可以读成一句话：<strong>用最少的SP，以100%的几率承受攻击方，使其需要2发才能击倒</strong>，或<strong>以100%的几率在1发内击倒目标</strong>。选择目标和门槛，点击<strong>优化</strong>查看结果。<strong>应用</strong>会把新的分配写入配置，<strong>放弃</strong>则保留原来的分配。
   </p>
   <p class="mobile-only">面板位于配置的能力值下方。选择门槛，点击<strong>优化</strong>查看结果。<strong>应用</strong>会把新的分配写入配置，<strong>放弃</strong>则保留原来的分配。</p>
 
@@ -46,6 +46,7 @@
   <ul class="subsection-list columns-2">
     <li><strong>保留SP：</strong>已经分配的SP保持不变，优化器只会在此基础上追加。</li>
     <li><strong>改变性格：</strong>可以换成能节省SP的性格，例如承受时用大胆或温和，击倒时用固执或内敛。</li>
+    <li><strong>100%的几率：</strong>分配需要成功的几率。选择或输入较低的几率，可以承担一些风险来节省SP。低于100%时，乱数等级会停用。</li>
     <li><strong>乱数等级：</strong>优化器使用计算的乱数等级。<strong>高</strong>覆盖所有乱数，<strong>中</strong>和<strong>低</strong>会排除较高的乱数。</li>
     <li><strong>连续使用次数：</strong>连续使用的招式会计入每次使用造成的能力变化。</li>
   </ul>

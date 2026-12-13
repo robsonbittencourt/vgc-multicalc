@@ -2,10 +2,10 @@
 
 <div class="subsection">
   <h3 class="subsection-title">작동 방식</h3>
-  <app-how-to-use-figure [image]="images.survive" alt="어흥염의 SP 옵티마이저 결과">환경의 공격 측에 대한 어흥염: 52 SP로 60마리 중 53마리를 버팁니다.</app-how-to-use-figure>
+  <app-how-to-use-figure [image]="images.survive" alt="어흥염의 SP 옵티마이저 결과">환경의 공격 측에 대한 어흥염: 58 SP로 60마리 중 50마리를 버팁니다.</app-how-to-use-figure>
   <p class="desktop-only">
-    패널은 빌드의 능력치 아래에 있으며 한 문장으로 읽힙니다: <strong>최소한의 SP로 공격 측의 공격이 2타가 되도록 버티기</strong>, 또는 <strong>상대를 1타로 쓰러뜨리기</strong>. 목표와 기준을 고르고 <strong>최적화</strong>를 클릭해 결과를 확인하세요.
-    <strong>적용</strong>은 새 분배를 빌드에 쓰고, <strong>버리기</strong>는 원래 분배를 남깁니다.
+    패널은 빌드의 능력치 아래에 있으며 한 문장으로 읽힙니다: <strong>최소한의 SP로 공격 측의 공격이 2타가 되도록 100%의 확률로 버티기</strong>, 또는 <strong>상대를 1타로 100%의 확률로 쓰러뜨리기</strong>. 목표와 기준을 고르고
+    <strong>최적화</strong>를 클릭해 결과를 확인하세요. <strong>적용</strong>은 새 분배를 빌드에 쓰고, <strong>버리기</strong>는 원래 분배를 남깁니다.
   </p>
   <p class="mobile-only">패널은 빌드의 능력치 아래에 있습니다. 기준을 고르고 <strong>최적화</strong>를 눌러 결과를 확인하세요. <strong>적용</strong>은 새 분배를 빌드에 쓰고, <strong>버리기</strong>는 원래 분배를 남깁니다.</p>
 
@@ -47,6 +47,7 @@
   <ul class="subsection-list columns-2">
     <li><strong>SP 유지:</strong> 이미 분배한 SP는 그대로 두고, 옵티마이저는 그 위에 더하기만 합니다.</li>
     <li><strong>성격 바꾸기:</strong> 버티기라면 대담이나 차분, 쓰러뜨리기라면 고집이나 조심처럼 SP를 아낄 수 있는 성격으로 바꿀 수 있습니다.</li>
+    <li><strong>100%의 확률:</strong> 분배가 성공해야 하는 확률입니다. 더 낮은 확률을 고르거나 입력하면 약간의 위험을 감수하고 SP를 아낄 수 있습니다. 100% 미만이면 난수 레벨은 비활성화됩니다.</li>
     <li><strong>난수 레벨:</strong> 옵티마이저는 계산의 난수 레벨을 사용합니다. <strong>높음</strong>은 모든 난수를 커버하고, <strong>중간</strong>과 <strong>낮음</strong>은 높은 난수를 제외합니다.</li>
     <li><strong>연속 사용 횟수:</strong> 연속으로 쓰는 기술은 쓸 때마다의 능력 변화를 포함해 계산됩니다.</li>
   </ul>

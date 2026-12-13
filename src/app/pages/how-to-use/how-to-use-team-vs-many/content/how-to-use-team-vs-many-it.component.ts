@@ -1,6 +1,6 @@
 import { Component } from "@angular/core"
 import { HowToUseFigureComponent } from "@pages/how-to-use/how-to-use-figure/how-to-use-figure.component"
-import { TEAM_VS_MANY_IMAGES } from "@pages/how-to-use/how-to-use-team-vs-many/how-to-use-team-vs-many-images"
+import { TEAM_VS_MANY_IMAGES } from "@pages/how-to-use/how-to-use-team-vs-many/images/how-to-use-team-vs-many-images-it"
 
 @Component({
   selector: "app-how-to-use-team-vs-many-it",

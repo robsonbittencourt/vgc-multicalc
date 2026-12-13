@@ -2,9 +2,9 @@
 
 <div class="subsection">
   <h3 class="subsection-title">しくみ</h3>
-  <app-how-to-use-figure [image]="images.survive" alt="ガオガエンのSPオプティマイザーの結果">環境の攻撃側に対するガオガエン：52 SPで60匹中53匹に耐えます。</app-how-to-use-figure>
+  <app-how-to-use-figure [image]="images.survive" alt="ガオガエンのSPオプティマイザーの結果">環境の攻撃側に対するガオガエン：58 SPで60匹中50匹に耐えます。</app-how-to-use-figure>
   <p class="desktop-only">
-    パネルはビルドの能力値の下にあり、1つの文として読めます：<strong>最小のSPで攻撃側の攻撃を2発に抑えて耐える</strong>、または<strong>相手を1発で倒す</strong>。目標としきい値を選んで<strong>最適化</strong>をクリックし、結果を確認します。<strong>適用</strong>で新しい振り方をビルドに書き込み、<strong>破棄</strong>で元の振り方を残します。
+    パネルはビルドの能力値の下にあり、1つの文として読めます：<strong>最小のSPで攻撃側の攻撃を100%の確率で2発に抑えて耐える</strong>、または<strong>相手を1発で100%の確率で倒す</strong>。目標としきい値を選んで<strong>最適化</strong>をクリックし、結果を確認します。<strong>適用</strong>で新しい振り方をビルドに書き込み、<strong>破棄</strong>で元の振り方を残します。
   </p>
   <p class="mobile-only">パネルはビルドの能力値の下にあります。しきい値を選んで<strong>最適化</strong>をタップし、結果を確認します。<strong>適用</strong>で新しい振り方をビルドに書き込み、<strong>破棄</strong>で元の振り方を残します。</p>
 
@@ -46,6 +46,7 @@
   <ul class="subsection-list columns-2">
     <li><strong>SPを維持：</strong>すでに振ってあるSPはそのままで、オプティマイザーはその上に追加するだけです。</li>
     <li><strong>性格を変える：</strong>耐えるならずぶといやおだやか、倒すならいじっぱりやひかえめのように、SPを節約できる性格に切り替えられます。</li>
+    <li><strong>100%の確率：</strong>その振り方が成功する必要のある確率です。低い確率を選ぶか入力すると、多少のリスクを受け入れてSPを節約できます。100%未満では乱数レベルは無効になります。</li>
     <li><strong>乱数レベル：</strong>オプティマイザーは計算の乱数レベルを使います。<strong>高</strong>はすべての乱数をカバーし、<strong>中</strong>と<strong>低</strong>は高い乱数を除外します。</li>
     <li><strong>連続使用回数：</strong>連続で使う技は、使うたびの能力変化を含めて計算されます。</li>
   </ul>

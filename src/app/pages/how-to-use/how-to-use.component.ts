@@ -1,4 +1,4 @@
-import { Component, effect, inject, OnDestroy } from "@angular/core"
+import { Component, computed, effect, inject, linkedSignal, OnDestroy, resource } from "@angular/core"
 import { DOCUMENT } from "@angular/common"
 import { RouterLink } from "@angular/router"
 import { MatCardModule } from "@angular/material/card"
@@ -10,6 +10,9 @@ import { LanguageStore } from "@store/language-store"
 import { JsonLdService } from "@app/services/json-ld.service"
 import { PageSeo, usePageSeo } from "@app/services/seo.service"
 import { translateTo } from "@app/i18n/ui-text"
+import { Language } from "@data/i18n/localized-names"
+import { HowToUseCardImages } from "@pages/how-to-use/how-to-use-card-images"
+import { CARD_IMAGES } from "@pages/how-to-use/images/how-to-use-images-en"
 import { TranslatePipe } from "@shared/localize/translate.pipe"
 
 const PAGE: PageSeo = {
@@ -40,6 +43,19 @@ const FAQ = [
   }
 ]
 
+const CARD_IMAGES_LOADERS: Record<Exclude<Language, "en">, () => Promise<HowToUseCardImages>> = {
+  es: () => import("@pages/how-to-use/images/how-to-use-images-es").then(m => m.CARD_IMAGES),
+  "es-419": () => import("@pages/how-to-use/images/how-to-use-images-es-419").then(m => m.CARD_IMAGES),
+  ja: () => import("@pages/how-to-use/images/how-to-use-images-ja").then(m => m.CARD_IMAGES),
+  fr: () => import("@pages/how-to-use/images/how-to-use-images-fr").then(m => m.CARD_IMAGES),
+  de: () => import("@pages/how-to-use/images/how-to-use-images-de").then(m => m.CARD_IMAGES),
+  it: () => import("@pages/how-to-use/images/how-to-use-images-it").then(m => m.CARD_IMAGES),
+  ko: () => import("@pages/how-to-use/images/how-to-use-images-ko").then(m => m.CARD_IMAGES),
+  "zh-Hans": () => import("@pages/how-to-use/images/how-to-use-images-zh-Hans").then(m => m.CARD_IMAGES),
+  "zh-Hant": () => import("@pages/how-to-use/images/how-to-use-images-zh-Hant").then(m => m.CARD_IMAGES),
+  "pt-BR": () => import("@pages/how-to-use/images/how-to-use-images-pt-BR").then(m => m.CARD_IMAGES)
+}
+
 @Component({
   selector: "app-how-to-use",
   imports: [MatCardModule, MatIconModule, RouterLink, TranslatePipe],
@@ -53,6 +69,26 @@ export class HowToUseComponent implements OnDestroy {
   private document = inject(DOCUMENT)
   private jsonLd = inject(JsonLdService)
   private languageStore = inject(LanguageStore)
+
+  private translatedImages = resource({
+    params: () => {
+      const language = this.languageStore.language()
+
+      return language === "en" ? undefined : { language }
+    },
+    loader: ({ params }) => CARD_IMAGES_LOADERS[params.language]()
+  })
+
+  private loadedImages = computed(() => {
+    if (this.languageStore.language() === "en" || this.translatedImages.status() === "error") return CARD_IMAGES
+
+    return this.translatedImages.hasValue() ? this.translatedImages.value() : undefined
+  })
+
+  images = linkedSignal<HowToUseCardImages | undefined, HowToUseCardImages | null>({
+    source: this.loadedImages,
+    computation: (loaded, previous) => loaded ?? previous?.value ?? null
+  })
 
   constructor() {
     usePageSeo(() => PAGE)

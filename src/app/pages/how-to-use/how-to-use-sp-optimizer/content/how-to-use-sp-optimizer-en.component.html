@@ -2,10 +2,10 @@
 
 <div class="subsection">
   <h3 class="subsection-title">How It Works</h3>
-  <app-how-to-use-figure [image]="images.survive" alt="SP Optimizer result for Incineroar">Incineroar against the Meta attackers: it survives 53 of 60 for 52 SPs.</app-how-to-use-figure>
+  <app-how-to-use-figure [image]="images.survive" alt="SP Optimizer result for Incineroar">Incineroar against the Meta attackers: it survives 50 of 60 for 58 SPs.</app-how-to-use-figure>
   <p class="desktop-only">
-    The panel is below the stats of the build and reads as one sentence: <strong>Spend the fewest SPs to Survive the attacker's 2HKO</strong>, or <strong>to KO the target with OHKO</strong>. Choose the goal and the threshold, click
-    <strong>Optimize</strong> and check the result. <strong>Apply</strong> writes the new spread into the build, <strong>Discard</strong> keeps the old one.
+    The panel is below the stats of the build and reads as one sentence: <strong>Spend the fewest SPs to Survive the attacker's 2HKO 100% of the time</strong>, or <strong>to KO the target with OHKO 100% of the time</strong>. Choose the goal and the
+    threshold, click <strong>Optimize</strong> and check the result. <strong>Apply</strong> writes the new spread into the build, <strong>Discard</strong> keeps the old one.
   </p>
   <p class="mobile-only">The panel is below the stats of the build. Choose the threshold, tap <strong>Optimize</strong> and check the result. <strong>Apply</strong> writes the new spread into the build, <strong>Discard</strong> keeps the old one.</p>
 
@@ -47,6 +47,7 @@
   <ul class="subsection-list columns-2">
     <li><strong>keeping SPs:</strong> the SPs you already have stay, and the optimizer only adds on top of them.</li>
     <li><strong>changing the nature:</strong> lets the optimizer switch to a Nature that saves SPs, like Bold or Calm to survive, or Adamant or Modest to KO.</li>
+    <li><strong>100% of the time:</strong> how often the spread has to work. Choose or type a lower chance to accept some risk and spend fewer SPs. Below 100%, the Roll Level is turned off.</li>
     <li><strong>Roll Level:</strong> the optimizer uses the roll level of the calc. <strong>High</strong> covers every roll, <strong>Medium</strong> and <strong>Low</strong> ignore the highest ones.</li>
     <li><strong>Times Used in a Row:</strong> moves used several times in a row are counted with the stat changes of each use.</li>
   </ul>

@@ -140,6 +140,7 @@
         var theme = document.documentElement.dataset.splashTheme
         if (theme) {
           document.getElementById("app-splash").classList.add(theme)
+          document.body.dataset.theme = theme
         }
       })()
     </script>

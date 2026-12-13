@@ -1,5 +1,5 @@
 import { NgComponentOutlet } from "@angular/common"
-import { Component, computed, inject, input, resource, Type } from "@angular/core"
+import { Component, computed, inject, input, linkedSignal, resource, Type } from "@angular/core"
 import { Language } from "@data/i18n/localized-names"
 import { LanguageStore } from "@store/language-store"
 
@@ -18,15 +18,29 @@ export class HowToUseContentComponent {
 
   private language = inject(LanguageStore).language
 
+  private loader = computed(() => {
+    const language = this.language()
+
+    return language === "en" ? undefined : this.content().translations[language]
+  })
+
   private translated = resource({
     params: () => {
-      const language = this.language()
-      const loader = language === "en" ? undefined : this.content().translations[language]
+      const loader = this.loader()
 
       return loader ? { loader } : undefined
     },
     loader: ({ params }) => params.loader()
   })
 
-  component = computed(() => (this.translated.hasValue() ? this.translated.value() : this.content().en))
+  private loaded = computed(() => {
+    if (!this.loader() || this.translated.status() === "error") return this.content().en
+
+    return this.translated.hasValue() ? this.translated.value() : undefined
+  })
+
+  component = linkedSignal<Type<unknown> | undefined, Type<unknown> | null>({
+    source: this.loaded,
+    computation: (loaded, previous) => loaded ?? previous?.value ?? null
+  })
 }

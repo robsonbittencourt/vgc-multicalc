@@ -5,10 +5,10 @@
 
 <div class="subsection">
   <h3 class="subsection-title">Fonctionnement</h3>
-  <app-how-to-use-figure [image]="images.survive" alt="Résultat de l’Optimiseur de SP pour Félinferno">Félinferno contre les attaquants Méta : il survit à 53 sur 60 pour 52 SP.</app-how-to-use-figure>
+  <app-how-to-use-figure [image]="images.survive" alt="Résultat de l’Optimiseur de SP pour Félinferno">Félinferno contre les attaquants Méta : il survit à 50 sur 60 pour 58 SP.</app-how-to-use-figure>
   <p class="desktop-only">
-    Le panneau se trouve sous les stats du build et se lit comme une phrase : <strong>Dépenser le moins de SP pour Survivre au 2HKO de l’attaquant</strong>, ou <strong>pour mettre KO la cible en OHKO</strong>. Choisissez l’objectif et le seuil,
-    cliquez sur <strong>Optimiser</strong> et vérifiez le résultat. <strong>Appliquer</strong> écrit la nouvelle répartition dans le build, <strong>Ignorer</strong> garde l’ancienne.
+    Le panneau se trouve sous les stats du build et se lit comme une phrase : <strong>Dépenser le moins de SP pour Survivre au 2HKO de l’attaquant dans 100% des cas</strong>, ou <strong>pour mettre KO la cible en OHKO dans 100% des cas</strong>.
+    Choisissez l’objectif et le seuil, cliquez sur <strong>Optimiser</strong> et vérifiez le résultat. <strong>Appliquer</strong> écrit la nouvelle répartition dans le build, <strong>Ignorer</strong> garde l’ancienne.
   </p>
   <p class="mobile-only">
     Le panneau se trouve sous les stats du build. Choisissez le seuil, touchez <strong>Optimiser</strong> et vérifiez le résultat. <strong>Appliquer</strong> écrit la nouvelle répartition dans le build, <strong>Ignorer</strong> garde l’ancienne.
@@ -52,6 +52,9 @@
   <ul class="subsection-list columns-2">
     <li><strong>en gardant les SP :</strong> les SP déjà placés restent, et l’optimiseur ne fait qu’en ajouter.</li>
     <li><strong>en changeant la nature :</strong> l’optimiseur peut passer à une nature qui économise des SP, comme Assuré ou Calme pour survivre, ou Rigide ou Modeste pour mettre K.O.</li>
+    <li>
+      <strong>dans 100% des cas :</strong> à quelle fréquence la répartition doit fonctionner. Choisissez ou saisissez une chance plus basse pour accepter un peu de risque et dépenser moins de SP. En dessous de 100%, le Niveau de Jet est désactivé.
+    </li>
     <li><strong>Niveau de Jet :</strong> l’optimiseur utilise le niveau de jet du calculateur. <strong>Haut</strong> couvre tous les jets, <strong>Moyen</strong> et <strong>Bas</strong> ignorent les plus hauts.</li>
     <li><strong>Utilisations de suite :</strong> les capacités utilisées plusieurs fois de suite sont comptées avec les changements de stats de chaque utilisation.</li>
   </ul>
