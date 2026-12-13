@@ -10,7 +10,8 @@ import { InputAutocompleteComponent, KeyValuePair } from "@shared/input-autocomp
 import { InputSelectComponent } from "@shared/input-select/input-select.component"
 import { STAT_MODIFIERS } from "@shared/input-select/stat-modifiers"
 import { WidgetComponent } from "@shared/widget/widget.component"
-import { CalcStore, META_SOURCE, MY_LIST_SOURCE } from "@store/calc-store"
+import { CalcStore } from "@store/calc-store"
+import { opponentSourceOptions } from "@pages/multi-calc/opponent-source-options"
 import { CustomSet } from "@store/custom-set"
 import { pokemonToState } from "@store/utils/state-mapper"
 import { setsMatch } from "@store/utils/sets-match"
@@ -391,7 +392,7 @@ export class MultiCalcMobileComponent implements OnDestroy {
 
   readonly availableSetNames = computed(() => [...new Map([...this.setNameByPokemonId().values()].map(set => [set.key, set])).values()].sort((a, b) => a.key.localeCompare(b.key)))
 
-  readonly opponentSourceOptions = computed(() => [{ key: "My List", value: MY_LIST_SOURCE }, { key: "Meta", value: META_SOURCE }, ...this.store.opponentTeamOptions().map(t => ({ key: t.name, value: t.id }))])
+  readonly opponentSourceOptions = computed(() => opponentSourceOptions(this.store.opponentTeamOptions(), this.languageStore.language()))
 
   selectOpponentSource(source: string) {
     this.activateTeamMember()

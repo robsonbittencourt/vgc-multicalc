@@ -36,7 +36,7 @@
       <app-input label="Team" enableClear [value]="teamQuery()" (valueChange)="changeTeamQuery($event)" data-cy="teams-search-team" />
       <app-input label="Creator" enableClear [value]="creatorQuery()" (valueChange)="changeCreatorQuery($event)" data-cy="teams-search-creator" />
     }
-    <app-input-autocomplete label="Event" [allValues]="eventOptions()" [value]="event()" [enableClear]="!!event()" (valueChange)="changeEvent($event)" (cleared)="changeEvent('')" data-cy="teams-event" />
+    <app-input-autocomplete label="Event" [allValues]="eventOptions()" [translateValues]="false" [value]="event()" [enableClear]="!!event()" (valueChange)="changeEvent($event)" (cleared)="changeEvent('')" data-cy="teams-event" />
 
     <div class="filter-group">
       <span class="filter-label">{{ "Source" | t }}</span>

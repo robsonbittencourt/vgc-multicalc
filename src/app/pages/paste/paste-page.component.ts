@@ -22,6 +22,7 @@ import { discardPasteHandoff, savePasteHandoff } from "@store/paste/paste-handof
 import { PASTE_IMPORT_PARAM } from "@app/routes/paste-import.guard"
 import { declaredTera, pasteTeamName, SharedTeam } from "@store/paste/shared-team"
 import { uuid } from "@multicalc/utils"
+import { TeamNamePipe } from "@shared/localize/team-name.pipe"
 import { TranslatePipe } from "@shared/localize/translate.pipe"
 import { LanguageStore } from "@store/language-store"
 import { Translate, translateTo } from "@app/i18n/ui-text"
@@ -32,7 +33,7 @@ type PasteState = "loading" | "locked" | "ready" | "not-found" | "unavailable" |
   selector: "app-paste-page",
   templateUrl: "./paste-page.component.html",
   styleUrl: "./paste-page.component.scss",
-  imports: [MatButton, MatIcon, RouterLink, InputComponent, PasteCardComponent, PasteLanguageComponent, NgTemplateOutlet, CopyButtonComponent, TranslatePipe]
+  imports: [MatButton, MatIcon, RouterLink, InputComponent, PasteCardComponent, PasteLanguageComponent, NgTemplateOutlet, CopyButtonComponent, TeamNamePipe, TranslatePipe]
 })
 export class PastePageComponent implements OnInit {
   private route = inject(ActivatedRoute)

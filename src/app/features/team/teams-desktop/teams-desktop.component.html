@@ -4,7 +4,7 @@
       <div class="team-name">
         <label>{{ "Name" | t }}</label>
         <mat-form-field appearance="outline" class="team-name-input">
-          <input type="text" matInput [ngModel]="store.team().name | t" (input)="updateTeamName($event)" data-cy="team-name" />
+          <input type="text" matInput [ngModel]="store.team().name === typedTeamName() ? typedTeamName() : (store.team().name | teamName)" (input)="updateTeamName($event)" (blur)="typedTeamName.set(null)" data-cy="team-name" />
         </mat-form-field>
         @if (allowSecondTeamSelection()) {
           <label class="help-label" data-cy="multi-selection-help">{{ "Ctrl+Click to select a second team" | t }}</label>

@@ -149,7 +149,14 @@
       <div class="modifiers-title">{{ "Modifiers" | t }}</div>
       <app-widget class="settings-card" [title]="'Filters'">
         <div class="options-grid">
-          <app-input-select class="filter-full-width" label="Filter" data-cy="speed-calc-filter" [allValues]="optionsStore.filterOptions()" [value]="optionsStore.selectedFilter()" (valueChange)="optionsStore.updateFilter($event)" />
+          <app-input-select
+            class="filter-full-width"
+            label="Filter"
+            data-cy="speed-calc-filter"
+            [allValues]="optionsStore.filterOptions()"
+            [translateValues]="false"
+            [value]="optionsStore.selectedFilter()"
+            (valueChange)="optionsStore.updateFilter($event)" />
           @if (optionsStore.showTopUsage()) {
             <app-input-select
               class="select-top-usage"

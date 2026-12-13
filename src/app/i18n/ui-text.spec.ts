@@ -41,12 +41,6 @@ describe("uiText", () => {
     expect(texts).toEqual(["De estado", "Estado", "Status"])
   })
 
-  it("should translate the default team names", () => {
-    const names = [uiText("Team 3", "es"), uiText("Team 3", "en"), uiText("Team Rocket", "es")]
-
-    expect(names).toEqual(["Equipo 3", "Team 3", "Team Rocket"])
-  })
-
   it("should translate the usage of a Speed", () => {
     const texts = [uiText("33% Usage", "es"), uiText("12.5% Usage", "es"), uiText("33% Usage", "en")]
 
@@ -81,10 +75,10 @@ describe("uiText", () => {
     expect(texts).toEqual(["Hasta 3 imágenes.", "Hasta 5 imágenes.", "Up to 3 images."])
   })
 
-  it("should not treat a text with values as a default team name", () => {
-    const text = uiText("Team 3", "es", { number: 4 })
+  it("should not look for a value in a text that already receives its values", () => {
+    const text = uiText("33% Usage", "es", { percentage: 4 })
 
-    expect(text).toBe("Team 3")
+    expect(text).toBe("33% Usage")
   })
 
   it("should keep a placeholder that has no value", () => {

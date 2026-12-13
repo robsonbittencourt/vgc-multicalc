@@ -4,6 +4,7 @@ import { CalcStore } from "./calc-store"
 import { SpeedCalcOptionsStore } from "./speed-calc-options-store"
 import { Pokemon, Target, Team, TeamMember } from "@multicalc/model"
 import { SpeedCalc, SpeedCalcMode } from "@multicalc/speed-calc"
+import { LanguageStore } from "@store/language-store"
 import { patchState } from "@ngrx/signals"
 
 describe("Speed Calc Options Store", () => {
@@ -306,6 +307,25 @@ describe("Speed Calc Options Store", () => {
         { key: "My Team", value: "team-1" },
         { key: "Single Team", value: "team-2" }
       ])
+    })
+
+    it("should translate the fixed options and the default team names, keeping the names typed by the user", async () => {
+      const calcStore = TestBed.inject(CalcStore) as unknown as { teams: ReturnType<typeof signal<Team[]>> }
+      const members = () => [new TeamMember(new Pokemon("Incineroar"), true)]
+      calcStore.teams.set([new Team("team-1", true, "Team 1", members()), new Team("team-2", false, "Rain", members()), new Team("team-3", false, "Sun [old]", members())])
+
+      await TestBed.inject(LanguageStore).updateLanguage("es")
+
+      expect(store.filterOptions()).toEqual([
+        { key: "Reg M-D", value: "Reg M-D" },
+        { key: "Reg M-C", value: "Reg M-C" },
+        { key: "Rivales", value: "Opponents" },
+        { key: "Equipo 1", value: "team-1" },
+        { key: "Rain", value: "team-2" },
+        { key: "Sun [old]", value: "team-3" }
+      ])
+
+      localStorage.clear()
     })
 
     it("should not list teams without any non-default Pokémon", () => {

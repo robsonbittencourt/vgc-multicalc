@@ -12,13 +12,14 @@ import { Pokemon, Team } from "@multicalc/model"
 import { TeamsService } from "@features/team/teams.service"
 import { MobileCreationFlowService } from "@features/team/creation-flow/mobile-creation-flow.service"
 import { SnackbarService } from "@app/services/snackbar.service"
+import { TeamNamePipe } from "@shared/localize/team-name.pipe"
 import { TranslatePipe } from "@shared/localize/translate.pipe"
 
 @Component({
   selector: "app-teams-mobile",
   templateUrl: "./teams-mobile.component.html",
   styleUrls: ["./teams-mobile.component.scss"],
-  imports: [MatFormField, MatInput, FormsModule, MatButton, MatIcon, TeamBoxComponent, ImportPokemonButtonComponent, TranslatePipe]
+  imports: [MatFormField, MatInput, FormsModule, MatButton, MatIcon, TeamBoxComponent, ImportPokemonButtonComponent, TeamNamePipe, TranslatePipe]
 })
 export class TeamsMobileComponent {
   store = inject(CalcStore)
@@ -32,6 +33,7 @@ export class TeamsMobileComponent {
   allowSecondTeamSelection = input<boolean>(false)
 
   secondTeamId = signal<string | null>(null)
+  typedTeamName = signal<string | null>(null)
 
   secondTeamObject = computed(() => {
     const id = this.secondTeamId()
@@ -122,6 +124,7 @@ export class TeamsMobileComponent {
 
   updateTeamName(event: Event) {
     const teamName = (event.target as HTMLInputElement).value
+    this.typedTeamName.set(teamName)
     this.teamsService.updateTeamName(teamName)
   }
 

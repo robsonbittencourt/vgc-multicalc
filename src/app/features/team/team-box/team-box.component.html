@@ -30,7 +30,7 @@
     @if (secondTeam()) {
       <span class="row-pair-position" data-cy="team-row-pair-position">{{ "1st" | t }}</span>
     }
-    <label class="team-name-label">{{ team().name | t }}</label>
+    <label class="team-name-label">{{ team().name | teamName }}</label>
     <div class="team-pokemon-icons">
       @for (teamMember of team().teamMembers; track teamMember.pokemon.id) {
         <div class="pokemon-image">
@@ -44,7 +44,7 @@
     <div class="team-divider"></div>
     <div class="team-row">
       <span class="row-pair-position" data-cy="team-row-pair-position">{{ "2nd" | t }}</span>
-      <label class="team-name-label">{{ secondTeam()!.name | t }}</label>
+      <label class="team-name-label">{{ secondTeam()!.name | teamName }}</label>
       <div class="team-pokemon-icons">
         @for (teamMember of secondTeam()!.teamMembers; track teamMember.pokemon.id) {
           <div class="pokemon-image">

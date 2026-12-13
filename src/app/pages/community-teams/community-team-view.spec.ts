@@ -1,9 +1,10 @@
 import { CommunityTeamSet, CommunityTeamSpecies, SubmittedTeam, VgcPastesTeam } from "@data/community-teams/community-team-data"
-import { calcTeamPokemon, pasteCalcPokemon, teamSpecies, toCommunityTeamView, toSubmittedTeamView } from "@pages/community-teams/community-team-view"
+import { calcTeamPokemon, eventFilterOptions, pasteCalcPokemon, teamSpecies, toCommunityTeamView, toSubmittedTeamView } from "@pages/community-teams/community-team-view"
 import { Pokemon, Status } from "@multicalc/model"
 import { SharedTeam } from "@store/paste/shared-team"
 import { spreadText } from "@shared/paste-card/paste-card"
-import { ENGLISH } from "@app/i18n/ui-text"
+import { ENGLISH, registerUiTexts } from "@app/i18n/ui-text"
+import { UI_TEXTS as UI_ES } from "@app/i18n/es/ui"
 
 function team(members: CommunityTeamSpecies[]): VgcPastesTeam {
   return {
@@ -186,5 +187,19 @@ describe("teamSpecies", () => {
     const pokemon = [new Pokemon("Pelipper", { item: "Damp Rock" }), new Pokemon("Archaludon", { item: "" })]
 
     expect(teamSpecies(pokemon)).toEqual([{ name: "Pelipper", item: "Damp Rock" }, { name: "Archaludon" }])
+  })
+})
+
+describe("eventFilterOptions", () => {
+  beforeAll(() => registerUiTexts("es", UI_ES))
+
+  it("should translate the option of all events and keep the event names typed by the users", () => {
+    const options = eventFilterOptions(["Community", "Sun Cup [online]"], "es")
+
+    expect(options).toEqual([
+      { key: "Todos los Eventos", value: "" },
+      { key: "Community", value: "Community" },
+      { key: "Sun Cup [online]", value: "Sun Cup [online]" }
+    ])
   })
 })

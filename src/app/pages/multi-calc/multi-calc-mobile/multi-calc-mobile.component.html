@@ -150,7 +150,7 @@
         }
 
         <div class="opponent-source">
-          <app-input-select data-cy="opponent-source" label="Opponents" leftLabel="true" [allValues]="opponentSourceOptions()" [value]="store.activeOpponentSource()" (valueChange)="selectOpponentSource($event)" />
+          <app-input-select data-cy="opponent-source" label="Opponents" leftLabel="true" [allValues]="opponentSourceOptions()" [translateValues]="false" [value]="store.activeOpponentSource()" (valueChange)="selectOpponentSource($event)" />
         </div>
 
         <h3 class="opponents-subtitle">{{ "Filters" | t }}</h3>
@@ -175,6 +175,7 @@
             [emitOnType]="true"
             [enableClear]="setFilter() !== ''"
             [allValues]="availableSetNames()"
+            [translateValues]="false"
             [value]="setFilter()"
             (valueChange)="updateSetFilter($event)"
             (cleared)="clearSetFilter()" />

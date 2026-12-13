@@ -11,13 +11,14 @@ import { ImportPokemonButtonComponent } from "@features/buttons/import-pokemon-b
 import { TeamBoxComponent, TeamPairPosition } from "@features/team/team-box/team-box.component"
 import { Pokemon, Team } from "@multicalc/model"
 import { TeamsService } from "@features/team/teams.service"
+import { TeamNamePipe } from "@shared/localize/team-name.pipe"
 import { TranslatePipe } from "@shared/localize/translate.pipe"
 
 @Component({
   selector: "app-teams-desktop",
   templateUrl: "./teams-desktop.component.html",
   styleUrls: ["./teams-desktop.component.scss"],
-  imports: [WidgetComponent, MatFormField, MatInput, FormsModule, MatButton, MatIconButton, MatIcon, TeamBoxComponent, ImportPokemonButtonComponent, HiddenDirective, TranslatePipe]
+  imports: [WidgetComponent, MatFormField, MatInput, FormsModule, MatButton, MatIconButton, MatIcon, TeamBoxComponent, ImportPokemonButtonComponent, HiddenDirective, TeamNamePipe, TranslatePipe]
 })
 export class TeamsDesktopComponent implements OnInit {
   store = inject(CalcStore)
@@ -29,6 +30,7 @@ export class TeamsDesktopComponent implements OnInit {
   allowSecondTeamSelection = input<boolean>(false)
 
   secondTeamId = signal<string | null>(null)
+  typedTeamName = signal<string | null>(null)
   currentPage = signal(0)
 
   teamsCurrentPage = computed(() => this.store.teams().slice(this.currentPage() * 4, (this.currentPage() + 1) * 4))
@@ -107,6 +109,7 @@ export class TeamsDesktopComponent implements OnInit {
 
   updateTeamName(event: Event) {
     const teamName = (event.target as HTMLInputElement).value
+    this.typedTeamName.set(teamName)
     this.teamsService.updateTeamName(teamName)
   }
 

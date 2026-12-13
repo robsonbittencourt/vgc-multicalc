@@ -1,13 +1,17 @@
-import { goToTeamVsManyMobile, MOBILE_SUITE } from "@cy-support/setup"
+import { goToTeamVsManyMobile, MOBILE_SUITE, setUpDefaultTeam } from "@cy-support/setup"
 import { BottomNav } from "@page-object/bottom-nav"
 import { Header } from "@page-object/header"
 import { HeaderMobile } from "@page-object/header-mobile"
+import { Opponent } from "@page-object/opponent"
 import { PokemonBuild } from "@page-object/pokemon-build"
+import { TeamsWidget } from "@page-object/teams-widget"
 
 const header = new Header()
 const headerMobile = new HeaderMobile()
 const bottomNav = new BottomNav()
 const leftPokemonBuild = new PokemonBuild("left-pokemon")
+const teamsWidget = new TeamsWidget()
+const opponents = new Opponent()
 
 describe("Language", () => {
   it("Should mark the current language in the menu", () => {
@@ -92,6 +96,41 @@ describe("Language", () => {
     cy.reload()
 
     leftPokemonBuild.attackIs(1, "Puño Fuego")
+  })
+})
+
+describe("Team names in another language", () => {
+  beforeEach(() => {
+    setUpDefaultTeam()
+    header.selectLanguage("es")
+  })
+
+  it("Should translate the default name of a team", () => {
+    teamsWidget.teamNameIs("Equipo 1")
+    teamsWidget.activeTeamNameIs("Equipo 1")
+  })
+
+  it("Should keep the name typed by the user", () => {
+    teamsWidget.updateTeamName("Team Rain [old]")
+
+    teamsWidget.teamNameIs("Team Rain [old]")
+    teamsWidget.activeTeamNameIs("Team Rain [old]")
+  })
+
+  it("Should not change the name while it is the same as a default one", () => {
+    teamsWidget.updateTeamName("Team 10")
+
+    header.selectLanguage("en")
+
+    teamsWidget.activeTeamNameIs("Team 10")
+  })
+
+  it("Should keep the typed name in the list of opponents", () => {
+    teamsWidget.updateTeamName("Rain")
+
+    opponents.selectSource("Rain")
+
+    opponents.sourceIs("Rain")
   })
 })
 

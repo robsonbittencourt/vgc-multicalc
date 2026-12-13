@@ -4,7 +4,7 @@
       <app-input label="Team" [maxLength]="100" autocomplete="team-name" name="team-name" [(value)]="name" data-cy="submit-team-name" />
       <app-input label="Creator" [maxLength]="40" autocomplete="team-creator" name="team-creator" [(value)]="player" data-cy="submit-team-player" />
       <app-input label="Twitter" [maxLength]="16" autocomplete="team-twitter" name="team-twitter" [(value)]="handle" data-cy="submit-team-handle" />
-      <app-input-autocomplete label="Event" [allValues]="events()" [emitOnType]="true" autocomplete="team-event" name="team-event" [(value)]="event" data-cy="submit-team-event" />
+      <app-input-autocomplete label="Event" [allValues]="events()" [translateValues]="false" [emitOnType]="true" autocomplete="team-event" name="team-event" [(value)]="event" data-cy="submit-team-event" />
       <app-input-autocomplete label="Placement" [allValues]="placementOptions" [emitOnType]="true" [translateValues]="false" autocomplete="team-placement" name="team-placement" [(value)]="placement" data-cy="submit-team-placement" />
       <app-input label="Replica Code" [maxLength]="12" autocomplete="team-replica-code" name="team-replica-code" [(value)]="replicaCode" data-cy="submit-team-replica-code" />
 

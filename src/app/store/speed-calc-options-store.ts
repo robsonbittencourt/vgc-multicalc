@@ -8,6 +8,9 @@ import { SpeedCalcMode, SpeedCalcOptions, SpeedCalc, SPEED_CALC_MODES, SpeedFilt
 import { patchState, signalStore, withState } from "@ngrx/signals"
 import { Regulation } from "@multicalc/types"
 import { FeatureFlagsStore } from "@store/feature-flags-store"
+import { LanguageStore } from "@store/language-store"
+import { localizedTeamName } from "@app/i18n/team-name"
+import { uiText } from "@app/i18n/ui-text"
 import { KeyValuePair } from "@shared/input-autocomplete/input-autocomplete.component"
 
 const REGULATION_FILTER_LABELS: Record<string, Regulation> = {
@@ -50,6 +53,7 @@ export class SpeedCalcOptionsStore extends signalStore({ protectedState: false }
   private featureFlags = inject(FeatureFlagsStore)
 
   private calcStore = inject(CalcStore)
+  private languageStore = inject(LanguageStore)
   private speedCalcService = new SpeedCalc()
 
   constructor() {
@@ -80,11 +84,12 @@ export class SpeedCalcOptionsStore extends signalStore({ protectedState: false }
   )
 
   readonly filterOptions = computed((): KeyValuePair[] => {
-    const fixedOptions = [...Object.keys(REGULATION_FILTER_LABELS), OPPONENTS_FILTER_LABEL].map(label => ({ key: label, value: label }))
+    const language = this.languageStore.language()
+    const fixedOptions = [...Object.keys(REGULATION_FILTER_LABELS), OPPONENTS_FILTER_LABEL].map(label => ({ key: uiText(label, language), value: label }))
     const teamOptions = this.calcStore
       .teams()
       .filter(t => !t.isEmpty())
-      .map(t => ({ key: t.name, value: t.id }))
+      .map(t => ({ key: localizedTeamName(t.name, language), value: t.id }))
 
     return [...fixedOptions, ...teamOptions]
   })

@@ -8,7 +8,7 @@ import { MatIcon } from "@angular/material/icon"
 import { ActivatedRoute, Router } from "@angular/router"
 import { PokemonSpriteComponent } from "@features/pokemon-sprite/pokemon-sprite.component"
 import { PastePageComponent } from "@pages/paste/paste-page.component"
-import { calcTeamPokemon, CommunityTeamView, pasteCalcPokemon, toCommunityTeamView, toSubmittedTeamView } from "@pages/community-teams/community-team-view"
+import { calcTeamPokemon, CommunityTeamView, eventFilterOptions, pasteCalcPokemon, toCommunityTeamView, toSubmittedTeamView } from "@pages/community-teams/community-team-view"
 import { CommunityTeamSubmitComponent } from "@pages/community-teams/community-team-submit.component"
 import { TeamsService } from "@features/team/teams.service"
 import { CalcStore } from "@store/calc-store"
@@ -180,7 +180,7 @@ export class CommunityTeamsComponent {
     )
   }
 
-  eventOptions = computed(() => [{ key: "All Events", value: "" }, ...communityTeamEvents(this.teams()).map(event => ({ key: event, value: event }))])
+  eventOptions = computed(() => eventFilterOptions(communityTeamEvents(this.teams()), this.languageStore.language()))
 
   recentTeams = computed(() =>
     this.teams()
@@ -249,14 +249,21 @@ export class CommunityTeamsComponent {
 
   filterSummary = computed(() => {
     const language = this.languageStore.language()
-    const labels = [`Regulation ${this.regulation()}`, ORIGIN_LABELS[this.origin()], this.event(), PLACEMENT_LABELS[this.placement()], this.withReplicaCode() ? "Replica Code" : "", this.withSps() ? "SPs" : ""]
+    const translate = (label: string) => uiText(label, language)
 
     return [
-      ...labels.filter(Boolean).map(label => uiText(label, language)),
+      translate(`Regulation ${this.regulation()}`),
+      translate(ORIGIN_LABELS[this.origin()]),
+      this.event(),
+      translate(PLACEMENT_LABELS[this.placement()]),
+      this.withReplicaCode() ? translate("Replica Code") : "",
+      this.withSps() ? translate("SPs") : "",
       ...this.pokemonFilters()
         .filter(Boolean)
         .map(name => pokemonDisplayName(name, language))
-    ].join(", ")
+    ]
+      .filter(Boolean)
+      .join(", ")
   })
 
   private listParams = computed(() =>

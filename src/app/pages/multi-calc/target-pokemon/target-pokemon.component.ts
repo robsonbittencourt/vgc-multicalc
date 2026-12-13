@@ -11,7 +11,8 @@ import { InputSelectComponent } from "@shared/input-select/input-select.componen
 import { SegmentedControlComponent, SegmentedOption } from "@shared/segmented-control/segmented-control.component"
 import { STAT_MODIFIERS } from "@shared/input-select/stat-modifiers"
 import { WidgetComponent } from "@shared/widget/widget.component"
-import { CalcStore, META_SOURCE, MY_LIST_SOURCE } from "@store/calc-store"
+import { CalcStore } from "@store/calc-store"
+import { opponentSourceOptions } from "@pages/multi-calc/opponent-source-options"
 import { MenuStore } from "@store/menu-store"
 import { MultiCalcLayout } from "@store/utils/initial-menu-state"
 import { pokemonToState } from "@store/utils/state-mapper"
@@ -134,7 +135,7 @@ export class TargetPokemonComponent {
 
   title = computed(() => (this.isAttacker() ? "Opponent Attackers" : "Opponent Defenders"))
 
-  readonly opponentSourceOptions = computed(() => [{ key: "My List", value: MY_LIST_SOURCE }, { key: "Meta", value: META_SOURCE }, ...this.store.opponentTeamOptions().map(t => ({ key: t.name, value: t.id }))])
+  readonly opponentSourceOptions = computed(() => opponentSourceOptions(this.store.opponentTeamOptions(), this.languageStore.language()))
 
   selectOpponentSource(source: string) {
     this.activateTeamMember()

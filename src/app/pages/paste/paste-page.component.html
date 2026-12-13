@@ -44,7 +44,7 @@
     @case ("ready") {
       <main class="content">
         <div class="title-row">
-          <h1 class="team-name" data-cy="paste-team-name">{{ teamName() | t }}</h1>
+          <h1 class="team-name" data-cy="paste-team-name">{{ teamName() | teamName }}</h1>
           @if (titleAction()) {
             <ng-container [ngTemplateOutlet]="titleAction()!" />
           }

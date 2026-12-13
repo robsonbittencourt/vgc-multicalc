@@ -3,7 +3,7 @@
     <div class="team-management-header">
       <label>{{ "Name" | t }}</label>
       <mat-form-field appearance="outline" class="team-name-input">
-        <input type="text" matInput [ngModel]="store.team().name | t" (input)="updateTeamName($event)" data-cy="team-name" />
+        <input type="text" matInput [ngModel]="store.team().name === typedTeamName() ? typedTeamName() : (store.team().name | teamName)" (input)="updateTeamName($event)" (blur)="typedTeamName.set(null)" data-cy="team-name" />
       </mat-form-field>
       <div class="export-team" [class.disabled]="store.team().isEmpty()" (click)="exportPdf()" data-cy="export-pdf-button">
         <mat-icon class="icon">picture_as_pdf</mat-icon>

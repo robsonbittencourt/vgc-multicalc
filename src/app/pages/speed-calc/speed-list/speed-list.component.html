@@ -1,7 +1,7 @@
 <app-widget [title]="'Speed List'">
   <left-header>
     <div class="title-box">
-      <app-input-select class="select-filter" label="Filter" data-cy="speed-calc-filter" [allValues]="optionsStore.filterOptions()" [value]="optionsStore.selectedFilter()" (valueChange)="optionsStore.updateFilter($event)" />
+      <app-input-select class="select-filter" label="Filter" data-cy="speed-calc-filter" [allValues]="optionsStore.filterOptions()" [translateValues]="false" [value]="optionsStore.selectedFilter()" (valueChange)="optionsStore.updateFilter($event)" />
       @if (optionsStore.showTopUsage()) {
         <app-input-select
           class="select-usage"

@@ -5,7 +5,7 @@ import { TeamListPlayerFormComponent } from "@features/team-list/team-list-playe
 import { detectDatePartOrder, readTeamListPlayerInfo, saveTeamListPlayerInfo, TeamListPlayerInfo } from "@store/user-data/team-list-player-info"
 import { TranslatePipe } from "@shared/localize/translate.pipe"
 import { LanguageStore } from "@store/language-store"
-import { uiText } from "@app/i18n/ui-text"
+import { localizedTeamName } from "@app/i18n/team-name"
 
 @Component({
   selector: "app-team-list-modal",
@@ -17,7 +17,7 @@ export class TeamListModalComponent {
   data = inject(MAT_DIALOG_DATA)
   private dialogRef = inject(MatDialogRef<TeamListModalComponent>)
 
-  private teamName = this.data.teamName && uiText(this.data.teamName, inject(LanguageStore).language())
+  private teamName = this.data.teamName && localizedTeamName(this.data.teamName, inject(LanguageStore).language())
 
   playerInfo = signal<TeamListPlayerInfo>(readTeamListPlayerInfo(detectDatePartOrder(), this.teamName))
 

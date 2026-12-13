@@ -3,6 +3,9 @@ import { buildPasteCards, sharedTeamPokemon } from "@pages/paste/paste-view"
 import { PasteCard } from "@shared/paste-card/paste-card"
 import { Ability, Move, MoveSet, Pokemon, withOrbStatus } from "@multicalc/model"
 import { baseForm, declaredTera, SharedTeam } from "@store/paste/shared-team"
+import { uiText } from "@app/i18n/ui-text"
+import { Language } from "@data/i18n/localized-names"
+import { KeyValuePair } from "@shared/input-autocomplete/input-autocomplete.component"
 
 export type CommunityTeamView = Omit<CommunityTeamSummary, "members"> & {
   cards: PasteCard[]
@@ -68,4 +71,8 @@ function declaredOnly(card: PasteCard, member: CommunityTeamMember): PasteCard {
     ...(member.ability ? {} : { ability: undefined }),
     ...(member.nature ? {} : { nature: undefined, natureBoost: undefined, natureDrop: undefined })
   }
+}
+
+export function eventFilterOptions(events: string[], language: Language): KeyValuePair[] {
+  return [{ key: uiText("All Events", language), value: "" }, ...events.map(event => ({ key: event, value: event }))]
 }
