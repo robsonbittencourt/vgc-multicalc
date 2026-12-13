@@ -133,6 +133,7 @@
 
   .optimizer-result {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     grid-template-rows: 1fr;
     row-gap: var(--optimizer-action-gap);
     min-height: var(--optimizer-lead-height);
@@ -149,6 +150,7 @@
 
   .optimizer-details {
     display: flex;
+    flex-wrap: wrap;
     align-items: flex-end;
     justify-content: space-between;
     gap: var(--space-lg);
@@ -163,6 +165,7 @@
   .optimizer-details-text {
     display: flex;
     flex-direction: column;
+    flex: 1 1 min-content;
     align-self: center;
     gap: var(--space-xs);
     min-width: 0;
@@ -267,6 +270,7 @@
 
   .optimizer-buttons {
     display: flex;
+    margin-left: auto;
     justify-content: flex-end;
     gap: var(--space-sm);
   }

@@ -39,7 +39,7 @@
                 | t: { speed: firstInsight().speed, percentage: firstInsight().percentage, percentile: firstInsight().percentile, name: name }
             "></span>
           @if (firstInsightIsMoreUsed()) {
-            <span [innerHTML]="'This is the <b>most common</b> Speed.' | t"></span>
+            &ngsp;<span [innerHTML]="'This is the <b>most common</b> Speed.' | t"></span>
           }
         </li>
 
@@ -51,7 +51,7 @@
                   | t: { speed: secondInsight().speed, percentage: secondInsight().percentage, percentile: secondInsight().percentile, name: name }
               "></span>
             @if (secondInsightIsMoreUsed()) {
-              <span [innerHTML]="'This is the <b>most common</b> Speed.' | t"></span>
+              &ngsp;<span [innerHTML]="'This is the <b>most common</b> Speed.' | t"></span>
             }
           </li>
         }
@@ -64,7 +64,7 @@
                   | t: { speed: thirdInsight().speed, percentage: thirdInsight().percentage, percentile: thirdInsight().percentile, name: name }
               "></span>
             @if (thirdInsightIsMoreUsed()) {
-              <span [innerHTML]="'This is the <b>most common</b> Speed.' | t"></span>
+              &ngsp;<span [innerHTML]="'This is the <b>most common</b> Speed.' | t"></span>
             }
           </li>
         }

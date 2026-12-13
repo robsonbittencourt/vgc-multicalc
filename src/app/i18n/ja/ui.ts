@@ -588,6 +588,7 @@ export const UI_TEXTS: Record<string, string> = {
   "{name} can reach <b>{speed}</b> Speed with {item}. <b>{percentage}%</b> of them use this item.": "{name}は{item}で素早さ<b>{speed}</b>に届きます。<b>{percentage}%</b>がこの持ち物を持っています。",
   "{name} doesn't have enough data in this Regulation to extract insights.": "{name}はこのレギュレーションでのデータが足りず、分析できません。",
   "{percentage}% Usage": "使用率{percentage}%",
+  "{percentage}% Scarf": "スカーフ{percentage}%",
   "{outOfReach} of {total} attackers can't be survived": "{total}匹中{outOfReach}匹の攻撃側には耐えられない",
   "{outOfReach} of {total} targets out of reach": "{total}匹中{outOfReach}匹は届かない",
   "{points} Optimizer": "{points}オプティマイザー",

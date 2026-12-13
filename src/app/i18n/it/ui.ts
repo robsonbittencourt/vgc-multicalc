@@ -592,6 +592,7 @@ export const UI_TEXTS: Record<string, string> = {
   "{name} can reach <b>{speed}</b> Speed with {item}. <b>{percentage}%</b> of them use this item.": "{name} può raggiungere <b>{speed}</b> di Velocità con {item}. Il <b>{percentage}%</b> usa questo strumento.",
   "{name} doesn't have enough data in this Regulation to extract insights.": "{name} non ha abbastanza dati in questo Regolamento per le analisi.",
   "{percentage}% Usage": "{percentage}% di utilizzo",
+  "{percentage}% Scarf": "{percentage}% Stola",
   "{outOfReach} of {total} attackers can't be survived": "{outOfReach} attaccanti su {total} non si possono incassare",
   "{outOfReach} of {total} targets out of reach": "{outOfReach} bersagli su {total} fuori portata",
   "{points} Optimizer": "Ottimizzatore di {points}",

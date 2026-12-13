@@ -53,6 +53,14 @@ describe("uiText", () => {
     expect(texts).toEqual(["33% de Uso", "12.5% de Uso", "33% Usage"])
   })
 
+  it("should translate the Choice Scarf usage of a Speed", () => {
+    registerUiTexts("ja", UI_JA)
+
+    const texts = [uiText("31% Scarf", "es"), uiText("12.5% Scarf", "ja"), uiText("31% Scarf", "en")]
+
+    expect(texts).toEqual(["31% Pañuelo", "スカーフ12.5%", "31% Scarf"])
+  })
+
   it("should translate the name of a Regulation", () => {
     const texts = [uiText("Regulation M-C", "es"), uiText("Regulation F", "es"), uiText("Regulation M-C", "en")]
 
