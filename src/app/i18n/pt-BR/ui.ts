@@ -796,7 +796,7 @@ export const UI_TEXTS: Record<string, string> = {
   "You Wrote": "Você Escreveu",
   Reply: "Resposta",
   "Reply image": "Imagem da resposta",
-  "Pokémon Damage Calculator for Champions & VGC — VGC Multi Calc": "Calculadora de dano Pokémon para Champions e VGC — VGC Multi Calc",
+  "Pokémon Damage Calculator for Champions & VGC — VGC Multi Calc": "Calculadora de dano Pokémon (Damage Calculator): Champions e VGC",
   "Free Pokémon damage calculator for Pokémon Champions and VGC. Calc your whole team against the meta at once, optimize SPs and EVs, and see KO chances. No ads.":
     "Calculadora de dano Pokémon gratuita para Pokémon Champions e VGC. Calcule seu time inteiro contra o meta de uma vez, otimize SPs e EVs e veja a chance de KO. Sem anúncios.",
   "Pokémon Damage Calculator — One vs One": "Calculadora de dano Pokémon — Um vs Um",

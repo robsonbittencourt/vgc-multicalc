@@ -792,9 +792,9 @@ export const UI_TEXTS: Record<string, string> = {
   "You Wrote": "あなたのメッセージ",
   Reply: "返信",
   "Reply image": "返信の画像",
-  "Pokémon Damage Calculator for Champions & VGC — VGC Multi Calc": "ポケモン ダメージ計算ツール｜ポケモンチャンピオンズ・VGC対応 — VGC Multi Calc",
+  "Pokémon Damage Calculator for Champions & VGC — VGC Multi Calc": "ポケモンチャンピオンズ ダメージ計算ツール（ダメ計） — VGC Multi Calc",
   "Free Pokémon damage calculator for Pokémon Champions and VGC. Calc your whole team against the meta at once, optimize SPs and EVs, and see KO chances. No ads.":
-    "Pokémon Champions（ポケモンチャンピオンズ）とVGCに対応した無料のポケモン ダメージ計算ツール。チーム全体と環境のポケモンをまとめて計算し、SP・EVの最適化や確定数・乱数の確認ができます。広告なし。",
+    "ポケモンチャンピオンズ（ポケチャン）とVGCに対応した無料のポケモン ダメージ計算ツール。チーム全体と環境のポケモンをまとめてダメ計でき、SP・EVの最適化や確定数・乱数の確認もできます。広告なし。",
   "Pokémon Damage Calculator — One vs One": "ポケモン ダメージ計算 — 1対1",
   "Classic one-on-one Pokémon damage calculator for Pokémon Champions and VGC. Detailed side-by-side analysis with EVs, Natures, abilities and damage rolls.":
     "Pokémon ChampionsとVGCに対応した、定番の1対1ダメージ計算ツール。努力値、性格、特性、乱数を並べて詳しく確認できます。",
