@@ -1,4 +1,5 @@
 import { buildDescription, computeMultiHitKOChance, descriptionLanguage, getBerryRecovery, getDamageWithoutBerry, getEndOfTurn, roundChance, toxicDamageAtStage, truncateToRoll } from "@calc/engine/desc"
+import { SHOW_SPS, ShownPoints, withShownPoints } from "@calc/engine/description-text"
 import { isStaminaActive, landsTargetDefensiveDrop, readsDefensiveStage } from "@calc/engine/defensive-boost-ladder"
 import { afterHits, defenderReactsToHit } from "@calc/engine/hit-reactions"
 import { Combatants } from "@calc/engine/prepare-combatants"
@@ -412,7 +413,7 @@ export class MultiResult {
     return `${min} - ${max}%`
   }
 
-  description(language: Language = "en"): string {
+  description(language: Language = "en", shownPoints = SHOW_SPS): string {
     const resultOne = this.results[0]
     const resultTwo = this.results[1]
     const defender = resultOne.defender
@@ -422,10 +423,10 @@ export class MultiResult {
       return `${texts.name(resultOne.attacker.name)} ${texts.name(resultOne.move.name)} ${texts.and} ${texts.name(resultTwo.attacker.name)} ${texts.name(resultTwo.move.name)} vs. ${texts.name(defender.name)}: 0-0 (0 - 0%) -- ${texts.worstMoveEver}`
     }
 
-    const attackerOne = texts.attacker(resultOne.rawDesc).trimEnd()
-    const attackerTwo = texts.attacker(resultTwo.rawDesc).trimEnd()
+    const attackerOne = texts.attacker(withShownPoints(resultOne.rawDesc, shownPoints)).trimEnd()
+    const attackerTwo = texts.attacker(withShownPoints(resultTwo.rawDesc, shownPoints)).trimEnd()
 
-    const defenderBulk = this.mergeBulkStats(resultOne, resultTwo, language)
+    const defenderBulk = this.mergeBulkStats(resultOne, resultTwo, language, shownPoints)
     const defenderTail = texts.defenderTail(this.combinedDefenderDesc(resultOne.rawDesc, resultTwo.rawDesc), true).trimEnd()
 
     const { min: totalMin, max: totalMax } = this.range()
@@ -462,14 +463,16 @@ export class MultiResult {
     return hp - remainingHp
   }
 
-  private mergeBulkStats(resultOne: Result, resultTwo: Result, language: Language): string {
+  private mergeBulkStats(resultOne: Result, resultTwo: Result, language: Language, shownPoints: ShownPoints): string {
     const defender = resultOne.defender
     const texts = descriptionLanguage(language)
+    const descOne = withShownPoints(resultOne.rawDesc, shownPoints)
+    const descTwo = withShownPoints(resultTwo.rawDesc, shownPoints)
 
-    let output = `${defender.sps.hp} HP`
+    let output = `${shownPoints(defender.sps.hp)} HP`
 
-    output += this.defenseStat(resultOne.rawDesc, resultTwo.rawDesc, defender, "Def", "def")
-    output += this.defenseStat(resultOne.rawDesc, resultTwo.rawDesc, defender, "SpD", "spd")
+    output += this.defenseStat(descOne, descTwo, defender, "Def", "def")
+    output += this.defenseStat(descOne, descTwo, defender, "SpD", "spd")
 
     output = texts.stats(output)
 

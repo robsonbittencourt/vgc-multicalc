@@ -7,7 +7,7 @@ import { Target } from "@multicalc/model/target"
 import { Ability } from "@multicalc/model/ability"
 import { Status } from "@multicalc/model/status"
 import { RollLevelConfig } from "@multicalc/damage-calc/roll-level-config"
-import { registerNames } from "@data/i18n/localized-names"
+import { Language, registerNames } from "@data/i18n/localized-names"
 import { NAMES as NAMES_ES } from "@data/i18n/es"
 
 describe("Damage Calc Service", () => {
@@ -1443,6 +1443,64 @@ describe("Damage Calc Service", () => {
       const damageResult = service.calcDamage(amoonguss, new Pokemon("Rotom-Wash"), new Field())
 
       expect(damageResult.describe("es")).toBe("0 AtEsp Amoonguss Gigadrenado vs. 0 PS / 0 DefEsp Rotom-Lavado: 72-86 (57.6 - 68.8%) -- 2HKO garantizado - (19 - 22.7% recuperado)")
+    })
+  })
+
+  describe("stat points as EVs in every language", () => {
+    const ragingBolt = () => new Pokemon("Raging Bolt", { nature: "Modest", sps: { spa: 32 }, moveSet: new MoveSet(new Move("Thunderbolt"), new Move("Thunderclap"), new Move("Draco Meteor"), new Move("Protect")) })
+    const basculegion = () => new Pokemon("Basculegion", { nature: "Adamant", sps: { atk: 20 }, moveSet: new MoveSet(new Move("Aqua Jet"), new Move("Last Respects"), new Move("Wave Crash"), new Move("Protect")) })
+    const incineroar = () => new Pokemon("Incineroar", { nature: "Bold", sps: { hp: 2, def: 16, spd: 1 } })
+
+    const points = (description: string) => description.split(": ")[0].match(/[HABCDS]\d+[+-]?|\d+[+-]? \p{L}+( Spé)?/gu)
+
+    const singleAttacker: [Language, string[], string[]][] = [
+      ["en", ["252+ SpA", "12 HP", "4 SpD"], ["32+ SpA", "2 HP", "1 SpD"]],
+      ["es", ["252+ AtEsp", "12 PS", "4 DefEsp"], ["32+ AtEsp", "2 PS", "1 DefEsp"]],
+      ["es-419", ["252+ AtEsp", "12 PS", "4 DefEsp"], ["32+ AtEsp", "2 PS", "1 DefEsp"]],
+      ["pt-BR", ["252+ SpA", "12 HP", "4 SpD"], ["32+ SpA", "2 HP", "1 SpD"]],
+      ["fr", ["252+ Atq Spé", "12 PV", "4 Déf Spé"], ["32+ Atq Spé", "2 PV", "1 Déf Spé"]],
+      ["it", ["252+ AttSp", "12 PS", "4 DifSp"], ["32+ AttSp", "2 PS", "1 DifSp"]],
+      ["de", ["252+ SpAng", "12 KP", "4 SpVert"], ["32+ SpAng", "2 KP", "1 SpVert"]],
+      ["ja", ["C252+", "H12", "D4"], ["C32+", "H2", "D1"]],
+      ["ko", ["C252+", "H12", "D4"], ["C32+", "H2", "D1"]],
+      ["zh-Hans", ["C252+", "H12", "D4"], ["C32+", "H2", "D1"]],
+      ["zh-Hant", ["C252+", "H12", "D4"], ["C32+", "H2", "D1"]]
+    ]
+
+    it.each(singleAttacker)("should show the points of one attacker as EVs or SPs in %s", (language, evs, sps) => {
+      const inEvMode = service.calcDamage(ragingBolt(), incineroar(), new Field(), true, false)
+      const inSpMode = service.calcDamage(ragingBolt(), incineroar(), new Field(), true, true)
+
+      expect(points(inEvMode.describe(language))).toEqual(evs)
+      expect(points(inSpMode.describe(language))).toEqual(sps)
+    })
+
+    const twoAttackers: [Language, string[]][] = [
+      ["en", ["156+ Atk", "252+ SpA", "12 HP", "124+ Def", "4 SpD"]],
+      ["es", ["156+ Atq", "252+ AtEsp", "12 PS", "124+ Def", "4 DefEsp"]],
+      ["es-419", ["156+ Atq", "252+ AtEsp", "12 PS", "124+ Def", "4 DefEsp"]],
+      ["pt-BR", ["156+ Atk", "252+ SpA", "12 HP", "124+ Def", "4 SpD"]],
+      ["fr", ["156+ Atq", "252+ Atq Spé", "12 PV", "124+ Déf", "4 Déf Spé"]],
+      ["it", ["156+ Att", "252+ AttSp", "12 PS", "124+ Dif", "4 DifSp"]],
+      ["de", ["156+ Ang", "252+ SpAng", "12 KP", "124+ Vert", "4 SpVert"]],
+      ["ja", ["A156+", "C252+", "H12", "B124+", "D4"]],
+      ["ko", ["A156+", "C252+", "H12", "B124+", "D4"]],
+      ["zh-Hans", ["A156+", "C252+", "H12", "B124+", "D4"]],
+      ["zh-Hant", ["A156+", "C252+", "H12", "B124+", "D4"]]
+    ]
+
+    it.each(twoAttackers)("should show the points of two attackers as EVs in %s", (language, evs) => {
+      const damageResult = service.calcDamageForTwoAttackers(basculegion(), ragingBolt(), incineroar(), new Field(), true, false)
+
+      expect(points(damageResult.describe(language))).toEqual(evs)
+    })
+
+    it("should show the points as EVs when the attack uses another stat", () => {
+      const field = new Field({ isWonderRoom: true })
+
+      const damageResult = service.calcDamage(ragingBolt(), incineroar(), field, true, false)
+
+      expect(damageResult.describe("fr").split(": ")[0]).toBe("252+ Atq Spé Raging Bolt Thunderbolt vs. 12 PV / 124+ Déf Spé (Déf) Incineroar sous Wonder Room")
     })
   })
 })

@@ -139,14 +139,14 @@ export class DamageCalc {
       multiResult.resultString(),
       multiResult.getHKO(),
       multiResult.rangePercentage().max,
-      this.formatDescription(multiResult.description(), useSpsMode),
+      multiResult.description("en", this.shownPoints(useSpsMode)),
       multiResult.rollsFor(0),
       secondAttackerOrdered,
       multiResult.rollsFor(1),
       firstResult.afterTurn().residualHpInTurn(1),
       this.moveType(firstResult.move),
       multiResult.hitsToKo()
-    ).withDescriber(language => ({ result: multiResult.resultString(), description: this.formatDescription(multiResult.description(language), useSpsMode) }))
+    ).withDescriber(language => ({ result: multiResult.resultString(), description: multiResult.description(language, this.shownPoints(useSpsMode)) }))
   }
 
   protected prepareOrderedPair(attacker: Pokemon, secondAttacker: Pokemon, target: Pokemon, field: Field, rightIsDefender: boolean) {
@@ -334,15 +334,19 @@ export class DamageCalc {
 
   private damageDescription(result: Result, useSpsMode: boolean): string {
     try {
-      return this.formatDescription(result.description(), useSpsMode)
+      return result.description("%", "en", this.shownPoints(useSpsMode))
     } catch (error) {
-      return this.formatDescription(`${result.attacker.name} ${result.move.name} vs. ${result.defender.name}: 0-0 (0 - 0%) -- possibly the worst move ever`, useSpsMode)
+      return `${result.attacker.name} ${result.move.name} vs. ${result.defender.name}: 0-0 (0 - 0%) -- possibly the worst move ever`
     }
+  }
+
+  private shownPoints(useSpsMode: boolean) {
+    return useSpsMode ? undefined : spToEv
   }
 
   private localizedDescription(result: Result, useSpsMode: boolean, language: Language) {
     try {
-      return { result: result.moveDesc("%", language), description: this.formatDescription(result.description("%", language), useSpsMode) }
+      return { result: result.moveDesc("%", language), description: result.description("%", language, this.shownPoints(useSpsMode)) }
     } catch (error) {
       const attacker = localizedName("pokemon", result.attacker.name, language)
       const move = localizedName("moves", result.move.name, language)
@@ -350,15 +354,5 @@ export class DamageCalc {
 
       return { result: result.moveDesc("%", language), description: `${attacker} ${move} vs. ${defender}: 0-0 (0 - 0%) -- ${WORST_MOVE_EVER[language]}` }
     }
-  }
-
-  private formatDescription(description: string, useSpsMode: boolean): string {
-    if (useSpsMode) {
-      return description
-    }
-
-    return description.replace(/\b(\d+)([+-]?)\s+(HP|Atk|Def|SpA|SpD|Spe|PS|Atq|AtEsp|DefEsp|Vel)\b/g, (_match, sp, nature, stat) => {
-      return `${spToEv(+sp)}${nature} ${stat}`
-    })
   }
 }

@@ -47,6 +47,16 @@ export function getStatDescriptionText(pokemon: Pokemon, stat: StatID, powerTric
   return description
 }
 
+export type ShownPoints = (sps: number) => number
+
+export const SHOW_SPS: ShownPoints = sps => sps
+
+export function withShownPoints(rawDesc: RawDesc, shownPoints: ShownPoints): RawDesc {
+  const convert = (text: string | undefined) => text?.replace(/^\d+/, sps => String(shownPoints(+sps)))
+
+  return { ...rawDesc, attackEVs: convert(rawDesc.attackEVs), hpEVs: convert(rawDesc.hpEVs), defenseEVs: convert(rawDesc.defenseEVs) }
+}
+
 export function error(message: string): never {
   throw new Error(message)
 }

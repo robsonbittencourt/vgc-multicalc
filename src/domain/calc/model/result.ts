@@ -12,6 +12,7 @@ import {
   getRecoil,
   toxicDamageAtStage
 } from "@calc/engine/desc"
+import { SHOW_SPS, withShownPoints } from "@calc/engine/description-text"
 import { afterHits } from "@calc/engine/hit-reactions"
 import { rowsAlongPath } from "@calc/engine/hp-path"
 import { continuesEachUse, LaterHits } from "@calc/engine/ko-chance"
@@ -240,8 +241,8 @@ export class Result {
     return toxicDamageAtStage(this.defender.toxicCounter + turn - 1, this.defender.maxHp())
   }
 
-  description(notation = "%", language: Language = "en") {
-    return formatResultDescription(this.attacker, this.defender, this.move, this.field, this.damage, this.rawDesc, notation, this.laterHits(), this.shownDamage(), language)
+  description(notation = "%", language: Language = "en", shownPoints = SHOW_SPS) {
+    return formatResultDescription(this.attacker, this.defender, this.move, this.field, this.damage, withShownPoints(this.rawDesc, shownPoints), notation, this.laterHits(), this.shownDamage(), language)
   }
 
   range(): [number, number] {
