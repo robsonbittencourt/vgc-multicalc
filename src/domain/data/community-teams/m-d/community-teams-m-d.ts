@@ -500,15 +500,15 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
   },
   {
     id: "MD158",
-    description: "sergitoxjk's Local Cup Runner Up Team",
-    player: "sergitoxjk",
-    handle: "sergitoxjk",
+    description: "PokeReplaysVGC's Local Cup Runner Up Team",
+    player: "Adam Wright",
+    handle: "PokeReplaysVGC",
     regulation: "M-D",
     event: "Local Cup",
     placement: "2nd",
     date: "2026-12-06",
     replicaCode: "GPGHU2C4GY",
-    pasteId: "HFd5wJXP5K",
+    pasteId: "swEgODVuBW",
     hasSps: true,
     setsBlock: 0,
     members: [
@@ -3834,7 +3834,7 @@ export const COMMUNITY_TEAMS: VgcPastesTeam[] = [
     regulation: "M-D",
     date: "2026-12-03",
     replicaCode: "5X47S6L0WC",
-    pasteId: "zqRSqEIYav",
+    pasteId: "Uud0bF40IB",
     hasSps: true,
     setsBlock: 5,
     members: [

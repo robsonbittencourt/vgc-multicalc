@@ -13,7 +13,7 @@ export const COMMUNITY_TEAM_SETS: CommunityTeamSets = {
         spd: 0,
         spe: 15
       },
-      moves: ["Heat Crash", "Weather Ball", "Solar Beam", "Protect"]
+      moves: ["Heat Wave", "Weather Ball", "Solar Beam", "Protect"]
     },
     {
       ability: "Flower Veil",
