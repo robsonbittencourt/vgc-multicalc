@@ -10,6 +10,7 @@ import { FIELD_CONTEXT } from "@store/tokens/field-context.token"
 
 const PAGE: PageSeo = {
   path: "/team-vs-many",
+  image: "team-vs-many",
   title: "Pokémon Damage Calculator — Team vs Many",
   description: "Calculate damage from one Pokémon against multiple targets at once. Multi-target damage calculator for Pokémon Champions and VGC Doubles.",
   breadcrumb: { label: "Team vs Many", path: "/team-vs-many" }

@@ -9,6 +9,7 @@ import { PageSeo, usePageSeo } from "@app/services/seo.service"
 
 const PAGE: PageSeo = {
   path: "/speed-calc",
+  image: "speed-calc",
   title: "Pokémon Champions Speed Tiers & Speed Calculator for VGC",
   description: "Pokémon speed calculator for Pokémon Champions and VGC. Compare speed tiers, Tailwind, Trick Room and nature modifiers to master initiative order.",
   breadcrumb: { label: "Speed Calculator", path: "/speed-calc" }

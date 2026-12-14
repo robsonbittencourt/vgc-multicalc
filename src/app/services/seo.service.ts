@@ -5,6 +5,7 @@ import { languagePath, URL_LANGUAGES } from "@app/i18n/language-path"
 import { translateTo } from "@app/i18n/ui-text"
 import { JsonLdService } from "@app/services/json-ld.service"
 import { LanguageUrlService } from "@app/services/language-url.service"
+import { ogImagePath, OgScreen } from "@app/services/og-image"
 import { Language } from "@data/i18n/localized-names"
 import { LanguageStore } from "@store/language-store"
 
@@ -13,11 +14,11 @@ export type PageSeo = {
   title: string
   description: string
   canonicalPath?: string
+  image?: OgScreen
   breadcrumb?: { label: string; path: string }
 }
 
 const SITE = "https://vgcmulticalc.com"
-const OG_IMAGE = `${SITE}/assets/icons/calc-512x512.png`
 
 const HREFLANGS: Record<Language, string[]> = {
   en: ["en", "x-default"],
@@ -48,6 +49,7 @@ export class SeoService {
     const title = translate(page.title)
     const description = translate(page.description)
     const canonical = pageUrl(page.canonicalPath ?? page.path, urlLanguage)
+    const image = `${SITE}/${ogImagePath(page.image ?? "home", urlLanguage)}`
 
     this.title.setTitle(title)
     this.meta.updateTag({ name: "description", content: description })
@@ -55,11 +57,11 @@ export class SeoService {
     this.meta.updateTag({ property: "og:description", content: description })
     this.meta.updateTag({ property: "og:url", content: canonical })
     this.meta.updateTag({ property: "og:type", content: "website" })
-    this.meta.updateTag({ property: "og:image", content: OG_IMAGE })
+    this.meta.updateTag({ property: "og:image", content: image })
     this.meta.updateTag({ name: "twitter:card", content: "summary_large_image" })
     this.meta.updateTag({ name: "twitter:title", content: title })
     this.meta.updateTag({ name: "twitter:description", content: description })
-    this.meta.updateTag({ name: "twitter:image", content: OG_IMAGE })
+    this.meta.updateTag({ name: "twitter:image", content: image })
     this.updateCanonical(canonical)
     this.updateAlternates(page)
 

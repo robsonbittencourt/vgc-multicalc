@@ -8,6 +8,7 @@ import { PageSeo, usePageSeo } from "@app/services/seo.service"
 
 const PAGE: PageSeo = {
   path: "/teams",
+  image: "teams",
   title: "Pokémon Champions VGC Teams — Replica Team Codes & IDs",
   description: "Pokémon Champions replica teams from Regionals, Worlds and Global Challenges, with Team IDs, full sets and Stat Points. Open any team in the calc.",
   breadcrumb: { label: "Teams", path: "/teams" }

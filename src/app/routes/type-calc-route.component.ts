@@ -9,6 +9,7 @@ import { PageSeo, usePageSeo } from "@app/services/seo.service"
 
 const PAGE: PageSeo = {
   path: "/type-calc",
+  image: "type-calc",
   title: "Pokémon Type Calculator for Champions & VGC",
   description: "Pokémon type calculator for Pokémon Champions and VGC. Analyze offensive and defensive type coverage against your team.",
   breadcrumb: { label: "Type Calculator", path: "/type-calc" }

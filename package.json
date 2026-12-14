@@ -16,6 +16,7 @@
     "server": "node scripts/local-paste-server.mjs",
     "test-lambdas": "node --test infra/modules/pastes/test/*.test.mjs",
     "og-assets": "tsx scripts/og-image/build-assets.ts",
+    "og-screens": "tsx scripts/og-image/build-screens.ts",
     "og-sample": "node scripts/og-image/render-sample.mjs",
     "build-paste-page": "scripts/aws/build-paste-page.sh",
     "lint": "ng lint",

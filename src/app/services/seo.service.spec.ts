@@ -72,6 +72,22 @@ describe("SeoService", () => {
     expect([canonical(), meta('property="og:url"'), alternates()]).toEqual(["https://vgcmulticalc.com/", "https://vgcmulticalc.com/", {}])
   })
 
+  it("should show the preview image of the screen in the language of the url", async () => {
+    await TestBed.inject(Router).navigateByUrl("/pt-br/speed-calc")
+
+    TestBed.inject(SeoService).update({ ...SPEED, image: "speed-calc" })
+
+    const image = "https://vgcmulticalc.com/assets/media/og/v1/pt-BR/speed-calc.png"
+    expect([meta('property="og:image"'), meta('name="twitter:image"')]).toEqual([image, image])
+  })
+
+  it("should show the home preview image on a page without its own", () => {
+    TestBed.inject(SeoService).update(SPEED)
+
+    const image = "https://vgcmulticalc.com/assets/media/og/v1/en/home.png"
+    expect([meta('property="og:image"'), meta('name="twitter:image"')]).toEqual([image, image])
+  })
+
   it("should follow the language of the site and of the url while the page is open", async () => {
     TestBed.runInInjectionContext(() => usePageSeo(() => SPEED))
     TestBed.inject(ApplicationRef).tick()

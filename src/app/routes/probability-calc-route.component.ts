@@ -9,6 +9,7 @@ import { PageSeo, usePageSeo } from "@app/services/seo.service"
 
 const PAGE: PageSeo = {
   path: "/probability-calc",
+  image: "probability-calc",
   title: "Pokémon Move Probability Calculator for Champions & VGC",
   description: "Pokémon probability calculator for Pokémon Champions and VGC. Analyze move accuracy, consistency score, secondary effects, and game mechanic probabilities across multiple turns.",
   breadcrumb: { label: "Probability Calculator", path: "/probability-calc" }
