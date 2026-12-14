@@ -262,8 +262,8 @@ app-pokemon-sprite.image-icon {
 .multi-value-column {
   display: flex;
   justify-content: space-between;
-  padding-left: var(--space-2xl);
-  padding-right: var(--space-2xl);
+  padding-left: var(--space-lg);
+  padding-right: var(--space-lg);
   width: 100%;
 
   > div:first-child {
@@ -273,11 +273,6 @@ app-pokemon-sprite.image-icon {
   > div:last-child {
     text-align: right;
   }
-}
-
-:host(.mobile) .multi-value-column {
-  padding-left: var(--space-lg);
-  padding-right: var(--space-lg);
 }
 
 .multi-value {

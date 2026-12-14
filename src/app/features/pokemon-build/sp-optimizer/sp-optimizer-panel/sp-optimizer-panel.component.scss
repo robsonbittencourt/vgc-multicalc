@@ -77,7 +77,7 @@
 .optimizer-goal-phrase {
   display: inline-flex;
   align-items: center;
-  flex-wrap: nowrap;
+  flex-wrap: wrap;
   gap: var(--space-sm);
 }
 
@@ -142,6 +142,7 @@
 }
 
 .optimizer-row .optimizer-buttons {
+  flex: none;
   margin-left: auto;
 }
 

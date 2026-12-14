@@ -134,6 +134,10 @@ export class FilterableTableComponent<T extends Record<string, any>> implements 
         switch (col.width) {
           case "verysmall":
             return "2.5em"
+          case "compact":
+            return "3.5em"
+          case "semicompact":
+            return "4.25em"
           case "tinysmall":
             return "4em"
           case "small":
