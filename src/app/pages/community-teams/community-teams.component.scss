@@ -236,7 +236,7 @@
 
 .compact-row {
   display: grid;
-  grid-template-columns: 14em 16em minmax(0, 1fr) 11em 4em 7em 15em;
+  grid-template-columns: 14em 16em minmax(0, 1fr) 11em 4em 7em 18em;
   align-items: center;
   gap: var(--space-md);
   padding: var(--space-sm) var(--space-md);
@@ -324,7 +324,7 @@
   display: flex;
   justify-content: center;
   gap: var(--space-xs);
-  word-break: keep-all;
+  white-space: nowrap;
 }
 
 .compact-code {

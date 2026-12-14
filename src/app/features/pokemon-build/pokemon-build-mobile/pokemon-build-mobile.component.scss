@@ -230,8 +230,9 @@ app-save-set-button {
   align-items: center;
   height: calc(var(--control-height) - 2px);
   box-sizing: border-box;
-  padding: 0 var(--space-sm);
+  padding: 0 var(--space-xs);
   font-size: var(--font-size-xs);
+  white-space: nowrap;
 }
 
 .combo-item-with-mega {

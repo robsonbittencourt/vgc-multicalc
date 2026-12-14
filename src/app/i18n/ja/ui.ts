@@ -200,7 +200,7 @@ export const UI_TEXTS: Record<string, string> = {
   HP: "HP",
   "HP %": "HP %",
   "Harsh Sunshine": "おおひでり",
-  Healthy: "状態異常なし",
+  Healthy: "なし",
   "Heavy Rain": "おおあめ",
   "Helping Hand": "てだすけ",
   High: "高",

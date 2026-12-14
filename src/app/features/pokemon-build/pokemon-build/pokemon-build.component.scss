@@ -296,7 +296,7 @@
   color: var(--text);
   padding: 0 var(--space-lg);
   min-width: 0;
-  word-break: keep-all;
+  white-space: nowrap;
 }
 
 .points-mode {
@@ -338,14 +338,16 @@
     left: var(--space-md);
   }
 
-  .clear-sps-button {
-    padding: 0 var(--space-sm);
-  }
-
   .combo-nature {
     width: auto;
     min-width: 0;
     justify-self: stretch;
+  }
+}
+
+@media (min-width: 1280px) and (max-width: 1399px) {
+  .clear-sps-button {
+    padding: 0 var(--space-sm);
   }
 }
 

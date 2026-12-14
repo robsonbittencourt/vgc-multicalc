@@ -28,13 +28,19 @@
 
 .secondary-actions {
   display: flex;
-  flex-direction: row;
+  flex-flow: row wrap;
+  justify-content: flex-end;
   gap: var(--space-sm);
   align-items: center;
   white-space: nowrap;
 
   .spacer {
     flex: 1;
+    margin-left: calc(-1 * var(--space-sm));
+  }
+
+  button {
+    padding: 0 var(--space-sm);
   }
 }
 

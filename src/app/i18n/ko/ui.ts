@@ -199,7 +199,7 @@ export const UI_TEXTS: Record<string, string> = {
   HP: "HP",
   "HP %": "HP %",
   "Harsh Sunshine": "아주 강한 햇살",
-  Healthy: "상태 이상 없음",
+  Healthy: "없음",
   "Heavy Rain": "강한 비",
   "Helping Hand": "도우미",
   High: "높음",
