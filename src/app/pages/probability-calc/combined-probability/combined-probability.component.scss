@@ -97,8 +97,7 @@
 .suffix {
   position: absolute;
   right: 6px;
-  top: calc(0.2em + 1em + 6px + 0.5em);
-  transform: translateY(-20%);
+  bottom: calc(var(--space-sm) + 1px);
   color: var(--text);
   font-size: $font-size;
   pointer-events: none;
@@ -136,7 +135,7 @@
     grid-template-areas:
       "options result"
       "inputs inputs";
-    grid-template-columns: 110px 1fr;
+    grid-template-columns: auto 1fr;
     align-items: center;
     gap: var(--space-lg) var(--space-lg);
     padding: var(--space-lg) 0 var(--space-sm) 0;
@@ -144,7 +143,7 @@
 
   .options-container {
     grid-area: options;
-    width: 8em;
+    width: 11em;
   }
 
   .select-wrapper {
@@ -166,7 +165,6 @@
 
   .suffix {
     font-size: $font-size-mobile;
-    top: calc(0.2em + 1em + 6px + 0.5em);
   }
 
   .result-container {

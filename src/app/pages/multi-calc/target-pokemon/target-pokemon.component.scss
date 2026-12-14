@@ -114,7 +114,9 @@
   }
 
   .boost-select {
-    width: 6.5em;
+    flex: none;
+    width: auto;
+    min-width: 6.5em;
   }
 
   .target-pokemon > * {

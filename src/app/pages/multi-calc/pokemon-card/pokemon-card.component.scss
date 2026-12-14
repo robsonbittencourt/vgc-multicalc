@@ -226,7 +226,8 @@ app-pokemon-sprite.pokemon-image {
     margin-bottom: var(--space-xs);
 
     span {
-      white-space: nowrap;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
     }
   }
 }

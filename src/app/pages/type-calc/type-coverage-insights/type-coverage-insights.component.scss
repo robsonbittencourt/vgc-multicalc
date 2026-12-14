@@ -187,7 +187,7 @@
   background-color: var(--highlight);
 
   @media (max-width: 768px) {
-    min-width: 8.5em;
+    min-width: 8em;
     padding: var(--space-md);
   }
 }
@@ -215,6 +215,10 @@
 .weakness-label {
   text-align: center;
   white-space: nowrap;
+
+  @media (max-width: 768px) {
+    white-space: normal;
+  }
 }
 
 .pokemon-item-wrapper {

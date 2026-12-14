@@ -95,6 +95,10 @@
   flex-direction: column;
   justify-content: space-between;
   width: 15em;
+
+  &:lang(ja) {
+    width: 16.5em;
+  }
 }
 
 .status-row {

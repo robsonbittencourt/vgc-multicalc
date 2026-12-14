@@ -30,3 +30,17 @@
   text-align: center;
   padding: var(--space-xs) var(--space-sm);
 }
+
+@media only screen and (max-width: 768px) {
+  .probability-card {
+    padding: var(--space-lg) var(--space-sm);
+  }
+
+  .probability-row.header {
+    font-size: var(--font-size-sm);
+  }
+
+  .cell {
+    padding: var(--space-xs) var(--space-2xs);
+  }
+}

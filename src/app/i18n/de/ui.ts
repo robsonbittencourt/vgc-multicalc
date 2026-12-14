@@ -355,7 +355,7 @@ export const UI_TEXTS: Record<string, string> = {
   "Positive Nature, {points}:": "Positives Wesen, {points}:",
   "Power Spot": "Kraftquelle",
   Previous: "Zurück",
-  Probability: "Wahrscheinlichkeit",
+  Probability: "Chance",
   "Probability 1": "Chance 1",
   "Probability 2": "Chance 2",
   "Probability 3": "Chance 3",
