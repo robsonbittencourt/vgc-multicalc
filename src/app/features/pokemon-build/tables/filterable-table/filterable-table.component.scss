@@ -111,6 +111,7 @@
   transition: transform 0.2s ease-in-out;
   display: flex;
   justify-content: center;
+  word-break: keep-all;
 }
 
 .header-cell.sortable:not(.frozen-cell) {
@@ -295,6 +296,7 @@ app-pokemon-sprite.image-icon {
   margin-bottom: 2px;
   font-weight: normal;
   line-height: 1;
+  word-break: keep-all;
 }
 
 .column-value {

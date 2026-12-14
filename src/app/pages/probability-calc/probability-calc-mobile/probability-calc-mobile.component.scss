@@ -85,7 +85,7 @@
   opacity: 0.6;
 }
 
-::ng-deep {
+:where(:host) ::ng-deep {
   app-general-probability,
   app-combined-probability,
   app-team-probability,
