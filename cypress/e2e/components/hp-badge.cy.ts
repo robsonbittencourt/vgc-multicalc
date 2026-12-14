@@ -31,7 +31,7 @@ describe("Bar and icons", () => {
   it("Should show a green bar when the remaining hp is above 50%", () => {
     leftPokemonBuild.selectAttackTwo()
 
-    rightDamageResult.surviveWithThisHpAmmount(159)
+    rightDamageResult.surviveWithThisHpAmmount(145)
     rightDamageResult.hpBarColorIs("green")
   })
 

@@ -1,6 +1,6 @@
 import { getMoveset } from "@data/moveset-data"
 import { getPrimalOrb } from "@data/primal-data"
-import { Ability, isMega, Move, MoveSet, Pokemon } from "@multicalc/model"
+import { Ability, isMega, Move, MoveSet, Pokemon, withOrbStatus } from "@multicalc/model"
 import { Stats } from "@multicalc/types"
 import { evToSp, MAX_SPS, MAX_SPS_PER_STAT } from "@multicalc/utils"
 import { canonicalNames, InvalidNamesError, invalidNames } from "@store/user-data/import-name-validation"
@@ -56,7 +56,7 @@ export async function parsePokepasteText(teamInTextFormat: string, useSpsMode: b
     const moveSet = new MoveSet(new Move(poke.moves[0] ?? ""), new Move(poke.moves[1] ?? ""), new Move(poke.moves[2] ?? ""), new Move(poke.moves[3] ?? ""))
     const boosts = buildBoosts(name)
 
-    return new Pokemon(name, { ability: new Ability(ability, false), baseFormAbility, nature, item, teraType, sps, moveSet, boosts, ivs })
+    return withOrbStatus(new Pokemon(name, { ability: new Ability(ability, false), baseFormAbility, nature, item, teraType, sps, moveSet, boosts, ivs }))
   })
 
   return { name: teamName, pokemon }

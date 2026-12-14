@@ -53,6 +53,8 @@ describe("Status", MOBILE_SUITE, () => {
   })
 
   it("Should raise the damage when Guts is activated by the burn", () => {
+    selectStatus("Healthy")
+
     opponents.get("Tyranitar").damageIs(117.2, 139.7)
 
     selectStatus("Burn")
@@ -130,7 +132,7 @@ describe("Tera type", MOBILE_SUITE, () => {
   })
 
   it("Should change the damage result when the defender terastalizes", () => {
-    opponents.get("Tyranitar").damageIs(117.2, 139.7)
+    opponents.get("Tyranitar").damageIs(177.4, 209.6)
 
     build.activateRightPokemon()
     selectTeraType("Flying")

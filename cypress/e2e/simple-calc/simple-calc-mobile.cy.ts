@@ -74,7 +74,7 @@ describe("Switching between the two sides", MOBILE_SUITE, () => {
   })
 
   it("Should make the activated side the attacker", () => {
-    opponents.get("Tyranitar").damageIs(117.2, 139.7)
+    opponents.get("Tyranitar").damageIs(177.4, 209.6)
 
     build.activateRightPokemon()
 
@@ -89,7 +89,7 @@ describe("Result card", MOBILE_SUITE, () => {
   })
 
   it("Should show the damage of the active attacker", () => {
-    opponents.get("Tyranitar").damageIs(117.2, 139.7)
+    opponents.get("Tyranitar").damageIs(177.4, 209.6)
   })
 
   it("Should never collapse the card", () => {
@@ -101,7 +101,7 @@ describe("Result card", MOBILE_SUITE, () => {
   it("Should change the result when another move is activated", () => {
     build.activateMoveChip(2)
 
-    opponents.get("Tyranitar").damageIs(12.3, 14.5)
+    opponents.get("Tyranitar").damageIs(18.2, 22)
   })
 })
 
@@ -112,7 +112,7 @@ describe("Role toggle", MOBILE_SUITE, () => {
   })
 
   it("Should invert who attacks whom", () => {
-    opponents.get("Tyranitar").damageIs(117.2, 139.7)
+    opponents.get("Tyranitar").damageIs(177.4, 209.6)
 
     build.toggleRole("defender")
 
@@ -167,7 +167,7 @@ describe("Modifiers tab", MOBILE_SUITE, () => {
   })
 
   smoke("Should apply a field condition to the result", () => {
-    opponents.get("Tyranitar").damageIs(117.2, 139.7)
+    opponents.get("Tyranitar").damageIs(177.4, 209.6)
 
     bottomNav.goTo("Modifiers")
     cy.get("[data-cy=reflect-defender] button").scrollIntoView()

@@ -311,11 +311,11 @@ describe("Active move", () => {
   })
 
   smoke("Should change the damage result when the active move changes", () => {
-    leftDamageResult.damageIs(0, 117.2, 139.7, 218, 260)
+    leftDamageResult.damageIs(0, 177.4, 209.6, 330, 390)
 
     leftPokemonBuild.selectAttackTwo()
 
-    leftDamageResult.damageIs(1, 12.3, 14.5, 23, 27)
+    leftDamageResult.damageIs(1, 18.2, 22, 34, 41)
   })
 })
 
@@ -472,6 +472,7 @@ describe("Boosts, hp and status", () => {
     header.openOneVsOne()
     leftPokemonBuild.importPokemon(poke["ursaluna"])
     rightPokemonBuild.importPokemon(poke["tyranitar"])
+    leftPokemonBuild.healthy()
   })
 
   it("Should change the damage result when a boost is applied", () => {
@@ -842,7 +843,7 @@ describe("Tera type", () => {
   it("Should change the damage result when the defender terastalizes", () => {
     leftPokemonBuild.importPokemon(poke["ursaluna"])
     rightPokemonBuild.isNotTerastalyzed()
-    leftDamageResult.damageIs(0, 117.2, 139.7, 218, 260)
+    leftDamageResult.damageIs(0, 177.4, 209.6, 330, 390)
 
     rightPokemonBuild.selectTeraType("Flying")
     rightPokemonBuild.terastalyze()

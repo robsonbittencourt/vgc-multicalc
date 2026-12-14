@@ -1,6 +1,6 @@
 import { CommunityTeamSet, CommunityTeamSpecies, SubmittedTeam, VgcPastesTeam } from "@data/community-teams/community-team-data"
 import { calcTeamPokemon, pasteCalcPokemon, teamSpecies, toCommunityTeamView, toSubmittedTeamView } from "@pages/community-teams/community-team-view"
-import { Pokemon } from "@multicalc/model"
+import { Pokemon, Status } from "@multicalc/model"
 import { SharedTeam } from "@store/paste/shared-team"
 
 function team(members: CommunityTeamSpecies[]): VgcPastesTeam {
@@ -117,6 +117,14 @@ describe("calcTeamPokemon", () => {
     expect(pokemon.name).toBe("Dragonite")
     expect(pokemon.item).toBe("Dragoninite")
     expect(pokemon.ability.name).toBe("Multiscale")
+  })
+
+  it("should build the Pokémon with the status of the orb it holds", () => {
+    const set: CommunityTeamSet = { ability: "Toxic Boost", nature: "Adamant", moves: ["Facade"] }
+
+    const [pokemon] = calcTeamPokemon(team([{ name: "Zangoose", item: "Toxic Orb" }]), [set])
+
+    expect(pokemon.status).toBe(Status.BADLY_POISON)
   })
 })
 

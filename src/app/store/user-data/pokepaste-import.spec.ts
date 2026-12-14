@@ -1,4 +1,5 @@
 import { MOVESETS } from "@data/moveset-data"
+import { Status } from "@multicalc/model"
 import { InvalidNamesError } from "@store/user-data/import-name-validation"
 import { InvalidSpsError, parsePokepasteText, UnknownPokemonError } from "@store/user-data/pokepaste-import"
 
@@ -30,6 +31,16 @@ describe("parsePokepasteText", () => {
 
     expect(pokemon.length).toBe(1)
     expect(pokemon[0].name).toBe("Flabe\u0301be\u0301")
+  })
+
+  it("should import a Pokémon with the status of the orb it holds", async () => {
+    const paste = "Zangoose @ Toxic Orb\nAbility: Toxic Boost\n- Facade\n\nUrsaluna @ Flame Orb\nAbility: Guts\n- Facade"
+
+    const { pokemon } = await parsePokepasteText(paste, true)
+
+    expect(pokemon[0].status).toBe(Status.BADLY_POISON)
+    expect(pokemon[0].toxicCounter).toBe(1)
+    expect(pokemon[1].status).toBe(Status.BURN)
   })
 
   it("should import a Primal exported by Showdown keeping its form, Orb and ability", async () => {

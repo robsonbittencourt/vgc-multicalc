@@ -7,7 +7,7 @@ import { AddedTypeOffer, multiCalcAddedTypeOffers, sameAddedTypeOffers, simpleCa
 import { buildUserData } from "./utils/user-data-mapper"
 import { readGameData, writeCustomSets, writeGameData, writeTopLevel } from "./utils/user-data-storage"
 import { spToEv, uuid } from "@multicalc/utils"
-import { MovePosition, Pokemon, seedBoostedStat, Status, Target, Team } from "@multicalc/model"
+import { MovePosition, Pokemon, seedBoostedStat, Status, statusAfterItemChange, Target, Team, withOrbStatus } from "@multicalc/model"
 import { Regulation, Stats, Terrain } from "@multicalc/types"
 import { patchState, signalStore, withHooks, withState } from "@ngrx/signals"
 import { MenuStore } from "./menu-store"
@@ -446,7 +446,11 @@ export class CalcStore extends signalStore(
   }
 
   status(pokemonId: string, status: string) {
-    this.updatePokemonById(pokemonId, pokemon => (status === Status.BADLY_POISON.description ? { status, toxicCounter: Math.max(pokemon.toxicCounter, 1) } : { status, toxicCounter: 1 }))
+    this.updatePokemonById(pokemonId, pokemon => this.statusChange(pokemon, status))
+  }
+
+  private statusChange(pokemon: PokemonState, status: string): Partial<PokemonState> {
+    return status === Status.BADLY_POISON.description ? { status, toxicCounter: Math.max(pokemon.toxicCounter, 1) } : { status, toxicCounter: 1 }
   }
 
   toxicCounter(pokemonId: string, toxicCounter: number) {
@@ -454,7 +458,13 @@ export class CalcStore extends signalStore(
   }
 
   item(pokemonId: string, item: string) {
-    this.updatePokemonById(pokemonId, () => ({ item }))
+    this.updatePokemonById(pokemonId, pokemon => {
+      const status = statusAfterItemChange(stateToPokemon({ ...pokemon, item }), pokemon.item)
+
+      if (status.description === pokemon.status) return { item }
+
+      return { item, ...this.statusChange(pokemon, status.description) }
+    })
   }
 
   nature(pokemonId: string, nature: string) {
@@ -1075,7 +1085,7 @@ export class CalcStore extends signalStore(
   selectOpponentSource(source: string) {
     if (source === META_SOURCE && this.metaTargetsState().length === 0) {
       const metaPokemon = pokemonByRegulation("MC", META_QUANTITY, MOVESETS, false)
-      this.metaTargetsState.set(metaPokemon.map(pokemon => this.targetToStateKeepingAbilityFlags(new Target(pokemon))))
+      this.metaTargetsState.set(metaPokemon.map(pokemon => this.targetToStateKeepingAbilityFlags(new Target(withOrbStatus(pokemon)))))
     }
 
     this.opponentSource.set(source)
@@ -1225,8 +1235,8 @@ export class CalcStore extends signalStore(
     if (poke) {
       this.name(pokemonId, pokemonName)
       this.nature(pokemonId, poke?.nature)
-      this.item(pokemonId, poke.items[0])
       this.ability(pokemonId, poke.ability)
+      this.item(pokemonId, poke.items[0])
       this.teraType(pokemonId, poke.teraType)
       this.teraTypeActive(pokemonId, false)
       const evs = { hp: spToEv(poke.sps.hp), atk: spToEv(poke.sps.atk), def: spToEv(poke.sps.def), spa: spToEv(poke.sps.spa), spd: spToEv(poke.sps.spd), spe: spToEv(poke.sps.spe) }

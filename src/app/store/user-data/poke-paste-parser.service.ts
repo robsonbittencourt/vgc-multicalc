@@ -1,6 +1,6 @@
 import { DOCUMENT } from "@angular/common"
 import { inject, Injectable } from "@angular/core"
-import { Ability, Move, MoveSet, Pokemon } from "@multicalc/model"
+import { Ability, Move, MoveSet, Pokemon, withOrbStatus } from "@multicalc/model"
 import { PasteService } from "@app/services/paste.service"
 import { isProtectedPasteStub } from "@store/paste/paste-crypto"
 import { canonicalNames, InvalidNamesError, invalidNames } from "@store/user-data/import-name-validation"
@@ -91,7 +91,7 @@ export class PokePasteParserService {
       const moveSet = new MoveSet(new Move(poke.moves[0] ?? ""), new Move(poke.moves[1] ?? ""), new Move(poke.moves[2] ?? ""), new Move(poke.moves[3] ?? ""))
       const boosts = buildBoosts(name)
 
-      return new Pokemon(name, { ability: new Ability(ability, false), nature, item, teraType, sps, moveSet, boosts, ivs })
+      return withOrbStatus(new Pokemon(name, { ability: new Ability(ability, false), nature, item, teraType, sps, moveSet, boosts, ivs }))
     })
 
     return { name: data.title || "", pokemon }

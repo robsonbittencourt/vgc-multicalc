@@ -4,6 +4,7 @@ export { extractMegaStoneLetter, getBaseName, getMegaFormName, isMega, isMegaSto
 export { Move, SecondaryEffect } from "@multicalc/model/move"
 export { MovePosition, MoveSet } from "@multicalc/model/moveset"
 export { increasedStatByNature, natureEffect } from "@multicalc/model/nature"
+export { statusAfterItemChange, withOrbStatus } from "@multicalc/model/orb-status"
 export { OverrideTypes, Pokemon } from "@multicalc/model/pokemon"
 export { Status } from "@multicalc/model/status"
 export { isTerrainSeed, seedBoostedStat } from "@multicalc/model/terrain-seed"

@@ -47,10 +47,10 @@ describe("Per side in One vs One", () => {
 
   it("Should change the opponent remaining hp when the roll level changes", () => {
     leftDamageResult.withHighRoll()
-    rightDamageResult.surviveWithThisHpAmmount(159)
+    rightDamageResult.surviveWithThisHpAmmount(145)
 
     leftDamageResult.withLowRoll()
-    rightDamageResult.surviveWithThisHpAmmount(163)
+    rightDamageResult.surviveWithThisHpAmmount(152)
   })
 
   it("Should keep each side roll level independent", () => {

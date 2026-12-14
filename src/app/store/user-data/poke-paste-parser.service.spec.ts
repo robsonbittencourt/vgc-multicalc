@@ -1,6 +1,7 @@
 import { provideZonelessChangeDetection } from "@angular/core"
 import { TestBed } from "@angular/core/testing"
 import { PasteService } from "@app/services/paste.service"
+import { Status } from "@multicalc/model"
 import { SharedTeam } from "@store/paste/shared-team"
 import { PasteNotFoundError, PokePasteParserService, ProtectedPasteError } from "@store/user-data/poke-paste-parser.service"
 import { InvalidNamesError } from "@store/user-data/import-name-validation"
@@ -597,6 +598,16 @@ describe("PokePasteParserService", () => {
       expect(result.pokemon[0].sps.hp).toBe(32)
       expect(result.pokemon[0].sps.def).toBe(1)
       expect(result.pokemon[0].sps.spd).toBe(32)
+    })
+
+    it("should import a Pokémon with the status of the orb it holds", async () => {
+      const response = vrPasteResponse({ hp: 32 })
+      response.teams[0].item = "Toxic Orb"
+      vi.spyOn(window, "fetch").mockReturnValue(Promise.resolve(new Response(JSON.stringify(response))))
+
+      const result = await service.parseTeam("https://www.vrpastes.com/XJuCYyTS", true)
+
+      expect(result.pokemon[0].status).toBe(Status.BADLY_POISON)
     })
 
     it("should keep the raw EVs when SP mode is off", async () => {

@@ -266,6 +266,39 @@ describe("Calc Store", () => {
         expect(store.team().activePokemon()!.item).toBe("Leftovers")
       })
 
+      it("should badly poison the Pokémon at the first toxic turn when it receives the Toxic Orb", () => {
+        store.item(defaultId, "Toxic Orb")
+
+        expect(store.team().activePokemon()!.status).toBe(Status.BADLY_POISON)
+        expect(store.team().activePokemon()!.toxicCounter).toBe(1)
+      })
+
+      it("should heal the status of the orb when the item is replaced", () => {
+        store.item(defaultId, "Toxic Orb")
+
+        store.item(defaultId, "Leftovers")
+
+        expect(store.team().activePokemon()!.status).toBe(Status.HEALTHY)
+      })
+
+      it("should keep the toxic counter when the Toxic Orb is selected again", () => {
+        store.item(defaultId, "Toxic Orb")
+        store.toxicCounter(defaultId, 5)
+
+        store.item(defaultId, "Toxic Orb")
+
+        expect(store.team().activePokemon()!.status).toBe(Status.BADLY_POISON)
+        expect(store.team().activePokemon()!.toxicCounter).toBe(5)
+      })
+
+      it("should keep the status chosen by the user when the Pokémon receives an orb", () => {
+        store.status(defaultId, Status.PARALYSIS.description)
+
+        store.item(defaultId, "Toxic Orb")
+
+        expect(store.team().activePokemon()!.status).toBe(Status.PARALYSIS)
+      })
+
       it("should update Pokémon nature", () => {
         store.nature(defaultId, "Modest")
 
@@ -1826,6 +1859,30 @@ describe("Calc Store", () => {
         expect(result.move3Name).toBe(moveset.moves[2])
         expect(result.move4Name).toBe(moveset.moves[3])
         expect(result.activeMoveName).toBe(moveset.moves[0])
+      })
+
+      it("should load the Pokémon with the status of the orb of its default set", () => {
+        store.loadPokemonInfo(defaultId, "Zangoose")
+        const result = store.findPokemonById(defaultId)
+
+        expect(result.item).toBe("Toxic Orb")
+        expect(result.status).toBe(Status.BADLY_POISON)
+      })
+
+      it("should consider the ability of the loaded Pokémon instead of the previous one", () => {
+        store.ability(defaultId, "Immunity")
+
+        store.loadPokemonInfo(defaultId, "Zangoose")
+
+        expect(store.findPokemonById(defaultId).status).toBe(Status.BADLY_POISON)
+      })
+
+      it("should heal the status of the orb when another Pokémon is loaded", () => {
+        store.loadPokemonInfo(defaultId, "Zangoose")
+
+        store.loadPokemonInfo(defaultId, "Incineroar")
+
+        expect(store.findPokemonById(defaultId).status).toBe(Status.HEALTHY)
       })
 
       it("should reset the base form ability of the previous Pokémon", () => {

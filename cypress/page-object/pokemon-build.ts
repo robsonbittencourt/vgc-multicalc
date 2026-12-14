@@ -389,6 +389,12 @@ export class PokemonBuild {
     return this
   }
 
+  healthy() {
+    this.container().find('[data-cy="pokemon-status"]').find('[data-cy="input-select"]').click()
+    cy.get("mat-option").contains("Healthy").click()
+    cy.get("mat-option").should("not.exist")
+  }
+
   burned() {
     this.container().find('[data-cy="pokemon-status"]').click().get("mat-option").contains("Burn").click()
   }

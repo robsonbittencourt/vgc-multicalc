@@ -20,22 +20,22 @@ describe("Damage result", () => {
   })
 
   smoke("Should show the result of both sides", () => {
-    leftDamageResult.damageIs(0, 117.2, 139.7, 218, 260)
+    leftDamageResult.damageIs(0, 177.4, 209.6, 330, 390)
     rightDamageResult.damageIs(0, 31.3, 36.8, 69, 81)
   })
 
   it("Should change the own result when another move is activated", () => {
     leftPokemonBuild.selectAttackTwo()
 
-    leftDamageResult.damageIs(1, 12.3, 14.5, 23, 27)
-    rightDamageResult.surviveWithThisHpAmmount(159)
+    leftDamageResult.damageIs(1, 18.2, 22, 34, 41)
+    rightDamageResult.surviveWithThisHpAmmount(145)
   })
 
   it("Should keep the opponent result when only the own move is activated", () => {
     leftPokemonBuild.selectAttackTwo()
 
     rightDamageResult.damageIs(0, 31.3, 36.8, 69, 81)
-    leftDamageResult.surviveWithThisHpAmmount(139)
+    leftDamageResult.surviveWithThisHpAmmount(126)
   })
 
   it("Should disable the chip of an empty move", () => {

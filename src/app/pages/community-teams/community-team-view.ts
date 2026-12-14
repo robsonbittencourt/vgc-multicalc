@@ -1,7 +1,7 @@
 import { CommunityTeamMember, CommunityTeamSet, CommunityTeamSpecies, CommunityTeamSummary, SubmittedTeam, VgcPastesTeam } from "@data/community-teams/community-team-data"
 import { buildPasteCards, sharedTeamPokemon } from "@pages/paste/paste-view"
 import { PasteCard } from "@shared/paste-card/paste-card"
-import { Ability, Move, MoveSet, Pokemon } from "@multicalc/model"
+import { Ability, Move, MoveSet, Pokemon, withOrbStatus } from "@multicalc/model"
 import { baseForm, declaredTera, SharedTeam } from "@store/paste/shared-team"
 
 export type CommunityTeamView = Omit<CommunityTeamSummary, "members"> & {
@@ -47,7 +47,7 @@ export function teamSpecies(pokemon: Pokemon[]): CommunityTeamSpecies[] {
 }
 
 export function calcTeamPokemon(team: VgcPastesTeam, sets: CommunityTeamSet[]): Pokemon[] {
-  return team.members.map((species, index) => baseForm(memberPokemon({ ...species, ...sets[index] })))
+  return team.members.map((species, index) => withOrbStatus(baseForm(memberPokemon({ ...species, ...sets[index] }))))
 }
 
 function memberPokemon(member: CommunityTeamMember): Pokemon {
