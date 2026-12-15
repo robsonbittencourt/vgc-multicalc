@@ -521,7 +521,7 @@ export const UI_TEXTS: Record<string, string> = {
   "Top Usage": "Più Usati",
   "Total Resist": "Totale Resistenti",
   "Total Weak": "Totale Deboli",
-  "Toxic Turn": "Turno di Iperavvelenamento",
+  "Toxic Turn": "Turno Tossina",
   "Trick Room": "Distortozona",
   "Try again": "Riprova",
   Turns: "Turni",
