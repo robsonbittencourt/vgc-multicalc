@@ -1,4 +1,6 @@
 export const UI_TEXTS: Record<string, string> = {
+  "VGC Multi Calc is now available in 10 more languages: Spanish (Spain), Spanish (Latin America), Japanese, French, German, Italian, Korean, Simplified Chinese, Traditional Chinese and Portuguese (Brazil). Choose yours in the Menu, under Language.":
+    "VGC Multi Calc 现已新增 10 种语言：西班牙语（西班牙）、西班牙语（拉丁美洲）、日语、法语、德语、意大利语、韩语、简体中文、繁体中文和葡萄牙语（巴西）。可在菜单的“语言”中选择。",
   "2nd": "第二",
   "New Side by Side layout on Team vs Many and Many vs Team: your team on the left and the opponent cards on the right, so you can see the damage change while you edit your Pokémon.":
     "一对多和多对一新增并排布局：左边是你的队伍，右边是对手的卡片，编辑宝可梦时可以直接看到伤害的变化。",
