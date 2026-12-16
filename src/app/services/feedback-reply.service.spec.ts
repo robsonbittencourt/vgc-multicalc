@@ -83,7 +83,7 @@ describe("FeedbackReplyService", () => {
 
       await service.check(NOW)
 
-      expect(fetchSpy).toHaveBeenCalledWith("/api/feedback/status/3f2b8c1e-7d4a-4f6b-9e21-5a8c0d4b7e19.json", { cache: "no-cache" })
+      expect(fetchSpy).toHaveBeenCalledWith("/api/feedback/status/3f2b8c1e-7d4a-4f6b-9e21-5a8c0d4b7e19.json", { cache: "no-cache", signal: expect.any(AbortSignal) })
       expect(service.replies()).toEqual([{ ticket: answered, status: "implemented", blocks: [{ kind: "text", text: "Tailwind now doubles Speed." }] }])
       expect(saved()).toEqual([answered])
     })
@@ -175,6 +175,36 @@ describe("FeedbackReplyService", () => {
       expect(saved()).toEqual([ticket("offline", { checkedAt: NOW }), ticket("invalid", { checkedAt: NOW })])
     })
 
+    it("should give up on a reply that takes more than 3 seconds", async () => {
+      const service = setup()
+      const timeout = new AbortController()
+      save(ticket("slow"))
+      const timeoutSpy = vi.spyOn(AbortSignal, "timeout").mockReturnValue(timeout.signal)
+      vi.spyOn(globalThis, "fetch").mockImplementation((_url, init) => new Promise((_resolve, reject) => init?.signal?.addEventListener("abort", () => reject(new DOMException("TimeoutError")))))
+
+      const checking = service.check(NOW)
+      timeout.abort()
+      await checking
+
+      expect(timeoutSpy).toHaveBeenCalledWith(3000)
+      expect(service.replies()).toEqual([])
+      expect(saved()).toEqual([ticket("slow", { checkedAt: NOW })])
+    })
+
+    it("should be done only after the replies arrive", async () => {
+      const service = setup()
+      save(ticket("pending"))
+      vi.spyOn(globalThis, "fetch").mockResolvedValue(NOT_FOUND)
+
+      const checking = service.check(NOW)
+
+      expect(service.checked()).toBe(false)
+
+      await checking
+
+      expect(service.checked()).toBe(true)
+    })
+
     it("should keep a ticket remembered while the check was running", async () => {
       const service = setup()
       const sent = ticket("sent", { sentAt: NOW, checkedAt: NOW })
@@ -209,6 +239,7 @@ describe("FeedbackReplyService", () => {
       await service.check(NOW)
 
       expect(fetchSpy).not.toHaveBeenCalled()
+      expect(service.checked()).toBe(true)
     })
   })
 

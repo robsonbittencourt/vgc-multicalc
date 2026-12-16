@@ -1,4 +1,4 @@
-import { afterNextRender, Component, computed, inject, OnInit, signal } from "@angular/core"
+import { afterNextRender, Component, computed, inject, linkedSignal, OnInit, signal } from "@angular/core"
 import { toSignal } from "@angular/core/rxjs-interop"
 import { NavigationEnd, Router, RouterOutlet } from "@angular/router"
 import { MatIconRegistry } from "@angular/material/icon"
@@ -11,6 +11,10 @@ import { FeedbackReplyService } from "@app/services/feedback-reply.service"
 import { ThemeService } from "@app/services/theme.service"
 import { filter, map, take } from "rxjs"
 import { TranslatePipe } from "@shared/localize/translate.pipe"
+
+type AppPopup = "announcement" | "feedback"
+
+type PopupCandidates = Record<AppPopup, boolean>
 
 @Component({
   selector: "app-root",
@@ -25,7 +29,7 @@ export class AppComponent implements OnInit {
   private router = inject(Router)
 
   appReady = signal(false)
-  announcementVisible = signal(false)
+  announcementPending = signal(false)
 
   private currentUrl = toSignal(
     this.router.events.pipe(
@@ -35,8 +39,15 @@ export class AppComponent implements OnInit {
     { initialValue: "" }
   )
 
-  showAnnouncement = computed(() => this.appReady() && !isPastePath(this.currentUrl()))
-  showFeedbackReply = computed(() => this.appReady() && !this.announcementVisible())
+  private popupCandidates = computed<PopupCandidates>(() => ({
+    feedback: this.appReady() && this.feedbackReplyService.replies().length > 0,
+    announcement: this.appReady() && this.feedbackReplyService.checked() && this.announcementPending() && !isPastePath(this.currentUrl())
+  }))
+
+  openPopup = linkedSignal<PopupCandidates, AppPopup | null>({
+    source: this.popupCandidates,
+    computation: (candidates, previous) => nextPopup(candidates, previous?.value ?? null)
+  })
 
   constructor() {
     const iconRegistry = inject(MatIconRegistry)
@@ -63,6 +74,14 @@ export class AppComponent implements OnInit {
     this.chunkErrorRecoveryService.init()
     this.feedbackReplyService.check()
   }
+}
+
+function nextPopup(candidates: PopupCandidates, open: AppPopup | null): AppPopup | null {
+  if (open && candidates[open]) return open
+  if (candidates.feedback) return "feedback"
+  if (candidates.announcement) return "announcement"
+
+  return null
 }
 
 function isPastePath(url: string): boolean {

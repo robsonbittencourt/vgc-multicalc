@@ -85,15 +85,38 @@ describe("Reply to a feedback", () => {
     popup.wasAsked(INTIMIDATE).wasNotAsked(TAILWIND).storedTicketsAre([INTIMIDATE])
   })
 
-  it("Should wait for the What's New popup to close", () => {
+  it("Should hold the What's New popup until a slow reply arrives and show the reply first", () => {
+    popup.replyWith(TAILWIND, { status: "implemented", blocks: [{ text: "Tailwind now doubles Speed in every calc." }] }, 1500).visitWithTicketsAndAnnouncement(feedbackTicket(TAILWIND, TAILWIND_EXCERPT))
+
+    announcement.isHidden()
+    popup.wasAsked(TAILWIND).isVisible()
+    announcement.isHidden()
+
+    popup.close().isHidden()
+    announcement.isVisible()
+  })
+
+  it("Should show the reply before the What's New popup when both are ready at once", () => {
     popup.replyWith(TAILWIND, { status: "implemented", blocks: [{ text: "Tailwind now doubles Speed in every calc." }] }).visitWithTicketsAndAnnouncement(feedbackTicket(TAILWIND, TAILWIND_EXCERPT))
 
-    announcement.isVisible()
-    popup.wasAsked(TAILWIND).isHidden()
+    popup.isVisible()
+    announcement.isHidden()
 
-    announcement.close()
+    popup.close().isHidden()
+    announcement.isVisible()
+  })
+
+  it("Should stay open when leaving a paste page and show What's New only after it closes", () => {
+    popup.replyWith(TAILWIND, { status: "implemented", blocks: [{ text: "Tailwind now doubles Speed in every calc." }] }).visitPathWithTicketsAndAnnouncement("/paste", feedbackTicket(TAILWIND, TAILWIND_EXCERPT))
 
     popup.isVisible()
+    announcement.isHidden()
+
+    popup.browserBackTo("/team-vs-many").isVisible()
+    announcement.isHidden()
+
+    popup.close().isHidden()
+    announcement.isVisible()
   })
 })
 

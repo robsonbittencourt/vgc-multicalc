@@ -2,19 +2,18 @@
   <router-outlet></router-outlet>
 </main>
 
-@if (showAnnouncement()) {
-  <app-announcement-popup
-    [(visible)]="announcementVisible"
-    [title]="'What\'s New!' | t"
-    [items]="[
-      {
-        text: 'VGC Multi Calc is now available in 10 more languages: Spanish (Spain), Spanish (Latin America), Japanese, French, German, Italian, Korean, Simplified Chinese, Traditional Chinese and Portuguese (Brazil). Choose yours in the Menu, under Language.',
-        image: 'assets/media/languages.png'
-      }
-    ]"
-    version="2026-12-15" />
-}
+<app-announcement-popup
+  [(visible)]="announcementPending"
+  [waiting]="openPopup() !== 'announcement'"
+  [title]="'What\'s New!' | t"
+  [items]="[
+    {
+      text: 'VGC Multi Calc is now available in 10 more languages: Spanish (Spain), Spanish (Latin America), Japanese, French, German, Italian, Korean, Simplified Chinese, Traditional Chinese and Portuguese (Brazil). Choose yours in the Menu, under Language.',
+      image: 'assets/media/languages.png'
+    }
+  ]"
+  version="2026-12-15" />
 
-@if (showFeedbackReply()) {
+@if (openPopup() === "feedback") {
   <app-feedback-reply-popup />
 }

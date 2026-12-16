@@ -1,4 +1,4 @@
-@if (visible()) {
+@if (visible() && !waiting()) {
   <div class="overlay" data-cy="announcement-popup">
     <div class="popup">
       <h2 class="title" data-cy="announcement-title">{{ title() }}</h2>

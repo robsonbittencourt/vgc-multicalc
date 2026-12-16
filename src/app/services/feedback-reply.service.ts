@@ -5,6 +5,7 @@ import { activeFeedbackTickets, FEEDBACK_STATUS_API, FeedbackReply, FeedbackTick
 const TICKETS_KEY = "feedbackTickets"
 const FORCED_CHECK_KEY = "feedbackRepliesForced"
 const FORCED_CHECK_VERSION = "1"
+const REPLY_TIMEOUT_MS = 3000
 
 type CheckedTicket = {
   ticket: FeedbackTicket
@@ -16,6 +17,7 @@ export class FeedbackReplyService {
   private platformId = inject(PLATFORM_ID)
 
   readonly replies = signal<FeedbackReply[]>([])
+  readonly checked = signal(false)
 
   remember(ticket: FeedbackTicket) {
     if (!isPlatformBrowser(this.platformId)) return
@@ -24,7 +26,10 @@ export class FeedbackReplyService {
   }
 
   async check(now = Date.now()) {
-    if (!isPlatformBrowser(this.platformId)) return
+    if (!isPlatformBrowser(this.platformId)) {
+      this.checked.set(true)
+      return
+    }
 
     const forced = this.read(FORCED_CHECK_KEY) !== FORCED_CHECK_VERSION
     const checked = await Promise.all(activeFeedbackTickets(this.load(), now).map(ticket => this.checkTicket(ticket, now, forced)))
@@ -33,6 +38,7 @@ export class FeedbackReplyService {
     this.save(activeFeedbackTickets(this.load(), now).map(ticket => updated.get(ticket.id) ?? ticket))
     this.write(FORCED_CHECK_KEY, FORCED_CHECK_VERSION)
     this.replies.set(checked.flatMap(result => (result.reply ? [result.reply] : [])))
+    this.checked.set(true)
   }
 
   private async checkTicket(ticket: FeedbackTicket, now: number, forced: boolean): Promise<CheckedTicket> {
@@ -47,7 +53,7 @@ export class FeedbackReplyService {
 
   private async fetchReply(id: string) {
     try {
-      const response = await fetch(`${FEEDBACK_STATUS_API}/${encodeURIComponent(id)}.json`, { cache: "no-cache" })
+      const response = await fetch(`${FEEDBACK_STATUS_API}/${encodeURIComponent(id)}.json`, { cache: "no-cache", signal: AbortSignal.timeout(REPLY_TIMEOUT_MS) })
 
       return response.ok ? parseFeedbackReply(await response.json()) : null
     } catch {

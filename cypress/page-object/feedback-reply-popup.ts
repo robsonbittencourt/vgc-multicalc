@@ -20,8 +20,8 @@ export function feedbackTicket(id: string, excerpt: string, { sentDaysAgo = 1, c
 export type ReplyBlock = { text: string } | { image: string }
 
 export class FeedbackReplyPopup {
-  replyWith(ticket: string, reply: { status: string; blocks: ReplyBlock[]; feedback?: string }): FeedbackReplyPopup {
-    cy.intercept("GET", `/api/feedback/status/${ticket}.json`, { statusCode: 200, body: reply }).as(`status-${ticket}`)
+  replyWith(ticket: string, reply: { status: string; blocks: ReplyBlock[]; feedback?: string }, delayMs = 0): FeedbackReplyPopup {
+    cy.intercept("GET", `/api/feedback/status/${ticket}.json`, { statusCode: 200, body: reply, delay: delayMs }).as(`status-${ticket}`)
     return this
   }
 
@@ -36,7 +36,11 @@ export class FeedbackReplyPopup {
   }
 
   visitWithTicketsAndAnnouncement(...tickets: StoredFeedbackTicket[]): FeedbackReplyPopup {
-    cy.visit("/", {
+    return this.visitPathWithTicketsAndAnnouncement("/", ...tickets)
+  }
+
+  visitPathWithTicketsAndAnnouncement(path: string, ...tickets: StoredFeedbackTicket[]): FeedbackReplyPopup {
+    cy.visit(path, {
       onBeforeLoad(win) {
         win.localStorage.removeItem("announcementBypass")
         win.localStorage.removeItem("announcementDismissed")
@@ -116,6 +120,15 @@ export class FeedbackReplyPopup {
 
   dismissForever(): FeedbackReplyPopup {
     cy.get('[data-cy="feedback-reply-dismiss-forever"]').click()
+    return this
+  }
+
+  browserBackTo(path: string): FeedbackReplyPopup {
+    cy.window().then(win => {
+      win.history.pushState({}, "", path)
+      win.dispatchEvent(new win.PopStateEvent("popstate", { state: {} }))
+    })
+    cy.location("pathname").should("contain", path)
     return this
   }
 

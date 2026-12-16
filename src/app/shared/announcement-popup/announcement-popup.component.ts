@@ -21,6 +21,7 @@ export class AnnouncementPopupComponent implements OnInit {
   title = input.required<string>()
   items = input.required<AnnouncementItem[]>()
   version = input.required<string>()
+  waiting = input(false)
 
   visible = model(false)
 
