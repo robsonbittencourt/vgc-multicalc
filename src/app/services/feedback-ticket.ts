@@ -22,6 +22,7 @@ export interface FeedbackReply {
   ticket: FeedbackTicket
   status: FeedbackReplyStatus
   blocks: FeedbackReplyBlock[]
+  feedback?: string
 }
 
 export function newFeedbackTicket(id: string, message: string, now: number): FeedbackTicket {
@@ -63,7 +64,7 @@ export function isFeedbackTicketDue(ticket: FeedbackTicket, now: number): boolea
 export function parseFeedbackReply(value: unknown): Omit<FeedbackReply, "ticket"> | null {
   if (!value || typeof value !== "object") return null
 
-  const { status, blocks } = value as Record<string, unknown>
+  const { status, blocks, feedback } = value as Record<string, unknown>
 
   if (!REPLY_STATUSES.includes(status as FeedbackReplyStatus)) return null
   if (!Array.isArray(blocks)) return null
@@ -72,7 +73,11 @@ export function parseFeedbackReply(value: unknown): Omit<FeedbackReply, "ticket"
 
   if (!replyBlocks.some(block => block.kind === "text")) return null
 
-  return { status: status as FeedbackReplyStatus, blocks: replyBlocks }
+  const reply = { status: status as FeedbackReplyStatus, blocks: replyBlocks }
+
+  if (typeof feedback !== "string" || !feedback.trim()) return reply
+
+  return { ...reply, feedback: feedback.trim() }
 }
 
 function parseReplyBlock(value: unknown): FeedbackReplyBlock[] {

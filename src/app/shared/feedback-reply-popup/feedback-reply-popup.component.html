@@ -9,7 +9,7 @@
           }
           <div class="group">
             <span class="group-label">{{ "You Wrote" | t }}</span>
-            <p class="message" data-cy="feedback-reply-excerpt">“{{ reply.ticket.excerpt }}”</p>
+            <p class="message" data-cy="feedback-reply-excerpt">“{{ reply.feedback ?? reply.ticket.excerpt }}”</p>
           </div>
           <div class="group">
             <span class="group-label">{{ "Reply" | t }}</span>

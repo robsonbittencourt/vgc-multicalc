@@ -38,6 +38,14 @@ describe("Reply to a feedback", () => {
     popup.isVisible().blocksAre(0, [{ text: "Tailwind now doubles Speed in every calc." }, { image: `/api/feedback/status/${TAILWIND}-1.png` }, { text: "It also shows in the Speed Calc." }, { image: `/api/feedback/status/${TAILWIND}-2.png` }])
   })
 
+  it("Should show the whole feedback sent with the reply instead of the excerpt", () => {
+    const feedback = "Tailwind is not doubling speed in the Speed Calc.\n\nIt only works in the Team vs Many."
+
+    popup.replyWith(TAILWIND, { status: "implemented", blocks: [{ text: "Tailwind now doubles Speed in every calc." }], feedback }).visitWithTickets(feedbackTicket(TAILWIND, TAILWIND_EXCERPT))
+
+    popup.isVisible().youWroteIs(0, feedback)
+  })
+
   it("Should show an answer without the Implemented label", () => {
     popup.replyWith(TAILWIND, { status: "answered", blocks: [{ text: "Tailwind only doubles the Speed of your own side." }] }).visitWithTickets(feedbackTicket(TAILWIND, TAILWIND_EXCERPT))
 

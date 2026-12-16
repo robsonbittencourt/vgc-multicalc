@@ -80,6 +80,21 @@ describe("parseFeedbackReply", () => {
     })
   })
 
+  it("should read the original feedback sent with the reply and trim it, keeping its line breaks", () => {
+    const feedback = "  Hello again! I have a suggestion to make.\n\nIt would be better in the Dense view too.\n"
+
+    expect(parseFeedbackReply({ status: "implemented", blocks: [{ text: "Done." }], feedback })).toEqual({
+      status: "implemented",
+      blocks: [{ kind: "text", text: "Done." }],
+      feedback: "Hello again! I have a suggestion to make.\n\nIt would be better in the Dense view too."
+    })
+  })
+
+  it("should ignore an original feedback that is blank or not a text", () => {
+    expect(parseFeedbackReply({ status: "answered", blocks: [{ text: "Not a bug." }], feedback: "   " })).toEqual({ status: "answered", blocks: [{ kind: "text", text: "Not a bug." }] })
+    expect(parseFeedbackReply({ status: "answered", blocks: [{ text: "Not a bug." }], feedback: 42 })).toEqual({ status: "answered", blocks: [{ kind: "text", text: "Not a bug." }] })
+  })
+
   it("should read an answered reply", () => {
     expect(parseFeedbackReply({ status: "answered", blocks: [{ text: "This is not a bug." }] })).toEqual({ status: "answered", blocks: [{ kind: "text", text: "This is not a bug." }] })
   })

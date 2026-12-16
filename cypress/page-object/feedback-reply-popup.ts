@@ -20,7 +20,7 @@ export function feedbackTicket(id: string, excerpt: string, { sentDaysAgo = 1, c
 export type ReplyBlock = { text: string } | { image: string }
 
 export class FeedbackReplyPopup {
-  replyWith(ticket: string, reply: { status: string; blocks: ReplyBlock[] }): FeedbackReplyPopup {
+  replyWith(ticket: string, reply: { status: string; blocks: ReplyBlock[]; feedback?: string }): FeedbackReplyPopup {
     cy.intercept("GET", `/api/feedback/status/${ticket}.json`, { statusCode: 200, body: reply }).as(`status-${ticket}`)
     return this
   }
@@ -80,6 +80,11 @@ export class FeedbackReplyPopup {
   replyIs(index: number, expected: { excerpt: string; message: string }): FeedbackReplyPopup {
     cy.get('[data-cy="feedback-reply"]').eq(index).find('[data-cy="feedback-reply-excerpt"]').should("have.text", `“${expected.excerpt}”`)
     return this.blocksAre(index, [{ text: expected.message }])
+  }
+
+  youWroteIs(index: number, text: string): FeedbackReplyPopup {
+    cy.get('[data-cy="feedback-reply"]').eq(index).find('[data-cy="feedback-reply-excerpt"]').should("have.text", `“${text}”`)
+    return this
   }
 
   blocksAre(index: number, expected: ReplyBlock[]): FeedbackReplyPopup {
