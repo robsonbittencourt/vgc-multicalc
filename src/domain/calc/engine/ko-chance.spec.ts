@@ -335,7 +335,7 @@ describe("getSurvivesHits — multi hit move against a berry holder", () => {
   })
 })
 
-describe("getSurvivesHits — zero damage and metronome guards", () => {
+describe("getSurvivesHits — zero damage guards", () => {
   const blissey = () => new Pokemon("Blissey", { sps: { hp: 32 } })
 
   it("always survives a move the defender is immune to", () => {
@@ -350,8 +350,8 @@ describe("getSurvivesHits — zero damage and metronome guards", () => {
     expect(result.survivesHits(2)).toBe(true)
   })
 
-  it("uses the KO chance path for a move boosted by consecutive Metronome uses", () => {
-    const result = calculate(new Pokemon("Cloyster", { sps: { atk: 32 } }), blissey(), new Move("Icicle Spear", { timesUsedWithMetronome: 3 }), new Field())
+  it("survives a single Icicle Spear volley that never reaches the HP", () => {
+    const result = calculate(new Pokemon("Cloyster", { sps: { atk: 32 } }), blissey(), new Move("Icicle Spear"), new Field())
 
     expect(result.survivesHits(1)).toBe(true)
   })
@@ -376,15 +376,15 @@ describe("getSurvivesHits — a possible KO with no computed probability", () =>
     expect(result.survivesHits(2)).toBe(true)
   })
 
-  it("does not survive a metronome boosted hit that only the highest rolls turn into a KO", () => {
-    const result = calculate(incineroar(), damagedNeutralBlissey(48), new Move("Fake Out", { timesUsedWithMetronome: 3 }), new Field())
+  it("does not survive a hit that only the highest rolls turn into a KO", () => {
+    const result = calculate(incineroar(), damagedNeutralBlissey(48), new Move("Fake Out"), new Field())
 
     expect(result.koChance().chance).toEqual(0.625)
     expect(result.survivesHits(1)).toBe(false)
   })
 
-  it("survives a metronome boosted hit that no roll turns into a KO", () => {
-    const result = calculate(incineroar(), damagedNeutralBlissey(58), new Move("Fake Out", { timesUsedWithMetronome: 3 }), new Field())
+  it("survives a hit that no roll turns into a KO", () => {
+    const result = calculate(incineroar(), damagedNeutralBlissey(58), new Move("Fake Out"), new Field())
 
     expect(result.survivesHits(1)).toBe(true)
   })
@@ -642,18 +642,18 @@ describe("getKOChanceWithin — through Result.koChanceWithin", () => {
     expect(result.koChanceWithin(2)).toEqual(0.95703125)
   })
 
-  it("counts the chance of a metronome boosted hit that only the highest rolls turn into a KO", () => {
+  it("counts the chance of a hit that only the highest rolls turn into a KO", () => {
     const defender = new Pokemon("Blissey", { sps: { hp: 32, def: 32 }, nature: "Serious", curHP: 48 })
 
-    const result = calculate(incineroar(), defender, new Move("Fake Out", { timesUsedWithMetronome: 3 }), new Field())
+    const result = calculate(incineroar(), defender, new Move("Fake Out"), new Field())
 
     expect(result.koChanceWithin(1)).toEqual(0.625)
   })
 
-  it("reports no chance for a metronome boosted hit that no roll turns into a KO", () => {
+  it("reports no chance for a hit that no roll turns into a KO", () => {
     const defender = new Pokemon("Blissey", { sps: { hp: 32, def: 32 }, nature: "Serious", curHP: 58 })
 
-    const result = calculate(incineroar(), defender, new Move("Fake Out", { timesUsedWithMetronome: 3 }), new Field())
+    const result = calculate(incineroar(), defender, new Move("Fake Out"), new Field())
 
     expect(result.koChanceWithin(1)).toBe(0)
   })

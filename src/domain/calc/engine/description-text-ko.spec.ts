@@ -22,6 +22,12 @@ describe("Korean damage description", () => {
   beforeAll(() => registerNames("ko", NAMES_KO))
 
   describe("buildDescriptionKo", () => {
+    it("should show the Metronome boost of the uses after the item", () => {
+      const description = buildDescriptionKo({ ...base, attackerItem: "Metronome", metronomeUses: { first: 1, last: 3 } })
+
+      expect(description).toBe("메트로놈 (1.2x-1.6x) 망나뇽 신속 vs. 어흥염")
+    })
+
     it("should write the attacker, the defender bulk and the defender in Korean", () => {
       const description = buildDescriptionKo({ ...base, attackEVs: "252+ Atk", attackerItem: "Choice Band", hpEVs: "252 HP", defenseEVs: "4 Def", defenderItem: "Sitrus Berry" })
 

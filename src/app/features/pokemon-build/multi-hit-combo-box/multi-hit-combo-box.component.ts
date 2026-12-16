@@ -89,6 +89,10 @@ export class MultiHitComboBoxComponent {
 
   timesUsedOptions = ["1", "2", "3", "4", "5"]
 
+  useInARowOptions = ["1", "2", "3", "4", "5", "6"]
+
+  showUseInARow = computed(() => this.pokemon().hasItem("Metronome") && this.pokemon().moveSet.activeMove.category !== "Status")
+
   alliesFaintedChanged(event: string) {
     const activeMovePosition = this.pokemon().moveSet.activeMovePosition
     this.store.alliesFainted(this.pokemonId(), event, activeMovePosition)
@@ -102,6 +106,12 @@ export class MultiHitComboBoxComponent {
   timesUsedSelected(value: string) {
     const activeMovePosition = this.pokemon().moveSet.activeMovePosition
     this.store.timesUsed(this.pokemonId(), value, activeMovePosition)
+    this.selected.emit()
+  }
+
+  useInARowSelected(value: string) {
+    const activeMovePosition = this.pokemon().moveSet.activeMovePosition
+    this.store.useInARow(this.pokemonId(), value, activeMovePosition)
     this.selected.emit()
   }
 

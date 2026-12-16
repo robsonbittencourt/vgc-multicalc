@@ -1,5 +1,6 @@
 import { localizedName, NameKind } from "@data/i18n/localized-names"
 import { RawDesc } from "@data/types"
+import { withMetronomeBoost } from "@calc/engine/metronome-description"
 import { KoPhrases } from "@calc/engine/ko-phrases"
 import { DescriptionLanguage } from "@calc/engine/description-language"
 
@@ -95,7 +96,7 @@ export function buildAttackerDescriptionKo(description: RawDesc) {
 
   if (description.attackBoost) parts.push(`${description.attackBoost > 0 ? "+" : ""}${description.attackBoost}`)
   if (description.attackEVs) parts.push(localizeStatsKo(description.attackEVs))
-  if (description.attackerItem) parts.push(nameKo(description.attackerItem))
+  if (description.attackerItem) parts.push(withMetronomeBoost(nameKo(description.attackerItem), description))
   if (description.attackerAbility) parts.push(nameKo(description.attackerAbility))
   if (description.fireBoost) parts.push("불꽃위력업 상태")
   if (description.attackerTera) parts.push(`${typeKo(description.attackerTera)} 테라스탈`)

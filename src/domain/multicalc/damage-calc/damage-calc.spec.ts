@@ -1137,6 +1137,15 @@ describe("Damage Calc Service", () => {
     expect(damageResult.description).toEqual("252+ SpA Dragapult Draco Meteor vs. 252 HP / 0 SpD Snorlax: 94-112 (35.2 - 41.9%) -- guaranteed 3HKO")
   })
 
+  it("should boost Draco Meteor by the Metronome uses declared before it", () => {
+    const attacker = new Pokemon("Dragapult", { nature: "Modest", item: "Metronome", sps: { spa: 32 }, moveSet: new MoveSet(new Move("Draco Meteor", { useInARow: "3" }), new Move(""), new Move(""), new Move("")) })
+    const target = new Pokemon("Snorlax", { sps: { hp: 32 } })
+
+    const damageResult = service.calcDamage(attacker, target, new Field())
+
+    expect(damageResult.description).toEqual("252+ SpA Metronome (1.4x) Dragapult Draco Meteor vs. 252 HP / 0 SpD Snorlax: 132-157 (49.4 - 58.8%) -- 98.8% chance to 2HKO")
+  })
+
   it("should keep lowering the Sp. Def for both attackers when Acid Spray is used several times in a row", () => {
     const attacker = new Pokemon("Sylveon", { nature: "Timid", sps: { spa: 32, spe: 32 }, moveSet: new MoveSet(new Move("Acid Spray", { timesUsed: "3" }), new Move(""), new Move(""), new Move("")) })
     const secondAttacker = new Pokemon("Gardevoir", { nature: "Quiet", sps: { spa: 32 }, moveSet: new MoveSet(new Move("Psychic"), new Move(""), new Move(""), new Move("")) })

@@ -171,7 +171,7 @@ export class ProgressiveDefensiveDamage {
     const attackerState = boosts.attackers[resultIndex]
     const def = clampBoost(state.def)
     const spd = clampBoost(state.spd)
-    const usesWithMetronome = input.attacker.hasItem("Metronome") ? attackerState.uses : 0
+    const usesWithMetronome = input.attacker.hasItem("Metronome") ? (input.move.timesUsedWithMetronome ?? 0) + attackerState.uses : 0
     const holdsItem = typeBerryAvailable && !state.itemLost
     const cacheKey = [resultIndex, def, spd, state.spe, attackerState.boost, attackerState.spe, attackerState.ability, state.ability, state.terrain, state.weather, usesWithMetronome, state.damaged, holdsItem, atFullHp].join(":")
     const cached = this.recomputeDamageCache.get(cacheKey)

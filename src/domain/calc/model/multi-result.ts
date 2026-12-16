@@ -1,5 +1,6 @@
 import { buildDescription, computeMultiHitKOChance, descriptionLanguage, getBerryRecovery, getDamageWithoutBerry, getEndOfTurn, roundChance, toxicDamageAtStage, truncateToRoll } from "@calc/engine/desc"
 import { SHOW_SPS, ShownPoints, withShownPoints } from "@calc/engine/description-text"
+import { metronomeUsesOverTurns } from "@calc/engine/metronome-description"
 import { isStaminaActive, landsTargetDefensiveDrop, readsDefensiveStage } from "@calc/engine/defensive-boost-ladder"
 import { afterHits, defenderReactsToHit } from "@calc/engine/hit-reactions"
 import { Combatants } from "@calc/engine/prepare-combatants"
@@ -423,8 +424,8 @@ export class MultiResult {
       return `${texts.name(resultOne.attacker.name)} ${texts.name(resultOne.move.name)} ${texts.and} ${texts.name(resultTwo.attacker.name)} ${texts.name(resultTwo.move.name)} vs. ${texts.name(defender.name)}: 0-0 (0 - 0%) -- ${texts.worstMoveEver}`
     }
 
-    const attackerOne = texts.attacker(withShownPoints(resultOne.rawDesc, shownPoints)).trimEnd()
-    const attackerTwo = texts.attacker(withShownPoints(resultTwo.rawDesc, shownPoints)).trimEnd()
+    const attackerOne = texts.attacker(withShownPoints(metronomeUsesOverTurns(resultOne.rawDesc, this.turns), shownPoints)).trimEnd()
+    const attackerTwo = texts.attacker(withShownPoints(metronomeUsesOverTurns(resultTwo.rawDesc, this.turns), shownPoints)).trimEnd()
 
     const defenderBulk = this.mergeBulkStats(resultOne, resultTwo, language, shownPoints)
     const defenderTail = texts.defenderTail(this.combinedDefenderDesc(resultOne.rawDesc, resultTwo.rawDesc), true).trimEnd()

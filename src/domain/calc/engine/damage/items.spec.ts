@@ -60,7 +60,65 @@ describe("Damage — item modifiers", () => {
 
     const result = calculate(attacker, defender, move, field())
 
-    expect(result.description()).toEqual("32+ SpA Metronome Flutter Mane Moonblast vs. 32 HP / 1 SpD Basculegion: 138-163 (60.7 - 71.8%) -- guaranteed 2HKO")
+    expect(result.description()).toEqual("32+ SpA Metronome (1.2x) Flutter Mane Moonblast vs. 32 HP / 1 SpD Basculegion: 138-163 (60.7 - 71.8%) -- guaranteed 2HKO")
+  })
+
+  describe("Metronome with a move that charges before hitting", () => {
+    const blissey = () => new Pokemon("Blissey", { sps: { hp: 32 }, ability: "Natural Cure" })
+    const venusaur = () => new Pokemon("Venusaur", { sps: { spa: 32 }, nature: "Modest", ability: "Chlorophyll", item: "Metronome" })
+    const archaludon = () => new Pokemon("Archaludon", { sps: { spa: 32 }, nature: "Modest", ability: "Stamina", item: "Metronome" })
+
+    it("counts the charging turn as a use, boosting the first hit by 1.2x", () => {
+      const result = calculate(venusaur(), blissey(), new Move("Solar Beam"), field())
+
+      expect(result.damage).toEqual([88, 88, 90, 91, 91, 94, 94, 95, 95, 97, 98, 98, 101, 101, 102, 104])
+      expect(result.description()).toEqual("32+ SpA Metronome (1.2x) Venusaur Solar Beam vs. 32 HP / 0 SpD Blissey: 88-104 (24.3 - 28.7%) -- 98.3% chance to 4HKO")
+    })
+
+    it("does not boost Solar Beam fired at once in Sun", () => {
+      const result = calculate(venusaur(), blissey(), new Move("Solar Beam"), new Field({ gameType: "Doubles", weather: "Sun" }))
+
+      expect(result.damage).toEqual([73, 73, 75, 76, 76, 78, 78, 79, 79, 81, 82, 82, 84, 84, 85, 87])
+    })
+
+    it("does not boost Solar Beam fired at once by a Mega Sol user", () => {
+      const meganium = new Pokemon("Meganium-Mega", { sps: { spa: 32 }, nature: "Modest", ability: "Mega Sol", item: "Metronome" })
+
+      const result = calculate(meganium, blissey(), new Move("Solar Beam"), field())
+
+      expect(result.damage).toEqual([93, 94, 96, 97, 97, 99, 100, 102, 102, 103, 105, 106, 106, 108, 109, 111])
+    })
+
+    it("boosts Electro Shot charged outside the rain", () => {
+      const result = calculate(archaludon(), blissey(), new Move("Electro Shot"), field())
+
+      expect(result.damage).toEqual([110, 112, 113, 114, 116, 118, 119, 120, 121, 122, 124, 125, 126, 127, 128, 131])
+    })
+
+    it("does not boost Electro Shot fired at once in the rain", () => {
+      const result = calculate(archaludon(), blissey(), new Move("Electro Shot"), new Field({ gameType: "Doubles", weather: "Rain" }))
+
+      expect(result.damage).toEqual([92, 93, 94, 95, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 109])
+    })
+
+    it("adds the charging turn to the prior uses", () => {
+      const result = calculate(archaludon(), blissey(), new Move("Electro Shot", { timesUsedWithMetronome: 2 }), field())
+
+      expect(result.damage).toEqual([147, 149, 150, 152, 155, 157, 158, 160, 162, 163, 165, 166, 168, 170, 171, 174])
+      expect(result.description()).toEqual("+1 32+ SpA Metronome (1.6x) Archaludon Electro Shot vs. 32 HP / 0 SpD Blissey: 147-174 (40.6 - 48%) -- guaranteed 3HKO")
+    })
+
+    it("boosts every use of a charging move used in a row", () => {
+      const corviknight = new Pokemon("Corviknight", { sps: { atk: 32 }, nature: "Adamant", ability: "Pressure", item: "Metronome" })
+
+      const result = calculate(corviknight, new Pokemon("Snorlax", { sps: { hp: 32 }, ability: "Immunity" }), new Move("Fly", { timesUsed: 3 }), field())
+
+      expect(result.damage).toEqual([
+        [109, 109, 112, 113, 115, 115, 116, 119, 119, 120, 122, 124, 124, 126, 127, 130],
+        [127, 127, 130, 132, 134, 134, 136, 139, 139, 140, 143, 144, 144, 147, 148, 151],
+        [146, 146, 149, 150, 154, 154, 155, 158, 158, 160, 163, 165, 165, 168, 170, 173]
+      ])
+    })
   })
 
   it("Resist berry: halves a super-effective hit", () => {

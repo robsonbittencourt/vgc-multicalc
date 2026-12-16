@@ -252,6 +252,7 @@ export class DamageCalc {
     moveCalc.allyPledge = move.allyPledge
     moveCalc.damagedByTarget = move.damagedByTarget
     moveCalc.timesUsed = +move.timesUsed > 1 ? (this.usesInARow ?? +move.timesUsed) : 1
+    moveCalc.timesUsedWithMetronome = +move.useInARow - 1
 
     return moveCalc
   }

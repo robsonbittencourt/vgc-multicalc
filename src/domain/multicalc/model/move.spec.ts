@@ -168,6 +168,14 @@ describe("Move", () => {
     expect(new Move("Draco Meteor", { timesUsed: "4" }).timesUsed).toEqual("4")
   })
 
+  it("should default the use in a row to the first one", () => {
+    expect(new Move("Earthquake").useInARow).toEqual("1")
+  })
+
+  it("should keep the use in a row declared for the move", () => {
+    expect(new Move("Earthquake", { useInARow: "4" }).useInARow).toEqual("4")
+  })
+
   it("should change stats over the uses for a move that lowers the user's Sp. Atk", () => {
     expect(new Move("Draco Meteor").changesStatsOverUses()).toBe(true)
   })

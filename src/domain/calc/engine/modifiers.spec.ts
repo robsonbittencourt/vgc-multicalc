@@ -366,7 +366,7 @@ describe("Attack-boosting abilities and items", () => {
 
     const result = calculate(attacker, blissey(), new Move("Earthquake", { timesUsedWithMetronome: 3 } as never), new Field())
 
-    expect(result.description()).toEqual("32 Atk Metronome Garchomp Earthquake (Single Target) vs. 32 HP / 0 Def Blissey: 544-643 (150.2 - 177.6%) -- guaranteed OHKO")
+    expect(result.description()).toEqual("32 Atk Metronome (1.6x) Garchomp Earthquake (Single Target) vs. 32 HP / 0 Def Blissey: 544-643 (150.2 - 177.6%) -- guaranteed OHKO")
   })
 
   it("does not apply the Metronome boost when the move has no usage count", () => {

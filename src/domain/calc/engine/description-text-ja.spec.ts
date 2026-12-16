@@ -27,6 +27,12 @@ describe("Japanese damage description", () => {
       expect(description).toBe("A252+ こだわりハチマキ カイリュー の しんそく vs. H252 / B4 オボンのみ ガオガエン")
     })
 
+    it("should show the Metronome boost of the uses after the item", () => {
+      const description = buildDescriptionJa({ ...base, attackerItem: "Metronome", metronomeUses: { first: 1, last: 3 } })
+
+      expect(description).toBe("メトロノーム (1.2x-1.6x) カイリュー の しんそく vs. ガオガエン")
+    })
+
     it("should leave the defender item out when asked", () => {
       const description = buildDescriptionJa({ ...base, defenderItem: "Occa Berry" }, true)
 

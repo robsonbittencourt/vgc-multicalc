@@ -1179,6 +1179,15 @@ describe("Calc Store", () => {
         expect(moveSet.move4!.timesUsed).toEqual("1")
       })
 
+      it("should declare which use in a row a move is", () => {
+        store.useInARow(defaultId, "4", 3)
+
+        const moveSet = store.team().activePokemon()!.moveSet
+
+        expect(moveSet.move3!.useInARow).toEqual("4")
+        expect(moveSet.move1!.useInARow).toEqual("1")
+      })
+
       it("should declare the Pledge used by the ally for a move", () => {
         store.allyPledge(defaultId, "Water Pledge", 4)
 

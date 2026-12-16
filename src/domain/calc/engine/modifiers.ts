@@ -6,6 +6,7 @@ import { Field } from "@calc/model/field"
 import { Move } from "@calc/model/move"
 import { Pokemon } from "@calc/model/pokemon"
 import { getQPBoostedStat, isGrounded, isQPActive } from "@calc/engine/stats"
+import { countMetronomeUse, metronomeConsecutiveUses, metronomeModifier } from "@calc/engine/metronome"
 import { rawTypeEffectiveness } from "@calc/engine/guards"
 import { RawDesc } from "@data/types"
 
@@ -666,7 +667,7 @@ const friendGuardRule: ModifierRule = ({ field, description }) => {
   return undefined
 }
 
-const attackerFinalItemRule: ModifierRule = ({ attacker, move, description, typeEffectiveness }) => {
+const attackerFinalItemRule: ModifierRule = ({ attacker, move, field, description, typeEffectiveness }) => {
   if (attacker.hasItem("Expert Belt") && typeEffectiveness > 1) {
     description.attackerItem = attacker.item
     return 4915
@@ -677,10 +678,14 @@ const attackerFinalItemRule: ModifierRule = ({ attacker, move, description, type
     return 5324
   }
 
-  if (attacker.hasItem("Metronome") && (move.timesUsedWithMetronome ?? 0) >= 1) {
-    const times = Math.floor(move.timesUsedWithMetronome!)
-    description.attackerItem = attacker.item
-    return times <= 4 ? 4096 + times * 819 : 8192
+  if (attacker.hasItem("Metronome")) {
+    const consecutiveUses = metronomeConsecutiveUses(attacker, move, field)
+    description.metronomeUses = countMetronomeUse(description.metronomeUses, consecutiveUses)
+
+    if (consecutiveUses >= 1) {
+      description.attackerItem = attacker.item
+      return metronomeModifier(consecutiveUses)
+    }
   }
 
   return undefined

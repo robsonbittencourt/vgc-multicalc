@@ -920,6 +920,18 @@ export class PokemonBuild {
     this.container().find('[data-cy="times-used"]').should("not.exist")
   }
 
+  useInARow(useInARow: number) {
+    this.container().find(`[data-cy="use-in-a-row-${useInARow}"]`).click()
+  }
+
+  useInARowIsVisible() {
+    this.container().find('[data-cy="use-in-a-row"]').should("exist")
+  }
+
+  useInARowIsNotVisible() {
+    this.container().find('[data-cy="use-in-a-row"]').should("not.exist")
+  }
+
   typeAddingMoveUsed(): PokemonBuild {
     this.closeTable()
     this.container().find('[data-cy="type-adding-move-used"]').click()

@@ -257,6 +257,7 @@ export const UI_TEXTS: Record<string, string> = {
   Medium: "Moyen",
   Menu: "Menu",
   Meta: "Méta",
+  "Metronome Use": "Utilisation du Métronome",
   Min: "Min",
   Miss: "Échec",
   "Miss both": "Rate les deux",

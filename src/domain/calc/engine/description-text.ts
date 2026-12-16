@@ -4,6 +4,7 @@ import { Move } from "@calc/model/move"
 import { Pokemon } from "@calc/model/pokemon"
 import { Damage, damageRange, multiDamageRange } from "@calc/model/result"
 import { RawDesc, StatID } from "@data/types"
+import { withMetronomeBoost } from "@calc/engine/metronome-description"
 import { getNatureData } from "@data/nature-data"
 import { getKOChance, LaterHits } from "@calc/engine/ko-chance"
 import { isStaminaActive, readsDefensiveStage } from "@calc/engine/defensive-boost-ladder"
@@ -233,7 +234,7 @@ export function buildAttackerDescription(description: RawDesc) {
   }
 
   output = appendIfSet(output, description.attackEVs)
-  output = appendIfSet(output, description.attackerItem)
+  output = appendIfSet(output, description.attackerItem && withMetronomeBoost(description.attackerItem, description))
   output = appendIfSet(output, description.attackerAbility)
 
   if (description.fireBoost) {

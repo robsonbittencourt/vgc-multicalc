@@ -126,11 +126,7 @@ export function getKOChance(attacker: Pokemon, defender: Pokemon, move: Move, fi
     error("damage[damage.length - 1] === 0.")
   }
 
-  if (move.timesUsedWithMetronome === undefined) {
-    move.timesUsedWithMetronome = 1
-  }
-
-  if (damage[0] >= defender.maxHp() && move.timesUsed === 1 && move.timesUsedWithMetronome === 1 && move.hits === 1) {
+  if (damage[0] >= defender.maxHp() && move.timesUsed === 1 && move.hits === 1) {
     return { chance: 1, n: 1, text: phrases.guaranteed("OHKO"), berryConsumed: false }
   }
 
@@ -155,7 +151,7 @@ export function getKOChance(attacker: Pokemon, defender: Pokemon, move: Move, fi
   const textContext: KOChanceTextContext = { hazardsTexts: hazards.texts, eotTexts: eot.texts, berryText, qualifier, alternatingProtect, phrases }
   const KOChance = (params: KOChanceTextParams) => formatKOChanceText(textContext, params)
 
-  if (move.timesUsed === 1 && move.timesUsedWithMetronome === 1) {
+  if (move.timesUsed === 1) {
     const hits = move.timesUsed
     let hasOHKOChance = false
 
@@ -340,15 +336,11 @@ export function getKOChanceWithin(attacker: Pokemon, defender: Pokemon, move: Mo
     return 0
   }
 
-  if (move.timesUsedWithMetronome === undefined) {
-    move.timesUsedWithMetronome = 1
-  }
-
   if (hits < 1) {
     return 0
   }
 
-  if (move.timesUsed !== 1 || move.timesUsedWithMetronome !== 1) {
+  if (move.timesUsed !== 1) {
     const hazards = getHazards(defender, field.defenderSide)
     const afterFirstHit = afterHits([{ attacker, move, damage: damageObj }], defender, field)
     const berry = getBerryRecovery(attacker, afterFirstHit.defender, move, field)

@@ -1,5 +1,6 @@
 import { Language, localizedName, NameKind } from "@data/i18n/localized-names"
 import { RawDesc } from "@data/types"
+import { withMetronomeBoost } from "@calc/engine/metronome-description"
 import { KoPhrases } from "@calc/engine/ko-phrases"
 import { DescriptionLanguage } from "@calc/engine/description-language"
 
@@ -110,7 +111,7 @@ export function createChineseDescription(language: Language, words: ChineseWords
 
     if (description.attackBoost) parts.push(`${description.attackBoost > 0 ? "+" : ""}${description.attackBoost}`)
     if (description.attackEVs) parts.push(localizeStats(description.attackEVs))
-    if (description.attackerItem) parts.push(nameOf(description.attackerItem))
+    if (description.attackerItem) parts.push(withMetronomeBoost(nameOf(description.attackerItem), description))
     if (description.attackerAbility) parts.push(nameOf(description.attackerAbility))
     if (description.fireBoost) parts.push(words.fireBoost)
     if (description.attackerTera) parts.push(`${typeOf(description.attackerTera)}${words.tera}`)

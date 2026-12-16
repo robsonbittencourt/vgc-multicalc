@@ -251,6 +251,7 @@ export const UI_TEXTS: Record<string, string> = {
   Medium: "中",
   Menu: "菜单",
   Meta: "环境",
+  "Metronome Use": "节拍器连续次数",
   Min: "最小",
   Miss: "没有命中",
   "Miss both": "两者都没有命中",

@@ -253,6 +253,7 @@ export const UI_TEXTS: Record<string, string> = {
   Medium: "中",
   Menu: "メニュー",
   Meta: "環境",
+  "Metronome Use": "メトロノームの連続回数",
   Min: "最小",
   Miss: "はずれ",
   "Miss both": "両方にはずれ",

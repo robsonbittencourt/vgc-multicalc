@@ -14,6 +14,12 @@ describe("Brazilian Portuguese damage description", () => {
     expect(description).toBe("252+ Atk Choice Band Dragonite Extreme Speed vs. 252 HP / 4 SpD Sitrus Berry Incineroar")
   })
 
+  it("should show the Metronome boost of the uses after the item", () => {
+    const description = BRAZILIAN_PORTUGUESE_HELPERS.buildDescription({ ...base, attackerItem: "Metronome", metronomeUses: { first: 1, last: 3 } })
+
+    expect(description).toBe("Metronome (1.2x-1.6x) Dragonite Extreme Speed vs. Incineroar")
+  })
+
   it("should place the states after the Pokémon and the boosts before the move", () => {
     const description = BRAZILIAN_PORTUGUESE_HELPERS.buildAttackerDescription({
       ...base,

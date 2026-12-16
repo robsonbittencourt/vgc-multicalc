@@ -11,6 +11,19 @@
   </div>
 }
 
+@if (showUseInARow()) {
+  <div class="toggle-field" [ngClass]="{ 'toggle-field-row': leftLabel() }">
+    <label>{{ "Metronome Use" | t }}</label>
+    <mat-button-toggle-group class="toggle-field-group" [hideSingleSelectionIndicator]="true" data-cy="use-in-a-row">
+      @for (value of useInARowOptions; track value) {
+        <mat-button-toggle [checked]="value === pokemon().moveSet.activeMove.useInARow" (change)="useInARowSelected(value)" [attr.data-cy]="'use-in-a-row-' + value">
+          {{ value }}
+        </mat-button-toggle>
+      }
+    </mat-button-toggle-group>
+  </div>
+}
+
 @if (pokemon().moveSet.activeMove.changesStatsOverUses()) {
   <div class="toggle-field" [ngClass]="{ 'toggle-field-row': leftLabel() }">
     <label>{{ "Times Used in a Row" | t }}</label>

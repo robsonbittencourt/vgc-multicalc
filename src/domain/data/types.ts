@@ -123,6 +123,8 @@ export interface Type {
   readonly effectiveness: Readonly<Partial<Record<TypeName, TypeEffectiveness>>>
 }
 
+export type MetronomeUses = { first: number; last: number }
+
 export interface RawDesc {
   hpEVs?: string
   attackBoost?: number
@@ -130,6 +132,7 @@ export interface RawDesc {
   attackerAbility?: string
   fireBoost?: boolean
   attackerItem?: string
+  metronomeUses?: MetronomeUses
   attackerName: string
   attackerTera?: string
   attackerTypes?: string

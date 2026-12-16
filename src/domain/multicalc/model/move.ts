@@ -23,6 +23,7 @@ interface MoveOptions {
   allyPledge?: string
   damagedByTarget?: boolean
   timesUsed?: string
+  useInARow?: string
 }
 
 interface MoveDetailsResolved {
@@ -64,6 +65,7 @@ export class Move {
   readonly allyPledge: string
   readonly damagedByTarget: boolean
   readonly timesUsed: string
+  readonly useInARow: string
   readonly bp: number
   readonly accuracy: number
   readonly secondary: SecondaryEffect | null
@@ -86,6 +88,7 @@ export class Move {
     this.allyPledge = options.allyPledge ?? ""
     this.damagedByTarget = options.damagedByTarget ?? false
     this.timesUsed = options.timesUsed ?? "1"
+    this.useInARow = options.useInARow ?? "1"
 
     const resolved = this.resolveDetails(name)
 

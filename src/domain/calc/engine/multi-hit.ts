@@ -41,7 +41,7 @@ export function computeMultiHitDamage(ctx: HitContext, firstHitDamage: number[],
     const isChild = times % hitsPerUse === 1
     const hitCtx = isChild ? (use === 0 ? childCtx : laterChildCtx) : laterCtx
 
-    if (countsMetronomeUses) hitCtx.move.timesUsedWithMetronome = use
+    if (countsMetronomeUses) hitCtx.move.timesUsedWithMetronome = (metronomeUses ?? 0) + use
 
     const hitState = { hit: times + 1, hitCount: times, hasAteAbilityTypeChange: ateStillActive, stabMod: newStabMod }
 

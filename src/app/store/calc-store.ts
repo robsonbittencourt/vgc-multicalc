@@ -34,6 +34,7 @@ export type MoveState = {
   allyPledge?: string
   damagedByTarget?: boolean
   timesUsed?: string
+  useInARow?: string
 }
 
 export type PokemonState = {
@@ -843,6 +844,15 @@ export class CalcStore extends signalStore(
       const moveSet = [...state.moveSet]
       const arrayPosition = position - 1
       moveSet.splice(arrayPosition, 1, { ...moveSet[arrayPosition], timesUsed: timesUsed })
+      return { moveSet: moveSet }
+    })
+  }
+
+  useInARow(pokemonId: string, useInARow: string, position: MovePosition) {
+    this.updatePokemonById(pokemonId, state => {
+      const moveSet = [...state.moveSet]
+      const arrayPosition = position - 1
+      moveSet.splice(arrayPosition, 1, { ...moveSet[arrayPosition], useInARow: useInARow })
       return { moveSet: moveSet }
     })
   }

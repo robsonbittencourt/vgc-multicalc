@@ -72,7 +72,8 @@ function stateToMove(move: MoveState | undefined): Move {
     targetAlreadyMoved: move.targetAlreadyMoved,
     allyPledge: move.allyPledge,
     damagedByTarget: move.damagedByTarget,
-    timesUsed: move.timesUsed
+    timesUsed: move.timesUsed,
+    useInARow: move.useInARow
   })
 }
 
@@ -122,7 +123,8 @@ function moveToState(move: Move): MoveState {
     targetAlreadyMoved: move.targetAlreadyMoved,
     allyPledge: move.allyPledge,
     damagedByTarget: move.damagedByTarget,
-    timesUsed: move.timesUsed
+    timesUsed: move.timesUsed,
+    useInARow: move.useInARow
   }
 }
 

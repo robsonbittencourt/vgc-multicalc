@@ -252,6 +252,7 @@ export const UI_TEXTS: Record<string, string> = {
   Medium: "중간",
   Menu: "메뉴",
   Meta: "환경",
+  "Metronome Use": "메트로놈 연속 횟수",
   Min: "최소",
   Miss: "빗나감",
   "Miss both": "둘 다 빗나감",

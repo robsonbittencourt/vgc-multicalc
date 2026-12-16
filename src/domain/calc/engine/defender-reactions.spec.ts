@@ -177,6 +177,64 @@ describe("Times used in a row — Metronome", () => {
       [105, 105, 106, 106, 109, 111, 111, 113, 113, 115, 118, 118, 119, 119, 122, 123]
     ])
   })
+
+  it("shows the Metronome boost of the first and the last use of a lone attacker", () => {
+    const result = calculate(dragapult("Metronome"), snorlax(), new Move("Draco Meteor", { timesUsed: 3, timesUsedWithMetronome: 2 }), field())
+
+    expect(result.description()).toEqual("32+ SpA Metronome (1.4x-1.8x) Dragapult Draco Meteor over 3 turns (stat changes considered) vs. 32 HP / 0 SpD Snorlax: 268-318 (100.3 - 119.1%) -- guaranteed KO in 3 turns")
+  })
+
+  it("shows a single Metronome boost once the uses reach the cap", () => {
+    const result = calculate(new Pokemon("Garchomp", { sps: { atk: 32 }, item: "Metronome" }), new Pokemon("Blissey", { sps: { hp: 32 } }), new Move("Earthquake", { timesUsed: 3, timesUsedWithMetronome: 5 }), field())
+
+    expect(result.description()).toEqual("32 Atk Metronome (2x) Garchomp Earthquake over 3 turns vs. 32 HP / 0 Def Blissey: 1530-1806 (422.6 - 498.8%) -- guaranteed KO in 3 turns")
+  })
+
+  it("shows the Metronome boost over the turns of both combined attackers from their first use", () => {
+    const result = calculateMulti(dragapult("Metronome"), sylveon("Metronome"), new Move("Draco Meteor", { timesUsed: 3 }), new Move("Moonblast", { timesUsed: 3 }), snorlax(), field())
+
+    expect(result.description()).toEqual(
+      "32+ SpA Metronome (1x-1.4x) Dragapult Draco Meteor AND 32+ SpA Metronome (1x-1.4x) Sylveon Moonblast over 3 turns (stat changes considered) vs. 32 HP / 0 SpD Snorlax: 468-552 (175.2 - 206.7%) -- guaranteed KO in 3 turns"
+    )
+  })
+
+  it("shows the Metronome boost of a single use only for the combined attacker it boosts", () => {
+    const result = calculateMulti(dragapult("Metronome"), sylveon("Metronome"), new Move("Draco Meteor", { timesUsedWithMetronome: 2 }), new Move("Moonblast"), snorlax(), field())
+
+    expect(result.description()).toEqual("32+ SpA Metronome (1.4x) Dragapult Draco Meteor AND 32+ SpA Sylveon Moonblast vs. 32 HP / 0 SpD Snorlax: 207-245 (77.5 - 91.7%) -- guaranteed 2HKO")
+  })
+
+  it("reports the KO chance of a single later use as a single hit", () => {
+    const result = calculate(dragapult("Metronome"), snorlax(), new Move("Draco Meteor", { timesUsedWithMetronome: 2 }), field())
+
+    expect(result.damage).toEqual([132, 134, 136, 139, 139, 140, 143, 144, 144, 147, 148, 151, 151, 153, 155, 157])
+    expect(result.description()).toEqual("32+ SpA Metronome (1.4x) Dragapult Draco Meteor vs. 32 HP / 0 SpD Snorlax: 132-157 (49.4 - 58.8%) -- 98.8% chance to 2HKO")
+  })
+
+  it("keeps counting the uses in a row from the prior uses of a lone attacker", () => {
+    const result = calculate(dragapult("Metronome"), snorlax(), new Move("Draco Meteor", { timesUsed: 3, timesUsedWithMetronome: 2 }), field())
+
+    expect(result.damage).toEqual([
+      [132, 134, 136, 139, 139, 140, 143, 144, 144, 147, 148, 151, 151, 153, 155, 157],
+      [77, 77, 78, 78, 78, 82, 82, 82, 83, 83, 86, 86, 86, 88, 88, 91],
+      [59, 59, 59, 59, 61, 61, 61, 61, 65, 65, 65, 65, 67, 67, 67, 70]
+    ])
+  })
+
+  it("keeps counting the uses in a row from the prior uses of both combined attackers", () => {
+    const result = calculateMulti(dragapult("Metronome"), sylveon("Metronome"), new Move("Draco Meteor", { timesUsed: 3, timesUsedWithMetronome: 2 }), new Move("Moonblast", { timesUsed: 3, timesUsedWithMetronome: 2 }), snorlax(), field())
+
+    expect(result.rollsFor(0)).toEqual([
+      [132, 134, 136, 139, 139, 140, 143, 144, 144, 147, 148, 151, 151, 153, 155, 157],
+      [77, 77, 78, 78, 78, 82, 82, 82, 83, 83, 86, 86, 86, 88, 88, 91],
+      [59, 59, 59, 59, 61, 61, 61, 61, 65, 65, 65, 65, 67, 67, 67, 70]
+    ])
+    expect(result.rollsFor(1)).toEqual([
+      [105, 105, 106, 106, 109, 111, 111, 113, 113, 115, 118, 118, 119, 119, 122, 123],
+      [120, 120, 122, 122, 125, 126, 126, 130, 130, 131, 134, 134, 136, 136, 139, 141],
+      [135, 135, 137, 137, 140, 142, 142, 146, 146, 148, 151, 151, 153, 153, 157, 158]
+    ])
+  })
 })
 
 describe("Defender reactions between hits — Multiscale when the moves are used once", () => {

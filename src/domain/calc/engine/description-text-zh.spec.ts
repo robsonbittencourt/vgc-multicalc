@@ -17,6 +17,12 @@ describe("Chinese damage description", () => {
   })
 
   describe("buildDescription", () => {
+    it("should show the Metronome boost of the uses after the item", () => {
+      const description = buildDescription({ ...base, attackerItem: "Metronome", metronomeUses: { first: 1, last: 3 } })
+
+      expect(description).toBe("节拍器 (1.2x-1.6x) 快龙 神速 vs. 炽焰咆哮虎")
+    })
+
     it("should write the attacker, the defender bulk and the defender in Simplified Chinese", () => {
       const description = buildDescription({ ...base, attackEVs: "252+ Atk", attackerItem: "Choice Band", hpEVs: "252 HP", defenseEVs: "4 Def", defenderItem: "Sitrus Berry" })
 
