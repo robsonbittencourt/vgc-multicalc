@@ -14,6 +14,7 @@ export { MultiResult } from "./model/multi-result"
 export { Result } from "./model/result"
 export { readsTargetAtk, readsTargetHp, weakensOnlyFirstHit } from "./engine/target-hp"
 export { attackersJoiner, koAfterSeparator } from "./engine/description-language"
+export { retaliates } from "./engine/retaliation"
 
 export function calculate(attacker: Pokemon, defender: Pokemon, move: Move, field: Field): Result {
   return calculateDamage(attacker, defender, move, field)

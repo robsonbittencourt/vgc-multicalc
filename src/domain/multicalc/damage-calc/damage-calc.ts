@@ -15,7 +15,7 @@ import { Field } from "@multicalc/model/field"
 import { Move } from "@multicalc/model/move"
 import { Pokemon } from "@multicalc/model/pokemon"
 import { SpeedCalc } from "@multicalc/speed-calc"
-import { basePowerWithoutTarget, calculate, calculateMulti, Move as MoveCalc, Result, MultiResult } from "@calc"
+import { basePowerWithoutTarget, calculate, calculateMulti, Move as MoveCalc, Result, MultiResult, retaliates } from "@calc"
 import { spToEv } from "@multicalc/utils"
 import { PokemonType, PokemonTypes } from "@multicalc/types"
 import { RollLevelConfig } from "./roll-level-config"
@@ -65,8 +65,9 @@ export class DamageCalc {
     this.usesInARow = uses
   }
 
-  calcDamage(attacker: Pokemon, target: Pokemon, field: Field, rightIsDefender = true, useSpsMode = false): DamageResult {
-    const result = this.calculateResult(attacker, target, attacker.move, field, rightIsDefender)
+  calcDamage(attacker: Pokemon, target: Pokemon, field: Field, rightIsDefender = true, useSpsMode = false, retaliation = false): DamageResult {
+    const incoming = retaliation && retaliates(attacker.move.name) ? this.incomingResult(attacker, target, field, rightIsDefender) : undefined
+    const result = this.calculateResult(attacker, target, attacker.move, field, rightIsDefender, undefined, incoming)
     const ko = this.koChance(result)
 
     return new DamageResult(
@@ -88,13 +89,23 @@ export class DamageCalc {
     ).withDescriber(language => this.localizedDescription(result, useSpsMode, language))
   }
 
+  private incomingResult(attacker: Pokemon, target: Pokemon, field: Field, rightIsDefender: boolean): Result {
+    return this.calculateResult(target, attacker, target.move, field, !rightIsDefender)
+  }
+
   private moveType(move: MoveCalc): PokemonType | undefined {
     return PokemonTypes.find(type => type === move.type)
   }
 
-  calcDamageAllAttacks(attacker: Pokemon, target: Pokemon, field: Field, rightIsDefender: boolean, useSpsMode = false, ally?: Pokemon): DamageResult[] {
+  calcDamageAllAttacks(attacker: Pokemon, target: Pokemon, field: Field, rightIsDefender: boolean, useSpsMode = false, ally?: Pokemon, retaliation = false): DamageResult[] {
+    let incoming: Result | undefined
+
     return attacker.moveSet.moves.map(move => {
-      const result = this.calculateResult(attacker, target, move, field, rightIsDefender, ally)
+      if (retaliation && retaliates(move.name)) {
+        incoming ??= this.incomingResult(attacker, target, field, rightIsDefender)
+      }
+
+      const result = this.calculateResult(attacker, target, move, field, rightIsDefender, ally, retaliates(move.name) ? incoming : undefined)
       const ko = this.koChance(result)
 
       return new DamageResult(
@@ -277,8 +288,12 @@ export class DamageCalc {
     return calculateMulti(prepOne.calcAttacker, prepTwo.calcAttacker, prepOne.moveCalc, prepTwo.moveCalc, prepOne.calcTarget, prepOne.calcField)
   }
 
-  calculateResult(attacker: Pokemon, target: Pokemon, move: Move, field: Field, rightIsDefender: boolean, secondAttacker?: Pokemon): Result {
+  calculateResult(attacker: Pokemon, target: Pokemon, move: Move, field: Field, rightIsDefender: boolean, secondAttacker?: Pokemon, incoming?: Result): Result {
     const prep = this.prepareCalculation(attacker, target, move, field, rightIsDefender, secondAttacker)
+
+    if (incoming) {
+      prep.moveCalc.damageTaken = incoming.damageTakenBy(prep.moveCalc)
+    }
 
     if (secondAttacker && !this.movesAfter(attacker, secondAttacker, field)) {
       prep.moveCalc.allyMovesLater = true

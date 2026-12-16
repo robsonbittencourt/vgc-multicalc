@@ -137,7 +137,10 @@ const pokeNames = [
   "landorus-success-chance",
   "grimmsnarl-success-chance",
   "charizard-success-chance",
-  "garchomp-success-chance"
+  "garchomp-success-chance",
+  "sneasler-counter",
+  "dondozo-zen-headbutt",
+  "aggron-sturdy"
 ]
 
 before(() => {

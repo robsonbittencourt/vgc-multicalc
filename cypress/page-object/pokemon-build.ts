@@ -267,6 +267,46 @@ export class PokemonBuild {
     return this
   }
 
+  abilityCheckTooltipIs(tooltip: string): PokemonBuild {
+    this.tooltipIs('[data-cy="activate-ability-hint"]', tooltip)
+    return this
+  }
+
+  toggleEndureItem(): PokemonBuild {
+    this.container().find('[data-cy="endure-item"]').click()
+    return this
+  }
+
+  endureItemIsOn(): PokemonBuild {
+    this.container().find('[data-cy="endure-item"]').should("have.attr", "aria-pressed", "true")
+    return this
+  }
+
+  endureItemIsOff(): PokemonBuild {
+    this.container().find('[data-cy="endure-item"]').should("have.attr", "aria-pressed", "false")
+    return this
+  }
+
+  endureItemIsDisabled(): PokemonBuild {
+    this.container().find('[data-cy="endure-item"]').should("be.disabled")
+    return this
+  }
+
+  endureItemIsEnabled(): PokemonBuild {
+    this.container().find('[data-cy="endure-item"]').should("not.be.disabled")
+    return this
+  }
+
+  endureItemIsHidden(): PokemonBuild {
+    this.container().find('[data-cy="endure-item"]').should("not.exist")
+    return this
+  }
+
+  endureItemTooltipIs(tooltip: string): PokemonBuild {
+    this.tooltipIs('[data-cy="endure-item-hint"]', tooltip)
+    return this
+  }
+
   paradoxStatSelectIsVisible(): PokemonBuild {
     this.container().find('[data-cy="paradox-stat-select"]').should("exist")
     return this
@@ -1314,6 +1354,16 @@ export class PokemonBuild {
 
   private container() {
     return cy.get(`[data-cy="${this.selector}"]`)
+  }
+
+  private tooltipIs(hintSelector: string, tooltip: string) {
+    const hint = () => this.container().find(hintSelector)
+
+    hint().trigger("mouseenter", { force: true })
+    cy.get("mat-tooltip-component").should("contain.text", tooltip)
+
+    hint().trigger("mouseleave", { force: true })
+    cy.get("mat-tooltip-component").should("not.exist")
   }
 
   private filterAndSelect(entryName: string) {

@@ -584,6 +584,57 @@ describe("Damage Calc Service", () => {
     })
   })
 
+  describe("retaliation", () => {
+    const sneasler = (activeMove: 1 | 2 = 1) => new Pokemon("Sneasler", { item: "Focus Sash", itemOn: true, moveSet: new MoveSet(new Move("Counter"), new Move("Close Combat"), new Move(""), new Move(""), activeMove) })
+    const dondozo = (moveName = "Psychic Fangs") => new Pokemon("Dondozo", { nature: "Adamant", sps: { atk: 32 }, moveSet: new MoveSet(new Move(moveName), new Move(""), new Move(""), new Move("")) })
+
+    it("should return twice the HP lost to the opponent's active move with Counter", () => {
+      const attacker = sneasler()
+
+      const damageResult = service.calcDamage(attacker, dondozo(), new Field(), true, false, true)
+
+      expect(damageResult.attackerRolls[0]).toEqual(Array(16).fill(2 * (attacker.actualHp - 1)))
+    })
+
+    it("should return twice each roll of a hit the attacker survives", () => {
+      const attacker = sneasler()
+      const earthquakeRolls = service.calcDamage(dondozo("Earthquake"), attacker, new Field(), false).attackerRolls[0]
+
+      const damageResult = service.calcDamage(attacker, dondozo("Earthquake"), new Field(), true, false, true)
+
+      expect(damageResult.attackerRolls[0]).toEqual(earthquakeRolls.map(roll => 2 * roll))
+    })
+
+    it("should return the damage taken only to the retaliation moves of the attacker", () => {
+      const attacker = sneasler()
+
+      const [counter, closeCombat] = service.calcDamageAllAttacks(attacker, dondozo(), new Field(), true, false, undefined, true)
+
+      expect(counter.attackerRolls[0]).toEqual(Array(16).fill(2 * (attacker.actualHp - 1)))
+      expect(closeCombat.attackerRolls).toEqual(service.calcDamageAllAttacks(attacker, dondozo(), new Field(), true)[1].attackerRolls)
+    })
+
+    it("should deal no damage with Counter when the damage taken is not asked for", () => {
+      const damageResult = service.calcDamage(sneasler(), dondozo(), new Field())
+
+      expect(damageResult.attackerRolls[0]).toEqual(Array(16).fill(0))
+    })
+
+    it("should deal no damage with Counter when the opponent also uses Counter", () => {
+      const damageResult = service.calcDamage(sneasler(), dondozo("Counter"), new Field(), true, false, true)
+
+      expect(damageResult.attackerRolls[0]).toEqual(Array(16).fill(0))
+    })
+
+    it("should not calculate the opponent's move for an attacker without retaliation moves", () => {
+      const attacker = sneasler(2)
+
+      const damageResult = service.calcDamage(attacker, dondozo(), new Field(), true, false, true)
+
+      expect(damageResult.attackerRolls).toEqual(service.calcDamage(attacker, dondozo(), new Field()).attackerRolls)
+    })
+  })
+
   describe("badly poison", () => {
     const pikachu = () => new Pokemon("Pikachu", { moveSet: new MoveSet(new Move("Quick Attack"), new Move(""), new Move(""), new Move("")) })
     const blissey = (status?: Status) => new Pokemon("Blissey", { sps: { hp: 32, def: 32 }, status })

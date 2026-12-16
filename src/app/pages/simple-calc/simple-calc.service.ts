@@ -12,11 +12,11 @@ export class SimpleCalcService {
   private offensiveSpOptimizer = new OffensiveSpOptimizer()
 
   damageAllAttacks(attacker: Pokemon, target: Pokemon, field: Field, rightIsDefender: boolean, useSpsMode: boolean): DamageResult[] {
-    return this.damageCalc.calcDamageAllAttacks(attacker, target, field, rightIsDefender, useSpsMode)
+    return this.damageCalc.calcDamageAllAttacks(attacker, target, field, rightIsDefender, useSpsMode, undefined, true)
   }
 
   damage(attacker: Pokemon, target: Pokemon, field: Field, useSpsMode: boolean, rightIsDefender = true): DamageResult {
-    return this.damageCalc.calcDamage(attacker, target, field, rightIsDefender, useSpsMode)
+    return this.damageCalc.calcDamage(attacker, target, field, rightIsDefender, useSpsMode, true)
   }
 
   optimizeDefensiveSps(defender: Pokemon, attacker: Pokemon, field: Field, updateNature: boolean, keepOffensiveSps: boolean, survivalThreshold: SurvivalThreshold, rollIndex: number, rightIsDefender = true, successChance = 1) {

@@ -5,6 +5,7 @@ import { effectiveWeather, isGrounded } from "@calc/engine/stats"
 import { getMoveEffectiveness } from "@calc/engine/type-effectiveness"
 import { getType } from "@calc/engine/types"
 import { MoveCategory, RawDesc, TypeName } from "@data/types"
+import { retaliationDamage } from "@calc/engine/retaliation"
 
 export interface CombatContext {
   attacker: Pokemon
@@ -116,6 +117,12 @@ export function abilityBlocksMove(defender: Pokemon, move: Move, field: Field, t
 
 export function applyFixedDamageGuards(ctx: CombatContext): GuardResult | null {
   const { attacker, defender, move, description } = ctx
+
+  const retaliation = retaliationDamage(move)
+
+  if (retaliation) {
+    return { type: "damage", value: retaliation }
+  }
 
   const fixedDamage = getFixedDamage(attacker, move)
 

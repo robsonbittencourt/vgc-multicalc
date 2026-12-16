@@ -672,6 +672,52 @@ export class PokemonBuildMobile {
     cy.get('[data-cy^="table-entry-"]:visible').should("have.length.at.least", count)
   }
 
+  hpPercentage(hpPercentage: number): PokemonBuildMobile {
+    cy.get('[data-cy="hp-percentage-value"]:visible').first().clear().type(hpPercentage.toString(), { force: true }).blur()
+    return this
+  }
+
+  toggleEndureItem(): PokemonBuildMobile {
+    this.endureItem().click()
+    return this
+  }
+
+  endureItemIsOn(): PokemonBuildMobile {
+    this.endureItem().should("have.attr", "aria-pressed", "true")
+    return this
+  }
+
+  endureItemIsOff(): PokemonBuildMobile {
+    this.endureItem().should("have.attr", "aria-pressed", "false")
+    return this
+  }
+
+  endureItemIsDisabled(): PokemonBuildMobile {
+    this.endureItem().should("be.disabled")
+    return this
+  }
+
+  endureItemIsEnabled(): PokemonBuildMobile {
+    this.endureItem().should("not.be.disabled")
+    return this
+  }
+
+  endureItemTooltipIs(tooltip: string): PokemonBuildMobile {
+    const hint = () => cy.get('[data-cy="endure-item-hint"]:visible').first()
+
+    hint().trigger("mouseenter", { force: true })
+    cy.get("mat-tooltip-component").should("contain.text", tooltip)
+
+    hint().trigger("mouseleave", { force: true })
+    cy.get("mat-tooltip-component").should("not.exist")
+
+    return this
+  }
+
+  private endureItem() {
+    return cy.get('[data-cy="endure-item"]:visible').first()
+  }
+
   cardDescription(): any {
     return cy.get(".damage-result").first().invoke("text")
   }

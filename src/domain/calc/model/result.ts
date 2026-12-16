@@ -17,6 +17,7 @@ import { afterHits } from "@calc/engine/hit-reactions"
 import { rowsAlongPath } from "@calc/engine/hp-path"
 import { continuesEachUse, LaterHits } from "@calc/engine/ko-chance"
 import { capFirstRow, endureCap } from "@calc/engine/endure"
+import { lastHitTaken, retaliatesTo } from "@calc/engine/retaliation"
 import { ownBasePower } from "@calc/engine/own-base-power"
 import { Field } from "@calc/model/field"
 import { Move } from "@calc/model/move"
@@ -187,6 +188,16 @@ export class Result {
 
   endureCap(): number | undefined {
     return endureCap(this.defender, this.defender.currentHp())
+  }
+
+  damageTakenBy(move: Move): number[] | undefined {
+    if (!retaliatesTo(move, this.move)) return undefined
+
+    const rows = extractDamageSubArrays(this.damage)
+    const firstUse = rows.slice(0, rows.length / this.move.timesUsed)
+    const cap = this.endureCap()
+
+    return firstUse[0].map((_, roll) => lastHitTaken(firstUse, roll, this.defender.currentHp(), cap))
   }
 
   private firstTurnDamage(hp: number): Damage {

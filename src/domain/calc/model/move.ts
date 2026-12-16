@@ -7,6 +7,7 @@ type MoveOptions = Partial<StateMove> & {
   item?: ItemName
   pokemonName?: PokemonName
   isParentalBondChild?: boolean
+  damageTaken?: number[]
 }
 
 export type SelfStatChange = { stat: "atk" | "spa"; stages: number; fromSecondary: boolean }
@@ -51,6 +52,7 @@ export class Move {
   overrideDefensiveStat?: StatIDExceptHP
   breaksProtect: boolean
   isParentalBondChild: boolean
+  damageTaken?: number[]
 
   constructor(name: string, options: MoveOptions = {}, resolvedMoveData?: MoveData) {
     const resolvedName = options.name || name
@@ -102,6 +104,7 @@ export class Move {
     this.overrideDefensiveStat = data.overrideDefensiveStat
     this.breaksProtect = !!data.breaksProtect
     this.isParentalBondChild = !!options.isParentalBondChild
+    this.damageTaken = options.damageTaken
   }
 
   named(...names: string[]): boolean {
@@ -158,6 +161,7 @@ export class Move {
         timesUsed: this.timesUsed,
         timesUsedWithMetronome: this.timesUsedWithMetronome,
         isParentalBondChild: this.isParentalBondChild,
+        damageTaken: this.damageTaken,
         overrides: this.overrides
       },
       { ...this.moveData, basePower: this.bp }
