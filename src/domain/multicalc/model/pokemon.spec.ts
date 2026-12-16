@@ -630,6 +630,56 @@ describe("Pokemon", () => {
       })
     })
 
+    describe("Endure item", () => {
+      it("should not have the item turned on by default", () => {
+        expect(new Pokemon("Sneasler", { item: "Focus Sash" }).itemOn).toBe(false)
+      })
+
+      it("should treat Focus Sash and Focus Band as endure items", () => {
+        expect(new Pokemon("Sneasler", { item: "Focus Sash" }).hasEndureItem).toBe(true)
+        expect(new Pokemon("Sneasler", { item: "Focus Band" }).hasEndureItem).toBe(true)
+        expect(new Pokemon("Sneasler", { item: "Life Orb" }).hasEndureItem).toBe(false)
+      })
+
+      it("should disable the Focus Sash below full HP", () => {
+        expect(new Pokemon("Sneasler", { item: "Focus Sash", hpPercentage: 99 }).endureItemDisabled).toBe(true)
+        expect(new Pokemon("Sneasler", { item: "Focus Sash", hpPercentage: 100 }).endureItemDisabled).toBe(false)
+      })
+
+      it("should keep the Focus Band enabled at any HP", () => {
+        expect(new Pokemon("Sneasler", { item: "Focus Band", hpPercentage: 1 }).endureItemDisabled).toBe(false)
+      })
+
+      it("should keep the item turned on when cloned", () => {
+        const pokemon = new Pokemon("Sneasler", { item: "Focus Sash", itemOn: true })
+
+        expect(pokemon.clone().itemOn).toBe(true)
+        expect(pokemon.clone({ itemOn: false }).itemOn).toBe(false)
+      })
+
+      it("should return the same Pokemon without endure when nothing is turned on", () => {
+        const pokemon = new Pokemon("Aggron", { item: "Focus Sash", ability: new Ability("Sturdy") })
+
+        expect(pokemon.withoutEndure()).toBe(pokemon)
+      })
+
+      it("should turn the item off without endure, keeping the id and the ability", () => {
+        const pokemon = new Pokemon("Sneasler", { item: "Focus Sash", itemOn: true, ability: new Ability("Unburden", true) })
+
+        const plain = pokemon.withoutEndure()
+
+        expect(plain.itemOn).toBe(false)
+        expect(plain.id).toBe(pokemon.id)
+        expect(plain.ability).toEqual(new Ability("Unburden", true))
+      })
+
+      it("should turn Sturdy off without endure", () => {
+        const pokemon = new Pokemon("Aggron", { ability: new Ability("Sturdy", true) })
+
+        expect(pokemon.withoutEndure().ability).toEqual(new Ability("Sturdy", false))
+      })
+    })
+
     describe("Stats", () => {
       it("should return the hp", () => {
         const pokemon = new Pokemon("Pikachu")

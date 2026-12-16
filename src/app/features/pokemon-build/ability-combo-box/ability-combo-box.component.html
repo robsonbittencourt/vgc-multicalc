@@ -1,5 +1,5 @@
 @if (pokemon().ability.actionableAbility && !pokemon().ability.is("Flash Fire")) {
-  <div class="check">
+  <div class="check" [matTooltip]="'Only works at full HP' | t" [matTooltipDisabled]="!needsFullHp()" [matTooltipShowDelay]="0" data-cy="activate-ability-hint">
     <mat-checkbox [ngModel]="pokemon().abilityActive" (change)="toggleAbility($event)" [disabled]="abilityCheckDisabled()" data-cy="activate-ability" [aria-label]="'Activate ability' | t" />
   </div>
 }

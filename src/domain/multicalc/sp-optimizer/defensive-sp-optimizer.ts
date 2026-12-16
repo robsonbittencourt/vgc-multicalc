@@ -19,6 +19,6 @@ export class DefensiveSpOptimizer {
     rightIsDefender = true,
     successChance = 1
   ): OptimizationResult {
-    return this.spreadOptimizer.optimize(defender, targets, field, updateNature, keepOffensiveSps, threshold, rollIndex, rightIsDefender, successChance)
+    return this.spreadOptimizer.optimize(defender.withoutEndure(), targets, field, updateNature, keepOffensiveSps, threshold, rollIndex, rightIsDefender, successChance)
   }
 }

@@ -242,9 +242,14 @@ app-save-set-button {
   flex: 1 1 0;
   min-width: 0;
 
-  &:has(.mega-icon-wrapper-mobile) {
+  &:has(.mega-icon-wrapper-mobile, app-endure-item-button) {
     flex-grow: 1.25;
   }
+}
+
+app-endure-item-button {
+  width: 2.2em;
+  margin-top: var(--space-xl);
 }
 
 .mega-icon-wrapper-mobile {

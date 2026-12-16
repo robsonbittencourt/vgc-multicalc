@@ -38,6 +38,23 @@ describe("DefensiveSpOptimizer", () => {
         expect(result.sps!.spd).toBe(0)
       })
 
+      it("should ignore a Focus Sash turned on", () => {
+        const defender = new Pokemon("Flutter Mane", { item: "Focus Sash", itemOn: true })
+
+        const attacker = new Pokemon("Urshifu-Rapid-Strike", {
+          nature: "Adamant",
+          moveSet: new MoveSet(new Move("Surging Strikes"), new Move(""), new Move(""), new Move("")),
+          sps: { atk: 32 }
+        })
+
+        const result = service.optimize(defender, [new Target(attacker)], new Field())
+
+        expect(result.status).toBe("success")
+        expect(result.sps!.hp).toBe(18)
+        expect(result.sps!.def).toBe(30)
+        expect(result.sps!.spd).toBe(0)
+      })
+
       it("should optimize SPs for single physical attacker againt Ting-Lu", () => {
         const defender = new Pokemon("Ting-Lu", {
           nature: "Bold"

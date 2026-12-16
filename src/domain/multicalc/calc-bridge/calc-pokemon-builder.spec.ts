@@ -198,4 +198,14 @@ describe("CalcPokemonBuilder", () => {
 
     expect(fromExisting(pokemon).commanderActive).toBe(true)
   })
+
+  it("should not have the item turned on by default", () => {
+    expect(fromScratch("Sneasler", { item: "Focus Sash" }).itemOn).toBe(false)
+  })
+
+  it("should keep the item turned on from an existing Pokemon", () => {
+    const pokemon = new Pokemon("Sneasler", { item: "Focus Sash", itemOn: true })
+
+    expect(fromExisting(pokemon).itemOn).toBe(true)
+  })
 })

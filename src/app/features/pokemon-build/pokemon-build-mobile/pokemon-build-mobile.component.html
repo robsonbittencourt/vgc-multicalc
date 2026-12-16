@@ -56,6 +56,9 @@
                   [alt]="'Mega Stone' | t" />
               </div>
             }
+            @if (pokemon().hasEndureItem) {
+              <app-endure-item-button [pokemonId]="effectiveRealId()" />
+            }
             <div class="item-mobile-trigger" (click)="!pokemon().hasFixedItem && editItemRequested.emit()">
               <app-input-select label="Item" [value]="pokemon().item" [allValues]="[{ key: (pokemon().item | localizeName: 'items'), value: pokemon().item }]" [disabled]="pokemon().hasFixedItem" />
               @if (hasDuplicateItem()) {

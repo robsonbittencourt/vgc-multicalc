@@ -14,6 +14,7 @@ export type PokemonParameters = {
   ability?: Ability
   nature?: string
   item?: string
+  itemOn?: boolean
   teraType?: string
   teraTypeActive?: boolean
   sps?: Partial<Stats>

@@ -56,6 +56,9 @@
             <img class="mega-icon" [ngClass]="{ 'mega-active': pokemon().name.includes('-Mega') }" src="assets/sprites/items/{{ getMegaStoneSprite() }}.webp" width="120" height="120" loading="lazy" (click)="toggleMega()" [alt]="'Mega Stone' | t" />
           </div>
         }
+        @if (pokemon().hasEndureItem) {
+          <app-endure-item-button [pokemonId]="editingId()" />
+        }
         <app-input
           #itemInput
           label="Item"

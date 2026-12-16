@@ -54,6 +54,7 @@ export const UI_TEXTS: Record<string, string> = {
   Accuracy: "命中率",
   "Accuracy:": "命中率：",
   "Activate ability": "特性を発動",
+  "Only works at full HP": "HPが満タンのときだけ発動します",
   Active: "発動中",
   Actual: "実数値",
   "Add Pokémon": "ポケモンを追加",

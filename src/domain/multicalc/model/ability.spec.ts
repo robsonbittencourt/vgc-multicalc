@@ -93,6 +93,12 @@ describe("Ability", () => {
     expect(ability.actionableAbility).toBe(true)
   })
 
+  it("should return true for actionableAbility if ability is Sturdy", () => {
+    const ability = new Ability("Sturdy")
+
+    expect(ability.actionableAbility).toBe(true)
+  })
+
   it("should return false for actionableAbility if ability is not Slow Start or Unburden", () => {
     const ability = new Ability("Levitate")
 

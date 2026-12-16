@@ -42,7 +42,7 @@ export class OffensiveSpOptimizer {
     const secondAttacker = options.secondAttacker
 
     if (secondAttacker) {
-      return this.optimizeCombined(attacker, secondAttacker, targets[0].pokemon, field, threshold, rollIndex, rightIsDefender, stat, budget, keepOtherSps, updateNature, successChance)
+      return this.optimizeCombined(attacker, secondAttacker, targets[0].pokemon.withoutEndure(), field, threshold, rollIndex, rightIsDefender, stat, budget, keepOtherSps, updateNature, successChance)
     }
 
     return this.optimizeSingle(attacker, targets, field, threshold, rollIndex, rightIsDefender, stat, budget, keepOtherSps, updateNature, successChance)
@@ -309,7 +309,7 @@ export class OffensiveSpOptimizer {
     const probe = attacker.clone()
     this.applySp(probe, attacker, stat, budget, keepOtherSps)
 
-    return targets.map(target => target.pokemon).filter(defender => !this.damageCalc.dealsNoDamage(this.damageCalc.calculateResult(probe, defender, probe.move, field, rightIsDefender)))
+    return targets.map(target => target.pokemon.withoutEndure()).filter(defender => !this.damageCalc.dealsNoDamage(this.damageCalc.calculateResult(probe, defender, probe.move, field, rightIsDefender)))
   }
 
   private applySp(probe: Pokemon, base: Pokemon, stat: OffensiveStat, sp: number, keepOtherSps: boolean): void {

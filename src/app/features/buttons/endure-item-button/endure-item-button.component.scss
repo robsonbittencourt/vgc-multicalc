@@ -1,0 +1,42 @@
+:host {
+  display: flex;
+  align-items: center;
+  flex: 0 0 auto;
+}
+
+.endure-item-hint {
+  display: flex;
+  width: 100%;
+}
+
+.endure-item {
+  display: flex;
+  width: 100%;
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    filter: grayscale(1);
+    opacity: 0.5;
+    transition: all 0.3s ease;
+  }
+
+  &.active img {
+    filter: none;
+    opacity: 1;
+  }
+
+  &:disabled {
+    cursor: default;
+
+    img {
+      opacity: 0.25;
+    }
+  }
+}

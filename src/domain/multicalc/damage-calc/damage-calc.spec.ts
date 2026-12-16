@@ -538,6 +538,52 @@ describe("Damage Calc Service", () => {
     expect(damageResult.description).toEqual("252+ Atk Kingambit Assurance AND 252 SpA Flutter Mane Moonblast vs. 252 HP / 4 Def / 0 SpD Amoonguss: 127-151 (57.4 - 68.3%) -- guaranteed 2HKO")
   })
 
+  describe("endure item turned on", () => {
+    const garchomp = (moveName = "Earthquake") => new Pokemon("Garchomp", { nature: "Adamant", sps: { atk: 32 }, moveSet: new MoveSet(new Move(moveName), new Move(""), new Move(""), new Move("")) })
+    const sneasler = () => new Pokemon("Sneasler", { item: "Focus Sash", itemOn: true })
+
+    it("should leave the holder with 1 HP while showing the full rolls", () => {
+      const defender = sneasler()
+
+      const damageResult = service.calcDamage(garchomp(), defender, new Field())
+
+      expect(damageResult.damageByRollConfig(RollLevelConfig.high())).toEqual(defender.actualHp - 1)
+      expect(damageResult.attackerRolls[0][15]).toBeGreaterThan(defender.actualHp)
+    })
+
+    it("should let the second hit of a multi-hit move through", () => {
+      const defender = sneasler()
+
+      const damageResult = service.calcDamage(garchomp("Bonemerang"), defender, new Field())
+
+      expect(damageResult.damageByRollConfig(RollLevelConfig.high())).toEqual(defender.actualHp - 1 + damageResult.attackerRolls[1][15])
+    })
+
+    it("should leave the holder with 1 HP for every move of the attacker", () => {
+      const defender = sneasler()
+
+      const [damageResult] = service.calcDamageAllAttacks(garchomp(), defender, new Field(), true)
+
+      expect(damageResult.damageByRollConfig(RollLevelConfig.high())).toEqual(defender.actualHp - 1)
+    })
+
+    it("should survive only the first of two combined attackers", () => {
+      const defender = sneasler()
+
+      const damageResult = service.calcDamageForTwoAttackers(garchomp(), garchomp(), defender, new Field())
+
+      expect(damageResult.damageByRollConfig(RollLevelConfig.high())).toEqual(defender.actualHp - 1 + damageResult.secondAttackerRolls![0][15])
+    })
+
+    it("should leave the holder with 1 HP when the combined partner deals no damage", () => {
+      const defender = sneasler()
+
+      const damageResult = service.calcDamageForTwoAttackers(garchomp(), garchomp("Splash"), defender, new Field())
+
+      expect(damageResult.damageByRollConfig(RollLevelConfig.high())).toEqual(defender.actualHp - 1)
+    })
+  })
+
   describe("badly poison", () => {
     const pikachu = () => new Pokemon("Pikachu", { moveSet: new MoveSet(new Move("Quick Attack"), new Move(""), new Move(""), new Move("")) })
     const blissey = (status?: Status) => new Pokemon("Blissey", { sps: { hp: 32, def: 32 }, status })

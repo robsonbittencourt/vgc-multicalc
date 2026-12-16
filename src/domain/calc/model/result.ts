@@ -16,6 +16,7 @@ import { SHOW_SPS, withShownPoints } from "@calc/engine/description-text"
 import { afterHits } from "@calc/engine/hit-reactions"
 import { rowsAlongPath } from "@calc/engine/hp-path"
 import { continuesEachUse, LaterHits } from "@calc/engine/ko-chance"
+import { capFirstRow, endureCap } from "@calc/engine/endure"
 import { ownBasePower } from "@calc/engine/own-base-power"
 import { Field } from "@calc/model/field"
 import { Move } from "@calc/model/move"
@@ -148,7 +149,7 @@ export class Result {
           currentHP = hpAfterProtect
         }
 
-        const turnDamage = this.damageOnTurn(i, currentHP === this.defender.maxHp())
+        const turnDamage = i === 1 ? this.firstTurnDamage(hp) : this.damageOnTurn(i, currentHP === this.defender.maxHp())
         const turnHits = rollsAtIndex(turnDamage, rollIndex)
         minDamageTotal += damageRange(turnDamage)[0]
 
@@ -182,6 +183,19 @@ export class Result {
     }
 
     return new AfterTurnResult(data)
+  }
+
+  endureCap(): number | undefined {
+    return endureCap(this.defender, this.defender.currentHp())
+  }
+
+  private firstTurnDamage(hp: number): Damage {
+    const damage = this.damageOnTurn(1, hp === this.defender.maxHp())
+    const cap = this.endureCap()
+
+    if (cap === undefined) return damage
+
+    return capFirstRow(extractDamageSubArrays(damage), cap)
   }
 
   private damageOnTurn(turn: number, atFullHp: boolean): Damage {

@@ -31,6 +31,7 @@ import { SpOptimizerPanelMobileComponent } from "@features/pokemon-build/sp-opti
 import { LocalizeNamePipe } from "@shared/localize/localize-name.pipe"
 import { TranslatePipe } from "@shared/localize/translate.pipe"
 import { LanguageStore } from "@store/language-store"
+import { EndureItemButtonComponent } from "@features/buttons/endure-item-button/endure-item-button.component"
 
 @Component({
   selector: "app-pokemon-build-mobile",
@@ -45,6 +46,7 @@ import { LanguageStore } from "@store/language-store"
     MatTooltip,
     FormsModule,
     AbilityComboBoxComponent,
+    EndureItemButtonComponent,
     SpSliderComponent,
     TeraComboBoxComponent,
     StatusComboBoxComponent,

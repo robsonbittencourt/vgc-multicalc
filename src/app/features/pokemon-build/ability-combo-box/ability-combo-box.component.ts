@@ -1,6 +1,7 @@
 import { Component, computed, inject, input, output, viewChild } from "@angular/core"
 import { FormsModule } from "@angular/forms"
 import { MatCheckbox, MatCheckboxChange } from "@angular/material/checkbox"
+import { MatTooltip } from "@angular/material/tooltip"
 import { KeyValuePair } from "@shared/input-autocomplete/input-autocomplete.component"
 import { InputSelectComponent } from "@shared/input-select/input-select.component"
 import { InputComponent } from "@shared/input/input.component"
@@ -20,7 +21,7 @@ import { TranslatePipe } from "@shared/localize/translate.pipe"
   selector: "app-ability-combo-box",
   templateUrl: "./ability-combo-box.component.html",
   styleUrls: ["./ability-combo-box.component.scss"],
-  imports: [FormsModule, MatCheckbox, InputComponent, InputSelectComponent, TatsugiriButtonComponent, FireBoostButtonComponent, BattleBondButtonComponent, FormToggleButtonComponent, LocalizeNamePipe, TranslatePipe]
+  imports: [FormsModule, MatCheckbox, MatTooltip, InputComponent, InputSelectComponent, TatsugiriButtonComponent, FireBoostButtonComponent, BattleBondButtonComponent, FormToggleButtonComponent, LocalizeNamePipe, TranslatePipe]
 })
 export class AbilityComboBoxComponent {
   readonly aegislashForms = AEGISLASH_FORMS
@@ -66,9 +67,12 @@ export class AbilityComboBoxComponent {
     { key: "Spe", value: "spe" }
   ]
 
+  needsFullHp = computed(() => this.pokemon().hasAbility("Sturdy") && this.pokemon().hpPercentage < 100)
+
   abilityCheckDisabled = computed(() => {
     if (this.pokemon().hasAbility("Protosynthesis") && this.fieldStore.isSunActive()) return true
     if (this.pokemon().hasAbility("Quark Drive") && this.fieldStore.isTerrainElectric()) return true
+    if (this.needsFullHp()) return true
 
     return false
   })

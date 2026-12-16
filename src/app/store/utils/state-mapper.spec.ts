@@ -236,6 +236,16 @@ describe("State Mapper", () => {
       expect(state.typeAddingMove).toBe("Trick-or-Treat")
       expect(state.addedTypeOn).toBe(true)
     })
+
+    it("should carry the item turned on from state to Pokémon", () => {
+      expect(stateToPokemon({ ...pikachuState, item: "Focus Sash", itemOn: true }).itemOn).toBe(true)
+    })
+
+    it("should carry the item turned on from Pokémon to state", () => {
+      const sneasler = new Pokemon("Sneasler", { id: "456", item: "Focus Sash", itemOn: true })
+
+      expect(pokemonToState(sneasler).itemOn).toBe(true)
+    })
   })
 })
 

@@ -7,12 +7,13 @@ import { Combatants } from "@calc/engine/prepare-combatants"
 import { HpPathInput, rowsAlongPath, turnsUntilKO, walkHpPath } from "@calc/engine/hp-path"
 import { ProgressiveDefensiveDamage } from "@calc/engine/progressive-defensive-damage"
 import { FIRST_HIT_ONLY_ABILITIES } from "@calc/engine/target-hp"
+import { capFirstRow, endureCap } from "@calc/engine/endure"
 import { effectiveSelfStatChange } from "@calc/engine/self-stat-change"
 import { DamageDistribution } from "@calc/model/damage-distribution"
 import { Move } from "@calc/model/move"
 import { Pokemon } from "@calc/model/pokemon"
 import { Field } from "@calc/model/field"
-import { AfterTurnData, AfterTurnResult, applyTurnDamage, DEFAULT_ROLL_INDEX, Result, TurnBerry } from "@calc/model/result"
+import { AfterTurnData, AfterTurnResult, applyTurnDamage, DEFAULT_ROLL_INDEX, extractDamageSubArrays, Result, TurnBerry } from "@calc/model/result"
 import { RawDesc, StatID } from "@data/types"
 import { Language } from "@data/i18n/localized-names"
 
@@ -53,10 +54,11 @@ export class MultiResult {
 
   afterTurn(rollIndex = DEFAULT_ROLL_INDEX): AfterTurnResult {
     if (this.usesSimulator()) {
-      return new AfterTurnResult(turnsUntilKO(walkHpPath(this.hpPathInput(10), rollIndex).turns))
+      return new AfterTurnResult(turnsUntilKO(walkHpPath(this.hpPathInput(10, this.endureCap()), rollIndex).turns))
     }
 
     const defender = this.results[0].defender
+    const cap = this.endureCap()
     const totalEotDamage = this.currentEotDamage()
     const berry = this.berryOf(defender)
 
@@ -66,6 +68,7 @@ export class MultiResult {
     let berryConsumed = false
 
     const damagesAtIndex = this.results.map(r => new DamageDistribution(r.damage).totalAt(rollIndex))
+    const firstTurnDamagesAtIndex = this.results.map((r, index) => new DamageDistribution(index === 0 ? capFirstRow(extractDamageSubArrays(r.damage), cap) : r.damage).totalAt(rollIndex))
     const damagesWithoutBerryAtIndex = this.results.map(r => {
       const withoutBerry = getDamageWithoutBerry(r.damage, r.rawDesc, r.move, defender)
 
@@ -82,7 +85,7 @@ export class MultiResult {
         currentHP = hpAfterProtect
       }
 
-      const turnDamages = i === 1 || !hasTypeBerry ? damagesAtIndex : damagesWithoutBerryAtIndex.map((d, idx) => d ?? damagesAtIndex[idx])
+      const turnDamages = i === 1 ? firstTurnDamagesAtIndex : !hasTypeBerry ? damagesAtIndex : damagesWithoutBerryAtIndex.map((d, idx) => d ?? damagesAtIndex[idx])
       const turn = applyTurnDamage(currentHP, turnDamages, defender.maxHp(), berry, berryConsumed)
       currentHP = turn.hp
       berryConsumed = turn.berryConsumed
@@ -107,6 +110,12 @@ export class MultiResult {
     return new AfterTurnResult(data)
   }
 
+  private endureCap(): number | undefined {
+    const defender = this.results[0].defender
+
+    return endureCap(defender, defender.currentHp())
+  }
+
   private alternatingProtect(): boolean {
     return this.results[0].field.defenderSide.isAlternatingProtect
   }
@@ -115,15 +124,15 @@ export class MultiResult {
     return getBerryRecovery(this.results[0].attacker, defender, this.results[0].move)
   }
 
-  private hpPathInput(turns: number): HpPathInput {
+  private hpPathInput(turns: number, cap?: number): HpPathInput {
     const defender = this.results[0].defender
     const simulator = this.progressiveSimulator()
-    const rows = simulator.hitDamages(turns)
+    const rows = capFirstRow(simulator.hitDamages(turns), cap)
     const berry = this.berryOf(defender)
 
     return {
       rows,
-      fullHpRows: simulator.fullHpRows(turns),
+      fullHpRows: capFirstRow(simulator.fullHpRows(turns), cap),
       continuesUse: simulator.continuesUse(turns),
       rowsPerTurn: rows.length / turns,
       hp: defender.currentHp(),
@@ -288,6 +297,7 @@ export class MultiResult {
 
   private koChanceForTurn(setup: KOChanceSetup, turn: number, target: Pokemon, eotDamage: number, toxicCounter = setup.toxicCounter) {
     const rows = turn * setup.rowsPerTurn
+    const cap = this.endureCap()
     const currentBerryRecovery: number[] = []
     const currentBerryThreshold: number[] = []
 
@@ -300,7 +310,7 @@ export class MultiResult {
       const recovery = setup.progressiveBerryRecovery.slice(0, rows)
 
       return computeMultiHitKOChance(
-        setup.progressiveDamages.slice(0, rows),
+        capFirstRow(setup.progressiveDamages.slice(0, rows), cap),
         target.currentHp(),
         eotDamage,
         target.maxHp(),
@@ -309,13 +319,26 @@ export class MultiResult {
         setup.rowsPerTurn,
         toxicCounter,
         setup.damageAfterBerryByRow,
-        setup.progressiveFullHpRows,
+        capFirstRow(setup.progressiveFullHpRows, cap),
         setup.progressiveContinuesUse,
         this.alternatingProtect()
       )
     }
 
-    return computeMultiHitKOChance(this.repeatedBaseDamages(setup, turn), target.currentHp(), eotDamage, target.maxHp(), currentBerryRecovery, currentBerryThreshold, setup.rowsPerTurn, toxicCounter, [], [], [], this.alternatingProtect())
+    return computeMultiHitKOChance(
+      capFirstRow(this.repeatedBaseDamages(setup, turn), cap),
+      target.currentHp(),
+      eotDamage,
+      target.maxHp(),
+      currentBerryRecovery,
+      currentBerryThreshold,
+      setup.rowsPerTurn,
+      toxicCounter,
+      [],
+      [],
+      [],
+      this.alternatingProtect()
+    )
   }
 
   getHKO(language: Language = "en"): string {
@@ -444,7 +467,7 @@ export class MultiResult {
   }
 
   private combinedDefenderDesc(rawDescOne: RawDesc, rawDescTwo: RawDesc): RawDesc {
-    const combined: RawDesc = { ...rawDescOne, defenderAbility: undefined, weather: rawDescOne.weather ?? rawDescTwo.weather, terrain: rawDescOne.terrain ?? rawDescTwo.terrain }
+    const combined: RawDesc = { ...rawDescOne, defenderAbility: rawDescOne.defenderAbility === "Sturdy" ? rawDescOne.defenderAbility : undefined, weather: rawDescOne.weather ?? rawDescTwo.weather, terrain: rawDescOne.terrain ?? rawDescTwo.terrain }
 
     for (const flag of DEFENDER_TAIL_FLAGS) {
       combined[flag] = rawDescOne[flag] || rawDescTwo[flag]

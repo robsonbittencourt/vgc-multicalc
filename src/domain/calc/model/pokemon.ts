@@ -19,6 +19,7 @@ type PokemonOptions = Partial<StatePokemon> & {
   boosts?: Partial<StatsTable>
   hasOverriddenTypes?: boolean
   addedType?: TypeName
+  itemOn?: boolean
 }
 
 export class Pokemon {
@@ -37,6 +38,7 @@ export class Pokemon {
   alliesFainted?: number
   boostedStat?: StatIDExceptHP | "auto"
   item?: ItemName
+  itemOn: boolean
   disabledItem?: ItemName
   teraType?: TypeName
   nature: NatureName
@@ -67,6 +69,7 @@ export class Pokemon {
     this.boostedStat = options.boostedStat
     this.teraType = options.teraType
     this.item = options.item
+    this.itemOn = !!options.itemOn
     this.nature = options.nature || "Serious"
     this.sps = Pokemon.withDefault(options.sps, 0)
     this.boosts = Pokemon.withDefault(options.boosts, 0)
@@ -213,6 +216,7 @@ export class Pokemon {
         alliesFainted: this.alliesFainted,
         boostedStat: this.boostedStat,
         item: this.item,
+        itemOn: this.itemOn,
         gender: this.gender,
         nature: this.nature,
         sps: this.sps,

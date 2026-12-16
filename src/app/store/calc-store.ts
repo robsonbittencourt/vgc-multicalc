@@ -42,6 +42,7 @@ export type PokemonState = {
   name: string
   nature: string
   item: string
+  itemOn?: boolean
   status: string
   toxicCounter: number
   ability: string
@@ -462,10 +463,14 @@ export class CalcStore extends signalStore(
     this.updatePokemonById(pokemonId, pokemon => {
       const status = statusAfterItemChange(stateToPokemon({ ...pokemon, item }), pokemon.item)
 
-      if (status.description === pokemon.status) return { item }
+      if (status.description === pokemon.status) return { item, itemOn: false }
 
-      return { item, ...this.statusChange(pokemon, status.description) }
+      return { item, itemOn: false, ...this.statusChange(pokemon, status.description) }
     })
+  }
+
+  itemOn(pokemonId: string, itemOn: boolean) {
+    this.updatePokemonById(pokemonId, () => ({ itemOn }))
   }
 
   nature(pokemonId: string, nature: string) {

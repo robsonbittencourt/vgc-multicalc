@@ -1,0 +1,13 @@
+<div class="endure-item-hint" [matTooltip]="pokemon().endureItemDisabled ? ('Only works at full HP' | t) : (pokemon().item | localizeName: 'items')" [matTooltipShowDelay]="pokemon().endureItemDisabled ? 0 : 1000" data-cy="endure-item-hint">
+  <button
+    type="button"
+    class="endure-item"
+    [class.active]="pokemon().itemOn"
+    [disabled]="pokemon().endureItemDisabled"
+    [attr.aria-pressed]="pokemon().itemOn"
+    [attr.aria-label]="pokemon().item | localizeName: 'items'"
+    (click)="toggle($event)"
+    data-cy="endure-item">
+    <img src="assets/sprites/items/{{ sprite() }}.webp" width="120" height="120" loading="lazy" alt="" />
+  </button>
+</div>

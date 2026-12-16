@@ -15,6 +15,7 @@ import { HitContext } from "@calc/engine/hit-damage"
 import { prepareCombatants } from "@calc/engine/prepare-combatants"
 import { resolveDamage } from "@calc/engine/resolve-damage"
 import { FIRST_HIT_ONLY_ABILITIES } from "@calc/engine/target-hp"
+import { describeEndure } from "@calc/engine/endure"
 
 export function calculateDamage(originalAttacker: Pokemon, originalDefender: Pokemon, originalMove: Move, originalField: Field, skipProgressiveDamage = false): Result {
   const { attacker, defender, move, field } = prepareCombatants(originalAttacker, originalDefender, originalMove, originalField)
@@ -31,6 +32,7 @@ export function calculateDamage(originalAttacker: Pokemon, originalDefender: Pok
   if (applyGuardToResult(result, applyTypeGuards(combatContext, typeEffectiveness))) return result
 
   description.hpEVs = getStatDescriptionText(defender, "hp")
+  describeEndure(defender, field, description)
 
   if (applyGuardToResult(result, applyFixedDamageGuards(combatContext))) return result
 

@@ -82,7 +82,9 @@ export class DamageCalc {
       undefined,
       result.afterTurn().residualHpInTurn(1),
       this.moveType(result.move),
-      ko.hitsToKo
+      ko.hitsToKo,
+      undefined,
+      result.endureCap()
     ).withDescriber(language => this.localizedDescription(result, useSpsMode, language))
   }
 
@@ -109,7 +111,8 @@ export class DamageCalc {
         result.afterTurn().residualHpInTurn(1),
         this.moveType(result.move),
         ko.hitsToKo,
-        result.basePower()
+        result.basePower(),
+        result.endureCap()
       ).withDescriber(language => this.localizedDescription(result, useSpsMode, language))
     })
   }
@@ -145,7 +148,9 @@ export class DamageCalc {
       multiResult.rollsFor(1),
       firstResult.afterTurn().residualHpInTurn(1),
       this.moveType(firstResult.move),
-      multiResult.hitsToKo()
+      multiResult.hitsToKo(),
+      undefined,
+      firstResult.endureCap()
     ).withDescriber(language => ({ result: multiResult.resultString(), description: multiResult.description(language, this.shownPoints(useSpsMode)) }))
   }
 

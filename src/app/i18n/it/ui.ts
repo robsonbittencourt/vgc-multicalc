@@ -55,6 +55,7 @@ export const UI_TEXTS: Record<string, string> = {
   Accuracy: "Precisione",
   "Accuracy:": "Precisione:",
   "Activate ability": "Attiva abilità",
+  "Only works at full HP": "Funziona solo con i PS al massimo",
   Active: "Attiva",
   Actual: "Effettiva",
   "Add Pokémon": "Aggiungi Pokémon",

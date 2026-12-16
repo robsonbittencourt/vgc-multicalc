@@ -53,6 +53,7 @@ export const UI_TEXTS: Record<string, string> = {
   Accuracy: "명중률",
   "Accuracy:": "명중률:",
   "Activate ability": "특성 발동",
+  "Only works at full HP": "HP가 가득 찼을 때만 발동합니다",
   Active: "발동 중",
   Actual: "실수치",
   "Add Pokémon": "포켓몬 추가",

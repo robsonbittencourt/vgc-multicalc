@@ -28,7 +28,7 @@ export class Ability {
   }
 
   get actionableAbility(): boolean {
-    const actionableAbilities = ["Slow Start", "Unburden", "Protosynthesis", "Quark Drive", "Intimidate", "Flash Fire", "Stakeout", "Plus", "Minus", "Stamina"]
+    const actionableAbilities = ["Slow Start", "Unburden", "Protosynthesis", "Quark Drive", "Intimidate", "Flash Fire", "Stakeout", "Plus", "Minus", "Stamina", "Sturdy"]
     return actionableAbilities.includes(this.name)
   }
 

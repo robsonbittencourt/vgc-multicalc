@@ -266,6 +266,23 @@ describe("Calc Store", () => {
         expect(store.team().activePokemon()!.item).toBe("Leftovers")
       })
 
+      it("should turn the Pokémon item on", () => {
+        store.item(defaultId, "Focus Sash")
+
+        store.itemOn(defaultId, true)
+
+        expect(store.team().activePokemon()!.itemOn).toBe(true)
+      })
+
+      it("should turn the item off when the Pokémon receives another item", () => {
+        store.item(defaultId, "Focus Sash")
+        store.itemOn(defaultId, true)
+
+        store.item(defaultId, "Focus Band")
+
+        expect(store.team().activePokemon()!.itemOn).toBe(false)
+      })
+
       it("should badly poison the Pokémon at the first toxic turn when it receives the Toxic Orb", () => {
         store.item(defaultId, "Toxic Orb")
 

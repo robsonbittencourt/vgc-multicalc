@@ -28,6 +28,7 @@ export class Pokemon {
   readonly moveSet: MoveSet
   readonly ability: Ability
   readonly teraType: string
+  readonly itemOn: boolean
   readonly hpPercentage: number
   readonly commanderActive: boolean
   readonly battleBondActive: boolean
@@ -52,6 +53,7 @@ export class Pokemon {
     this.moveSet = options.moveSet ?? new MoveSet(new Move("Struggle"), new Move("Struggle"), new Move("Struggle"), new Move("Struggle"))
     this.ability = new Ability(this.calcPokemon.ability as string, options.ability?.on ?? false)
     this.teraType = options.teraType || this.calcPokemon.types[0]
+    this.itemOn = options.itemOn ?? false
     this.hpPercentage = options.hpPercentage ?? 100
     this.commanderActive = options.commanderActive ?? false
     this.battleBondActive = options.battleBondActive ?? false
@@ -305,6 +307,22 @@ export class Pokemon {
     return getPokemonData(getBaseName(this.name))!.abilities!.includes("Flash Fire")
   }
 
+  get hasEndureItem(): boolean {
+    return this.item === "Focus Sash" || this.item === "Focus Band"
+  }
+
+  get endureItemDisabled(): boolean {
+    return this.item === "Focus Sash" && this.hpPercentage < 100
+  }
+
+  withoutEndure(): Pokemon {
+    const sturdyOn = this.ability.is("Sturdy") && this.ability.on
+
+    if (!this.itemOn && !sturdyOn) return this
+
+    return this.clone({ id: this.id, itemOn: false, ability: sturdyOn ? new Ability("Sturdy") : this.ability })
+  }
+
   get canHaveBattleBond(): boolean {
     return this.name === "Greninja-Bond" || this.name === "Greninja-Mega"
   }
@@ -376,6 +394,7 @@ export class Pokemon {
       ability: options.ability ?? this.ability,
       nature: options.nature ?? this.nature,
       item: options.item ?? this.item,
+      itemOn: options.itemOn ?? this.itemOn,
       teraType: options.teraType ?? this.teraType,
       teraTypeActive: options.teraTypeActive ?? this.teraTypeActive,
       sps: options.sps ?? this.sps,

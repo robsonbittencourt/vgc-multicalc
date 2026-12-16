@@ -110,6 +110,16 @@ describe("OffensiveSpOptimizer", () => {
       expect(spFor(result, attacker)).toBe(0)
     })
 
+    it("should ignore a Focus Sash turned on in the target", () => {
+      const attacker = withMove("Chi-Yu", "Heat Wave", { nature: "Modest", sps: { spa: 0 } })
+      const defender = new Pokemon("Pichu", { item: "Focus Sash", itemOn: true })
+
+      const result = optimizer.optimize(attacker, [new Target(defender)], field, 1)
+
+      expect(result.status).toBe("not-needed")
+      expect(spFor(result, attacker)).toBe(0)
+    })
+
     it("should propose the cheapest spread that reaches the highest chance when the KO is not guaranteed", () => {
       const attacker = withMove("Torkoal", "Eruption", { nature: "Quiet", item: "Charcoal" })
       const defender = new Pokemon("Farigiraf", { nature: "Calm", item: "Ability Shield" })

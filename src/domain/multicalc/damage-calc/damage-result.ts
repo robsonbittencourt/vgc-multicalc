@@ -43,7 +43,8 @@ export class DamageResult {
     berryHP?: number,
     moveType?: PokemonType,
     hitsToKo = Infinity,
-    basePower?: number
+    basePower?: number,
+    endureCap?: number
   ) {
     this.id = attacker.id + defender.id
     this.attacker = attacker
@@ -56,7 +57,7 @@ export class DamageResult {
     this.description = this.adjustDescription(result, description, "en")
     this.attackerRolls = this.normalizeTo2DArray(attackerRolls)!
     this.secondAttackerRolls = this.normalizeTo2DArray(secondAttackerRolls)
-    this.totalRolls = this.sumRolls(this.attackerRolls, this.secondAttackerRolls)
+    this.totalRolls = this.sumRolls(this.capFirstHit(this.attackerRolls, endureCap), this.secondAttackerRolls)
     this.berryHP = berryHP
     this.moveType = moveType
     this.hitsToKo = hitsToKo
@@ -126,6 +127,12 @@ export class DamageResult {
 
   private containsResidualResult(result: string): boolean {
     return result.includes(this.RESIDUAL_RESULT_IDENTIFIER)
+  }
+
+  private capFirstHit(rolls: number[][], cap?: number): number[][] {
+    if (cap === undefined) return rolls
+
+    return rolls.map((row, index) => (index === 0 ? row.map(roll => Math.min(roll, cap)) : row))
   }
 
   private sumRolls(rollsOne: number[][], rollsTwo?: number[][]): number[] {

@@ -822,6 +822,37 @@ describe("User Data Mapper", () => {
     })
   })
 
+  describe("item turned on", () => {
+    it("should persist the item turned on in user data", () => {
+      const leftPokemon = { ...pikachuState, item: "Focus Sash", itemOn: true }
+
+      const result = buildUserData(leftPokemon, leftPokemon, [], [], "MC", "high", "medium", "low", "high")
+
+      expect(result.leftPokemon.itemOn).toBe(true)
+    })
+
+    it("should restore the item turned on from user data", () => {
+      const userData = {
+        leftPokemon: { ...pikachuUserData, item: "Focus Sash", itemOn: true },
+        rightPokemon: charmanderUserData,
+        teams: [],
+        targets: []
+      }
+
+      const result = buildState(userData) as CalcState
+
+      expect(result.leftPokemonState.itemOn).toBe(true)
+    })
+
+    it("should leave the item turned on unset for user data saved before the toggle existed", () => {
+      const userData = { leftPokemon: { ...pikachuUserData, item: "Focus Sash" }, rightPokemon: charmanderUserData, teams: [], targets: [] }
+
+      const result = buildState(userData) as CalcState
+
+      expect(result.leftPokemonState.itemOn).toBeUndefined()
+    })
+  })
+
   describe("base form ability", () => {
     it("should persist baseFormAbility in user data", () => {
       const leftPokemon = { ...pikachuState, name: "Salamence-Mega", ability: "Aerilate", baseFormAbility: "Moxie" }

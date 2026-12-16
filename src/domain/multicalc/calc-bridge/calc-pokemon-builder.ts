@@ -15,6 +15,7 @@ export function fromExisting(pokemon: CalcPokemonSource, forceMaxIvs = false): C
   return fromScratch(pokemon.name, {
     nature: pokemon.nature,
     item: pokemon.item,
+    itemOn: pokemon.itemOn,
     ability: pokemon.ability,
     teraType: pokemon.teraType,
     teraTypeActive: pokemon.teraTypeActive,
@@ -49,6 +50,7 @@ export function fromScratch(pokemonName: string, options: PokemonParameters): Ca
   calcPokemon.status = (options.status?.code as StatusName) ?? ""
   calcPokemon.fireBoost = options.fireBoost ?? false
   calcPokemon.commanderActive = options.commanderActive ?? false
+  calcPokemon.itemOn = options.itemOn ?? false
 
   if (calcPokemon.status === "tox") {
     calcPokemon.toxicCounter = options.toxicCounter ?? 1

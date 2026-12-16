@@ -52,6 +52,7 @@ export const UI_TEXTS: Record<string, string> = {
   Accuracy: "命中率",
   "Accuracy:": "命中率：",
   "Activate ability": "發動特性",
+  "Only works at full HP": "僅在HP全滿時生效",
   Active: "發動中",
   Actual: "實際值",
   "Add Pokémon": "新增寶可夢",
