@@ -1,4 +1,4 @@
-import { Component, computed, inject, signal } from "@angular/core"
+import { Component, computed, ElementRef, inject, signal, viewChild } from "@angular/core"
 import { MatButton } from "@angular/material/button"
 import { MatIcon } from "@angular/material/icon"
 import { InputComponent } from "@shared/input/input.component"
@@ -6,6 +6,7 @@ import { WidgetComponent } from "@shared/widget/widget.component"
 import { TranslatePipe } from "@shared/localize/translate.pipe"
 import { addFeedbackImage, FeedbackImage, feedbackImageErrorMessage, MAX_FEEDBACK_IMAGES, prepareFeedbackImage } from "@app/services/feedback-image"
 import { feedbackErrorMessage, FeedbackService, MAX_FEEDBACK_CONTACT_LENGTH, MAX_FEEDBACK_MESSAGE_LENGTH } from "@app/services/feedback.service"
+import { IMPLEMENTED_FEEDBACK } from "@pages/feedback/implemented-feedback"
 
 @Component({
   selector: "app-feedback-page",
@@ -19,6 +20,7 @@ export class FeedbackPageComponent {
   readonly maxMessageLength = MAX_FEEDBACK_MESSAGE_LENGTH
   readonly maxContactLength = MAX_FEEDBACK_CONTACT_LENGTH
   readonly maxImages = MAX_FEEDBACK_IMAGES
+  readonly implementedFeedback = IMPLEMENTED_FEEDBACK
 
   message = signal("")
   contact = signal("")
@@ -26,10 +28,18 @@ export class FeedbackPageComponent {
   sending = signal(false)
   sent = signal(false)
   error = signal("")
+  enlargedImage = signal("")
+
+  private enlargedDialog = viewChild.required<ElementRef<HTMLDialogElement>>("enlargedDialog")
 
   canAddImages = computed(() => !this.sending() && this.images().length < MAX_FEEDBACK_IMAGES)
   canSend = computed(() => !this.sending() && this.message().trim() !== "")
   replyContact = computed(() => this.contact().trim())
+
+  enlarge(image: string) {
+    this.enlargedImage.set(image)
+    this.enlargedDialog().nativeElement.showModal()
+  }
 
   updateMessage(event: Event) {
     this.message.set((event.target as HTMLTextAreaElement).value)

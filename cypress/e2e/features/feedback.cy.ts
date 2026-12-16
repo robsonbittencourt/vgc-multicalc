@@ -21,6 +21,14 @@ describe("Send feedback", () => {
     feedback.sentFeedbackIs({ message: "Tailwind is not doubling speed", contact: "@rain_player", images: 0 }).isSent().replyContactIs("@rain_player").remembersSentTicket("Tailwind is not doubling speed")
   })
 
+  it("Should show the last 5 changes added from feedback", () => {
+    feedback.showsImplementedFeedback(5)
+  })
+
+  it("Should enlarge a change image and close it with a click", () => {
+    feedback.enlargeImplementedImage(1).enlargedImageIsTheImplementedImage(1).closeEnlargedImage().hasNoEnlargedImage()
+  })
+
   it("Should count the characters of the message", () => {
     feedback.typeMessage("Great calc").messageCounterIs("10 / 4000")
   })
