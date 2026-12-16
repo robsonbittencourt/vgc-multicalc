@@ -1,125 +1,298 @@
 import { CommunityTeamSets } from "@data/community-teams/community-team-data"
 
 export const COMMUNITY_TEAM_SETS: CommunityTeamSets = {
-  MD244: [
+  MD269: [
     {
-      ability: "Scrappy",
-      nature: "Adamant",
+      ability: "Flower Veil",
+      nature: "Modest",
       sps: {
-        hp: 32,
-        atk: 32,
-        def: 0,
-        spa: 0,
-        spd: 2,
-        spe: 0
+        hp: 28,
+        atk: 0,
+        def: 14,
+        spa: 15,
+        spd: 0,
+        spe: 9
       },
-      moves: ["Fake Out", "Double-Edge", "Hammer Arm", "Sucker Punch"]
+      moves: ["Moonblast", "Dazzling Gleam", "Calm Mind", "Protect"]
     },
     {
-      ability: "Commander",
+      ability: "Lightning Rod",
+      nature: "Timid",
+      sps: {
+        hp: 26,
+        atk: 0,
+        def: 14,
+        spa: 2,
+        spd: 0,
+        spe: 24
+      },
+      moves: ["Fake Out", "Zap Cannon", "Focus Blast", "Protect"]
+    },
+    {
+      ability: "Intimidate",
+      nature: "Careful",
+      sps: {
+        hp: 30,
+        atk: 0,
+        def: 10,
+        spa: 0,
+        spd: 21,
+        spe: 5
+      },
+      moves: ["Flare Blitz", "Fake Out", "Parting Shot", "Throat Chop"]
+    },
+    {
+      ability: "Flame Body",
       nature: "Modest",
       sps: {
         hp: 32,
         atk: 0,
-        def: 0,
-        spa: 9,
-        spd: 0,
-        spe: 25
+        def: 15,
+        spa: 0,
+        spd: 1,
+        spe: 18
       },
-      moves: ["Draco Meteor", "Muddy Water", "Baton Pass", "Protect"]
+      moves: ["Flamethrower", "Struggle Bug", "Quiver Dance", "Protect"]
     },
     {
-      ability: "Drought",
-      nature: "Quiet",
+      ability: "Adaptability",
+      nature: "Jolly",
       sps: {
-        hp: 32,
-        atk: 0,
-        def: 0,
-        spa: 32,
-        spd: 2,
-        spe: 0
+        hp: 0,
+        atk: 20,
+        def: 14,
+        spa: 0,
+        spd: 0,
+        spe: 32
       },
-      moves: ["Eruption", "Solar Beam", "Weather Ball", "Earth Power"]
+      moves: ["Wave Crash", "Last Respects", "Aqua Jet", "Flip Turn"]
     },
     {
-      ability: "Unaware",
+      ability: "Grassy Surge",
       nature: "Adamant",
       sps: {
-        hp: 2,
-        atk: 32,
+        hp: 26,
+        atk: 15,
         def: 0,
         spa: 0,
-        spd: 18,
-        spe: 14
+        spd: 10,
+        spe: 15
       },
-      moves: ["Wave Crash", "Order Up", "Earthquake", "Protect"]
-    },
-    {
-      ability: "Armor Tail",
-      nature: "Bold",
-      sps: {
-        hp: 32,
-        atk: 0,
-        def: 31,
-        spa: 0,
-        spd: 3,
-        spe: 0
-      },
-      moves: ["Trick Room", "Helping Hand", "Psychic Noise", "Thunderbolt"]
-    },
-    {
-      ability: "Pixilate",
-      nature: "Quiet",
-      sps: {
-        hp: 29,
-        atk: 0,
-        def: 26,
-        spa: 10,
-        spd: 1,
-        spe: 0
-      },
-      moves: ["Hyper Voice", "Protect", "Yawn", "Quick Attack"]
+      moves: ["Fake Out", "Grassy Glide", "Wood Hammer", "High Horsepower"]
     }
   ],
-  MD243: [
+  MD268: [
     {
-      ability: "Blaze",
+      ability: "Flower Veil",
       nature: "Modest",
       sps: {
-        hp: 4,
+        hp: 28,
         atk: 0,
-        def: 32,
-        spa: 30,
+        def: 11,
+        spa: 5,
         spd: 0,
-        spe: 0
+        spe: 22
       },
-      moves: ["Heat Wave", "Weather Ball", "Scorching Sands", "Protect"]
+      moves: ["Moonblast", "Dazzling Gleam", "Calm Mind", "Protect"]
+    },
+    {
+      ability: "Intimidate",
+      nature: "Impish",
+      sps: {
+        hp: 31,
+        atk: 0,
+        def: 20,
+        spa: 0,
+        spd: 12,
+        spe: 3
+      },
+      moves: ["Flare Blitz", "Snarl", "Parting Shot", "Fake Out"]
     },
     {
       ability: "Adaptability",
       nature: "Adamant",
       sps: {
-        hp: 0,
+        hp: 4,
         atk: 18,
-        def: 19,
+        def: 7,
         spa: 0,
-        spd: 0,
-        spe: 29
+        spd: 14,
+        spe: 23
       },
-      moves: ["Last Respects", "Wave Crash", "Flip Turn", "Aqua Jet"]
+      moves: ["Wave Crash", "Last Respects", "Aqua Jet", "Protect"]
     },
     {
-      ability: "Unburden",
-      nature: "Jolly",
+      ability: "Grassy Surge",
+      nature: "Adamant",
       sps: {
-        hp: 2,
-        atk: 32,
+        hp: 32,
+        atk: 5,
         def: 0,
         spa: 0,
+        spd: 29,
+        spe: 0
+      },
+      moves: ["Wood Hammer", "High Horsepower", "Grassy Glide", "Fake Out"]
+    },
+    {
+      ability: "Transistor",
+      nature: "Timid",
+      sps: {
+        hp: 2,
+        atk: 0,
+        def: 0,
+        spa: 32,
         spd: 0,
         spe: 32
       },
-      moves: ["Fake Out", "Close Combat", "Dire Claw", "Protect"]
+      moves: ["Thunderbolt", "Electroweb", "Reflect", "Protect"]
+    },
+    {
+      ability: "Unburden",
+      nature: "Adamant",
+      sps: {
+        hp: 32,
+        atk: 16,
+        def: 0,
+        spa: 0,
+        spd: 0,
+        spe: 18
+      },
+      moves: ["Gunk Shot", "Close Combat", "Fake Out", "Protect"]
+    }
+  ],
+  MD267: [
+    {
+      ability: "Lightning Rod",
+      nature: "Timid",
+      sps: {
+        hp: 32,
+        atk: 0,
+        def: 1,
+        spa: 0,
+        spd: 5,
+        spe: 28
+      },
+      moves: ["Zap Cannon", "Focus Blast", "Fake Out", "Protect"]
+    },
+    {
+      ability: "Intimidate",
+      nature: "Timid",
+      sps: {
+        hp: 13,
+        atk: 0,
+        def: 0,
+        spa: 15,
+        spd: 6,
+        spe: 32
+      },
+      moves: ["Hyper Voice", "Draco Meteor", "Tailwind", "Protect"]
+    },
+    {
+      ability: "Flash Fire",
+      nature: "Modest",
+      sps: {
+        hp: 19,
+        atk: 0,
+        def: 7,
+        spa: 23,
+        spd: 0,
+        spe: 17
+      },
+      moves: ["Heat Wave", "Flash Cannon", "Earth Power", "Protect"]
+    },
+    {
+      ability: "Liquid Voice",
+      nature: "Modest",
+      sps: {
+        hp: 21,
+        atk: 0,
+        def: 24,
+        spa: 4,
+        spd: 0,
+        spe: 17
+      },
+      moves: ["Hyper Voice", "Moonblast", "Calm Mind", "Protect"]
+    },
+    {
+      ability: "Grassy Surge",
+      nature: "Adamant",
+      sps: {
+        hp: 28,
+        atk: 25,
+        def: 0,
+        spa: 0,
+        spd: 1,
+        spe: 12
+      },
+      moves: ["Grassy Glide", "Wood Hammer", "Fake Out", "High Horsepower"]
+    },
+    {
+      ability: "Unburden",
+      nature: "Adamant",
+      sps: {
+        hp: 10,
+        atk: 14,
+        def: 0,
+        spa: 0,
+        spd: 12,
+        spe: 30
+      },
+      moves: ["Close Combat", "Dire Claw", "Fake Out", "Protect"]
+    }
+  ],
+  MD266: [
+    {
+      ability: "Blaze",
+      nature: "Modest",
+      sps: {
+        hp: 28,
+        atk: 0,
+        def: 14,
+        spa: 1,
+        spd: 0,
+        spe: 23
+      },
+      moves: ["Heat Wave", "Weather Ball", "Solar Beam", "Protect"]
+    },
+    {
+      ability: "Trace",
+      nature: "Modest",
+      sps: {
+        hp: 14,
+        atk: 0,
+        def: 0,
+        spa: 32,
+        spd: 0,
+        spe: 20
+      },
+      moves: ["Hyper Voice", "Expanding Force", "Calm Mind", "Protect"]
+    },
+    {
+      ability: "Unburden",
+      nature: "Adamant",
+      sps: {
+        hp: 0,
+        atk: 30,
+        def: 0,
+        spa: 0,
+        spd: 4,
+        spe: 32
+      },
+      moves: ["Dire Claw", "Close Combat", "Rock Tomb", "Protect"]
+    },
+    {
+      ability: "Psychic Surge",
+      nature: "Sassy",
+      sps: {
+        hp: 32,
+        atk: 0,
+        def: 29,
+        spa: 0,
+        spd: 5,
+        spe: 0
+      },
+      moves: ["Follow Me", "Psychic", "Helping Hand", "Protect"]
     },
     {
       ability: "Prankster",
@@ -135,222 +308,129 @@ export const COMMUNITY_TEAM_SETS: CommunityTeamSets = {
       moves: ["Moonblast", "Tailwind", "Encore", "Protect"]
     },
     {
-      ability: "Defiant",
-      nature: "Adamant",
-      sps: {
-        hp: 32,
-        atk: 32,
-        def: 2,
-        spa: 0,
-        spd: 0,
-        spe: 0
-      },
-      moves: ["Kowtow Cleave", "Sucker Punch", "Iron Head", "Low Kick"]
-    },
-    {
       ability: "Rough Skin",
-      nature: "Adamant",
+      nature: "Jolly",
       sps: {
         hp: 6,
-        atk: 32,
+        atk: 28,
         def: 0,
         spa: 0,
         spd: 0,
-        spe: 28
+        spe: 32
       },
       moves: ["Stomping Tantrum", "Dragon Claw", "Rock Slide", "Protect"]
     }
   ],
-  MD242: [
+  MD265: [
+    {
+      ability: "Flower Veil",
+      nature: "Modest",
+      sps: {
+        hp: 28,
+        atk: 0,
+        def: 14,
+        spa: 15,
+        spd: 0,
+        spe: 9
+      },
+      moves: ["Moonblast", "Draining Kiss", "Calm Mind", "Protect"]
+    },
     {
       ability: "Intimidate",
-      nature: "Jolly",
+      nature: "Careful",
       sps: {
-        hp: 18,
-        atk: 15,
-        def: 0,
-        spa: 0,
-        spd: 1,
-        spe: 32
-      },
-      moves: ["Brave Bird", "Close Combat", "Protect", "Roost"]
-    },
-    {
-      ability: "Liquid Voice",
-      nature: "Modest",
-      sps: {
-        hp: 25,
+        hp: 31,
         atk: 0,
-        def: 0,
-        spa: 24,
-        spd: 0,
-        spe: 17
-      },
-      moves: ["Calm Mind", "Moonblast", "Hyper Voice", "Protect"]
-    },
-    {
-      ability: "Grassy Surge",
-      nature: "Adamant",
-      sps: {
-        hp: 19,
-        atk: 15,
-        def: 0,
-        spa: 0,
-        spd: 0,
-        spe: 32
-      },
-      moves: ["Fake Out", "Wood Hammer", "High Horsepower", "Grassy Glide"]
-    },
-    {
-      ability: "Toxic Debris",
-      nature: "Modest",
-      sps: {
-        hp: 11,
-        atk: 0,
-        def: 2,
-        spa: 20,
-        spd: 1,
-        spe: 32
-      },
-      moves: ["Earth Power", "Power Gem", "Sludge Bomb", "Spiky Shield"]
-    },
-    {
-      ability: "Prankster",
-      nature: "Timid",
-      sps: {
-        hp: 12,
-        atk: 0,
-        def: 8,
-        spa: 14,
-        spd: 0,
-        spe: 32
-      },
-      moves: ["Moonblast", "Tailwind", "Encore", "Fake Tears"]
-    },
-    {
-      ability: "Defiant",
-      nature: "Adamant",
-      sps: {
-        hp: 24,
-        atk: 25,
-        def: 0,
-        spa: 0,
-        spd: 0,
-        spe: 17
-      },
-      moves: ["Kowtow Cleave", "Sucker Punch", "Iron Head", "Low Kick"]
-    }
-  ],
-  MD241: [
-    {
-      ability: "Multiscale",
-      nature: "Modest",
-      sps: {
-        hp: 21,
-        atk: 0,
-        def: 0,
-        spa: 25,
-        spd: 0,
-        spe: 20
-      },
-      moves: ["Protect", "Draco Meteor", "Hurricane", "Haze"]
-    },
-    {
-      ability: "Emergency Exit",
-      nature: "Brave",
-      sps: {
-        hp: 32,
-        atk: 32,
-        def: 0,
-        spa: 0,
-        spd: 2,
-        spe: 0
-      },
-      moves: ["Leech Life", "Iron Head", "Sucker Punch", "Protect"]
-    },
-    {
-      ability: "Swift Swim",
-      nature: "Adamant",
-      sps: {
-        hp: 4,
-        atk: 28,
         def: 12,
         spa: 0,
-        spd: 0,
-        spe: 22
-      },
-      moves: ["Wave Crash", "Last Respects", "Aqua Jet", "Flip Turn"]
-    },
-    {
-      ability: "Drizzle",
-      nature: "Modest",
-      sps: {
-        hp: 0,
-        atk: 0,
-        def: 1,
-        spa: 32,
-        spd: 1,
-        spe: 32
-      },
-      moves: ["Hurricane", "Weather Ball", "Tailwind", "Wide Guard"]
-    },
-    {
-      ability: "Friend Guard",
-      nature: "Jolly",
-      sps: {
-        hp: 32,
-        atk: 0,
-        def: 2,
-        spa: 0,
-        spd: 0,
-        spe: 32
-      },
-      moves: ["Follow Me", "Super Fang", "Beat Up", "Rain Dance"]
-    },
-    {
-      ability: "Stamina",
-      nature: "Calm",
-      sps: {
-        hp: 30,
-        atk: 0,
-        def: 0,
-        spa: 1,
-        spd: 32,
+        spd: 20,
         spe: 3
       },
-      moves: ["Dragon Pulse", "Flash Cannon", "Snarl", "Electro Shot"]
-    }
-  ],
-  MD240: [
-    {
-      ability: "Flash Fire",
-      nature: "Quiet",
-      sps: {
-        hp: 32,
-        atk: 0,
-        def: 1,
-        spa: 32,
-        spd: 1,
-        spe: 0
-      },
-      moves: ["Heat Wave", "Flash Cannon", "Earth Power", "Power Gem"]
+      moves: ["Fake Out", "Parting Shot", "Flare Blitz", "Helping Hand"]
     },
     {
       ability: "Adaptability",
       nature: "Adamant",
       sps: {
         hp: 0,
-        atk: 28,
-        def: 14,
+        atk: 32,
+        def: 2,
         spa: 0,
         spd: 0,
-        spe: 24
+        spe: 32
       },
-      moves: ["Last Respects", "Wave Crash", "Aqua Jet", "Protect"]
+      moves: ["Protect", "Aqua Jet", "Last Respects", "Liquidation"]
     },
     {
-      ability: "Protean",
+      ability: "Grassy Surge",
+      nature: "Adamant",
+      sps: {
+        hp: 32,
+        atk: 15,
+        def: 5,
+        spa: 0,
+        spd: 10,
+        spe: 4
+      },
+      moves: ["Fake Out", "Grassy Glide", "Wood Hammer", "High Horsepower"]
+    },
+    {
+      ability: "Transistor",
+      nature: "Modest",
+      sps: {
+        hp: 0,
+        atk: 0,
+        def: 25,
+        spa: 21,
+        spd: 0,
+        spe: 20
+      },
+      moves: ["Volt Switch", "Electro Ball", "Electroweb", "Thunderbolt"]
+    },
+    {
+      ability: "Unburden",
       nature: "Jolly",
+      sps: {
+        hp: 27,
+        atk: 5,
+        def: 1,
+        spa: 0,
+        spd: 15,
+        spe: 18
+      },
+      moves: ["Protect", "Fake Out", "Dire Claw", "Close Combat"]
+    }
+  ],
+  MD264: [
+    {
+      ability: "Storm Drain",
+      nature: "Modest",
+      sps: {
+        hp: 22,
+        atk: 0,
+        def: 16,
+        spa: 5,
+        spd: 1,
+        spe: 22
+      },
+      moves: ["Draco Meteor", "Muddy Water", "Hydro Pump", "Protect"]
+    },
+    {
+      ability: "Intimidate",
+      nature: "Adamant",
+      sps: {
+        hp: 32,
+        atk: 10,
+        def: 7,
+        spa: 0,
+        spd: 12,
+        spe: 5
+      },
+      moves: ["Flare Blitz", "Wild Charge", "Extreme Speed", "Snarl"]
+    },
+    {
+      ability: "Iron Fist",
+      nature: "Adamant",
       sps: {
         hp: 1,
         atk: 32,
@@ -359,129 +439,49 @@ export const COMMUNITY_TEAM_SETS: CommunityTeamSets = {
         spd: 0,
         spe: 32
       },
-      moves: ["Flower Trick", "Low Kick", "U-turn", "Triple Axel"]
+      moves: ["Headlong Rush", "Poltergeist", "Stone Edge", "Protect"]
     },
     {
-      ability: "Defiant",
-      nature: "Adamant",
+      ability: "Poison Touch",
+      nature: "Jolly",
       sps: {
-        hp: 6,
-        atk: 32,
+        hp: 4,
+        atk: 30,
         def: 0,
         spa: 0,
-        spd: 0,
-        spe: 28
-      },
-      moves: ["Shadow Claw", "Close Combat", "Rock Slide", "Rage Fist"]
-    },
-    {
-      ability: "Aroma Veil",
-      nature: "Quiet",
-      sps: {
-        hp: 32,
-        atk: 0,
-        def: 2,
-        spa: 32,
-        spd: 0,
-        spe: 0
-      },
-      moves: ["Protect", "Trick Room", "Moonblast", "Thunderbolt"]
-    },
-    {
-      ability: "Clear Body",
-      nature: "Timid",
-      sps: {
-        hp: 2,
-        atk: 0,
-        def: 0,
-        spa: 32,
         spd: 0,
         spe: 32
       },
-      moves: ["Draco Meteor", "Beat Up", "Will-O-Wisp", "Shadow Ball"]
+      moves: ["Close Combat", "Dire Claw", "Throat Chop", "Protect"]
+    },
+    {
+      ability: "Armor Tail",
+      nature: "Calm",
+      sps: {
+        hp: 29,
+        atk: 0,
+        def: 16,
+        spa: 0,
+        spd: 21,
+        spe: 0
+      },
+      moves: ["Psychic", "Trick Room", "Helping Hand", "Protect"]
+    },
+    {
+      ability: "Snow Warning",
+      nature: "Timid",
+      sps: {
+        hp: 9,
+        atk: 0,
+        def: 6,
+        spa: 19,
+        spd: 0,
+        spe: 32
+      },
+      moves: ["Blizzard", "Freeze-Dry", "Icy Wind", "Protect"]
     }
   ],
-  MD239: [
-    {
-      ability: "Cursed Body",
-      nature: "Timid",
-      sps: {
-        hp: 26,
-        atk: 0,
-        def: 2,
-        spa: 7,
-        spd: 1,
-        spe: 30
-      },
-      moves: ["Blizzard", "Shadow Ball", "Aurora Veil", "Protect"]
-    },
-    {
-      ability: "Flame Body",
-      nature: "Timid",
-      sps: {
-        hp: 22,
-        atk: 0,
-        def: 21,
-        spa: 0,
-        spd: 0,
-        spe: 23
-      },
-      moves: ["Overheat", "Struggle Bug", "Rage Powder", "Tailwind"]
-    },
-    {
-      ability: "Liquid Voice",
-      nature: "Modest",
-      sps: {
-        hp: 28,
-        atk: 0,
-        def: 17,
-        spa: 5,
-        spd: 0,
-        spe: 16
-      },
-      moves: ["Hyper Voice", "Moonblast", "Calm Mind", "Protect"]
-    },
-    {
-      ability: "Grassy Surge",
-      nature: "Adamant",
-      sps: {
-        hp: 24,
-        atk: 15,
-        def: 1,
-        spa: 0,
-        spd: 18,
-        spe: 8
-      },
-      moves: ["Wood Hammer", "Grassy Glide", "High Horsepower", "Fake Out"]
-    },
-    {
-      ability: "Transistor",
-      nature: "Timid",
-      sps: {
-        hp: 5,
-        atk: 0,
-        def: 7,
-        spa: 32,
-        spd: 1,
-        spe: 21
-      },
-      moves: ["Thunderbolt", "Volt Switch", "Electro Ball", "Electroweb"]
-    },
-    {
-      ability: "Unburden",
-      nature: "Adamant",
-      sps: {
-        hp: 18,
-        atk: 20,
-        def: 12,
-        spa: 0,
-        spd: 1,
-        spe: 15
-      },
-      moves: ["Close Combat", "Dire Claw", "Swords Dance", "Protect"]
-    }
-  ],
-  MD238: [
+  MD263: [
     {
       ability: "Lightning Rod",
       nature: "Timid",
@@ -499,11 +499,11 @@ export const COMMUNITY_TEAM_SETS: CommunityTeamSets = {
       ability: "Intimidate",
       nature: "Jolly",
       sps: {
-        hp: 25,
-        atk: 7,
-        def: 0,
+        hp: 31,
+        atk: 1,
+        def: 1,
         spa: 0,
-        spd: 2,
+        spd: 1,
         spe: 32
       },
       moves: ["Brave Bird", "Close Combat", "Tailwind", "Protect"]
@@ -512,321 +512,27 @@ export const COMMUNITY_TEAM_SETS: CommunityTeamSets = {
       ability: "Flash Fire",
       nature: "Modest",
       sps: {
-        hp: 27,
+        hp: 30,
         atk: 0,
-        def: 13,
-        spa: 10,
-        spd: 0,
-        spe: 16
+        def: 1,
+        spa: 30,
+        spd: 1,
+        spe: 4
       },
-      moves: ["Heat Wave", "Earth Power", "Magma Storm", "Protect"]
+      moves: ["Power Gem", "Heat Wave", "Earth Power", "Protect"]
     },
     {
       ability: "Liquid Voice",
       nature: "Modest",
       sps: {
-        hp: 32,
+        hp: 14,
         atk: 0,
-        def: 24,
-        spa: 5,
-        spd: 0,
-        spe: 5
-      },
-      moves: ["Hyper Voice", "Moonblast", "Calm Mind", "Protect"]
-    },
-    {
-      ability: "Grassy Surge",
-      nature: "Adamant",
-      sps: {
-        hp: 26,
-        atk: 25,
         def: 1,
-        spa: 0,
-        spd: 12,
-        spe: 2
-      },
-      moves: ["Wood Hammer", "U-turn", "Grassy Glide", "Fake Out"]
-    },
-    {
-      ability: "Oblivious",
-      nature: "Adamant",
-      sps: {
-        hp: 0,
-        atk: 32,
-        def: 0,
-        spa: 0,
-        spd: 2,
-        spe: 32
-      },
-      moves: ["Icicle Crash", "High Horsepower", "Ice Shard", "Protect"]
-    }
-  ],
-  MD237: [
-    {
-      ability: "Lightning Rod",
-      nature: "Timid",
-      sps: {
-        hp: 17,
-        atk: 0,
-        def: 26,
-        spa: 0,
-        spd: 0,
-        spe: 23
-      },
-      moves: ["Focus Blast", "Protect", "Fake Out", "Zap Cannon"]
-    },
-    {
-      ability: "Flash Fire",
-      nature: "Modest",
-      sps: {
-        hp: 32,
-        atk: 0,
-        def: 20,
-        spa: 0,
-        spd: 4,
-        spe: 10
-      },
-      moves: ["Magma Storm", "Substitute", "Earth Power", "Protect"]
-    },
-    {
-      ability: "Grassy Surge",
-      nature: "Adamant",
-      sps: {
-        hp: 30,
-        atk: 25,
-        def: 0,
-        spa: 0,
-        spd: 10,
-        spe: 1
-      },
-      moves: ["Wood Hammer", "Grassy Glide", "High Horsepower", "Fake Out"]
-    },
-    {
-      ability: "Unburden",
-      nature: "Adamant",
-      sps: {
-        hp: 18,
-        atk: 21,
-        def: 0,
-        spa: 0,
-        spd: 10,
-        spe: 17
-      },
-      moves: ["Close Combat", "Gunk Shot", "Protect", "Acrobatics"]
-    },
-    {
-      ability: "Prankster",
-      nature: "Sassy",
-      sps: {
-        hp: 32,
-        atk: 0,
-        def: 17,
-        spa: 0,
-        spd: 17,
-        spe: 0
-      },
-      moves: ["Reflect", "Spirit Break", "Light Screen", "Parting Shot"]
-    },
-    {
-      ability: "Thermal Exchange",
-      nature: "Adamant",
-      sps: {
-        hp: 9,
-        atk: 31,
-        def: 0,
-        spa: 0,
-        spd: 0,
-        spe: 26
-      },
-      moves: ["Glaive Rush", "Ice Shard", "High Horsepower", "Protect"]
-    }
-  ],
-  MD236: [
-    {
-      ability: "Toxic Debris",
-      nature: "Modest",
-      sps: {
-        hp: 32,
-        atk: 0,
-        def: 0,
-        spa: 10,
-        spd: 6,
+        spa: 32,
+        spd: 1,
         spe: 18
       },
-      moves: ["Spiky Shield", "Power Gem", "Earth Power", "Sludge Bomb"]
-    },
-    {
-      ability: "Frisk",
-      nature: "Timid",
-      sps: {
-        hp: 2,
-        atk: 0,
-        def: 0,
-        spa: 32,
-        spd: 0,
-        spe: 32
-      },
-      moves: ["Eruption", "Overheat", "Shadow Ball", "Focus Blast"]
-    },
-    {
-      ability: "Liquid Voice",
-      nature: "Modest",
-      sps: {
-        hp: 22,
-        atk: 0,
-        def: 24,
-        spa: 4,
-        spd: 0,
-        spe: 16
-      },
-      moves: ["Protect", "Hyper Voice", "Moonblast", "Haze"]
-    },
-    {
-      ability: "Queenly Majesty",
-      nature: "Jolly",
-      sps: {
-        hp: 2,
-        atk: 32,
-        def: 0,
-        spa: 0,
-        spd: 0,
-        spe: 32
-      },
-      moves: ["Zen Headbutt", "Triple Axel", "Power Whip", "Low Sweep"]
-    },
-    {
-      ability: "Prankster",
-      nature: "Timid",
-      sps: {
-        hp: 2,
-        atk: 0,
-        def: 0,
-        spa: 32,
-        spd: 0,
-        spe: 32
-      },
-      moves: ["Moonblast", "Sunny Day", "Protect", "Tailwind"]
-    },
-    {
-      ability: "Dragon's Maw",
-      nature: "Timid",
-      sps: {
-        hp: 4,
-        atk: 0,
-        def: 0,
-        spa: 30,
-        spd: 0,
-        spe: 32
-      },
-      moves: ["Draco Meteor", "Dragon Energy", "Earth Power", "Protect"]
-    }
-  ],
-  MD235: [
-    {
-      ability: "Cursed Body",
-      nature: "Timid",
-      sps: {
-        hp: 30,
-        atk: 0,
-        def: 0,
-        spa: 4,
-        spd: 0,
-        spe: 32
-      },
-      moves: ["Blizzard", "Shadow Ball", "Aurora Veil", "Protect"]
-    },
-    {
-      ability: "Flash Fire",
-      nature: "Modest",
-      sps: {
-        hp: 25,
-        atk: 0,
-        def: 0,
-        spa: 20,
-        spd: 0,
-        spe: 21
-      },
-      moves: ["Heat Wave", "Flash Cannon", "Earth Power", "Protect"]
-    },
-    {
-      ability: "Grassy Surge",
-      nature: "Adamant",
-      sps: {
-        hp: 18,
-        atk: 25,
-        def: 0,
-        spa: 0,
-        spd: 10,
-        spe: 13
-      },
-      moves: ["Wood Hammer", "Grassy Glide", "High Horsepower", "Fake Out"]
-    },
-    {
-      ability: "Transistor",
-      nature: "Timid",
-      sps: {
-        hp: 0,
-        atk: 0,
-        def: 1,
-        spa: 32,
-        spd: 1,
-        spe: 32
-      },
-      moves: ["Thunderbolt", "Electroweb", "Volt Switch", "Protect"]
-    },
-    {
-      ability: "Defiant",
-      nature: "Adamant",
-      sps: {
-        hp: 26,
-        atk: 19,
-        def: 6,
-        spa: 0,
-        spd: 0,
-        spe: 15
-      },
-      moves: ["Kowtow Cleave", "Sucker Punch", "Low Kick", "Taunt"]
-    },
-    {
-      ability: "Levitate",
-      nature: "Modest",
-      sps: {
-        hp: 8,
-        atk: 0,
-        def: 0,
-        spa: 26,
-        spd: 1,
-        spe: 31
-      },
-      moves: ["Luster Purge", "Draco Meteor", "Aura Sphere", "Trick"]
-    }
-  ],
-  MD234: [
-    {
-      ability: "Storm Drain",
-      nature: "Modest",
-      sps: {
-        hp: 20,
-        atk: 0,
-        def: 10,
-        spa: 15,
-        spd: 0,
-        spe: 21
-      },
-      moves: ["Muddy Water", "Draco Meteor", "Taunt", "Protect"]
-    },
-    {
-      ability: "Flame Body",
-      nature: "Timid",
-      sps: {
-        hp: 32,
-        atk: 0,
-        def: 30,
-        spa: 0,
-        spd: 2,
-        spe: 2
-      },
-      moves: ["Overheat", "Struggle Bug", "Rage Powder", "Protect"]
+      moves: ["Hyper Voice", "Moonblast", "Haze", "Protect"]
     },
     {
       ability: "Grassy Surge",
@@ -836,224 +542,51 @@ export const COMMUNITY_TEAM_SETS: CommunityTeamSets = {
         atk: 15,
         def: 1,
         spa: 0,
-        spd: 4,
-        spe: 14
-      },
-      moves: ["Wood Hammer", "Grassy Glide", "High Horsepower", "Fake Out"]
-    },
-    {
-      ability: "Unburden",
-      nature: "Adamant",
-      sps: {
-        hp: 32,
-        atk: 10,
-        def: 6,
-        spa: 0,
-        spd: 12,
-        spe: 6
-      },
-      moves: ["Close Combat", "Gunk Shot", "Acrobatics", "Protect"]
-    },
-    {
-      ability: "Defiant",
-      nature: "Adamant",
-      sps: {
-        hp: 32,
-        atk: 32,
-        def: 1,
-        spa: 0,
-        spd: 0,
+        spd: 17,
         spe: 1
       },
-      moves: ["Kowtow Cleave", "Iron Head", "Sucker Punch", "Protect"]
+      moves: ["Wood Hammer", "Grassy Glide", "Fake Out", "U-turn"]
     },
     {
-      ability: "Pixilate",
-      nature: "Modest",
+      ability: "Armor Tail",
+      nature: "Calm",
       sps: {
-        hp: 31,
+        hp: 29,
         atk: 0,
-        def: 25,
-        spa: 10,
-        spd: 0,
+        def: 17,
+        spa: 0,
+        spd: 20,
         spe: 0
       },
-      moves: ["Hyper Voice", "Yawn", "Helping Hand", "Detect"]
+      moves: ["Psychic", "Helping Hand", "Trick Room", "Protect"]
     }
   ],
-  MD233: [
-    {
-      ability: "Cursed Body",
-      nature: "Timid",
-      sps: {
-        hp: 9,
-        atk: 0,
-        def: 0,
-        spa: 25,
-        spd: 0,
-        spe: 32
-      },
-      moves: ["Shadow Ball", "Sludge Bomb", "Icy Wind", "Protect"]
-    },
-    {
-      ability: "Grassy Surge",
-      nature: "Adamant",
-      sps: {
-        hp: 32,
-        atk: 25,
-        def: 0,
-        spa: 0,
-        spd: 6,
-        spe: 3
-      },
-      moves: ["Grassy Glide", "High Horsepower", "Wood Hammer", "Fake Out"]
-    },
-    {
-      ability: "Unburden",
-      nature: "Adamant",
-      sps: {
-        hp: 31,
-        atk: 5,
-        def: 5,
-        spa: 0,
-        spd: 19,
-        spe: 6
-      },
-      moves: ["Gunk Shot", "Close Combat", "Protect", "Fake Out"]
-    },
-    {
-      ability: "Defiant",
-      nature: "Adamant",
-      sps: {
-        hp: 24,
-        atk: 30,
-        def: 0,
-        spa: 0,
-        spd: 6,
-        spe: 6
-      },
-      moves: ["Kowtow Cleave", "Swords Dance", "Sucker Punch", "Protect"]
-    },
-    {
-      ability: "Snow Warning",
-      nature: "Timid",
-      sps: {
-        hp: 0,
-        atk: 0,
-        def: 2,
-        spa: 32,
-        spd: 0,
-        spe: 32
-      },
-      moves: ["Blizzard", "Encore", "Aurora Veil", "Protect"]
-    },
-    {
-      ability: "Dragon's Maw",
-      nature: "Modest",
-      sps: {
-        hp: 2,
-        atk: 0,
-        def: 0,
-        spa: 32,
-        spd: 0,
-        spe: 32
-      },
-      moves: ["Dragon Energy", "Draco Meteor", "Dragon Pulse", "Earth Power"]
-    }
-  ],
-  MD232: [
+  MD262: [
     {
       ability: "Lightning Rod",
       nature: "Timid",
       sps: {
-        hp: 32,
+        hp: 10,
         atk: 0,
-        def: 14,
+        def: 28,
         spa: 0,
-        spd: 6,
-        spe: 14
+        spd: 0,
+        spe: 28
       },
-      moves: ["Protect", "Fake Out", "Zap Cannon", "Focus Blast"]
+      moves: ["Zap Cannon", "Focus Blast", "Fake Out", "Protect"]
     },
     {
       ability: "Intimidate",
       nature: "Jolly",
       sps: {
-        hp: 29,
-        atk: 1,
-        def: 2,
-        spa: 0,
-        spd: 2,
-        spe: 32
-      },
-      moves: ["Protect", "Roost", "Close Combat", "Brave Bird"]
-    },
-    {
-      ability: "Flash Fire",
-      nature: "Modest",
-      sps: {
-        hp: 3,
-        atk: 0,
-        def: 0,
-        spa: 31,
-        spd: 0,
-        spe: 32
-      },
-      moves: ["Protect", "Flash Cannon", "Earth Power", "Heat Wave"]
-    },
-    {
-      ability: "Unaware",
-      nature: "Adamant",
-      sps: {
-        hp: 16,
-        atk: 10,
+        hp: 27,
+        atk: 7,
         def: 0,
         spa: 0,
-        spd: 16,
-        spe: 24
-      },
-      moves: ["Protect", "Substitute", "Order Up", "Wave Crash"]
-    },
-    {
-      ability: "Commander",
-      nature: "Timid",
-      sps: {
-        hp: 0,
-        atk: 0,
-        def: 2,
-        spa: 32,
         spd: 0,
         spe: 32
       },
-      moves: ["Protect", "Draco Meteor", "Muddy Water", "Icy Wind"]
-    },
-    {
-      ability: "Toxic Debris",
-      nature: "Timid",
-      sps: {
-        hp: 31,
-        atk: 0,
-        def: 1,
-        spa: 1,
-        spd: 1,
-        spe: 32
-      },
-      moves: ["Power Gem", "Mortal Spin", "Earth Power", "Sludge Bomb"]
-    }
-  ],
-  MD231: [
-    {
-      ability: "Rough Skin",
-      nature: "Modest",
-      sps: {
-        hp: 0,
-        atk: 0,
-        def: 4,
-        spa: 30,
-        spd: 0,
-        spe: 32
-      },
-      moves: ["Draco Meteor", "Earth Power", "Power Gem", "Protect"]
+      moves: ["Close Combat", "Brave Bird", "Tailwind", "Protect"]
     },
     {
       ability: "Flash Fire",
@@ -1061,505 +594,25 @@ export const COMMUNITY_TEAM_SETS: CommunityTeamSets = {
       sps: {
         hp: 31,
         atk: 0,
-        def: 0,
-        spa: 32,
-        spd: 0,
-        spe: 3
+        def: 10,
+        spa: 10,
+        spd: 9,
+        spe: 6
       },
       moves: ["Heat Wave", "Earth Power", "Substitute", "Protect"]
     },
     {
-      ability: "Drizzle",
-      nature: "Modest",
-      sps: {
-        hp: 32,
-        atk: 0,
-        def: 0,
-        spa: 5,
-        spd: 19,
-        spe: 10
-      },
-      moves: ["Weather Ball", "Hurricane", "Tailwind", "Wide Guard"]
-    },
-    {
-      ability: "Grassy Surge",
-      nature: "Adamant",
-      sps: {
-        hp: 22,
-        atk: 32,
-        def: 10,
-        spa: 0,
-        spd: 2,
-        spe: 0
-      },
-      moves: ["Grassy Glide", "High Horsepower", "Fake Out", "U-turn"]
-    },
-    {
-      ability: "Disguise",
-      nature: "Adamant",
-      sps: {
-        hp: 19,
-        atk: 27,
-        def: 20,
-        spa: 0,
-        spd: 0,
-        spe: 0
-      },
-      moves: ["Play Rough", "Shadow Sneak", "Curse", "Trick Room"]
-    },
-    {
-      ability: "Stamina",
-      nature: "Timid",
-      sps: {
-        hp: 30,
-        atk: 0,
-        def: 1,
-        spa: 0,
-        spd: 28,
-        spe: 7
-      },
-      moves: ["Draco Meteor", "Flash Cannon", "Electro Shot", "Protect"]
-    }
-  ],
-  MD230: [
-    {
-      ability: "Intimidate",
-      nature: "Adamant",
-      sps: {
-        hp: 1,
-        atk: 19,
-        def: 0,
-        spa: 0,
-        spd: 14,
-        spe: 32
-      },
-      moves: ["Double-Edge", "Earthquake", "Tailwind", "Protect"]
-    },
-    {
-      ability: "Weak Armor",
-      nature: "Timid",
-      sps: {
-        hp: 2,
-        atk: 0,
-        def: 0,
-        spa: 32,
-        spd: 0,
-        spe: 32
-      },
-      moves: ["Armor Cannon", "Expanding Force", "Stored Power", "Protect"]
-    },
-    {
-      ability: "Liquid Voice",
-      nature: "Modest",
-      sps: {
-        hp: 32,
-        atk: 0,
-        def: 25,
-        spa: 8,
-        spd: 0,
-        spe: 1
-      },
-      moves: ["Hyper Voice", "Moonblast", "Hydro Cannon", "Aqua Jet"]
-    },
-    {
-      ability: "Unburden",
-      nature: "Adamant",
-      sps: {
-        hp: 12,
-        atk: 20,
-        def: 19,
-        spa: 0,
-        spd: 0,
-        spe: 15
-      },
-      moves: ["Dire Claw", "Close Combat", "Throat Chop", "Protect"]
-    },
-    {
-      ability: "Psychic Surge",
-      nature: "Bold",
-      sps: {
-        hp: 32,
-        atk: 0,
-        def: 32,
-        spa: 0,
-        spd: 2,
-        spe: 0
-      },
-      moves: ["Psyshock", "Follow Me", "Helping Hand", "Protect"]
-    },
-    {
-      ability: "Dragon's Maw",
-      nature: "Modest",
-      sps: {
-        hp: 0,
-        atk: 0,
-        def: 8,
-        spa: 32,
-        spd: 4,
-        spe: 22
-      },
-      moves: ["Protect", "Dragon Energy", "Draco Meteor", "Earth Power"]
-    }
-  ],
-  MD229: [
-    {
-      ability: "Blaze",
-      nature: "Modest",
-      sps: {
-        hp: 32,
-        atk: 0,
-        def: 10,
-        spa: 24,
-        spd: 0,
-        spe: 0
-      },
-      moves: ["Heat Wave", "Weather Ball", "Scorching Sands", "Protect"]
-    },
-    {
-      ability: "Adaptability",
-      nature: "Jolly",
-      sps: {
-        hp: 2,
-        atk: 32,
-        def: 0,
-        spa: 0,
-        spd: 0,
-        spe: 32
-      },
-      moves: ["Wave Crash", "Last Respects", "Flip Turn", "Aqua Jet"]
-    },
-    {
-      ability: "Chlorophyll",
-      nature: "Timid",
-      sps: {
-        hp: 2,
-        atk: 0,
-        def: 0,
-        spa: 32,
-        spd: 0,
-        spe: 32
-      },
-      moves: ["Leaf Storm", "Sludge Bomb", "Earth Power", "Sleep Powder"]
-    },
-    {
-      ability: "Chlorophyll",
-      nature: "Modest",
-      sps: {
-        hp: 2,
-        atk: 0,
-        def: 0,
-        spa: 32,
-        spd: 0,
-        spe: 32
-      },
-      moves: ["Moonblast", "Taunt", "Tailwind", "Protect"]
-    },
-    {
-      ability: "Defiant",
-      nature: "Adamant",
-      sps: {
-        hp: 32,
-        atk: 32,
-        def: 0,
-        spa: 0,
-        spd: 2,
-        spe: 0
-      },
-      moves: ["Kowtow Cleave", "Sucker Punch", "Brick Break", "Protect"]
-    },
-    {
-      ability: "Rough Skin",
-      nature: "Adamant",
-      sps: {
-        hp: 32,
-        atk: 32,
-        def: 0,
-        spa: 0,
-        spd: 0,
-        spe: 2
-      },
-      moves: ["Earthquake", "Stomping Tantrum", "Dragon Claw", "Rock Slide"]
-    }
-  ],
-  MD228: [
-    {
-      ability: "Blaze",
-      nature: "Modest",
-      sps: {
-        hp: 28,
-        atk: 0,
-        def: 14,
-        spa: 3,
-        spd: 0,
-        spe: 21
-      },
-      moves: ["Protect", "Heat Wave", "Solar Beam", "Weather Ball"]
-    },
-    {
-      ability: "Oblivious",
-      nature: "Adamant",
-      sps: {
-        hp: 0,
-        atk: 32,
-        def: 2,
-        spa: 0,
-        spd: 0,
-        spe: 32
-      },
-      moves: ["Protect", "High Horsepower", "Icicle Crash", "Ice Shard"]
-    },
-    {
-      ability: "Unburden",
-      nature: "Adamant",
-      sps: {
-        hp: 16,
-        atk: 20,
-        def: 0,
-        spa: 0,
-        spd: 0,
-        spe: 30
-      },
-      moves: ["Protect", "Poison Jab", "Close Combat", "Fake Out"]
-    },
-    {
-      ability: "Prankster",
-      nature: "Timid",
-      sps: {
-        hp: 30,
-        atk: 0,
-        def: 1,
-        spa: 2,
-        spd: 1,
-        spe: 32
-      },
-      moves: ["Moonblast", "Fling", "Encore", "Tailwind"]
-    },
-    {
-      ability: "Defiant",
-      nature: "Adamant",
-      sps: {
-        hp: 27,
-        atk: 25,
-        def: 0,
-        spa: 0,
-        spd: 0,
-        spe: 14
-      },
-      moves: ["Kowtow Cleave", "Iron Head", "Sucker Punch", "Low Kick"]
-    },
-    {
-      ability: "Dragon's Maw",
-      nature: "Timid",
-      sps: {
-        hp: 0,
-        atk: 0,
-        def: 1,
-        spa: 32,
-        spd: 1,
-        spe: 32
-      },
-      moves: ["Protect", "Dragon Energy", "Draco Meteor", "Earth Power"]
-    }
-  ],
-  MD227: [
-    {
-      ability: "Blaze",
-      nature: "Modest",
-      sps: {
-        hp: 28,
-        atk: 0,
-        def: 16,
-        spa: 1,
-        spd: 0,
-        spe: 21
-      },
-      moves: ["Protect", "Heat Wave", "Solar Beam", "Weather Ball"]
-    },
-    {
-      ability: "Intimidate",
-      nature: "Impish",
-      sps: {
-        hp: 32,
-        atk: 0,
-        def: 20,
-        spa: 0,
-        spd: 14,
-        spe: 0
-      },
-      moves: ["Flare Blitz", "Darkest Lariat", "Parting Shot", "Fake Out"]
-    },
-    {
-      ability: "Queenly Majesty",
-      nature: "Jolly",
-      sps: {
-        hp: 2,
-        atk: 32,
-        def: 0,
-        spa: 0,
-        spd: 0,
-        spe: 32
-      },
-      moves: ["Power Whip", "Trop Kick", "Triple Axel", "Low Kick"]
-    },
-    {
-      ability: "Unburden",
-      nature: "Adamant",
-      sps: {
-        hp: 26,
-        atk: 10,
-        def: 0,
-        spa: 0,
-        spd: 0,
-        spe: 30
-      },
-      moves: ["Close Combat", "Dire Claw", "Fake Out", "Protect"]
-    },
-    {
-      ability: "Thick Fat",
-      nature: "Modest",
-      sps: {
-        hp: 32,
-        atk: 0,
-        def: 9,
-        spa: 20,
-        spd: 0,
-        spe: 5
-      },
-      moves: ["Psychic", "Power Gem", "Icy Wind", "Earth Power"]
-    },
-    {
-      ability: "Prankster",
-      nature: "Impish",
-      sps: {
-        hp: 30,
-        atk: 0,
-        def: 25,
-        spa: 0,
-        spd: 10,
-        spe: 1
-      },
-      moves: ["Spirit Break", "Parting Shot", "Reflect", "Light Screen"]
-    }
-  ],
-  MD226: [
-    {
-      ability: "Cursed Body",
-      nature: "Timid",
-      sps: {
-        hp: 2,
-        atk: 0,
-        def: 0,
-        spa: 32,
-        spd: 0,
-        spe: 32
-      },
-      moves: ["Blizzard", "Aurora Veil", "Shadow Ball", "Protect"]
-    },
-    {
-      ability: "Flash Fire",
-      nature: "Timid",
-      sps: {
-        hp: 3,
-        atk: 0,
-        def: 0,
-        spa: 31,
-        spd: 0,
-        spe: 32
-      },
-      moves: ["Heat Wave", "Heavy Slam", "Earth Power", "Protect"]
-    },
-    {
-      ability: "Liquid Voice",
-      nature: "Modest",
-      sps: {
-        hp: 29,
-        atk: 0,
-        def: 2,
-        spa: 32,
-        spd: 0,
-        spe: 3
-      },
-      moves: ["Hyper Voice", "Calm Mind", "Moonblast", "Protect"]
-    },
-    {
-      ability: "Grassy Surge",
-      nature: "Adamant",
-      sps: {
-        hp: 32,
-        atk: 15,
-        def: 0,
-        spa: 0,
-        spd: 14,
-        spe: 5
-      },
-      moves: ["Wood Hammer", "Fake Out", "High Horsepower", "Grassy Glide"]
-    },
-    {
-      ability: "Transistor",
-      nature: "Timid",
-      sps: {
-        hp: 2,
-        atk: 0,
-        def: 0,
-        spa: 32,
-        spd: 0,
-        spe: 32
-      },
-      moves: ["Electroweb", "Thunderbolt", "Volt Switch", "Protect"]
-    },
-    {
-      ability: "Poison Heal",
-      nature: "Adamant",
-      sps: {
-        hp: 2,
-        atk: 32,
-        def: 0,
-        spa: 0,
-        spd: 8,
-        spe: 24
-      },
-      moves: ["High Horsepower", "Dual Wingbeat", "Tailwind", "Protect"]
-    }
-  ],
-  MD225: [
-    {
-      ability: "Rough Skin",
-      nature: "Modest",
-      sps: {
-        hp: 2,
-        atk: 0,
-        def: 0,
-        spa: 32,
-        spd: 0,
-        spe: 32
-      },
-      moves: ["Protect", "Earth Power", "Power Gem", "Dragon Pulse"]
-    },
-    {
-      ability: "Flash Fire",
-      nature: "Modest",
-      sps: {
-        hp: 26,
-        atk: 0,
-        def: 2,
-        spa: 20,
-        spd: 0,
-        spe: 18
-      },
-      moves: ["Heat Wave", "Flash Cannon", "Earth Power", "Protect"]
-    },
-    {
       ability: "Adaptability",
       nature: "Adamant",
       sps: {
-        hp: 0,
+        hp: 2,
         atk: 32,
-        def: 2,
+        def: 0,
         spa: 0,
         spd: 0,
         spe: 32
       },
-      moves: ["Last Respects", "Aqua Jet", "Wave Crash", "Flip Turn"]
+      moves: ["Liquidation", "Aqua Jet", "Last Respects", "Protect"]
     },
     {
       ability: "Grassy Surge",
@@ -1575,7 +628,141 @@ export const COMMUNITY_TEAM_SETS: CommunityTeamSets = {
       moves: ["Grassy Glide", "Wood Hammer", "High Horsepower", "Fake Out"]
     },
     {
-      ability: "Adaptability",
+      ability: "Pixilate",
+      nature: "Modest",
+      sps: {
+        hp: 7,
+        atk: 0,
+        def: 24,
+        spa: 20,
+        spd: 0,
+        spe: 15
+      },
+      moves: ["Hyper Voice", "Hyper Beam", "Quick Attack", "Detect"]
+    }
+  ],
+  MD261: [
+    {
+      ability: "Blaze",
+      nature: "Timid",
+      sps: {
+        hp: 5,
+        atk: 0,
+        def: 12,
+        spa: 17,
+        spd: 0,
+        spe: 32
+      },
+      moves: ["Heat Wave", "Psychic", "Nasty Plot", "Protect"]
+    },
+    {
+      ability: "Commander",
+      nature: "Modest",
+      sps: {
+        hp: 20,
+        atk: 0,
+        def: 12,
+        spa: 5,
+        spd: 0,
+        spe: 29
+      },
+      moves: ["Draco Meteor", "Muddy Water", "Nasty Plot", "Protect"]
+    },
+    {
+      ability: "Unaware",
+      nature: "Adamant",
+      sps: {
+        hp: 4,
+        atk: 15,
+        def: 0,
+        spa: 0,
+        spd: 15,
+        spe: 32
+      },
+      moves: ["Wave Crash", "Order Up", "Body Press", "Protect"]
+    },
+    {
+      ability: "Poison Touch",
+      nature: "Jolly",
+      sps: {
+        hp: 2,
+        atk: 32,
+        def: 0,
+        spa: 0,
+        spd: 0,
+        spe: 32
+      },
+      moves: ["Close Combat", "Poison Jab", "Fake Out", "Quick Guard"]
+    },
+    {
+      ability: "Hospitality",
+      nature: "Bold",
+      sps: {
+        hp: 31,
+        atk: 0,
+        def: 14,
+        spa: 0,
+        spd: 21,
+        spe: 0
+      },
+      moves: ["Matcha Gotcha", "Rage Powder", "Life Dew", "Protect"]
+    },
+    {
+      ability: "Defiant",
+      nature: "Adamant",
+      sps: {
+        hp: 28,
+        atk: 25,
+        def: 0,
+        spa: 0,
+        spd: 0,
+        spe: 13
+      },
+      moves: ["Kowtow Cleave", "Sucker Punch", "Iron Head", "Low Kick"]
+    }
+  ],
+  MD260: [
+    {
+      ability: "Cursed Body",
+      nature: "Timid",
+      sps: {
+        hp: 1,
+        atk: 0,
+        def: 1,
+        spa: 32,
+        spd: 0,
+        spe: 32
+      },
+      moves: ["Blizzard", "Shadow Ball", "Haze", "Protect"]
+    },
+    {
+      ability: "Moody",
+      nature: "Modest",
+      sps: {
+        hp: 2,
+        atk: 0,
+        def: 0,
+        spa: 32,
+        spd: 0,
+        spe: 32
+      },
+      moves: ["Overheat", "Leaf Storm", "Rage Powder", "Protect"]
+    },
+    {
+      ability: "Scrappy",
+      nature: "Jolly",
+      sps: {
+        hp: 2,
+        atk: 32,
+        def: 0,
+        spa: 0,
+        spd: 0,
+        spe: 32
+      },
+      moves: ["Close Combat", "Brave Bird", "Feint", "Detect"]
+    },
+    {
+      ability: "Prankster",
       nature: "Timid",
       sps: {
         hp: 1,
@@ -1585,7 +772,288 @@ export const COMMUNITY_TEAM_SETS: CommunityTeamSets = {
         spd: 1,
         spe: 32
       },
-      moves: ["Tri Attack", "Ice Beam", "Volt Switch", "Hyper Beam"]
+      moves: ["Moonblast", "Tailwind", "Encore", "Protect"]
+    },
+    {
+      ability: "Good as Gold",
+      nature: "Timid",
+      sps: {
+        hp: 3,
+        atk: 0,
+        def: 1,
+        spa: 32,
+        spd: 1,
+        spe: 29
+      },
+      moves: ["Make It Rain", "Shadow Ball", "Power Gem", "Trick"]
+    },
+    {
+      ability: "Dragon's Maw",
+      nature: "Timid",
+      sps: {
+        hp: 0,
+        atk: 0,
+        def: 1,
+        spa: 32,
+        spd: 1,
+        spe: 32
+      },
+      moves: ["Dragon Energy", "Draco Meteor", "Earth Power", "Protect"]
+    }
+  ],
+  MD259: [
+    {
+      ability: "Intimidate",
+      nature: "Timid",
+      sps: {
+        hp: 13,
+        atk: 0,
+        def: 0,
+        spa: 15,
+        spd: 6,
+        spe: 32
+      },
+      moves: ["Hyper Voice", "Draco Meteor", "Tailwind", "Protect"]
+    },
+    {
+      ability: "Flash Fire",
+      nature: "Modest",
+      sps: {
+        hp: 32,
+        atk: 0,
+        def: 1,
+        spa: 20,
+        spd: 9,
+        spe: 4
+      },
+      moves: ["Heat Wave", "Flash Cannon", "Earth Power", "Protect"]
+    },
+    {
+      ability: "Adaptability",
+      nature: "Adamant",
+      sps: {
+        hp: 24,
+        atk: 18,
+        def: 14,
+        spa: 0,
+        spd: 6,
+        spe: 4
+      },
+      moves: ["Wave Crash", "Last Respects", "Aqua Jet", "Protect"]
+    },
+    {
+      ability: "Grassy Surge",
+      nature: "Adamant",
+      sps: {
+        hp: 23,
+        atk: 15,
+        def: 0,
+        spa: 0,
+        spd: 14,
+        spe: 14
+      },
+      moves: ["Wood Hammer", "Grassy Glide", "Fake Out", "High Horsepower"]
+    },
+    {
+      ability: "Unburden",
+      nature: "Adamant",
+      sps: {
+        hp: 25,
+        atk: 10,
+        def: 0,
+        spa: 0,
+        spd: 8,
+        spe: 23
+      },
+      moves: ["Close Combat", "Dire Claw", "Throat Chop", "Protect"]
+    },
+    {
+      ability: "Defiant",
+      nature: "Adamant",
+      sps: {
+        hp: 0,
+        atk: 32,
+        def: 0,
+        spa: 0,
+        spd: 2,
+        spe: 32
+      },
+      moves: ["Kowtow Cleave", "Iron Head", "Sucker Punch", "Protect"]
+    }
+  ],
+  MD258: [
+    {
+      ability: "Blaze",
+      nature: "Modest",
+      sps: {
+        hp: 14,
+        atk: 0,
+        def: 28,
+        spa: 11,
+        spd: 0,
+        spe: 13
+      },
+      moves: ["Heat Wave", "Solar Beam", "Weather Ball", "Protect"]
+    },
+    {
+      ability: "Competitive",
+      nature: "Bold",
+      sps: {
+        hp: 30,
+        atk: 0,
+        def: 18,
+        spa: 6,
+        spd: 0,
+        spe: 12
+      },
+      moves: ["Muddy Water", "Coil", "Hypnosis", "Recover"]
+    },
+    {
+      ability: "Grassy Surge",
+      nature: "Adamant",
+      sps: {
+        hp: 32,
+        atk: 15,
+        def: 0,
+        spa: 0,
+        spd: 0,
+        spe: 19
+      },
+      moves: ["Wood Hammer", "Grassy Glide", "High Horsepower", "Fake Out"]
+    },
+    {
+      ability: "Justified",
+      nature: "Jolly",
+      sps: {
+        hp: 2,
+        atk: 32,
+        def: 0,
+        spa: 0,
+        spd: 0,
+        spe: 32
+      },
+      moves: ["Rock Slide", "Close Combat", "High Horsepower", "Poison Jab"]
+    },
+    {
+      ability: "Prankster",
+      nature: "Timid",
+      sps: {
+        hp: 2,
+        atk: 0,
+        def: 0,
+        spa: 32,
+        spd: 0,
+        spe: 32
+      },
+      moves: ["Moonblast", "Tailwind", "Encore", "Protect"]
+    },
+    {
+      ability: "Clear Body",
+      nature: "Careful",
+      sps: {
+        hp: 26,
+        atk: 7,
+        def: 22,
+        spa: 0,
+        spd: 11,
+        spe: 0
+      },
+      moves: ["Iron Head", "Iron Defense", "Body Press", "Protect"]
+    }
+  ],
+  MD257: [
+    {
+      ability: "Intimidate",
+      nature: "Jolly",
+      sps: {
+        hp: 23,
+        atk: 11,
+        def: 0,
+        spa: 0,
+        spd: 0,
+        spe: 32
+      },
+      moves: ["Close Combat", "Brave Bird", "Tailwind", "Protect"]
+    },
+    {
+      ability: "Intimidate",
+      nature: "Adamant",
+      sps: {
+        hp: 32,
+        atk: 32,
+        def: 0,
+        spa: 0,
+        spd: 0,
+        spe: 2
+      },
+      moves: ["Flare Blitz", "Close Combat", "Psychic Fangs", "Extreme Speed"]
+    },
+    {
+      ability: "Grassy Surge",
+      nature: "Adamant",
+      sps: {
+        hp: 30,
+        atk: 32,
+        def: 0,
+        spa: 0,
+        spd: 4,
+        spe: 0
+      },
+      moves: ["Fake Out", "Wood Hammer", "Grassy Glide", "High Horsepower"]
+    },
+    {
+      ability: "Transistor",
+      nature: "Modest",
+      sps: {
+        hp: 3,
+        atk: 0,
+        def: 21,
+        spa: 32,
+        spd: 6,
+        spe: 4
+      },
+      moves: ["Thunderbolt", "Electroweb", "Electro Ball", "Volt Switch"]
+    },
+    {
+      ability: "Armor Tail",
+      nature: "Calm",
+      sps: {
+        hp: 29,
+        atk: 0,
+        def: 14,
+        spa: 0,
+        spd: 23,
+        spe: 0
+      },
+      moves: ["Psychic", "Thunderbolt", "Helping Hand", "Trick Room"]
+    },
+    {
+      ability: "Pixilate",
+      nature: "Modest",
+      sps: {
+        hp: 32,
+        atk: 0,
+        def: 2,
+        spa: 32,
+        spd: 0,
+        spe: 0
+      },
+      moves: ["Hyper Voice", "Quick Attack", "Yawn", "Protect"]
+    }
+  ],
+  MD256: [
+    {
+      ability: "Blaze",
+      nature: "Modest",
+      sps: {
+        hp: 19,
+        atk: 0,
+        def: 10,
+        spa: 11,
+        spd: 0,
+        spe: 26
+      },
+      moves: ["Heat Wave", "Weather Ball", "Scorching Sands", "Protect"]
     },
     {
       ability: "Unburden",
@@ -1598,7 +1066,539 @@ export const COMMUNITY_TEAM_SETS: CommunityTeamSets = {
         spd: 0,
         spe: 32
       },
-      moves: ["Close Combat", "Dire Claw", "Acrobatics", "Fake Out"]
+      moves: ["Dire Claw", "Close Combat", "Fake Out", "Protect"]
+    },
+    {
+      ability: "Prankster",
+      nature: "Bold",
+      sps: {
+        hp: 32,
+        atk: 0,
+        def: 15,
+        spa: 0,
+        spd: 19,
+        spe: 0
+      },
+      moves: ["Moonblast", "Encore", "Tailwind", "Protect"]
+    },
+    {
+      ability: "Defiant",
+      nature: "Adamant",
+      sps: {
+        hp: 32,
+        atk: 32,
+        def: 0,
+        spa: 0,
+        spd: 1,
+        spe: 1
+      },
+      moves: ["Kowtow Cleave", "Low Kick", "Iron Head", "Sucker Punch"]
+    },
+    {
+      ability: "Rough Skin",
+      nature: "Adamant",
+      sps: {
+        hp: 14,
+        atk: 20,
+        def: 0,
+        spa: 0,
+        spd: 0,
+        spe: 32
+      },
+      moves: ["Dragon Claw", "Stomping Tantrum", "Poison Jab", "Earthquake"]
+    },
+    {
+      ability: "Dragon's Maw",
+      nature: "Timid",
+      sps: {
+        hp: 0,
+        atk: 0,
+        def: 2,
+        spa: 32,
+        spd: 0,
+        spe: 32
+      },
+      moves: ["Dragon Energy", "Dragon Pulse", "Draco Meteor", "Earth Power"]
+    }
+  ],
+  MD255: [
+    {
+      ability: "Solid Rock",
+      nature: "Quiet",
+      sps: {
+        hp: 32,
+        atk: 0,
+        def: 4,
+        spa: 30,
+        spd: 0,
+        spe: 0
+      },
+      moves: ["Heat Wave", "Protect", "Earth Power", "Ancient Power"]
+    },
+    {
+      ability: "Inner Focus",
+      nature: "Timid",
+      sps: {
+        hp: 0,
+        atk: 0,
+        def: 2,
+        spa: 32,
+        spd: 0,
+        spe: 32
+      },
+      moves: ["Aura Sphere", "Detect", "Steel Beam", "Copycat"]
+    },
+    {
+      ability: "Lightning Rod",
+      nature: "Timid",
+      sps: {
+        hp: 0,
+        atk: 0,
+        def: 1,
+        spa: 32,
+        spd: 1,
+        spe: 32
+      },
+      moves: ["Protect", "Thunderbolt", "Thunder Wave", "Snarl"]
+    },
+    {
+      ability: "Psychic Surge",
+      nature: "Timid",
+      sps: {
+        hp: 1,
+        atk: 0,
+        def: 0,
+        spa: 32,
+        spd: 11,
+        spe: 22
+      },
+      moves: ["Expanding Force", "Hyper Voice", "Trick", "Protect"]
+    },
+    {
+      ability: "Armor Tail",
+      nature: "Quiet",
+      sps: {
+        hp: 32,
+        atk: 0,
+        def: 18,
+        spa: 0,
+        spd: 16,
+        spe: 0
+      },
+      moves: ["Expanding Force", "Hyper Voice", "Trick Room", "Protect"]
+    },
+    {
+      ability: "Pixilate",
+      nature: "Modest",
+      sps: {
+        hp: 32,
+        atk: 0,
+        def: 0,
+        spa: 32,
+        spd: 2,
+        spe: 0
+      },
+      moves: ["Hyper Voice", "Hyper Beam", "Copycat", "Moonblast"]
+    }
+  ],
+  MD254: [
+    {
+      ability: "Blaze",
+      nature: "Modest",
+      sps: {
+        hp: 20,
+        atk: 0,
+        def: 18,
+        spa: 11,
+        spd: 0,
+        spe: 17
+      },
+      moves: ["Heat Wave", "Weather Ball", "Scorching Sands", "Protect"]
+    },
+    {
+      ability: "Grassy Surge",
+      nature: "Adamant",
+      sps: {
+        hp: 30,
+        atk: 25,
+        def: 1,
+        spa: 0,
+        spd: 10,
+        spe: 0
+      },
+      moves: ["Wood Hammer", "High Horsepower", "Grassy Glide", "Fake Out"]
+    },
+    {
+      ability: "Chlorophyll",
+      nature: "Modest",
+      sps: {
+        hp: 0,
+        atk: 0,
+        def: 2,
+        spa: 32,
+        spd: 0,
+        spe: 32
+      },
+      moves: ["Sludge Bomb", "Leaf Storm", "Sleep Powder", "Protect"]
+    },
+    {
+      ability: "Solid Rock",
+      nature: "Adamant",
+      sps: {
+        hp: 32,
+        atk: 20,
+        def: 1,
+        spa: 0,
+        spd: 0,
+        spe: 13
+      },
+      moves: ["High Horsepower", "Protect", "Rock Slide", "Ice Punch"]
+    },
+    {
+      ability: "Armor Tail",
+      nature: "Relaxed",
+      sps: {
+        hp: 31,
+        atk: 0,
+        def: 10,
+        spa: 0,
+        spd: 25,
+        spe: 0
+      },
+      moves: ["Psychic", "Bulldoze", "Protect", "Trick Room"]
+    },
+    {
+      ability: "Pixilate",
+      nature: "Quiet",
+      sps: {
+        hp: 19,
+        atk: 0,
+        def: 27,
+        spa: 20,
+        spd: 0,
+        spe: 0
+      },
+      moves: ["Hyper Voice", "Hyper Beam", "Quick Attack", "Detect"]
+    }
+  ],
+  MD253: [
+    {
+      ability: "Levitate",
+      nature: "Timid",
+      sps: {
+        hp: 24,
+        atk: 0,
+        def: 10,
+        spa: 0,
+        spd: 0,
+        spe: 32
+      },
+      moves: ["Dragon Pulse", "Mist Ball", "Calm Mind", "Recover"]
+    },
+    {
+      ability: "Lightning Rod",
+      nature: "Jolly",
+      sps: {
+        hp: 24,
+        atk: 10,
+        def: 0,
+        spa: 0,
+        spd: 0,
+        spe: 32
+      },
+      moves: ["Fake Out", "Volt Tackle", "Reflect", "Feint"]
+    },
+    {
+      ability: "Flash Fire",
+      nature: "Modest",
+      sps: {
+        hp: 15,
+        atk: 0,
+        def: 0,
+        spa: 32,
+        spd: 1,
+        spe: 18
+      },
+      moves: ["Earth Power", "Magma Storm", "Dragon Pulse", "Protect"]
+    },
+    {
+      ability: "Intimidate",
+      nature: "Impish",
+      sps: {
+        hp: 28,
+        atk: 0,
+        def: 20,
+        spa: 0,
+        spd: 14,
+        spe: 4
+      },
+      moves: ["Snarl", "Fake Out", "Flare Blitz", "Throat Chop"]
+    },
+    {
+      ability: "Transistor",
+      nature: "Timid",
+      sps: {
+        hp: 2,
+        atk: 0,
+        def: 0,
+        spa: 32,
+        spd: 0,
+        spe: 32
+      },
+      moves: ["Protect", "Volt Switch", "Rising Voltage", "Electroweb"]
+    },
+    {
+      ability: "Snow Warning",
+      nature: "Timid",
+      sps: {
+        hp: 23,
+        atk: 0,
+        def: 9,
+        spa: 2,
+        spd: 0,
+        spe: 32
+      },
+      moves: ["Blizzard", "Aurora Veil", "Encore", "Protect"]
+    }
+  ],
+  MD252: [
+    {
+      ability: "Cursed Body",
+      nature: "Modest",
+      sps: {
+        hp: 12,
+        atk: 0,
+        def: 1,
+        spa: 20,
+        spd: 1,
+        spe: 32
+      },
+      moves: ["Blizzard", "Shadow Ball", "Aurora Veil", "Protect"]
+    },
+    {
+      ability: "Overgrow",
+      nature: "Modest",
+      sps: {
+        hp: 2,
+        atk: 0,
+        def: 0,
+        spa: 32,
+        spd: 0,
+        spe: 32
+      },
+      moves: ["Protect", "Leaf Storm", "Dragon Pulse", "Earth Power"]
+    },
+    {
+      ability: "Flash Fire",
+      nature: "Modest",
+      sps: {
+        hp: 32,
+        atk: 0,
+        def: 7,
+        spa: 10,
+        spd: 1,
+        spe: 16
+      },
+      moves: ["Protect", "Magma Storm", "Earth Power", "Substitute"]
+    },
+    {
+      ability: "Unaware",
+      nature: "Adamant",
+      sps: {
+        hp: 0,
+        atk: 20,
+        def: 0,
+        spa: 0,
+        spd: 16,
+        spe: 30
+      },
+      moves: ["Protect", "Wave Crash", "Order Up", "Earthquake"]
+    },
+    {
+      ability: "Commander",
+      nature: "Timid",
+      sps: {
+        hp: 0,
+        atk: 0,
+        def: 2,
+        spa: 32,
+        spd: 0,
+        spe: 32
+      },
+      moves: ["Protect", "Muddy Water", "Draco Meteor", "Taunt"]
+    },
+    {
+      ability: "Toxic Debris",
+      nature: "Modest",
+      sps: {
+        hp: 11,
+        atk: 0,
+        def: 17,
+        spa: 10,
+        spd: 1,
+        spe: 27
+      },
+      moves: ["Sludge Bomb", "Power Gem", "Earth Power", "Mortal Spin"]
+    }
+  ],
+  MD251: [
+    {
+      ability: "Cursed Body",
+      nature: "Timid",
+      sps: {
+        hp: 2,
+        atk: 0,
+        def: 0,
+        spa: 32,
+        spd: 0,
+        spe: 32
+      },
+      moves: ["Blizzard", "Shadow Ball", "Aurora Veil", "Protect"]
+    },
+    {
+      ability: "Rough Skin",
+      nature: "Modest",
+      sps: {
+        hp: 2,
+        atk: 0,
+        def: 0,
+        spa: 32,
+        spd: 0,
+        spe: 32
+      },
+      moves: ["Draco Meteor", "Earth Power", "Protect", "Dragon Pulse"]
+    },
+    {
+      ability: "Adaptability",
+      nature: "Adamant",
+      sps: {
+        hp: 4,
+        atk: 31,
+        def: 11,
+        spa: 0,
+        spd: 0,
+        spe: 20
+      },
+      moves: ["Last Respects", "Aqua Jet", "Wave Crash", "Protect"]
+    },
+    {
+      ability: "Ice Body",
+      nature: "Modest",
+      sps: {
+        hp: 32,
+        atk: 0,
+        def: 2,
+        spa: 32,
+        spd: 0,
+        spe: 0
+      },
+      moves: ["Blizzard", "Mirror Coat", "Flash Cannon", "Focus Blast"]
+    },
+    {
+      ability: "Scrappy",
+      nature: "Adamant",
+      sps: {
+        hp: 2,
+        atk: 32,
+        def: 0,
+        spa: 0,
+        spd: 0,
+        spe: 32
+      },
+      moves: ["Last Resort", "Fake Out"]
+    },
+    {
+      ability: "Prankster",
+      nature: "Timid",
+      sps: {
+        hp: 2,
+        atk: 0,
+        def: 0,
+        spa: 32,
+        spd: 0,
+        spe: 32
+      },
+      moves: ["Moonblast", "Tailwind", "Encore", "Protect"]
+    }
+  ],
+  MD250: [
+    {
+      ability: "Cursed Body",
+      nature: "Timid",
+      sps: {
+        hp: 32,
+        atk: 0,
+        def: 1,
+        spa: 0,
+        spd: 9,
+        spe: 24
+      },
+      moves: ["Blizzard", "Shadow Ball", "Aurora Veil", "Protect"]
+    },
+    {
+      ability: "Flash Fire",
+      nature: "Modest",
+      sps: {
+        hp: 19,
+        atk: 0,
+        def: 0,
+        spa: 20,
+        spd: 0,
+        spe: 27
+      },
+      moves: ["Heat Wave", "Earth Power", "Substitute", "Protect"]
+    },
+    {
+      ability: "Grassy Surge",
+      nature: "Adamant",
+      sps: {
+        hp: 24,
+        atk: 25,
+        def: 1,
+        spa: 0,
+        spd: 6,
+        spe: 10
+      },
+      moves: ["Wood Hammer", "High Horsepower", "Grassy Glide", "Fake Out"]
+    },
+    {
+      ability: "Clear Body",
+      nature: "Modest",
+      sps: {
+        hp: 32,
+        atk: 0,
+        def: 12,
+        spa: 20,
+        spd: 0,
+        spe: 2
+      },
+      moves: ["Blizzard", "Thunderbolt", "Ice Beam", "Focus Blast"]
+    },
+    {
+      ability: "Unburden",
+      nature: "Adamant",
+      sps: {
+        hp: 2,
+        atk: 32,
+        def: 0,
+        spa: 0,
+        spd: 0,
+        spe: 32
+      },
+      moves: ["Dire Claw", "Close Combat", "Fake Out", "Protect"]
+    },
+    {
+      ability: "Rough Skin",
+      nature: "Adamant",
+      sps: {
+        hp: 14,
+        atk: 20,
+        def: 0,
+        spa: 0,
+        spd: 0,
+        spe: 32
+      },
+      moves: ["Dragon Claw", "Stomping Tantrum", "Rock Tomb", "Poison Jab"]
     }
   ]
 }
