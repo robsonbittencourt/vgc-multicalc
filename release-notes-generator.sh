@@ -11,7 +11,7 @@ get_recent_tags() {
 get_commits_between_tags() {
   local tag1=$1
   local tag2=$2
-  git log "$tag2".."$tag1" --pretty=format:"%h %H %s"
+  git log "$tag2".."$tag1" --pretty=format:"%h%x1f%H%x1f%s%x1f%(trailers:key=Suggested-by,valueonly,separator=%x2C)"
 }
 
 get_commit_scope() {
@@ -46,7 +46,12 @@ generate_badge_template() {
   local commit_scope=$3
   local badge_color=$4
   local commit_message=$(remove_commit_scope "$5")
-  
+  local suggested_by=$6
+
+  if [ -n "$suggested_by" ]; then
+    commit_message="${commit_message} *(User suggestion)*"
+  fi
+
   echo "| [![Static Badge](https://img.shields.io/badge/${sha_resumido}-${commit_scope}-${badge_color})](https://github.com/robsonbittencourt/vgc-multicalc/commit/${sha}) | ${commit_message} |"
 }
 
@@ -63,10 +68,10 @@ generate_release_notes() {
   local fixes=()
   local chores=()
 
-  while IFS=" " read -r sha_resumido sha commit_message; do
+  while IFS=$'\x1f' read -r sha_resumido sha commit_message suggested_by; do
     commit_scope=$(get_commit_scope "$commit_message")
     badge_color=$(get_badge_color "$commit_scope")
-    badge_line=$(generate_badge_template "$sha_resumido" "$sha" "$commit_scope" "$badge_color" "$commit_message")
+    badge_line=$(generate_badge_template "$sha_resumido" "$sha" "$commit_scope" "$badge_color" "$commit_message" "$suggested_by")
 
     case "$commit_scope" in
       feature) features+=("$badge_line") ;;
