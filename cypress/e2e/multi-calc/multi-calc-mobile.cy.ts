@@ -3,6 +3,7 @@ import { poke } from "@cy-support/e2e"
 import { MOBILE_SUITE, goToTeamVsManyMobile } from "@cy-support/setup"
 import { BottomNav } from "@page-object/bottom-nav"
 import { HeaderMobile } from "@page-object/header-mobile"
+import { KoColumnsMobile } from "@page-object/ko-columns-mobile"
 import { MobileCalcShell } from "@page-object/mobile-calc-shell"
 import { Opponent } from "@page-object/opponent"
 import { PokemonBuildMobile } from "@page-object/pokemon-build-mobile"
@@ -11,6 +12,7 @@ import { TeamsWidget } from "@page-object/teams-widget"
 const build = new PokemonBuildMobile()
 const bottomNav = new BottomNav()
 const headerMobile = new HeaderMobile()
+const koColumns = new KoColumnsMobile()
 const shell = new MobileCalcShell()
 const opponents = new Opponent()
 const teamsWidget = new TeamsWidget()
@@ -240,6 +242,41 @@ describe("Adding an opponent", MOBILE_SUITE, () => {
       shell.opponentCardIsInsideTheViewport(chosen)
       build.nameIs("Charizard")
     })
+  })
+})
+
+describe("Adding an opponent from the Dense view", MOBILE_SUITE, () => {
+  beforeEach(() => {
+    goToTeamVsManyMobile()
+    koColumns.useDenseView()
+  })
+
+  it("Should offer the add button instead of the add card", () => {
+    opponents.addIsHidden()
+    opponents.addButtonIsVisible()
+  })
+
+  it("Should add the opponent and keep the scroll position", () => {
+    shell.scrollToOpponentsHeader()
+    shell.storeScrollPosition("beforeAdding")
+
+    shell.addOpponentFromHeader()
+    build.selectFirstPokemonFromOpenTable().then(chosen => {
+      shell.tableOverlayIsClosed()
+      opponents.existsInDenseView(chosen)
+      shell.scrollPositionIsCloseToTheStored("beforeAdding")
+      build.nameIs("Charizard")
+    })
+  })
+
+  it("Should keep the scroll position when the table is closed without a choice", () => {
+    shell.scrollToOpponentsHeader()
+    shell.storeScrollPosition("beforeAdding")
+
+    shell.addOpponentFromHeader()
+    shell.closePokemonTable()
+
+    shell.scrollPositionIsCloseToTheStored("beforeAdding")
   })
 })
 

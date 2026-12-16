@@ -46,6 +46,31 @@ export class MobileCalcShell extends MobileShell {
     return this
   }
 
+  addOpponentFromHeader(): this {
+    cy.get('[data-cy="add-opponent-pokemon-button"]').click({ force: true })
+    return this
+  }
+
+  scrollToOpponentsHeader(): this {
+    cy.get('[data-cy="add-opponent-pokemon-button"]').scrollIntoView({ offset: { top: -300, left: 0 } })
+    return this
+  }
+
+  storeScrollPosition(alias: string): this {
+    cy.get('[data-cy="scrollable-content"]').invoke("scrollTop").as(alias)
+    return this
+  }
+
+  scrollPositionIsCloseToTheStored(alias: string) {
+    cy.get<number>(`@${alias}`).then(stored => {
+      expect(stored).to.be.greaterThan(0)
+
+      cy.get('[data-cy="scrollable-content"]').should($container => {
+        expect($container[0].scrollTop).to.be.closeTo(stored, 20)
+      })
+    })
+  }
+
   opponentCardIsInsideTheViewport(pokemonName: string) {
     cy.get('[data-cy="scrollable-content"]').then($container => {
       const containerBounds = $container[0].getBoundingClientRect()

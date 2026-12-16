@@ -1,6 +1,8 @@
 <ng-template #calcOptions>
   <app-roll-config [(config)]="rollLevelConfig" [disabled]="rollLocked()" (rollLevelChange)="handleRollLevelChange($event)" />
+</ng-template>
 
+<ng-template #resultToggles>
   <mat-slide-toggle class="order-toggle" [checked]="menuStore.orderByDamage()" [disabled]="menuStore.multiCalcView() === 'dense'" (change)="menuStore.toggleOrderByDamage()" [labelPosition]="'before'">{{ "Order by Damage" | t }}</mat-slide-toggle>
 
   @if (!isAttacker()) {
@@ -12,6 +14,9 @@
 
 <ng-template #actions>
   <button mat-flat-button (click)="exportCalcs()" data-cy="export-calcs-button">{{ "Export Calcs" | t }}</button>
+  @if (canAddTarget()) {
+    <button mat-flat-button [disabled]="addingTarget()" (click)="addPokemonToTargets()" data-cy="add-opponent-pokemon-button">{{ "Add Pokémon" | t }}</button>
+  }
   @if (store.isMyListSource()) {
     <app-import-pokemon-button [singlePokemon]="false" (pokemonImportedEvent)="pokemonImported($event)" />
   }
@@ -41,6 +46,7 @@
     data-cy="pokemon-filter"
     label="Pokémon"
     leftLabel="true"
+    [inputWidth]="sideBySide() ? undefined : '12em'"
     [enableClear]="cardsFilter() !== ''"
     [allValues]="targetPokemonOptions()"
     [value]="cardsFilter()"
@@ -52,7 +58,7 @@
     data-cy="set-filter"
     label="Set"
     leftLabel="true"
-    [inputWidth]="sideBySide() ? undefined : '18em'"
+    [inputWidth]="sideBySide() ? undefined : '12em'"
     [emitOnType]="true"
     [enableClear]="setFilter() !== ''"
     [allValues]="availableSetNames()"
@@ -106,6 +112,7 @@
     @if (calcOptionsOpen()) {
       <div class="calc-options">
         <ng-container [ngTemplateOutlet]="calcOptions" />
+        <ng-container [ngTemplateOutlet]="resultToggles" />
         <div class="boosts">
           <ng-container [ngTemplateOutlet]="boosts" />
         </div>
@@ -114,6 +121,7 @@
   } @else {
     <div class="filters">
       <ng-container [ngTemplateOutlet]="cardFilters" />
+      <ng-container [ngTemplateOutlet]="resultToggles" />
       <ng-container [ngTemplateOutlet]="boosts" />
     </div>
   }

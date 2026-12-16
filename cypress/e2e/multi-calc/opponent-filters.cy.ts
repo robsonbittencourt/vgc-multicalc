@@ -36,16 +36,19 @@ describe("By Pokémon", () => {
     opponents.exists("Aerodactyl")
   })
 
-  it("Should hide the add card while a filter is active", () => {
+  it("Should hide the add card and the add button while a filter is active", () => {
     opponents.addIsVisible()
+    opponents.addButtonIsVisible()
 
     opponents.filterByPokemon("Archaludon")
 
     opponents.addIsHidden()
+    opponents.addButtonIsHidden()
 
     opponents.clearPokemonFilter()
 
     opponents.addIsVisible()
+    opponents.addButtonIsVisible()
   })
 
   it("Should keep the set filter enabled while the Pokémon filter is active", () => {

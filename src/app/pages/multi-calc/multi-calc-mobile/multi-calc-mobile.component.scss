@@ -116,6 +116,12 @@
   margin-top: var(--space-md);
 }
 
+.opponents-header-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
 .opponents-title {
   margin: 0;
   font-size: var(--font-size-lg);

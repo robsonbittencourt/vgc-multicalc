@@ -67,12 +67,14 @@ describe("Meta", () => {
 
     opponents.lengthIs(60)
     opponents.addIsHidden()
+    opponents.addButtonIsHidden()
     opponents.listActionsAreHidden()
 
     opponents.selectSource("My List")
 
     opponents.lengthIs(9)
     opponents.addIsVisible()
+    opponents.addButtonIsVisible()
     opponents.listActionsAreVisible()
   })
 

@@ -9,11 +9,11 @@
   display: flex;
   align-items: center;
   gap: var(--space-lg);
-  margin-top: var(--space-lg);
+  margin-top: var(--space-xl);
 }
 
 .target-pokemon {
-  margin-top: var(--space-lg);
+  margin-top: var(--space-xl);
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(34em, 1fr));
   grid-auto-rows: minmax(16em, 1fr);
@@ -54,12 +54,9 @@
   margin-right: var(--space-xl);
 }
 
+.select-pokemon-filter,
 .select-pokemon-fixed {
   width: auto;
-}
-
-.select-pokemon-filter {
-  width: 17em;
 }
 
 .boost-select {
@@ -105,6 +102,7 @@
 
   .filters {
     flex-wrap: wrap;
+    margin-top: var(--space-lg);
   }
 
   .boosts {
@@ -144,6 +142,11 @@
     align-content: start;
     margin-top: var(--space-xl);
   }
+}
+
+:host(:not(.side-by-side)) app-ko-columns {
+  display: block;
+  padding-top: var(--space-sm);
 }
 
 .header-controls {

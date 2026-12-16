@@ -222,6 +222,7 @@ export class MultiCalcMobileComponent implements OnDestroy {
   pokemonOnEditId = signal<string | null>(null)
   addingPokemon = this.creationFlow.adding
   addingTarget = signal<boolean>(false)
+  private addTargetScrollTop: number | null = null
 
   expandedDefenderIds = signal<Set<string>>(new Set())
 
@@ -694,7 +695,7 @@ export class MultiCalcMobileComponent implements OnDestroy {
       this.addingTarget.set(false)
       this.overlay.close()
       this.pokemonInput?.blur()
-      this.scrollToOpponentCard(newId)
+      this.scrollAfterAddingTarget(newId)
 
       return
     }
@@ -724,6 +725,8 @@ export class MultiCalcMobileComponent implements OnDestroy {
     }
 
     this.overlay.close()
+
+    if (this.addingTarget()) this.restoreAddTargetScroll()
 
     if (this.addingTarget() || this.creationFlow.isCreating()) {
       this.addingTarget.set(false)
@@ -763,7 +766,7 @@ export class MultiCalcMobileComponent implements OnDestroy {
       const newId = this.store.addPokemonToTargets(set.basePokemonName)
       this.addingTarget.set(false)
       this.store.selectCustomSet(newId, set.id)
-      this.scrollToOpponentCard(newId)
+      this.scrollAfterAddingTarget(newId)
 
       return
     }
@@ -782,8 +785,36 @@ export class MultiCalcMobileComponent implements OnDestroy {
   }
 
   addPokemonToTargets() {
+    this.addTargetScrollTop = null
     this.addingTarget.set(true)
     this.overlay.open("pokemon")
+  }
+
+  addPokemonToTargetsFromHeader() {
+    const scrollTop = this.scrollContainer?.nativeElement.scrollTop ?? 0
+
+    this.addPokemonToTargets()
+    this.addTargetScrollTop = scrollTop
+  }
+
+  private scrollAfterAddingTarget(pokemonId: string) {
+    if (this.addTargetScrollTop !== null) {
+      this.restoreAddTargetScroll()
+
+      return
+    }
+
+    this.scrollToOpponentCard(pokemonId)
+  }
+
+  private restoreAddTargetScroll() {
+    const top = this.addTargetScrollTop
+
+    if (top === null) return
+
+    this.addTargetScrollTop = null
+
+    afterNextRender(() => this.scrollContainer?.nativeElement.scrollTo({ top, behavior: "instant" }), { injector: this.injector })
   }
 
   private scrollToOpponentCard(pokemonId: string) {

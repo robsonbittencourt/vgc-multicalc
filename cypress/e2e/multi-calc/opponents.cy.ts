@@ -117,6 +117,35 @@ describe("Edit an opponent", () => {
   })
 })
 
+describe("Add Pokémon button", () => {
+  beforeEach(() => {
+    setUpDefaultTeam()
+    opponents.deleteAll()
+  })
+
+  it("Should add an opponent from the Dense view", () => {
+    opponents.useDenseView()
+    opponents.addButtonIsVisible()
+
+    opponents.addFromButton("Flutter Mane")
+
+    opponents.existsInDenseView("Flutter Mane")
+    opponents.addButtonIsVisible()
+  })
+
+  it("Should add an opponent from the Cards view", () => {
+    opponents.addFromButton("Flutter Mane")
+
+    opponents.exists("Flutter Mane")
+  })
+
+  it("Should disable the button while a Pokémon is being chosen", () => {
+    opponents.clickOnAddButton()
+
+    opponents.addButtonIsDisabled()
+  })
+})
+
 describe("Import while the add card is open", () => {
   beforeEach(() => {
     setUpDefaultTeam()

@@ -313,6 +313,40 @@ export class Opponent {
     cy.get('[data-cy="add-opponent-pokemon"]').should("not.exist")
   }
 
+  addFromButton(pokemonName: string): PokemonBuild {
+    this.clickOnAddButton()
+    const pokemonBuild = new PokemonBuild("your-team")
+    pokemonBuild.selectPokemon(pokemonName)
+    return new PokemonBuild("your-team")
+  }
+
+  clickOnAddButton() {
+    cy.get('[data-cy="add-opponent-pokemon-button"]').click({ force: true })
+  }
+
+  addButtonIsVisible() {
+    cy.get('[data-cy="add-opponent-pokemon-button"]').should("be.visible").and("not.be.disabled")
+  }
+
+  addButtonIsHidden() {
+    cy.get('[data-cy="add-opponent-pokemon-button"]').should("not.exist")
+  }
+
+  addButtonIsDisabled() {
+    cy.get('[data-cy="add-opponent-pokemon-button"]').should("be.disabled")
+  }
+
+  useDenseView(): this {
+    cy.get('[data-cy="multi-calc-view-dense"]').click({ force: true })
+    cy.get('[data-cy="ko-columns"]').should("exist")
+
+    return this
+  }
+
+  existsInDenseView(pokemonName: string) {
+    cy.get(`[data-cy="ko-pokemon-${pokemonName}"]`).should("exist")
+  }
+
   isShowingAttackers() {
     cy.get('[data-cy="opponent-widget"]').should("contain.text", "Opponent Attackers")
   }

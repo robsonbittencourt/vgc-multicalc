@@ -113,7 +113,12 @@
       @if (!selectPokemonActive()) {
         <div class="opponents-header">
           <h2 class="opponents-title">{{ "Opponents" | t }}</h2>
-          <app-segmented-control dense surface="widget" [ariaLabel]="'View' | t" data-cy="multi-calc-view" [options]="viewOptions" [value]="menuStore.multiCalcMobileView()" (valueChange)="menuStore.setMultiCalcMobileView($event)" />
+          <div class="opponents-header-actions">
+            @if (canAddTarget()) {
+              <button mat-flat-button (click)="addPokemonToTargetsFromHeader()" data-cy="add-opponent-pokemon-button">{{ "Add Pokémon" | t }}</button>
+            }
+            <app-segmented-control dense surface="widget" [ariaLabel]="'View' | t" data-cy="multi-calc-view" [options]="viewOptions" [value]="menuStore.multiCalcMobileView()" (valueChange)="menuStore.setMultiCalcMobileView($event)" />
+          </div>
         </div>
       }
 
@@ -145,7 +150,7 @@
       }
 
       @if (!selectPokemonActive()) {
-        @if (canAddTarget()) {
+        @if (canAddTarget() && menuStore.multiCalcMobileView() === "cards") {
           <app-add-pokemon-card (pokemonAddedToTeam)="addPokemonToTargets()" />
         }
 
