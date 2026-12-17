@@ -158,6 +158,38 @@ describe("Times used in a row with Draco Meteor", MOBILE_SUITE, () => {
   })
 })
 
+describe("Metronome use with Shadow Ball", MOBILE_SUITE, () => {
+  beforeEach(() => {
+    goToSimpleCalcMobile()
+    build.activateRightPokemon()
+    build.importPokemon(poke["incineroar"])
+    build.activateLeftPokemon()
+    build.importPokemon(poke["dragapult-draco-meteor"])
+    build.openItemTable()
+    build.selectItemFromTable("Metronome")
+    build.itemIs("Metronome")
+    build.activateMoveChip(2)
+  })
+
+  it("Should show the Metronome use for a move without other options", () => {
+    build.useInARowIsVisible()
+    opponents.get("Incineroar").damageIs(14.4, 16.9)
+  })
+
+  it("Should boost the fourth use in a row by 1.6x", () => {
+    build.useInARow(4)
+
+    opponents.get("Incineroar").damageIs(22.8, 26.8)
+    opponents.get("Incineroar").descriptionContains("Metronome (1.6x) Dragapult Shadow Ball")
+  })
+
+  it("Should hide the Metronome use for a status move", () => {
+    build.activateMoveChip(4)
+
+    build.useInARowIsHidden()
+  })
+})
+
 describe("Last move failed with Stomping Tantrum", MOBILE_SUITE, () => {
   beforeEach(() => {
     goToSimpleCalcMobile()

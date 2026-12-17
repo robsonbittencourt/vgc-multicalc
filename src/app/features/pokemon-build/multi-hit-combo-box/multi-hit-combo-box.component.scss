@@ -15,6 +15,10 @@
   width: 100%;
 }
 
+.toggle-field + .toggle-field {
+  margin-top: var(--space-sm);
+}
+
 .toggle-field-row {
   flex-direction: row;
   align-items: center;

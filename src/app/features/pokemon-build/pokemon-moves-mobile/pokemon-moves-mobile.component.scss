@@ -75,6 +75,10 @@
   }
 }
 
+.hits-input-only:not(:has(app-multi-hit-combo-box > *)) {
+  display: none;
+}
+
 :host ::ng-deep .mat-mdc-standard-chip {
   min-height: 28px !important;
 

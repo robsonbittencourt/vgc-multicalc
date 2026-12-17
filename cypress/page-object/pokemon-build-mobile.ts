@@ -363,6 +363,19 @@ export class PokemonBuildMobile {
     cy.get('[data-cy="times-used"]').should("not.exist")
   }
 
+  useInARow(useInARow: number): PokemonBuildMobile {
+    cy.get(`[data-cy="use-in-a-row-${useInARow}"]`).find("button").click({ force: true })
+    return this
+  }
+
+  useInARowIsVisible() {
+    cy.get('[data-cy="use-in-a-row"]').should("be.visible")
+  }
+
+  useInARowIsHidden() {
+    cy.get('[data-cy="use-in-a-row"]').should("not.exist")
+  }
+
   hitsSelectIsVisible() {
     cy.get('[data-cy="hits-taken"]').should("exist")
   }
