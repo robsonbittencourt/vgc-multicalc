@@ -3,12 +3,12 @@ on:
   workflow_dispatch:
 
 env:
-  NODE_VERSION: "24.21.0"
+  NODE_VERSION: "26.15.1"
 
 jobs:
   deploy:
     name: Deploy Main Branch
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     permissions:
       contents: read
       id-token: write
@@ -28,7 +28,7 @@ jobs:
         run: git checkout $(git tag --sort=-creatordate | head -n 1)
 
       - name: Setup Node.js
-        uses: actions/setup-node@v7.0.0
+        uses: actions/setup-node@v7.2.0
         with:
           node-version: ${{ env.NODE_VERSION }}
           cache: "npm"
@@ -40,7 +40,7 @@ jobs:
         run: npm run build
 
       - name: Configure AWS credentials
-        uses: aws-actions/configure-aws-credentials@v6.3.0
+        uses: aws-actions/configure-aws-credentials@v6.3.3
         with:
           role-to-assume: ${{ env.AWS_DEPLOY_ROLE }}
           aws-region: ${{ env.AWS_REGION }}

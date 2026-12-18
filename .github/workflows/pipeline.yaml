@@ -8,18 +8,18 @@ on:
       - "**"
 
 env:
-  NODE_VERSION: "24.21.0"
+  NODE_VERSION: "26.15.1"
 
 jobs:
   build:
     name: Build
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7.0.1
 
       - name: Setup Node.js
-        uses: actions/setup-node@v7.0.0
+        uses: actions/setup-node@v7.2.0
         with:
           node-version: ${{ env.NODE_VERSION }}
           cache: "npm"
@@ -31,7 +31,7 @@ jobs:
         run: npm run build
 
       - name: Upload site build
-        uses: actions/upload-artifact@v7.0.1
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: site-dist
           path: ./dist/browser
@@ -40,13 +40,13 @@ jobs:
 
   unit-tests:
     name: Unit Tests
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7.0.1
 
       - name: Setup Node.js
-        uses: actions/setup-node@v7.0.0
+        uses: actions/setup-node@v7.2.0
         with:
           node-version: ${{ env.NODE_VERSION }}
           cache: "npm"
@@ -58,7 +58,7 @@ jobs:
         run: npm run test-coverage
 
       - name: Upload build artifacts
-        uses: actions/upload-artifact@v7.0.1
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: coverage-reports
           path: |
@@ -67,13 +67,13 @@ jobs:
 
   lint:
     name: Lint
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7.0.1
 
       - name: Setup Node.js
-        uses: actions/setup-node@v7.0.0
+        uses: actions/setup-node@v7.2.0
         with:
           node-version: ${{ env.NODE_VERSION }}
           cache: "npm"
@@ -86,7 +86,7 @@ jobs:
 
   e2e-tests:
     name: E2E Tests (${{ matrix.shard }}/6)
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     needs:
       - build
       - unit-tests
@@ -101,13 +101,13 @@ jobs:
         uses: actions/checkout@v7.0.1
 
       - name: Download site build
-        uses: actions/download-artifact@v8.0.1
+        uses: actions/download-artifact@v8.0.2
         with:
           name: site-dist
           path: ./dist/browser
 
       - name: Setup Node.js
-        uses: actions/setup-node@v7.0.0
+        uses: actions/setup-node@v7.2.0
         with:
           node-version: ${{ env.NODE_VERSION }}
           cache: "npm"
@@ -126,7 +126,7 @@ jobs:
         run: echo "specs=$(node cypress/scripts/split-specs.mjs ${{ matrix.shard }} 6)" >> "$GITHUB_OUTPUT"
 
       - name: Cypress run
-        uses: cypress-io/github-action@v7.4.6
+        uses: cypress-io/github-action@v7.4.11
         with:
           install: false
           spec: ${{ steps.split.outputs.specs }}
@@ -136,7 +136,7 @@ jobs:
 
   deploy:
     name: Deploy
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     if: github.ref == 'refs/heads/main'
     needs: e2e-tests
     permissions:
@@ -155,13 +155,13 @@ jobs:
           fetch-depth: 0
 
       - name: Download site build
-        uses: actions/download-artifact@v8.0.1
+        uses: actions/download-artifact@v8.0.2
         with:
           name: site-dist
           path: ./dist/browser
 
       - name: Configure AWS credentials
-        uses: aws-actions/configure-aws-credentials@v6.3.0
+        uses: aws-actions/configure-aws-credentials@v6.3.3
         with:
           role-to-assume: ${{ env.AWS_DEPLOY_ROLE }}
           aws-region: ${{ env.AWS_REGION }}
@@ -171,7 +171,7 @@ jobs:
 
   release:
     name: Release
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     if: github.ref == 'refs/heads/main'
     needs: deploy
     permissions:
@@ -209,7 +209,7 @@ jobs:
 
   sonarqube:
     name: SonarQube
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     if: github.ref == 'refs/heads/main'
     needs: deploy
 
@@ -219,12 +219,12 @@ jobs:
           fetch-depth: 0
 
       - name: Download Coverage Reports
-        uses: actions/download-artifact@v8.0.1
+        uses: actions/download-artifact@v8.0.2
         with:
           name: coverage-reports
 
       - name: SonarQube Scan
-        uses: SonarSource/sonarqube-scan-action@v8.3.0
+        uses: SonarSource/sonarqube-scan-action@v9.0.0
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
