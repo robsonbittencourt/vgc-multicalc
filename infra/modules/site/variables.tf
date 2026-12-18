@@ -47,3 +47,8 @@ variable "access_logs" {
   type    = bool
   default = false
 }
+
+variable "noindex" {
+  type    = bool
+  default = false
+}

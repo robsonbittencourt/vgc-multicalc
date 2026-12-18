@@ -11,6 +11,7 @@ module "site" {
   prerender_routes_file    = "${path.module}/../../prerender-routes.txt"
   pastes                   = module.pastes.origins
   access_logs              = true
+  noindex                  = true
 }
 
 module "pastes" {

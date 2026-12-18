@@ -46,6 +46,21 @@ locals {
   ]
 }
 
+resource "aws_cloudfront_response_headers_policy" "noindex" {
+  count = var.noindex ? 1 : 0
+
+  name    = "${var.name_prefix}-noindex"
+  comment = "Keeps search engines from indexing this environment"
+
+  custom_headers_config {
+    items {
+      header   = "X-Robots-Tag"
+      value    = "noindex, nofollow"
+      override = true
+    }
+  }
+}
+
 data "aws_cloudfront_cache_policy" "caching_disabled" {
   name = "Managed-CachingDisabled"
 }
@@ -156,6 +171,8 @@ resource "aws_cloudfront_distribution" "site" {
     compress               = true
     cache_policy_id        = aws_cloudfront_cache_policy.site.id
 
+    response_headers_policy_id = var.noindex ? aws_cloudfront_response_headers_policy.noindex[0].id : null
+
     function_association {
       event_type   = "viewer-request"
       function_arn = aws_cloudfront_function.viewer_request.arn
@@ -174,6 +191,8 @@ resource "aws_cloudfront_distribution" "site" {
       compress                 = true
       cache_policy_id          = ordered_cache_behavior.value.cache_policy_id
       origin_request_policy_id = ordered_cache_behavior.value.origin_request_policy_id
+
+      response_headers_policy_id = var.noindex ? aws_cloudfront_response_headers_policy.noindex[0].id : null
     }
   }
 
