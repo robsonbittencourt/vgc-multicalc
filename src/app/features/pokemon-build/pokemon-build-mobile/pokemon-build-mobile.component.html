@@ -127,7 +127,7 @@
           <app-sp-slider [pokemonId]="pokemonId()" [modifiedStat]="modifiedSpd()" [hasModifiedStat]="hasModifiedStat()" [sp]="pokemon().sps.spd" [isOptimized]="optimizer.isSpdOptimized()" stat="spd" [reduced]="true" />
         }
         <app-sp-slider [pokemonId]="pokemonId()" [modifiedStat]="modifiedSpe()" [hasModifiedStat]="hasModifiedStat()" [sp]="pokemon().sps.spe" stat="spe" [reduced]="true" />
-        @if (!onlySpeed() && !hideEvsSpsToggleAndClear()) {
+        @if (!onlySpeed()) {
           <div class="remaining-sps">
             <div class="bst-info">
               <div class="remaining-label">{{ "BST" | t }}</div>

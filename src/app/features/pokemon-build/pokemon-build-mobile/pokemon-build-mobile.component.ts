@@ -81,7 +81,6 @@ export class PokemonBuildMobileComponent {
   isRightSide = input<boolean>(false)
   onlySpeed = input<boolean>(false)
   hideEvs = input<boolean>(false)
-  hideEvsSpsToggleAndClear = input<boolean>(false)
   hideMoves = input<boolean>(false)
   editingMoves = input<boolean>(false)
   stickyMoves = input<boolean>(false)
