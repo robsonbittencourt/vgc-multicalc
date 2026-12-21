@@ -182,12 +182,12 @@ export function getOwnBasePower(ctx: OwnBasePowerContext): number {
 }
 
 export function applyTeraBasePowerFloor(ctx: BasePowerContext, basePower: number): number {
-  const { attacker, move, description } = ctx
+  const { attacker, move, description, hit } = ctx
   const teraType = attacker.teraType
 
   if (!teraType || basePower >= 60) return basePower
 
-  const teraStab = teraType === "Stellar" ? move.isStellarFirstUse : move.type === teraType && attacker.hasType(teraType)
+  const teraStab = teraType === "Stellar" ? stellarStillBoosts(attacker, move, hit) : move.type === teraType && attacker.hasType(teraType)
 
   if (teraStab && !move.moveData.multihit && move.priority <= 0 && !hasVariableBasePower(move)) {
     description.moveBP = 60
@@ -196,6 +196,12 @@ export function applyTeraBasePowerFloor(ctx: BasePowerContext, basePower: number
   }
 
   return basePower
+}
+
+function stellarStillBoosts(attacker: Pokemon, move: Move, hit: number): boolean {
+  if (attacker.named("Terapagos-Stellar")) return true
+
+  return move.isStellarFirstUse && hit === 1 && !move.isParentalBondChild
 }
 
 function hasVariableBasePower(move: Move): boolean {
