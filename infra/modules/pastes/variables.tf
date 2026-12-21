@@ -36,6 +36,11 @@ variable "create_paste_concurrency" {
   default = 2
 }
 
+variable "tweet_images_concurrency" {
+  type    = number
+  default = 2
+}
+
 variable "paste_page_concurrency" {
   type    = number
   default = 5

@@ -1,11 +1,13 @@
 import { NoopScrollStrategy } from "@angular/cdk/overlay"
 import { Component, inject, input, output } from "@angular/core"
 import { MatButton } from "@angular/material/button"
-import { MatDialog } from "@angular/material/dialog"
+import { MatDialog, MatDialogRef } from "@angular/material/dialog"
 import { MatIcon } from "@angular/material/icon"
 import { ImportModalComponent } from "@features/modals/import-modal/import-modal.component"
 import { importWarningMessage, validateImport } from "@store/user-data/import-validation"
 import { Pokemon } from "@multicalc/model"
+import { DeviceDetectorService } from "@app/services/device-detector.service"
+import { BackNavigationService } from "@app/services/back-navigation.service"
 import { SnackbarService } from "@app/services/snackbar.service"
 import { TranslatePipe } from "@shared/localize/translate.pipe"
 
@@ -26,21 +28,42 @@ export class ImportPokemonButtonComponent {
 
   private dialog = inject(MatDialog)
   private snackBar = inject(SnackbarService)
+  private deviceDetector = inject(DeviceDetectorService)
+  private backNavigation = inject(BackNavigationService)
 
   importPokemon() {
-    const placeholder = this.singlePokemon() ? "Pokémon build in text format" : "PokePaste/VR Pastes link or team in text format"
+    const isDesktop = this.deviceDetector.isDesktop()
+    const layout = isDesktop ? { position: { top: "2em" }, maxWidth: "95vw" } : { width: "100vw", maxWidth: "100vw", height: "100dvh", closeOnNavigation: false, panelClass: "import-overlay" }
 
     const dialogRef = this.dialog.open(ImportModalComponent, {
-      data: { placeholder },
-      position: { top: "2em" },
-      autoFocus: false,
+      data: { placeholder: "Pokémon build in text format", acceptsImage: !this.singlePokemon() },
+      ...layout,
+      autoFocus: isDesktop && this.singlePokemon() ? "textarea" : false,
       scrollStrategy: new NoopScrollStrategy()
     })
+
+    if (!isDesktop) this.closeOnBack(dialogRef)
 
     dialogRef.afterClosed().subscribe(result => {
       if (!result?.pokemon) return
 
       this.handleImport(result.name, result.pokemon)
+    })
+  }
+
+  private closeOnBack(dialogRef: MatDialogRef<ImportModalComponent>) {
+    let closedByHistory = false
+
+    this.backNavigation.push({
+      kind: "overlay",
+      close: () => {
+        closedByHistory = true
+        dialogRef.close()
+      }
+    })
+
+    dialogRef.afterClosed().subscribe(() => {
+      if (!closedByHistory) this.backNavigation.pop()
     })
   }
 

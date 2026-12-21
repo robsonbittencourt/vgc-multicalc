@@ -148,7 +148,7 @@ export class TeamsService {
     }
 
     if (!isMobile) {
-      this.snackBar.open("Team imported from PokePaste")
+      this.snackBar.open("Team imported")
     }
 
     return {

@@ -239,7 +239,7 @@ describe("TeamsService", () => {
       expect(store.teams()[1].name).toBe("Team 2")
       expect(result.activePokemonId).toBe(store.teams()[1].teamMembers[0].pokemon.id)
       expect(result.teamIndex).toBe(1)
-      expect(snackBar.open).toHaveBeenCalledWith("Team imported from PokePaste")
+      expect(snackBar.open).toHaveBeenCalledWith("Team imported")
     })
 
     it("should use the provided team name when importing on desktop", () => {

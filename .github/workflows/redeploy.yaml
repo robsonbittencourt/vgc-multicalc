@@ -12,6 +12,7 @@ jobs:
     permissions:
       contents: read
       id-token: write
+      packages: read
     env:
       AWS_REGION: ${{ vars.AWS_REGION }}
       AWS_DEPLOY_ROLE: ${{ vars.AWS_DEPLOY_ROLE }}
@@ -32,9 +33,16 @@ jobs:
         with:
           node-version: ${{ env.NODE_VERSION }}
           cache: "npm"
+          registry-url: "https://npm.pkg.github.com"
+          scope: "@robsonbittencourt"
 
       - name: Install dependencies
         run: npm ci
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Check the optional packages were installed
+        run: node -e 'Object.keys(require("./package.json").optionalDependencies ?? {}).forEach(name => fs.accessSync(`node_modules/${name}`))'
 
       - name: Build project
         run: npm run build

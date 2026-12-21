@@ -1,14 +1,65 @@
-<div>
-  <h2 mat-dialog-title>{{ "Import" | t }}</h2>
-  <mat-dialog-content class="mat-typography">
-    <textarea class="import-textarea" [class.invalid]="errorMessage()" [placeholder]="placeholder | t" [(ngModel)]="content" (ngModelChange)="errorMessage.set('')" data-cy="import-paste-textarea"></textarea>
-    @if (errorMessage()) {
-      <p class="import-error" data-cy="import-error">{{ errorMessage() | t }}</p>
+@if (isFullScreen) {
+  <div class="import-screen">
+    <header class="import-screen-header">
+      <h2 class="import-screen-title">{{ "Import" | t }}</h2>
+      <app-close-table-button mat-dialog-close data-cy="import-close" />
+    </header>
+    @if (data.acceptsImage) {
+      <app-segmented-control [ariaLabel]="'Import' | t" data-cy="import-mode" [options]="modeOptions" [value]="mode()" (valueChange)="showMode($event)" />
     }
-  </mat-dialog-content>
-  <mat-dialog-actions align="end">
-    <app-segmented-control class="import-sps-toggle" [ariaLabel]="'Stat point unit' | t" data-cy="import-sps-evs-toggle" [options]="pointsModeOptions" [(value)]="useSpsMode" />
-    <button mat-flat-button mat-dialog-close>{{ "Cancel" | t }}</button>
-    <button mat-flat-button [disabled]="!content" (click)="import()" data-cy="confirm-import">{{ "Import" | t }}</button>
-  </mat-dialog-actions>
-</div>
+    @if (mode() === "paste") {
+      <ng-container [ngTemplateOutlet]="pointsMode" />
+      <ng-container [ngTemplateOutlet]="pasteText" />
+    } @else {
+      <app-team-image-panel compact (imagesChosen)="chooseImages($event)" (imagesPasted)="readImages($event)" (postPasted)="readPost($event)" />
+      @if (content()) {
+        <ng-container [ngTemplateOutlet]="pasteText" />
+      }
+    }
+    <button mat-flat-button class="import-screen-confirm" [disabled]="!content() || teamImage.reading()" (click)="import()" data-cy="confirm-import">{{ "Import" | t }}</button>
+  </div>
+} @else {
+  <div>
+    <h2 mat-dialog-title>{{ "Import" | t }}</h2>
+    <mat-dialog-content class="mat-typography" [class.side-by-side]="isSideBySide">
+      <div class="import-text">
+        @if (isSideBySide) {
+          <div class="import-text-header">
+            <h3 class="import-text-title">{{ "Paste" | t }}</h3>
+            <ng-container [ngTemplateOutlet]="pointsMode" />
+          </div>
+          <p class="import-text-call">{{ "Paste a link or the team in text format" | t }}</p>
+        }
+        <ng-container [ngTemplateOutlet]="pasteText" />
+      </div>
+      @if (isSideBySide) {
+        <app-team-image-panel (imagesChosen)="chooseImages($event)" (imagesPasted)="readImages($event)" (postPasted)="readPost($event)" />
+      }
+    </mat-dialog-content>
+    <mat-dialog-actions align="end">
+      @if (!isSideBySide) {
+        <ng-container [ngTemplateOutlet]="pointsMode" />
+      }
+      <button mat-flat-button mat-dialog-close data-cy="import-cancel">{{ "Cancel" | t }}</button>
+      <button mat-flat-button [disabled]="!content() || teamImage.reading()" (click)="import()" data-cy="confirm-import">{{ "Import" | t }}</button>
+    </mat-dialog-actions>
+  </div>
+}
+
+<ng-template #pasteText>
+  <textarea
+    class="import-textarea"
+    [class.invalid]="errorMessage()"
+    [placeholder]="data.acceptsImage ? pasteExample : (placeholder | t)"
+    [readonly]="teamImage.reading()"
+    [ngModel]="content()"
+    (ngModelChange)="changeContent($event)"
+    data-cy="import-paste-textarea"></textarea>
+  @if (errorMessage()) {
+    <p class="import-error" data-cy="import-error">{{ errorMessage() | t }}</p>
+  }
+</ng-template>
+
+<ng-template #pointsMode>
+  <app-segmented-control class="import-sps-toggle" [ariaLabel]="'Stat point unit' | t" data-cy="import-sps-evs-toggle" [options]="pointsModeOptions" [(value)]="useSpsMode" />
+</ng-template>

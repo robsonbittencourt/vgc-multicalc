@@ -61,8 +61,51 @@ export class ImportModal {
     return this
   }
 
+  chooseImages(...paths: string[]): ImportModal {
+    cy.get('[data-cy="import-image-input"]').selectFile(paths, { force: true })
+    return this
+  }
+
+  postHasImages(user: string, id: string, images: string[]): ImportModal {
+    cy.intercept("GET", `/api/tweets/${user}/${id}`, { statusCode: 200, body: { images } }).as("postImages")
+    return this
+  }
+
+  pasteImageOnWindow(path: string): ImportModal {
+    cy.readFile(path, null).then((content: Uint8Array) => {
+      cy.document().then(({ defaultView, activeElement, body }) => {
+        const { DataTransfer, File, ClipboardEvent } = defaultView as Window & typeof globalThis
+        const clipboardData = new DataTransfer()
+        clipboardData.items.add(new File([new Uint8Array(content)], "team.webp", { type: "image/webp" }))
+        ;(activeElement ?? body).dispatchEvent(new ClipboardEvent("paste", { clipboardData, bubbles: true, cancelable: true }))
+      })
+    })
+
+    return this
+  }
+
+  imageErrorIs(message: string): ImportModal {
+    cy.get('[data-cy="import-image-error"]', { timeout: 60000 }).should("contain.text", message)
+    return this
+  }
+
+  readPostLink(link: string): ImportModal {
+    cy.get('[data-cy="import-replica-field"]').type(`${link}{enter}`, { force: true, delay: 0 })
+    return this
+  }
+
+  pasteIs(paste: string): ImportModal {
+    cy.get('[data-cy="import-paste-textarea"]', { timeout: 60000 }).should("have.value", paste)
+    return this
+  }
+
+  imagePreviewsAre(count: number): ImportModal {
+    cy.get('[data-cy="import-image-preview"]').should("have.length", count)
+    return this
+  }
+
   cancel(): ImportModal {
-    cy.get('[data-cy="import-paste-textarea"]').parents(".mat-mdc-dialog-container").find("button").contains("Cancel").click({ force: true })
+    cy.get('[data-cy="import-cancel"], [data-cy="import-close"]').click({ force: true })
     return this
   }
 }

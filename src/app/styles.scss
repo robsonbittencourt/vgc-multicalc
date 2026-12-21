@@ -502,11 +502,15 @@ html:has(.export-paste-dialog) {
   }
 }
 
-html:has(.create-paste-overlay) {
+html:has(.create-paste-overlay),
+html:has(.import-overlay),
+html:has(.image-viewer-overlay) {
   overflow: hidden;
 }
 
-.create-paste-overlay {
+.create-paste-overlay,
+.import-overlay,
+.image-viewer-overlay {
   .mat-mdc-dialog-container {
     --mat-dialog-container-color: var(--background);
   }

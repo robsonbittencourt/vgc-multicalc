@@ -17,7 +17,8 @@
       "@multicalc/*": ["./src/domain/multicalc/*"],
       "@calc": ["./src/domain/calc/index.ts"],
       "@calc/*": ["./src/domain/calc/*"],
-      "@store/*": ["./src/app/store/*"]
+      "@store/*": ["./src/app/store/*"],
+      "@ocr": ["./node_modules/@robsonbittencourt/champions-ocr", "./src/app/features/team-image/ocr-unavailable.ts"]
     },
     "outDir": "./dist/out-tsc",
     "forceConsistentCasingInFileNames": true,

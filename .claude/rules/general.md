@@ -57,6 +57,8 @@ src/
     └── data/           # Reference game data — base layer (@data)
 ```
 
+Reading a team from an image comes from the private `@robsonbittencourt/champions-ocr` package, an optional dependency. Import it only through `@ocr`, which falls back to `src/app/features/team-image/ocr-unavailable.ts` when the package is not installed (forks without access); the domain never imports it.
+
 ## Mobile Screens
 
 Every mobile calc screen is built on `MobileCalcShellComponent` (`@shared/mobile-calc-shell`).

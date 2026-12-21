@@ -62,7 +62,23 @@ module.exports = tseslint.config(
               group: ["../*"]
             },
             {
-              group: ["@app/*", "@shared/*", "@layout/*", "@features/*", "@pages/*", "@configuration/*", "@store/*", "@multicalc/*", "@calc-bridge", "@calc-bridge/*", "@pokemon-repository", "@pokemon-repository/*"],
+              group: [
+                "@app/*",
+                "@shared/*",
+                "@layout/*",
+                "@features/*",
+                "@pages/*",
+                "@configuration/*",
+                "@store/*",
+                "@ocr",
+                "@robsonbittencourt/champions-ocr",
+                "@robsonbittencourt/champions-ocr/*",
+                "@multicalc/*",
+                "@calc-bridge",
+                "@calc-bridge/*",
+                "@pokemon-repository",
+                "@pokemon-repository/*"
+              ],
               message: "calc is the pure engine: it must not import from the domain (@multicalc), the calc-bridge/pokemon-repository, or the webapp/UI layer. It may only depend on @data (infra) and itself."
             }
           ]
@@ -78,7 +94,7 @@ module.exports = tseslint.config(
         {
           patterns: [
             {
-              group: ["@app/*", "@shared/*", "@layout/*", "@features/*", "@pages/*", "@configuration/*", "@store/*"],
+              group: ["@app/*", "@shared/*", "@layout/*", "@features/*", "@pages/*", "@configuration/*", "@store/*", "@ocr", "@robsonbittencourt/champions-ocr", "@robsonbittencourt/champions-ocr/*"],
               message: "multicalc is domain-only: it must not import from the webapp/UI layer. The domain receives data as arguments."
             },
             {
@@ -98,7 +114,25 @@ module.exports = tseslint.config(
         {
           patterns: [
             {
-              group: ["@app/*", "@shared/*", "@layout/*", "@features/*", "@pages/*", "@configuration/*", "@store/*", "@multicalc/*", "@calc", "@calc/*", "@calc-bridge", "@calc-bridge/*", "@pokemon-repository", "@pokemon-repository/*"],
+              group: [
+                "@app/*",
+                "@shared/*",
+                "@layout/*",
+                "@features/*",
+                "@pages/*",
+                "@configuration/*",
+                "@store/*",
+                "@ocr",
+                "@robsonbittencourt/champions-ocr",
+                "@robsonbittencourt/champions-ocr/*",
+                "@multicalc/*",
+                "@calc",
+                "@calc/*",
+                "@calc-bridge",
+                "@calc-bridge/*",
+                "@pokemon-repository",
+                "@pokemon-repository/*"
+              ],
               message: "data is the lowest layer (infra / static data): it must not import from calc, the domain (@multicalc), the calc-bridge/pokemon-repository, or the webapp. Dependencies point downward only; data depends on nothing but itself."
             }
           ]
@@ -127,6 +161,10 @@ module.exports = tseslint.config(
                 "@pokemon-repository/*"
               ],
               message: "Import from the module's public barrel (e.g. @multicalc/model, @calc-bridge, @pokemon-repository) instead of reaching into its internals."
+            },
+            {
+              group: ["@robsonbittencourt/champions-ocr", "@robsonbittencourt/champions-ocr/*"],
+              message: "Import from @ocr: it falls back to ocr-unavailable.ts when the private package is not installed."
             }
           ]
         }

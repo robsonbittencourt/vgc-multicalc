@@ -1,0 +1,135 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  width: 27em;
+}
+
+.title,
+.call,
+.hint,
+.slot,
+.note,
+.error {
+  margin: 0;
+}
+
+.title {
+  font-size: inherit;
+  line-height: var(--control-height);
+  font-weight: bold;
+}
+
+.call {
+  font-size: var(--font-size-xl);
+  font-weight: 500;
+}
+
+.replica-field {
+  flex-shrink: 0;
+  box-sizing: border-box;
+  width: 100%;
+  padding: var(--space-sm);
+  border: 1px solid var(--input-border);
+  border-radius: var(--radius-sm);
+  background-color: var(--widget-background);
+  color: var(--text);
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.replica-field:empty::before {
+  content: attr(data-placeholder);
+  color: var(--text-muted);
+  pointer-events: none;
+}
+
+:host(.compact) .replica-field {
+  font-size: 16px;
+}
+
+.slots {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+:host(.compact) {
+  width: auto;
+}
+
+:host(.compact) .slots {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-sm);
+}
+
+.slot {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.screen {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background-color: var(--widget-background);
+}
+
+.view {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: zoom-in;
+}
+
+.view:disabled {
+  cursor: progress;
+}
+
+.screen img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.status {
+  position: absolute;
+  inset: auto 0 0 auto;
+  padding: var(--space-xs) var(--space-sm);
+  background-color: var(--widget-background);
+  color: var(--text);
+}
+
+.loading {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  background-color: var(--scrim);
+  color: var(--primary-contrast);
+  --mat-progress-spinner-active-indicator-color: var(--primary-contrast);
+}
+
+.note {
+  font-size: var(--font-size-sm);
+}
+
+.error {
+  white-space: pre-line;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}

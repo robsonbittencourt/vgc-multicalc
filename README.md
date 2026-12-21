@@ -197,3 +197,5 @@ Contributions are welcome. Feel free to submit a PR or open an issue. If you hav
 ## :book: License
 
 This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for details.
+
+The MIT License does not cover reading a team from an image. That feature comes from `@robsonbittencourt/champions-ocr`, a separate proprietary package that is not open source; its code and build output may not be copied, modified or redistributed. Without access to it the project still installs and builds; only reading images is unavailable.

@@ -1,0 +1,62 @@
+@if (!compact()) {
+  <h3 class="title">{{ "Replica Team" | t }}</h3>
+}
+<p class="call">{{ "From a team screen in Pokémon Champions" | t }}</p>
+@if (!compact()) {
+  <p class="hint">{{ "Paste with {shortcut}, drag it here or choose the images" | t: { shortcut: pasteShortcut } }}</p>
+  <p class="hint" data-cy="import-image-hint">{{ "Both tabs can be in the same image" | t }}</p>
+}
+
+<div
+  class="replica-field"
+  role="textbox"
+  enterkeyhint="go"
+  autocapitalize="off"
+  spellcheck="false"
+  [attr.contenteditable]="!teamImage.reading()"
+  [attr.aria-label]="'Paste the screenshot or the X post link' | t"
+  [attr.data-placeholder]="'Paste the screenshot or the X post link' | t"
+  (focus)="teamImage.prepare()"
+  (paste)="pasteIntoField($event)"
+  (input)="fieldChanged($event)"
+  (keydown.enter)="submitField($event, replicaField)"
+  #replicaField
+  data-cy="import-replica-field"></div>
+
+@if (teamImage.error()) {
+  <p class="error" role="alert" data-cy="import-image-error">{{ teamImage.error() }}</p>
+}
+
+<input #imageInput type="file" accept="image/*" multiple hidden (change)="imagesChosen.emit(imageInput)" data-cy="import-image-input" />
+<div class="actions">
+  <button mat-flat-button [disabled]="teamImage.reading()" (click)="openImages(imageInput)" data-cy="import-image">{{ (teamImage.reading() ? "Reading Image" : "Choose Images") | t }}</button>
+</div>
+
+<div class="slots">
+  @for (slot of slots; track slot.tab) {
+    <figure class="slot" [attr.data-cy]="'import-image-' + slot.tab">
+      <figcaption>{{ slot.label | t }}</figcaption>
+      <div class="screen">
+        @if (teamImage.tabs()[slot.tab]; as image) {
+          <button type="button" class="view" [disabled]="teamImage.reading()" [attr.aria-label]="'Open' | t" (click)="view(image.preview)">
+            <img [src]="image.preview" alt="" data-cy="import-image-preview" />
+          </button>
+        } @else {
+          <img [src]="slot.example" alt="" data-cy="import-image-example" />
+        }
+
+        @if (isLoading(slot.tab)) {
+          <span class="loading" data-cy="import-image-reading">
+            <mat-spinner [diameter]="32" />
+            {{ "Reading Image" | t }}
+          </span>
+        } @else if (!teamImage.tabs()[slot.tab]) {
+          <span class="status">{{ "Example" | t }}</span>
+        }
+      </div>
+      @if (slot.note) {
+        <p class="note">{{ slot.note | t }}</p>
+      }
+    </figure>
+  }
+</div>

@@ -1,0 +1,6 @@
+<div class="image-viewer-header">
+  <app-close-table-button mat-dialog-close data-cy="image-viewer-close" />
+</div>
+<button type="button" class="image-viewer-image" mat-dialog-close [attr.aria-label]="'Close' | t" data-cy="image-viewer">
+  <img [src]="image" alt="" />
+</button>

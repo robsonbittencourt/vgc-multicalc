@@ -62,6 +62,11 @@
                 "output": "assets"
               },
               {
+                "glob": "**/*",
+                "input": "node_modules/@robsonbittencourt/champions-ocr/dist/browser",
+                "output": "assets"
+              },
+              {
                 "glob": "robots.txt",
                 "input": "src/app",
                 "output": "."
@@ -139,7 +144,7 @@
             "runnerConfig": "vitest.config.mts",
             "coverage": false,
             "coverageReporters": ["lcov", "text-summary", "json-summary", "json"],
-            "coverageExclude": ["src/app/**/*.component.html", "src/app/**/*.component.ts", "src/app/**/*.pipe.ts"],
+            "coverageExclude": ["src/app/**/*.component.html", "src/app/**/*.component.ts", "src/app/**/*.pipe.ts", "src/app/features/team-image/ocr-unavailable.ts"],
             "coverageThresholds": { "statements": 100, "branches": 100, "functions": 100, "lines": 100 }
           }
         },
@@ -157,7 +162,7 @@
             "runnerConfig": "vitest.domain.config.mts",
             "coverage": false,
             "coverageReporters": ["lcov", "text-summary", "json-summary", "json"],
-            "coverageExclude": ["src/app/**/*.component.html", "src/app/**/*.component.ts", "src/app/**/*.pipe.ts"],
+            "coverageExclude": ["src/app/**/*.component.html", "src/app/**/*.component.ts", "src/app/**/*.pipe.ts", "src/app/features/team-image/ocr-unavailable.ts"],
             "include": ["src/domain/**/*.spec.ts"]
           }
         }

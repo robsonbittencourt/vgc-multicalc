@@ -28,7 +28,8 @@ locals {
     { id = "pastes", domain_name = var.pastes.bucket_regional_domain_name, access_control_id = aws_cloudfront_origin_access_control.site.id, s3 = true },
     { id = "create-paste", domain_name = var.pastes.create_paste_domain_name, access_control_id = var.pastes.lambda_access_control_id, s3 = false },
     { id = "paste-page", domain_name = var.pastes.paste_page_domain_name, access_control_id = var.pastes.lambda_access_control_id, s3 = false },
-    { id = "send-feedback", domain_name = var.pastes.send_feedback_domain_name, access_control_id = var.pastes.lambda_access_control_id, s3 = false }
+    { id = "send-feedback", domain_name = var.pastes.send_feedback_domain_name, access_control_id = var.pastes.lambda_access_control_id, s3 = false },
+    { id = "tweet-images", domain_name = var.pastes.tweet_images_domain_name, access_control_id = var.pastes.lambda_access_control_id, s3 = false }
   ]
 
   paste_behaviors = var.pastes == null ? [] : [
@@ -36,6 +37,7 @@ locals {
     { path_pattern = "/api/pastes", origin = "create-paste", allowed_methods = ["GET", "HEAD", "OPTIONS", "PUT", "POST", "PATCH", "DELETE"], cache_policy_id = data.aws_cloudfront_cache_policy.caching_disabled.id, origin_request_policy_id = aws_cloudfront_origin_request_policy.create_paste[0].id },
     { path_pattern = "/api/pastes/*/unlock", origin = "create-paste", allowed_methods = ["GET", "HEAD", "OPTIONS", "PUT", "POST", "PATCH", "DELETE"], cache_policy_id = data.aws_cloudfront_cache_policy.caching_disabled.id, origin_request_policy_id = aws_cloudfront_origin_request_policy.create_paste[0].id },
     { path_pattern = "/api/teams", origin = "create-paste", allowed_methods = ["GET", "HEAD", "OPTIONS", "PUT", "POST", "PATCH", "DELETE"], cache_policy_id = data.aws_cloudfront_cache_policy.caching_disabled.id, origin_request_policy_id = aws_cloudfront_origin_request_policy.create_paste[0].id },
+    { path_pattern = "/api/tweets/*", origin = "tweet-images", allowed_methods = ["GET", "HEAD", "OPTIONS"], cache_policy_id = aws_cloudfront_cache_policy.site.id, origin_request_policy_id = aws_cloudfront_origin_request_policy.create_paste[0].id },
     { path_pattern = "/api/feedback/status/*", origin = "pastes", allowed_methods = ["GET", "HEAD", "OPTIONS"], cache_policy_id = aws_cloudfront_cache_policy.site.id, origin_request_policy_id = null },
     { path_pattern = "/api/events/*", origin = "pastes", allowed_methods = ["GET", "HEAD", "OPTIONS"], cache_policy_id = aws_cloudfront_cache_policy.site.id, origin_request_policy_id = null },
     { path_pattern = "/api/teams/most-viewed.json", origin = "pastes", allowed_methods = ["GET", "HEAD", "OPTIONS"], cache_policy_id = aws_cloudfront_cache_policy.site.id, origin_request_policy_id = null },
