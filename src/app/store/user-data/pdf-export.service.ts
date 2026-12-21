@@ -1,4 +1,5 @@
 import { inject, Injectable } from "@angular/core"
+import { getMoveset } from "@data/moveset-data"
 import { MegaStoneService } from "@features/pokemon-build/utils/mega-stone.service"
 import { TeamListPlayerInfo } from "@store/user-data/team-list-player-info"
 import { Ability, Team, Pokemon } from "@multicalc/model"
@@ -289,7 +290,7 @@ export class PdfExportService {
     if (!this.megaStoneService.isMega(pokemon.name)) return pokemon
 
     const baseName = this.megaStoneService.getBaseName(pokemon.name)
-    const baseAbility = this.megaStoneService.getBaseFormAbility(pokemon.id) ?? new Pokemon(baseName).ability.name
+    const baseAbility = pokemon.baseFormAbility ?? getMoveset(baseName)!.ability
     const basePokemon = new Pokemon(baseName, { ability: new Ability(baseAbility, false), nature: pokemon.nature, item: pokemon.item, sps: pokemon.sps, ivs: pokemon.ivs, moveSet: pokemon.moveSet })
 
     return basePokemon

@@ -143,7 +143,17 @@ describe("PdfExportService", () => {
   })
 
   describe("mega evolved Pokémon", () => {
-    it("should print the base form and ability when the Pokémon is currently mega evolved with a stored base ability", async () => {
+    const printedTexts = async (team: Team): Promise<string[]> => {
+      const { PDFDocument } = await import("pdf-lib")
+      const drawText = vi.mocked((await PDFDocument.load(new ArrayBuffer(0))).getPages()[0].drawText)
+      drawText.mockClear()
+
+      await service.generatePdf(team, basePlayerInfo)
+
+      return drawText.mock.calls.map(call => call[0])
+    }
+
+    it("should print the base form and the base ability stored when the Pokémon was mega evolved in the calc", async () => {
       const megaStoneService = TestBed.inject(MegaStoneService)
       const pokemonId = store.addPokemonToTeam("Kangaskhan")
       store.item(pokemonId, "Kangaskhanite")
@@ -151,16 +161,33 @@ describe("PdfExportService", () => {
       megaStoneService.toggleMega(pokemonId, "Kangaskhan", "Kangaskhanite")
       const mega = store.findPokemonById(pokemonId)
 
-      const team = buildTeamWithMembers([mega])
+      const texts = await printedTexts(buildTeamWithMembers([mega]))
 
-      await expect(service.generatePdf(team, basePlayerInfo)).resolves.not.toThrow()
+      expect(texts).toContain("Kangaskhan")
+      expect(texts).toContain("Scrappy")
+      expect(texts).not.toContain("Kangaskhan-Mega")
+      expect(texts).not.toContain("Parental Bond")
     })
 
-    it("should fall back to the species default ability when the Pokémon is mega evolved without a stored base ability", async () => {
-      const pokemon = new Pokemon("Kangaskhan-Mega")
-      const team = buildTeamWithMembers([pokemon])
+    it("should print the base ability declared in the paste when the Pokémon is not in the calc", async () => {
+      const pokemon = new Pokemon("Kangaskhan-Mega", { ability: new Ability("Parental Bond"), baseFormAbility: "Inner Focus" })
 
-      await expect(service.generatePdf(team, basePlayerInfo)).resolves.not.toThrow()
+      const texts = await printedTexts(buildTeamWithMembers([pokemon]))
+
+      expect(texts).toContain("Kangaskhan")
+      expect(texts).toContain("Inner Focus")
+      expect(texts).not.toContain("Parental Bond")
+    })
+
+    it("should print the ability of the base form default moveset when no base ability was stored", async () => {
+      const pokemon = new Pokemon("Garchomp-Mega", { ability: new Ability("Sand Force") })
+
+      const texts = await printedTexts(buildTeamWithMembers([pokemon]))
+
+      expect(texts).toContain("Garchomp")
+      expect(texts).toContain("Rough Skin")
+      expect(texts).not.toContain("Sand Veil")
+      expect(texts).not.toContain("Sand Force")
     })
   })
 

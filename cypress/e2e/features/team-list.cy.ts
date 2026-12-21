@@ -1,14 +1,18 @@
 import { CreatePaste } from "@page-object/create-paste"
 import { Header } from "@page-object/header"
+import { Team } from "@page-object/team"
 import { TeamListPage } from "@page-object/team-list-page"
+import { TeamListPdf } from "@page-object/team-list-pdf"
 import { TeamsWidget } from "@page-object/teams-widget"
 
 const header = new Header()
 const teamsWidget = new TeamsWidget()
 const createPaste = new CreatePaste()
 const teamList = new TeamListPage()
+const team = new Team()
 
 const INCINEROAR = "Incineroar @ Sitrus Berry\nAbility: Intimidate\nLevel: 50\nEVs: 32 HP / 2 Def / 32 SpD\nCareful Nature\n- Fake Out\n- Knock Off\n- Flare Blitz\n- Parting Shot"
+const GARCHOMP_MEGA = "Garchomp-Mega @ Garchompite\nAbility: Rough Skin\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Earthquake\n- Dragon Claw\n- Rock Slide\n- Protect"
 
 describe("Generate a team list from Showdown text", () => {
   beforeEach(() => {
@@ -134,5 +138,25 @@ describe("Player data shared with the Team List modal", () => {
     header.openTeamList()
 
     teamList.fieldIs("Player Name", "Robson").fieldIs("Player ID", "2645751")
+  })
+})
+
+describe("Mega Pokémon in the team list", () => {
+  it("Should print the base form with the ability of its default set when the mega was picked in the search", () => {
+    header.openTeamVsMany()
+    teamsWidget.delete("Team 1")
+    team.add("Garchomp-Mega")
+
+    teamsWidget.openTeamList().fillField("Player ID", "5772156").export()
+
+    new TeamListPdf("5772156.pdf").contains("Garchomp", "Rough Skin").doesNotContain("Garchomp-Mega", "Sand Force", "Sand Veil")
+  })
+
+  it("Should print the base form ability declared in the text", () => {
+    header.openTeamList()
+
+    teamList.fillField("Player ID", "6931471").typeText(GARCHOMP_MEGA).generate()
+
+    new TeamListPdf("6931471.pdf").contains("Garchomp", "Rough Skin").doesNotContain("Garchomp-Mega", "Sand Force", "Sand Veil")
   })
 })

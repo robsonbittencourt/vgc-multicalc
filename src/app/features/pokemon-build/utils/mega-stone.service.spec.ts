@@ -39,25 +39,6 @@ describe("MegaStoneService", () => {
     })
   })
 
-  describe("getBaseFormAbility", () => {
-    it("should return null when no base ability was stored for the Pokémon id", () => {
-      expect(service.getBaseFormAbility("unknown-id")).toBeNull()
-    })
-
-    it("should return the base form ability stored in the state", () => {
-      const pokemonId = store.addPokemonToTeam("Salamence-Mega")
-      store.baseFormAbility(pokemonId, "Moxie")
-
-      expect(service.getBaseFormAbility(pokemonId)).toBe("Moxie")
-    })
-
-    it("should return null for a Pokémon without a stored base form ability", () => {
-      const pokemonId = store.addPokemonToTeam("Salamence-Mega")
-
-      expect(service.getBaseFormAbility(pokemonId)).toBeNull()
-    })
-  })
-
   describe("getBaseName", () => {
     it("should strip the -Mega suffix from a mega form name", () => {
       expect(service.getBaseName("Kangaskhan-Mega")).toBe("Kangaskhan")
@@ -103,7 +84,7 @@ describe("MegaStoneService", () => {
       const result = store.findPokemonById(pokemonId)
       expect(result.name).toBe("Kangaskhan-Mega")
       expect(result.ability.name).toBe("Parental Bond")
-      expect(service.getBaseFormAbility(pokemonId)).toBe("Scrappy")
+      expect(result.baseFormAbility).toBe("Scrappy")
     })
 
     it("should revert from mega using the previously stored base ability", () => {
@@ -117,7 +98,7 @@ describe("MegaStoneService", () => {
       const result = store.findPokemonById(pokemonId)
       expect(result.name).toBe("Kangaskhan")
       expect(result.ability.name).toBe("Scrappy")
-      expect(service.getBaseFormAbility(pokemonId)).toBeNull()
+      expect(result.baseFormAbility).toBeUndefined()
     })
 
     it("should restore the base form ability when reverting without a stored base ability", () => {
@@ -151,7 +132,6 @@ describe("MegaStoneService", () => {
       expect(result.name).toBe("Salamence")
       expect(result.ability.name).toBe("Moxie")
       expect(result.baseFormAbility).toBeUndefined()
-      expect(service.getBaseFormAbility(pokemonId)).toBeNull()
     })
 
     it("should mega evolve without a mega stone item using the ability found in the moveset data", () => {

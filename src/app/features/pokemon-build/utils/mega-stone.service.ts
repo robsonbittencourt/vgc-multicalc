@@ -17,10 +17,6 @@ export class MegaStoneService {
     return isMegaStoneCompatible(pokemonName, item)
   }
 
-  getBaseFormAbility(pokemonId: string): string | null {
-    return this.store.findPokemonById(pokemonId)?.baseFormAbility ?? null
-  }
-
   getBaseName(megaName: string): string {
     return getBaseName(megaName)
   }
