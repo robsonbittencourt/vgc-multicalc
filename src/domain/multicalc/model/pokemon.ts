@@ -14,12 +14,22 @@ import { getBaseName, isMega } from "@multicalc/model/mega-stone"
 import { higherStat } from "@multicalc/stat-calc"
 import { Jumps, OverrideTypes, PokemonParameters } from "@multicalc/model/pokemon-parameters"
 import { fromScratch } from "@calc-bridge"
-import { Stats } from "@multicalc/types"
+import { PokemonType, Stats } from "@multicalc/types"
 import { MAX_SPS_PER_STAT } from "@multicalc/utils"
 import { Pokemon as CalcPokemon } from "@calc"
 import { NatureName, TypeName, StatID, StatIDExceptHP, Weather } from "@data/types"
 
 export { Jumps, OverrideTypes, PokemonParameters } from "@multicalc/model/pokemon-parameters"
+
+const ATE_ABILITY_TYPES: Record<string, PokemonType> = {
+  Aerilate: "Flying",
+  Galvanize: "Electric",
+  Pixilate: "Fairy",
+  Refrigerate: "Ice",
+  Dragonize: "Dragon"
+}
+
+const ABILITY_TYPE_CHANGE_IMMUNE_MOVES = ["Revelation Dance", "Judgment", "Techno Blast", "Multi-Attack", "Natural Gift", "Weather Ball", "Terrain Pulse", "Nature Power", "Struggle"]
 
 const MASKED_OGERPON_FORMS = ["Ogerpon-Wellspring", "Ogerpon-Hearthflame", "Ogerpon-Cornerstone"]
 
@@ -374,6 +384,27 @@ export class Pokemon {
     const notAffectedAbilities = ["Neutralizing Gas", "Multitype", "Power Construct", "Disguise", "Ice Face", "As One (Spectrier)", "Tera Shift"]
 
     return !notAffectedAbilities.includes(this.ability.name)
+  }
+
+  displayedMoveType(move: Move): TypeName {
+    if (move.name === "Tera Blast" && this.teraTypeActive) return this.teraType as TypeName
+    if (move.name === "Tera Starstorm" && this.name === "Terapagos-Stellar") return "Stellar"
+
+    return this.moveTypeOf(move)
+  }
+
+  moveTypeOf(move: Move): PokemonType {
+    if (move.category === "Status") return move.type
+    if (ABILITY_TYPE_CHANGE_IMMUNE_MOVES.includes(move.name)) return move.type
+    if (move.name === "Tera Blast" && this.teraTypeActive) return move.type
+
+    const ateType = ATE_ABILITY_TYPES[this.ability.name]
+
+    if (ateType && move.type === "Normal") return ateType
+    if (this.ability.is("Liquid Voice") && move.isSound()) return "Water"
+    if (this.ability.is("Normalize")) return "Normal"
+
+    return move.type
   }
 
   hasAbility(ability: string): boolean {

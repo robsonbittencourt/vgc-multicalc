@@ -120,6 +120,10 @@ export class Move {
     return DAMAGED_BY_TARGET_MOVES.includes(this.name)
   }
 
+  isSound(): boolean {
+    return !!getMoveData(this.name)?.flags.sound
+  }
+
   addedTypeOnTarget(): TypeName | undefined {
     return TYPE_ADDING_MOVES[this.name]
   }

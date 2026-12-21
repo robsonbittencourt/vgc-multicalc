@@ -116,6 +116,18 @@ describe("Move", () => {
     expect(new Move("Flare Blitz").dependsOnLastMoveFailed()).toBe(false)
   })
 
+  it("should be a sound move for Hyper Voice", () => {
+    expect(new Move("Hyper Voice").isSound()).toBe(true)
+  })
+
+  it("should not be a sound move for a regular move", () => {
+    expect(new Move("Moonblast").isSound()).toBe(false)
+  })
+
+  it("should not be a sound move for an unknown move", () => {
+    expect(new Move("").isSound()).toBe(false)
+  })
+
   it("should add the Ghost type to the target with Trick-or-Treat", () => {
     expect(new Move("Trick-or-Treat").addedTypeOnTarget()).toBe("Ghost")
   })

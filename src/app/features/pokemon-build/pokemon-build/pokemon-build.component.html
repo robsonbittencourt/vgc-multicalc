@@ -112,11 +112,12 @@
           @if (pokemon().moveSet.move1.name) {
             <img
               class="move-type-icon"
-              src="assets/sprites/types/{{ pokemon().moveSet.move1.type | lowercase }}.png"
-              [style.background-color]="'var(--type-' + (pokemon().moveSet.move1.type | lowercase) + ')'"
+              src="assets/sprites/types/{{ pokemon().displayedMoveType(pokemon().moveSet.move1) | lowercase }}.png"
+              [style.background-color]="'var(--type-' + (pokemon().displayedMoveType(pokemon().moveSet.move1) | lowercase) + ')'"
               width="60"
               height="60"
-              [alt]="pokemon().moveSet.move1.type | localizeName: 'types'" />
+              [alt]="pokemon().displayedMoveType(pokemon().moveSet.move1) | localizeName: 'types'"
+              data-cy="move-type-icon-1" />
           }
         </div>
         <div class="move" [ngClass]="{ 'move-row-active': !moveSelectorDisabled(1) }">
@@ -135,11 +136,12 @@
           @if (pokemon().moveSet.move2.name) {
             <img
               class="move-type-icon"
-              src="assets/sprites/types/{{ pokemon().moveSet.move2.type | lowercase }}.png"
-              [style.background-color]="'var(--type-' + (pokemon().moveSet.move2.type | lowercase) + ')'"
+              src="assets/sprites/types/{{ pokemon().displayedMoveType(pokemon().moveSet.move2) | lowercase }}.png"
+              [style.background-color]="'var(--type-' + (pokemon().displayedMoveType(pokemon().moveSet.move2) | lowercase) + ')'"
               width="60"
               height="60"
-              [alt]="pokemon().moveSet.move2.type | localizeName: 'types'" />
+              [alt]="pokemon().displayedMoveType(pokemon().moveSet.move2) | localizeName: 'types'"
+              data-cy="move-type-icon-2" />
           }
         </div>
         <div class="move" [ngClass]="{ 'move-row-active': !moveSelectorDisabled(2) }">
@@ -158,11 +160,12 @@
           @if (pokemon().moveSet.move3.name) {
             <img
               class="move-type-icon"
-              src="assets/sprites/types/{{ pokemon().moveSet.move3.type | lowercase }}.png"
-              [style.background-color]="'var(--type-' + (pokemon().moveSet.move3.type | lowercase) + ')'"
+              src="assets/sprites/types/{{ pokemon().displayedMoveType(pokemon().moveSet.move3) | lowercase }}.png"
+              [style.background-color]="'var(--type-' + (pokemon().displayedMoveType(pokemon().moveSet.move3) | lowercase) + ')'"
               width="60"
               height="60"
-              [alt]="pokemon().moveSet.move3.type | localizeName: 'types'" />
+              [alt]="pokemon().displayedMoveType(pokemon().moveSet.move3) | localizeName: 'types'"
+              data-cy="move-type-icon-3" />
           }
         </div>
         <div class="move" [ngClass]="{ 'move-row-active': !moveSelectorDisabled(3) }">
@@ -181,11 +184,12 @@
           @if (pokemon().moveSet.move4.name) {
             <img
               class="move-type-icon"
-              src="assets/sprites/types/{{ pokemon().moveSet.move4.type | lowercase }}.png"
-              [style.background-color]="'var(--type-' + (pokemon().moveSet.move4.type | lowercase) + ')'"
+              src="assets/sprites/types/{{ pokemon().displayedMoveType(pokemon().moveSet.move4) | lowercase }}.png"
+              [style.background-color]="'var(--type-' + (pokemon().displayedMoveType(pokemon().moveSet.move4) | lowercase) + ')'"
               width="60"
               height="60"
-              [alt]="pokemon().moveSet.move4.type | localizeName: 'types'" />
+              [alt]="pokemon().displayedMoveType(pokemon().moveSet.move4) | localizeName: 'types'"
+              data-cy="move-type-icon-4" />
           }
         </div>
       </div>

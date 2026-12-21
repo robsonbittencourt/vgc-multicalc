@@ -129,6 +129,34 @@ describe("TypeCoverage", () => {
     expect(normalRow!.pokemonData[0].coverageType).toBe("none")
   })
 
+  it("should convert sound moves to Water when the attacker has Liquid Voice", () => {
+    const pokemon = new Pokemon("Primarina", {
+      ability: new Ability("Liquid Voice"),
+      moveSet: new MoveSet(new Move("Hyper Voice"), new Move("Protect"), new Move("Calm Mind"), new Move("Haze"))
+    })
+    const team = new Team("1", true, "Team", [new TeamMember(pokemon, true)])
+
+    const coverage = service.getOffensiveCoverage(team)
+
+    const fireRow = coverage.find(row => row.pokemonType === "Fire")
+    expect(fireRow!.pokemonData[0].coverageType).toBe("super-effective")
+  })
+
+  it("should convert every move to Normal when the attacker has Normalize", () => {
+    const pokemon = new Pokemon("Delcatty", {
+      ability: new Ability("Normalize"),
+      moveSet: new MoveSet(new Move("Thunderbolt"), new Move("Protect"), new Move("Calm Mind"), new Move("Wish"))
+    })
+    const team = new Team("1", true, "Team", [new TeamMember(pokemon, true)])
+
+    const coverage = service.getOffensiveCoverage(team)
+
+    const waterRow = coverage.find(row => row.pokemonType === "Water")
+    const ghostRow = coverage.find(row => row.pokemonType === "Ghost")
+    expect(waterRow!.pokemonData[0].coverageType).toBe("none")
+    expect(ghostRow!.pokemonData[0].coverageType).toBe("immune")
+  })
+
   it("should treat Freeze-Dry as super effective against Water in offensive coverage", () => {
     const pokemon = new Pokemon("Articuno", {
       moveSet: new MoveSet(new Move("Freeze-Dry"), new Move("Protect"), new Move("Roost"), new Move("Substitute"))

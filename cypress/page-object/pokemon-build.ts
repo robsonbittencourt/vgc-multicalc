@@ -568,6 +568,11 @@ export class PokemonBuild {
     this.container().find('[data-cy="pokemon-select"] input').invoke("val").should("eq", `${pokemonName}`)
   }
 
+  moveTypeIconIs(position: number, type: string): PokemonBuild {
+    this.container().find(`[data-cy="move-type-icon-${position}"]`).should("have.attr", "src", `assets/sprites/types/${type.toLowerCase()}.png`).and("have.attr", "alt", type)
+    return this
+  }
+
   abilityIs(abilityName: string) {
     this.container().find('[data-cy="ability"] input').invoke("val").should("eq", `${abilityName}`)
   }

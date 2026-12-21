@@ -1,18 +1,7 @@
-import { getMoveData } from "@data/move-data"
 import { Pokemon } from "@multicalc/model/pokemon"
 import { Team } from "@multicalc/model/team"
 import { PokemonType, PokemonTypes } from "@multicalc/types"
 import { AbilityName, AttackerInput, DefenderInput, TypeEffectiveness, TypeChart } from "./type-chart"
-
-const ATE_ABILITY_TYPES: Record<string, PokemonType> = {
-  Pixilate: "Fairy",
-  Refrigerate: "Ice",
-  Aerilate: "Flying",
-  Galvanize: "Electric",
-  Dragonize: "Dragon"
-}
-
-const ATE_IMMUNE_MOVES = ["Judgment", "Multi-Attack", "Natural Gift", "Revelation Dance", "Techno Blast", "Terrain Pulse", "Weather Ball"]
 
 interface MoveTypeInfo {
   type: PokemonType
@@ -373,7 +362,6 @@ export class TypeCoverage {
   private processMoveTypes(pokemon: Pokemon, considerTeraBlast: boolean): MoveTypeInfo[] {
     const moveTypes: MoveTypeInfo[] = []
     const moves = [pokemon.moveSet.move1, pokemon.moveSet.move2, pokemon.moveSet.move3, pokemon.moveSet.move4]
-    const ateType = this.getAteAbilityType(pokemon)
 
     for (const move of moves) {
       if (!move || !move.name) {
@@ -405,17 +393,10 @@ export class TypeCoverage {
         continue
       }
 
-      const moveDetails = getMoveData(move.name)!
-      const type = ateType && moveDetails.type === "Normal" && !ATE_IMMUNE_MOVES.includes(move.name) ? ateType : (moveDetails.type as PokemonType)
-
-      moveTypes.push({ type, name: move.name })
+      moveTypes.push({ type: pokemon.moveTypeOf(move), name: move.name })
     }
 
     return moveTypes
-  }
-
-  private getAteAbilityType(pokemon: Pokemon): PokemonType | null {
-    return ATE_ABILITY_TYPES[pokemon.ability.name] ?? null
   }
 
   hasTeraBlast(pokemon: Pokemon): boolean {

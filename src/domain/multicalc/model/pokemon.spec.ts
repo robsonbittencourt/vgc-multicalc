@@ -413,6 +413,120 @@ describe("Pokemon", () => {
 
         expect(pokemon.move4Name).toBe("Electro Ball")
       })
+
+      describe("Move type", () => {
+        it.each([
+          ["Aerilate", "Flying"],
+          ["Galvanize", "Electric"],
+          ["Pixilate", "Fairy"],
+          ["Refrigerate", "Ice"],
+          ["Dragonize", "Dragon"]
+        ])("should turn a Normal move into the type of %s", (ability, type) => {
+          const pokemon = new Pokemon("Sylveon", { ability: new Ability(ability) })
+
+          const moveType = pokemon.moveTypeOf(new Move("Hyper Voice"))
+
+          expect(moveType).toBe(type)
+        })
+
+        it("should keep the type of a non Normal move with an -ate ability", () => {
+          const pokemon = new Pokemon("Sylveon", { ability: new Ability("Pixilate") })
+
+          const moveType = pokemon.moveTypeOf(new Move("Shadow Ball"))
+
+          expect(moveType).toBe("Ghost")
+        })
+
+        it("should keep the type of a move that ignores ability type changes", () => {
+          const pokemon = new Pokemon("Sylveon", { ability: new Ability("Pixilate") })
+
+          const moveType = pokemon.moveTypeOf(new Move("Weather Ball"))
+
+          expect(moveType).toBe("Normal")
+        })
+
+        it("should turn Tera Blast into the -ate type when not terastallized", () => {
+          const pokemon = new Pokemon("Sylveon", { ability: new Ability("Pixilate") })
+
+          const moveType = pokemon.moveTypeOf(new Move("Tera Blast"))
+
+          expect(moveType).toBe("Fairy")
+        })
+
+        it("should keep the type of Tera Blast when terastallized", () => {
+          const pokemon = new Pokemon("Sylveon", { ability: new Ability("Pixilate"), teraTypeActive: true })
+
+          const moveType = pokemon.moveTypeOf(new Move("Tera Blast"))
+
+          expect(moveType).toBe("Normal")
+        })
+
+        it("should turn a sound move into Water with Liquid Voice", () => {
+          const pokemon = new Pokemon("Primarina", { ability: new Ability("Liquid Voice") })
+
+          const moveType = pokemon.moveTypeOf(new Move("Moonblast"))
+          const soundMoveType = pokemon.moveTypeOf(new Move("Hyper Voice"))
+
+          expect(moveType).toBe("Fairy")
+          expect(soundMoveType).toBe("Water")
+        })
+
+        it("should turn every move into Normal with Normalize", () => {
+          const pokemon = new Pokemon("Delcatty", { ability: new Ability("Normalize") })
+
+          const moveType = pokemon.moveTypeOf(new Move("Thunderbolt"))
+
+          expect(moveType).toBe("Normal")
+        })
+
+        it("should keep the type of a status move with a type changing ability", () => {
+          const pokemon = new Pokemon("Delcatty", { ability: new Ability("Normalize") })
+
+          const moveType = pokemon.moveTypeOf(new Move("Thunder Wave"))
+
+          expect(moveType).toBe("Electric")
+        })
+
+        it("should display Tera Blast as the Tera type when terastallized", () => {
+          const pokemon = new Pokemon("Sylveon", { ability: new Ability("Pixilate"), teraType: "Stellar", teraTypeActive: true })
+
+          const moveType = pokemon.displayedMoveType(new Move("Tera Blast"))
+
+          expect(moveType).toBe("Stellar")
+        })
+
+        it("should display Tera Blast with the ability type when not terastallized", () => {
+          const pokemon = new Pokemon("Sylveon", { ability: new Ability("Pixilate"), teraType: "Ground" })
+
+          const moveType = pokemon.displayedMoveType(new Move("Tera Blast"))
+
+          expect(moveType).toBe("Fairy")
+        })
+
+        it("should display Tera Starstorm as Stellar on Terapagos-Stellar", () => {
+          const pokemon = new Pokemon("Terapagos-Stellar", { teraTypeActive: true })
+
+          const moveType = pokemon.displayedMoveType(new Move("Tera Starstorm"))
+
+          expect(moveType).toBe("Stellar")
+        })
+
+        it("should display Tera Starstorm as Normal on Terapagos-Terastal", () => {
+          const pokemon = new Pokemon("Terapagos-Terastal")
+
+          const moveType = pokemon.displayedMoveType(new Move("Tera Starstorm"))
+
+          expect(moveType).toBe("Normal")
+        })
+
+        it("should keep the type of the move without a type changing ability", () => {
+          const pokemon = new Pokemon("Sylveon", { ability: new Ability("Cute Charm") })
+
+          const moveType = pokemon.moveTypeOf(new Move("Hyper Voice"))
+
+          expect(moveType).toBe("Normal")
+        })
+      })
     })
 
     describe("Abilities", () => {
