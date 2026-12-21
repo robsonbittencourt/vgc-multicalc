@@ -9,6 +9,7 @@ import { Status } from "@multicalc/model/status"
 import { RollLevelConfig } from "@multicalc/damage-calc/roll-level-config"
 import { Language, registerNames } from "@data/i18n/localized-names"
 import { NAMES as NAMES_ES } from "@data/i18n/es"
+import { NAMES as NAMES_FR } from "@data/i18n/fr"
 
 describe("Damage Calc Service", () => {
   let service: DamageCalc
@@ -1623,11 +1624,12 @@ describe("Damage Calc Service", () => {
     })
 
     it("should show the points as EVs when the attack uses another stat", () => {
+      registerNames("fr", NAMES_FR)
       const field = new Field({ isWonderRoom: true })
 
       const damageResult = service.calcDamage(ragingBolt(), incineroar(), field, true, false)
 
-      expect(damageResult.describe("fr").split(": ")[0]).toBe("252+ Atq Spé Raging Bolt Thunderbolt vs. 12 PV / 124+ Déf Spé (Déf) Incineroar sous Wonder Room")
+      expect(damageResult.describe("fr").split(": ")[0]).toBe("252+ Atq Spé Ire-Foudre Tonnerre vs. 12 PV / 124+ Déf Spé (Déf) Félinferno sous Zone Étrange")
     })
   })
 })
