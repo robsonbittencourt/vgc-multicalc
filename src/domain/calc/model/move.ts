@@ -10,7 +10,9 @@ type MoveOptions = Partial<StateMove> & {
   damageTaken?: number[]
 }
 
-export type SelfStatChange = { stat: "atk" | "spa"; stages: number; fromSecondary: boolean }
+export type SelfStatChange = { stat: "atk" | "spa"; stages: number; fromSecondary: boolean; bothAttackingStats?: boolean }
+
+const CHARGE_TURN_RAISES = ["Electro Shot", "Meteor Beam"]
 
 export class Move {
   name: string
@@ -85,7 +87,7 @@ export class Move {
     this.type = data.name === "Struggle" ? "???" : data.type
     this.category = data.category || "Status"
 
-    this.selfStatChange = resolveSelfStatChange(data, this.category === "Special" ? "spa" : "atk")
+    this.selfStatChange = CHARGE_TURN_RAISES.includes(data.name) ? { stat: "spa", stages: 1, fromSecondary: false } : resolveSelfStatChange(data, this.category === "Special" ? "spa" : "atk")
     this.targetDefensiveDrop = resolveTargetDefensiveDrop(data)
 
     this.timesUsed = options.timesUsed || 1
@@ -125,6 +127,10 @@ export class Move {
     }
 
     return false
+  }
+
+  chargeTurnRaise(): SelfStatChange | undefined {
+    return CHARGE_TURN_RAISES.includes(this.name) ? this.selfStatChange : undefined
   }
 
   changesStatsOverUses(): boolean {

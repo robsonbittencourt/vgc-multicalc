@@ -1,5 +1,5 @@
 import { dropTargetStat, landsTargetDefensiveDrop } from "@calc/engine/defensive-boost-ladder"
-import { effectiveSelfStatChange, nextSelfBoost } from "@calc/engine/self-stat-change"
+import { changedStats, effectiveSelfStatChange, nextSelfBoost } from "@calc/engine/self-stat-change"
 import { EV_ITEMS } from "@calc/model/items"
 import { getModifiedStat } from "@calc/engine/math"
 import { Field, Side } from "@calc/model/field"
@@ -106,7 +106,7 @@ export function applyAfterMove(attacker: Pokemon, defender: Pokemon, move: Move,
   return [attackerUsed, defenderUsed]
 }
 
-function restoreWithWhiteHerb(pokemon: Pokemon, field: Field, side: Side): boolean {
+export function restoreWithWhiteHerb(pokemon: Pokemon, field: Field, side: Side): boolean {
   const lowered = (["atk", "def", "spa", "spd", "spe"] as const).filter(stat => pokemon.boosts[stat] < 0)
 
   if (lowered.length === 0 || !pokemon.hasItem("White Herb")) return false
@@ -222,8 +222,10 @@ function applySelfStatChange(attacker: Pokemon, move: Move, description: RawDesc
     description.attackerAbility = attacker.ability
   }
 
-  attacker.boosts[change.stat] = nextSelfBoost(attacker, change, attacker.boosts[change.stat])
-  attacker.stats[change.stat] = getModifiedStat(attacker.rawStats[change.stat], attacker.boosts[change.stat])
+  for (const stat of changedStats(change)) {
+    attacker.boosts[stat] = nextSelfBoost(attacker, change, attacker.boosts[stat])
+    attacker.stats[stat] = getModifiedStat(attacker.rawStats[stat], attacker.boosts[stat])
+  }
 }
 
 function applyAbilitySwap(attacker: Pokemon, defender: Pokemon, move: Move, description: RawDesc): void {

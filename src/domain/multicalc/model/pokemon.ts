@@ -386,6 +386,10 @@ export class Pokemon {
     return !notAffectedAbilities.includes(this.ability.name)
   }
 
+  changesStatsOverUses(move: Move): boolean {
+    return move.changesStatsOverUses() || (move.name === "Tera Blast" && this.teraTypeActive && this.teraType === "Stellar")
+  }
+
   displayedMoveType(move: Move): TypeName {
     if (move.name === "Tera Blast" && this.teraTypeActive) return this.teraType as TypeName
     if (move.name === "Tera Starstorm" && this.name === "Terapagos-Stellar") return "Stellar"

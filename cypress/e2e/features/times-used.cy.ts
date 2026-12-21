@@ -85,3 +85,57 @@ describe("Metronome use", { testIsolation: false }, () => {
     leftPokemonBuild.useInARowIsNotVisible()
   })
 })
+
+describe("Times used in a row for a move that raises the Sp. Atk on the charge turn", { testIsolation: false }, () => {
+  before(() => {
+    visitApp()
+    leftPokemonBuild.importPokemon(poke["archaludon-stamina"])
+    rightPokemonBuild.importPokemon(poke["incineroar"])
+  })
+
+  it("Should show the times used for Electro Shot", () => {
+    leftPokemonBuild.timesUsedIsVisible()
+    leftDamageResult.descriptionNotContains("over 2 turns")
+  })
+
+  it("Should add up every use with the Sp. Atk raised before each one", () => {
+    leftPokemonBuild.timesUsed(2)
+
+    leftDamageResult.rollsHaveUses(2)
+    leftDamageResult.descriptionContains("Electro Shot over 2 turns (stat changes considered)")
+  })
+})
+
+describe("Times used in a row for Tera Blast Stellar", { testIsolation: false }, () => {
+  before(() => {
+    visitApp()
+    leftPokemonBuild.importPokemon(poke["porygon2"])
+    rightPokemonBuild.importPokemon(poke["incineroar"])
+    leftPokemonBuild.selectAttackFour()
+    leftPokemonBuild.selectTeraType("Stellar")
+  })
+
+  it("Should hide the times used for Tera Blast without the Terastal", () => {
+    leftPokemonBuild.timesUsedIsNotVisible()
+  })
+
+  it("Should show the times used for Tera Blast when Terastallized to Stellar", () => {
+    leftPokemonBuild.terastalyze()
+
+    leftPokemonBuild.timesUsedIsVisible()
+  })
+
+  it("Should add up every use with the Attack and Sp. Atk lowered after each one", () => {
+    leftPokemonBuild.timesUsed(2)
+
+    leftDamageResult.rollsHaveUses(2)
+    leftDamageResult.descriptionContains("Tera Blast (100 BP) over 2 turns (stat changes considered)")
+  })
+
+  it("Should go back to a single use when leaving the Terastal", () => {
+    leftPokemonBuild.terastalyze()
+
+    leftPokemonBuild.timesUsedIsNotVisible()
+    leftDamageResult.descriptionNotContains("over 2 turns")
+  })
+})

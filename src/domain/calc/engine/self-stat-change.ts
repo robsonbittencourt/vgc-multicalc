@@ -4,16 +4,18 @@ import { Field } from "@calc/model/field"
 import { Move, SelfStatChange } from "@calc/model/move"
 import { Pokemon } from "@calc/model/pokemon"
 
+const TERA_BLAST_STELLAR_DROP: SelfStatChange = { stat: "spa", stages: -1, fromSecondary: false, bothAttackingStats: true }
+
 export function effectiveSelfStatChange(attacker: Pokemon, move: Move): SelfStatChange | undefined {
-  const change = move.selfStatChange
+  const change = move.named("Tera Blast") && attacker.teraType === "Stellar" ? TERA_BLAST_STELLAR_DROP : move.selfStatChange
 
   if (change?.fromSecondary && attacker.hasAbility("Sheer Force")) return undefined
 
   return change
 }
 
-export function initialSelfBoost(attacker: Pokemon, move: Move): number {
-  return attacker.boosts[move.selfStatChange?.stat ?? "atk"]
+export function changedStats(change: SelfStatChange): ("atk" | "spa")[] {
+  return change.bothAttackingStats ? ["atk", "spa"] : [change.stat]
 }
 
 export function nextSelfBoost(attacker: Pokemon, change: SelfStatChange, boost: number): number {

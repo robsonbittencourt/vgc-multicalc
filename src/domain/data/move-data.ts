@@ -271,7 +271,8 @@ export const MOVES = {
     basePower: 80,
     category: "Physical",
     flags: {
-      contact: 1
+      contact: 1,
+      charge: 1
     },
     accuracy: 100,
     pp: 12,
@@ -422,7 +423,8 @@ export const MOVES = {
     basePower: 90,
     category: "Physical",
     flags: {
-      contact: 1
+      contact: 1,
+      charge: 1
     },
     accuracy: 95,
     pp: 16,
@@ -762,7 +764,9 @@ export const MOVES = {
     type: "Normal",
     basePower: 80,
     category: "Special",
-    flags: {},
+    flags: {
+      charge: 1
+    },
     target: "allAdjacentFoes"
   },
   recover: {
@@ -878,7 +882,8 @@ export const MOVES = {
     basePower: 130,
     category: "Physical",
     flags: {
-      contact: 1
+      contact: 1,
+      charge: 1
     }
   },
   slash: {
@@ -927,7 +932,9 @@ export const MOVES = {
     type: "Grass",
     basePower: 120,
     category: "Special",
-    flags: {},
+    flags: {
+      charge: 1
+    },
     accuracy: 100,
     pp: 12,
     secondary: null,
@@ -1226,7 +1233,9 @@ export const MOVES = {
     type: "Flying",
     basePower: 140,
     category: "Physical",
-    flags: {},
+    flags: {
+      charge: 1
+    },
     secondaries: true,
     accuracy: 90,
     pp: 8,
@@ -3183,7 +3192,8 @@ export const MOVES = {
     basePower: 85,
     category: "Physical",
     flags: {
-      contact: 1
+      contact: 1,
+      charge: 1
     },
     secondaries: true,
     accuracy: 85,
@@ -3245,7 +3255,8 @@ export const MOVES = {
     basePower: 80,
     category: "Physical",
     flags: {
-      contact: 1
+      contact: 1,
+      charge: 1
     },
     accuracy: 100,
     pp: 12,
@@ -5113,7 +5124,8 @@ export const MOVES = {
     basePower: 120,
     category: "Physical",
     flags: {
-      contact: 1
+      contact: 1,
+      charge: 1
     },
     breaksProtect: true,
     accuracy: 100,
@@ -6177,7 +6189,8 @@ export const MOVES = {
     basePower: 60,
     category: "Physical",
     flags: {
-      contact: 1
+      contact: 1,
+      charge: 1
     }
   },
   snarl: {
@@ -6663,7 +6676,9 @@ export const MOVES = {
     type: "Ice",
     basePower: 140,
     category: "Physical",
-    flags: {},
+    flags: {
+      charge: 1
+    },
     secondaries: true,
     accuracy: 90,
     pp: 8,
@@ -6750,7 +6765,9 @@ export const MOVES = {
     type: "Ice",
     basePower: 140,
     category: "Special",
-    flags: {},
+    flags: {
+      charge: 1
+    },
     secondaries: true,
     accuracy: 90,
     pp: 8,
@@ -7183,7 +7200,8 @@ export const MOVES = {
     basePower: 90,
     category: "Physical",
     flags: {
-      contact: 1
+      contact: 1,
+      charge: 1
     },
     breaksProtect: true,
     accuracy: 100,
@@ -8168,7 +8186,8 @@ export const MOVES = {
     category: "Physical",
     flags: {
       contact: 1,
-      slicing: 1
+      slicing: 1,
+      charge: 1
     },
     accuracy: 100,
     pp: 12,
@@ -9553,7 +9572,9 @@ export const MOVES = {
     type: "Rock",
     basePower: 120,
     category: "Special",
-    flags: {},
+    flags: {
+      charge: 1
+    },
     accuracy: 90,
     pp: 12,
     secondary: null,
@@ -10252,7 +10273,9 @@ export const MOVES = {
     type: "Electric",
     basePower: 130,
     category: "Special",
-    flags: {},
+    flags: {
+      charge: 1
+    },
     accuracy: 100,
     pp: 12,
     secondary: null,

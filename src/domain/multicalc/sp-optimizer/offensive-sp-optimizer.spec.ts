@@ -730,6 +730,19 @@ describe("OffensiveSpOptimizer — moves used several times in a row", () => {
     expect(result.proposals.map(proposal => proposal.sps)).toEqual([{ hp: 0, atk: 0, def: 0, spa: 18, spd: 0, spe: 0 }])
   })
 
+  it("knocks out within two Electro Shots in a row with the Sp. Atk raised before every use", () => {
+    const optimizer = new OffensiveSpOptimizer()
+    const archaludon = (timesUsed: string) => new Pokemon("Archaludon", { nature: "Modest", ability: "Stalwart", moveSet: new MoveSet(new Move("Electro Shot", { timesUsed }), new Move(""), new Move(""), new Move("")) } as never)
+    const snorlax = () => [new Target(new Pokemon("Snorlax", { nature: "Hardy", ability: "Thick Fat" } as never))]
+
+    const once = optimizer.optimize(archaludon("1"), snorlax(), new Field(), 2)
+    const twice = optimizer.optimize(archaludon("2"), snorlax(), new Field(), 2)
+
+    expect(once.status).toBe("best-effort")
+    expect(twice.status).toBe("success")
+    expect(twice.proposals.map(proposal => proposal.sps)).toEqual([{ hp: 0, atk: 0, def: 0, spa: 17, spd: 0, spe: 0 }])
+  })
+
   it("knocks out within two turns of combined attackers with the Sp. Atk of Draco Meteor lowered after the first use", () => {
     const optimizer = new OffensiveSpOptimizer()
     const gardevoir = new Pokemon("Gardevoir", { nature: "Modest", moveSet: new MoveSet(new Move("Psychic"), new Move(""), new Move(""), new Move("")) })

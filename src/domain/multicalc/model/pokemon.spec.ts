@@ -372,6 +372,30 @@ describe("Pokemon", () => {
     })
 
     describe("Move", () => {
+      it("should change stats over the uses with Tera Blast when Terastallized to Stellar", () => {
+        const pokemon = new Pokemon("Mew", { teraType: "Stellar", teraTypeActive: true })
+
+        expect(pokemon.changesStatsOverUses(new Move("Tera Blast"))).toBe(true)
+      })
+
+      it("should not change stats over the uses with Tera Blast when the Stellar Terastal is not active", () => {
+        const pokemon = new Pokemon("Mew", { teraType: "Stellar" })
+
+        expect(pokemon.changesStatsOverUses(new Move("Tera Blast"))).toBe(false)
+      })
+
+      it("should not change stats over the uses with Tera Blast when Terastallized to another type", () => {
+        const pokemon = new Pokemon("Mew", { teraType: "Fire", teraTypeActive: true })
+
+        expect(pokemon.changesStatsOverUses(new Move("Tera Blast"))).toBe(false)
+      })
+
+      it("should change stats over the uses with a move that changes stats on its own", () => {
+        const pokemon = new Pokemon("Mew")
+
+        expect(pokemon.changesStatsOverUses(new Move("Draco Meteor"))).toBe(true)
+      })
+
       it("should return the active move", () => {
         const moveSet = new MoveSet(new Move("Thunderbolt"), new Move("Quick Attack"), new Move("Iron Tail"), new Move("Electro Ball"))
         const pokemon = new Pokemon("Pikachu", { moveSet: moveSet })

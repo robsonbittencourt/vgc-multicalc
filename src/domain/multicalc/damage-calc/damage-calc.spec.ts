@@ -1225,6 +1225,27 @@ describe("Damage Calc Service", () => {
     expect(damageResult.description).toEqual("252+ SpA Dragapult Draco Meteor over 3 turns (stat changes considered) vs. 252 HP / 0 SpD Snorlax: 175-208 (65.5 - 77.9%) -- not a KO")
   })
 
+  it("should add up every use of Tera Blast with the Attack and Sp. Atk lowered when Terastallized to Stellar", () => {
+    const attacker = new Pokemon("Mew", { nature: "Modest", sps: { spa: 32 }, teraType: "Stellar", teraTypeActive: true, moveSet: new MoveSet(new Move("Tera Blast", { timesUsed: "3" }), new Move(""), new Move(""), new Move("")) })
+    const target = new Pokemon("Mew", { nature: "Hardy", sps: { hp: 32 } })
+
+    const damageResult = service.calcDamage(attacker, target, new Field())
+
+    expect(damageResult.description).toContain("Tera Blast (100 BP) over 3 turns (stat changes considered)")
+    expect(damageResult.description).toContain(": 126-150 (60.8 - 72.4%)")
+  })
+
+  it("should ignore the uses in a row left on Tera Blast after leaving the Stellar Terastal", () => {
+    const attacker = (timesUsed: string) => new Pokemon("Mew", { nature: "Modest", sps: { spa: 32 }, teraType: "Stellar", moveSet: new MoveSet(new Move("Tera Blast", { timesUsed }), new Move(""), new Move(""), new Move("")) })
+    const target = new Pokemon("Mew", { nature: "Hardy", sps: { hp: 32 } })
+
+    const threeTimes = service.calcDamage(attacker("3"), target, new Field())
+    const once = service.calcDamage(attacker("1"), target, new Field())
+
+    expect(threeTimes.description).not.toContain("over 3 turns")
+    expect(threeTimes.description).toEqual(once.description)
+  })
+
   it("should ignore the uses in a row when the calculator does not consider them", () => {
     const attacker = new Pokemon("Dragapult", { nature: "Modest", sps: { spa: 32 }, moveSet: new MoveSet(new Move("Draco Meteor", { timesUsed: "3" }), new Move(""), new Move(""), new Move("")) })
     const target = new Pokemon("Snorlax", { sps: { hp: 32 } })

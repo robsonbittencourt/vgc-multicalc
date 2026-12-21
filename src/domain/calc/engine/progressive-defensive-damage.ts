@@ -4,7 +4,7 @@ import { rawTypeEffectiveness } from "@calc/engine/guards"
 import { dealsDamage, reactAfterMove, reactToHit, withDefenderState, withFieldState } from "@calc/engine/hit-reactions"
 import { clampBoost } from "@calc/engine/math"
 import { Combatants } from "@calc/engine/prepare-combatants"
-import { effectiveSelfStatChange, initialSelfBoost, nextSelfBoost } from "@calc/engine/self-stat-change"
+import { changedStats, effectiveSelfStatChange, nextSelfBoost } from "@calc/engine/self-stat-change"
 import { DamageDistribution } from "@calc/model/damage-distribution"
 import { getBerryResistType } from "@calc/model/items"
 import { Field } from "@calc/model/field"
@@ -13,7 +13,7 @@ import { Result } from "@calc/model/result"
 import { FIRST_HIT_ONLY_ABILITIES } from "@calc/engine/target-hp"
 import { AbilityName } from "@data/types"
 
-export type AttackerState = { boost: number; whiteHerbUsed: boolean; spe: number; ability: AbilityName | undefined; uses: number }
+export type AttackerState = { atk: number; spa: number; whiteHerbUsed: boolean; spe: number; ability: AbilityName | undefined; uses: number }
 
 export type ProgressiveBoosts = { defender: DefensiveBoosts; attackers: AttackerState[] }
 
@@ -41,7 +41,7 @@ export class ProgressiveDefensiveDamage {
   }
 
   private initialAttacker(input: Combatants): AttackerState {
-    return { boost: initialSelfBoost(input.attacker, input.move), whiteHerbUsed: false, spe: input.attacker.boosts.spe, ability: input.attacker.ability, uses: 0 }
+    return { atk: input.attacker.boosts.atk, spa: input.attacker.boosts.spa, whiteHerbUsed: false, spe: input.attacker.boosts.spe, ability: input.attacker.ability, uses: 0 }
   }
 
   hitDamages(turns: number): number[][] {
@@ -118,11 +118,11 @@ export class ProgressiveDefensiveDamage {
     const defender = withDefenderState(this.defender, boosts.defender)
     const field = withFieldState(result.field, boosts.defender)
     const change = effectiveSelfStatChange(attacker, result.move)
-    const boost = change ? nextSelfBoost(attacker, change, current.boost) : current.boost
+    const raised = change ? Object.fromEntries(changedStats(change).map(stat => [stat, nextSelfBoost(attacker, change, current[stat])])) : {}
     const reaction = reactToHit(attacker, defender, result.move, { defender: boosts.defender, attacker: { spe: current.spe, ability: current.ability } }, dealsDamage(row))
     const attackers = [...boosts.attackers]
 
-    attackers[resultIndex] = { ...current, boost, ...reaction.attacker }
+    attackers[resultIndex] = { ...current, ...raised, ...reaction.attacker }
 
     return { defender: nextDefensiveBoosts(attacker, defender, result.move, field, reaction.defender), attackers }
   }
@@ -139,9 +139,9 @@ export class ProgressiveDefensiveDamage {
   private afterUse(resultIndex: number, boosts: ProgressiveBoosts, rows: number[][]): ProgressiveBoosts {
     const attackers = [...boosts.attackers]
     const current = attackers[resultIndex]
-    const restores = (current.boost < 0 || current.spe < 0) && this.inputs[resultIndex].attacker.hasItem("White Herb") && !current.whiteHerbUsed
+    const restores = Math.min(current.atk, current.spa, current.spe) < 0 && this.inputs[resultIndex].attacker.hasItem("White Herb") && !current.whiteHerbUsed
 
-    attackers[resultIndex] = restores ? { ...current, boost: 0, spe: Math.max(0, current.spe), whiteHerbUsed: true, uses: current.uses + 1 } : { ...current, uses: current.uses + 1 }
+    attackers[resultIndex] = restores ? { ...current, atk: Math.max(0, current.atk), spa: Math.max(0, current.spa), spe: Math.max(0, current.spe), whiteHerbUsed: true, uses: current.uses + 1 } : { ...current, uses: current.uses + 1 }
 
     const defender = withDefenderState(this.defender, boosts.defender)
     const fed = reactAfterMove(defender, this.results[resultIndex].move, boosts.defender, rows.some(dealsDamage))
@@ -152,7 +152,7 @@ export class ProgressiveDefensiveDamage {
   private endTurn(boosts: ProgressiveBoosts): ProgressiveBoosts {
     if (this.turns > 1) return boosts
 
-    return { defender: endTurnDefensiveBoosts(boosts.defender), attackers: boosts.attackers.map((state, idx) => ({ ...state, boost: this.initialAttacker(this.inputs[idx]).boost, uses: 0 })) }
+    return { defender: endTurnDefensiveBoosts(boosts.defender), attackers: boosts.attackers.map((state, idx) => ({ ...state, atk: this.inputs[idx].attacker.boosts.atk, spa: this.inputs[idx].attacker.boosts.spa, uses: 0 })) }
   }
 
   private consumesTypeBerry(result: Result): boolean {
@@ -173,7 +173,26 @@ export class ProgressiveDefensiveDamage {
     const spd = clampBoost(state.spd)
     const usesWithMetronome = input.attacker.hasItem("Metronome") ? (input.move.timesUsedWithMetronome ?? 0) + attackerState.uses : 0
     const holdsItem = typeBerryAvailable && !state.itemLost
-    const cacheKey = [resultIndex, def, spd, state.spe, attackerState.boost, attackerState.spe, attackerState.ability, state.ability, state.terrain, state.weather, usesWithMetronome, state.damaged, holdsItem, atFullHp].join(":")
+    const firstUse = attackerState.uses === 0
+    const cacheKey = [
+      resultIndex,
+      def,
+      spd,
+      state.spe,
+      attackerState.atk,
+      attackerState.spa,
+      attackerState.spe,
+      attackerState.ability,
+      attackerState.whiteHerbUsed,
+      state.ability,
+      state.terrain,
+      state.weather,
+      usesWithMetronome,
+      state.damaged,
+      holdsItem,
+      atFullHp,
+      firstUse
+    ].join(":")
     const cached = this.recomputeDamageCache.get(cacheKey)
 
     if (cached) return cached
@@ -192,12 +211,15 @@ export class ProgressiveDefensiveDamage {
     }
 
     const attacker = input.attacker.clone()
-    attacker.boosts[input.move.selfStatChange?.stat ?? "atk"] = attackerState.boost
+    attacker.boosts.atk = attackerState.atk
+    attacker.boosts.spa = attackerState.spa
     attacker.boosts.spe = attackerState.spe
     attacker.ability = attackerState.ability
+    attacker.item = attackerState.whiteHerbUsed ? undefined : attacker.item
 
     const move = input.move.clone()
     move.timesUsedWithMetronome = usesWithMetronome
+    move.isStellarFirstUse = firstUse && input.move.isStellarFirstUse
 
     const recomputed = calculateDamage(attacker, defender, move, this.fieldAt(input.field, state, atFullHp), true)
 

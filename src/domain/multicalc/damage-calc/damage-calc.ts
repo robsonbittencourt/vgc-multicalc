@@ -245,6 +245,7 @@ export class DamageCalc {
 
     const moveCalc = this.toMoveCalc(move)
     moveCalc.isCrit = rightIsDefender ? field.attackerSide.isCriticalHit : field.defenderSide.isCriticalHit
+    moveCalc.timesUsed = attacker.changesStatsOverUses(move) ? moveCalc.timesUsed : 1
 
     const calcAttacker = fromExisting(attacker, true)
     const calcTarget = fromExisting(target, true)

@@ -24,7 +24,7 @@
   </div>
 }
 
-@if (pokemon().moveSet.activeMove.changesStatsOverUses()) {
+@if (pokemon().changesStatsOverUses(pokemon().moveSet.activeMove)) {
   <div class="toggle-field" [ngClass]="{ 'toggle-field-row': leftLabel() }">
     <label>{{ "Times Used in a Row" | t }}</label>
     <mat-button-toggle-group class="toggle-field-group" [hideSingleSelectionIndicator]="true" data-cy="times-used">

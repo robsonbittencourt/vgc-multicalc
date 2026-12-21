@@ -9,7 +9,7 @@ export function resolveDamage(hitCtx: HitContext, hasAteAbilityTypeChange: boole
 
   const isSpread = isSpreadMove(move, field, defender)
 
-  const hitsTwice = attacker.hasAbility("Parental Bond") && move.hits === 1 && !isSpread && !move.isParentalBondChild
+  const hitsTwice = attacker.hasAbility("Parental Bond") && move.hits === 1 && !isSpread && !move.isParentalBondChild && !move.flags.charge
 
   if (move.timesUsed > 1 || move.hits > 1) {
     return computeMultiHitDamage(hitCtx, damage, stabMod, hasAteAbilityTypeChange, hitsTwice, fullHpRows)

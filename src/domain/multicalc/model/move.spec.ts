@@ -196,6 +196,10 @@ describe("Move", () => {
     expect(new Move("Acid Spray").changesStatsOverUses()).toBe(true)
   })
 
+  it("should change stats over the uses for a move that raises the user's Sp. Atk on the charge turn", () => {
+    expect(new Move("Electro Shot").changesStatsOverUses()).toBe(true)
+  })
+
   it("should not change stats over the uses for a move without a sure stat change", () => {
     expect(new Move("Earthquake").changesStatsOverUses()).toBe(false)
   })

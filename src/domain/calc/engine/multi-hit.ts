@@ -28,10 +28,18 @@ export function computeMultiHitDamage(ctx: HitContext, firstHitDamage: number[],
   const laterCtx = { ...ctx, typeEffectiveness: laterEffectiveness }
   const laterChildCtx = { ...childCtx, typeEffectiveness: laterEffectiveness }
 
+  const raisesBeforeUse = move.chargeTurnRaise() !== undefined
+
   for (let times = 1; times < numAttacks; times++) {
+    const endsUse = overTurns && times % hitsPerUse === 0
+
+    if (endsUse && raisesBeforeUse) {
+      usedItems = applyAfterMove(attacker, defender, move, field, description, usedItems[0], usedItems[1])
+    }
+
     usedItems = checkMultihitBoost(attacker, defender, move, field, description, usedItems[0], usedItems[1])
 
-    if (overTurns && times % hitsPerUse === 0) {
+    if (endsUse && !raisesBeforeUse) {
       usedItems = applyAfterMove(attacker, defender, move, field, description, usedItems[0], usedItems[1])
     }
 

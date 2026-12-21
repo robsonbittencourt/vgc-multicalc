@@ -18,10 +18,11 @@ import { FIRST_HIT_ONLY_ABILITIES } from "@calc/engine/target-hp"
 import { describeEndure } from "@calc/engine/endure"
 
 export function calculateDamage(originalAttacker: Pokemon, originalDefender: Pokemon, originalMove: Move, originalField: Field, skipProgressiveDamage = false): Result {
-  const { attacker, defender, move, field } = prepareCombatants(originalAttacker, originalDefender, originalMove, originalField)
+  const { attacker, defender, move, field, chargeTurnItem } = prepareCombatants(originalAttacker, originalDefender, originalMove, originalField)
 
   const result = buildInitialResult(attacker, defender, move, field)
   const description = result.rawDesc
+  description.attackerItem = chargeTurnItem
   const combatContext = { attacker, defender, move, field, description }
 
   if (applyGuardToResult(result, applyEarlyReturnGuards(combatContext))) return result
