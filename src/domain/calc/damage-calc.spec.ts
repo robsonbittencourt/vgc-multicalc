@@ -14,6 +14,17 @@ describe("Damage Calc Service (new)", () => {
       expect(result.damage).toEqual([88, 90, 90, 91, 93, 94, 94, 96, 97, 97, 99, 100, 100, 102, 103, 105])
     })
 
+    it("should hit a single target with Peck in doubles", () => {
+      const attacker = new Pokemon("Talonflame", { sps: { atk: 32 }, nature: "Adamant", ability: "Gale Wings" })
+      const defender = new Pokemon("Incineroar", { sps: { hp: 32 }, nature: "Careful", ability: "Blaze" })
+      const move = new Move("Peck")
+      const field = new Field({ gameType: "Doubles" })
+
+      const result = calculate(attacker, defender, move, field)
+
+      expect(result.damage).toEqual([27, 27, 28, 28, 28, 28, 30, 30, 30, 30, 30, 31, 31, 31, 31, 33])
+    })
+
     it("special STAB move", () => {
       const attacker = new Pokemon("Gardevoir", { sps: { spa: 25 }, nature: "Modest" })
       const defender = new Pokemon("Tyranitar", { sps: { hp: 32, spd: 1 } })

@@ -1864,7 +1864,7 @@ export const MOVES = {
     accuracy: 100,
     pp: 20,
     secondary: null,
-    target: "allAdjacentFoes"
+    target: "any"
   },
   pound: {
     name: "Pound",
