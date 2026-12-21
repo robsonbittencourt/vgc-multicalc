@@ -99,6 +99,7 @@ app-endure-item-button {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
+  gap: var(--space-sm);
   width: 15em;
 
   &:lang(ja) {
