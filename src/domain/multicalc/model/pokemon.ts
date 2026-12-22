@@ -48,6 +48,7 @@ export class Pokemon {
   readonly bonusBoosts: Partial<Stats>
   readonly seedBoostedStat?: StatIDExceptHP
   readonly abilityBoosts?: Partial<Stats>
+  readonly accuracyStage: number
   readonly isAttacker: boolean
   readonly overrideTypes?: OverrideTypes
   readonly baseFormAbility?: string
@@ -73,6 +74,7 @@ export class Pokemon {
     this.bonusBoosts = options.bonusBoosts ?? { atk: 0, def: 0, spa: 0, spd: 0, spe: 0 }
     this.seedBoostedStat = options.seedBoostedStat
     this.abilityBoosts = options.abilityBoosts
+    this.accuracyStage = options.accuracyStage ?? 0
     this.isAttacker = options.isAttacker ?? false
     this.overrideTypes = options.overrideTypes
     this.baseFormAbility = options.baseFormAbility
@@ -439,6 +441,7 @@ export class Pokemon {
       bonusBoosts: options.bonusBoosts ?? this.bonusBoosts,
       seedBoostedStat: this.seedBoostedStat,
       abilityBoosts: this.abilityBoosts,
+      accuracyStage: options.accuracyStage ?? this.accuracyStage,
       status: options.status ?? this.status,
       toxicCounter: options.toxicCounter ?? this.toxicCounter,
       hpPercentage: options.hpPercentage ?? this.hpPercentage,

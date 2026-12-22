@@ -59,6 +59,7 @@ const pokeNames = [
   "kingambit-life-orb",
   "rhyperior",
   "tornadus",
+  "milotic-coil",
   "ursaluna",
   "aegislash",
   "great-tusk-high-atk",

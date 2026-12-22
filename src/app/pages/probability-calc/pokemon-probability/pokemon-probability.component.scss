@@ -93,6 +93,7 @@
 
 .pokemon-container {
   display: flex;
+  align-self: stretch;
   flex-shrink: 0;
   width: 140px;
   min-width: 140px;
@@ -119,6 +120,11 @@
     font-size: var(--font-size-sm);
   }
 
+  .accuracy-stage {
+    width: 100%;
+    margin-top: auto;
+  }
+
   .multi-hit {
     margin-top: var(--space-xs);
     padding-top: var(--space-xs);
@@ -131,8 +137,20 @@
 }
 
 :host(.mobile) .pokemon-header {
+  flex: 1;
   flex-direction: row;
   align-items: center;
+
+  .pokemon-move-info {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .accuracy-stage {
+    flex: none;
+    width: auto;
+    margin-top: 0;
+  }
 }
 
 .probability-card {

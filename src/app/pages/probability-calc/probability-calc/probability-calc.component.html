@@ -1,15 +1,14 @@
 <div class="left-column">
-  <app-team class="team" [pokemonId]="pokemonId()" [(addingPokemon)]="addingPokemon" />
-  <app-combined-probability />
+  <app-team class="team" [pokemonId]="pokemonId()" [(addingPokemon)]="addingPokemon" [offerAccuracyStage]="true" />
+  <app-team-probability />
 </div>
 
 <div class="right-column">
   <app-teams-desktop />
-  <div class="field-score-row">
-    <app-probability-field [horizontal]="true" />
-    <app-team-probability />
-  </div>
+  <app-probability-field [horizontal]="true" />
+  <app-probability-target [pokemon]="probabilityPokemon()" />
   <app-pokemon-probability [pokemon]="probabilityPokemon()" />
+  <app-combined-probability />
 </div>
 
 <app-general-probability class="full-width" />

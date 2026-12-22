@@ -29,17 +29,6 @@
   align-self: start;
 }
 
-.field-score-row {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-lg);
-
-  app-probability-field,
-  app-team-probability {
-    height: auto;
-  }
-}
-
 .full-width {
   grid-column: 1 / -1;
 }

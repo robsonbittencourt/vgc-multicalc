@@ -3,6 +3,16 @@ export class PokemonProbability {
     cy.get('[data-cy="pokemon-probability-accuracy"]', { timeout: 15000 }).should("contain", `Accuracy: ${accuracy}%`)
   }
 
+  selectAccuracyStage(stage: string) {
+    cy.get('[data-cy="pokemon-probability-accuracy-stage"]').find('[data-cy="input-select"]').click()
+    cy.get("mat-option").contains(stage).click()
+    cy.get("mat-option").should("not.exist")
+  }
+
+  accuracyStageIs(stage: string) {
+    cy.get('[data-cy="pokemon-probability-accuracy-stage"]').find('[data-cy="input-select"]').should("contain.text", stage)
+  }
+
   emptyMessageIsVisible() {
     cy.get('[data-cy="pokemon-probability-empty-message"]').should("be.visible").and("contain", "Select a Pokémon")
   }

@@ -743,6 +743,19 @@ describe("Pokemon", () => {
       })
     })
 
+    describe("Accuracy Stage", () => {
+      it("should start with a neutral accuracy stage", () => {
+        expect(new Pokemon("Milotic").accuracyStage).toBe(0)
+      })
+
+      it("should keep the accuracy stage when cloned", () => {
+        const pokemon = new Pokemon("Milotic", { accuracyStage: 2 })
+
+        expect(pokemon.clone().accuracyStage).toBe(2)
+        expect(pokemon.clone({ accuracyStage: -1 }).accuracyStage).toBe(-1)
+      })
+    })
+
     describe("Battle Bond", () => {
       it("should not have the Battle Bond active by default", () => {
         expect(new Pokemon("Greninja-Bond").battleBondActive).toBe(false)

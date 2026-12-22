@@ -34,8 +34,9 @@
       @if (!overlay.isAnyOpen()) {
         <div class="mobile-widget-spacing">
           <app-pokemon-probability [pokemon]="lastNonDefaultPokemon() ?? null" [isMobile]="true" />
-          <app-team-probability />
           <app-probability-field [horizontal]="true" />
+          <app-probability-target [pokemon]="lastNonDefaultPokemon() ?? null" />
+          <app-team-probability />
         </div>
       }
     } @else if (hasNoTeamPokemon()) {

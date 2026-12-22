@@ -83,6 +83,9 @@
         <app-tera-combo-box [pokemonId]="editingId()" [haveFocus]="teraHasFocus()" (selected)="teraOnClick()" />
       }
       <app-type-combo-box [type1]="pokemon().type1" [type2]="pokemon().type2" [reverse]="reverse()" [editable]="true" [pokemonId]="editingId()" />
+      @if (showAccuracyStage()) {
+        <app-stage-select class="accuracy-stage" label="Accuracy" [stage]="pokemon().accuracyStage" (stageChange)="store.accuracyStage(editingId(), $event)" data-cy="build-accuracy-stage" />
+      }
       <app-ability-combo-box
         #abilityInput
         [pokemonId]="editingId()"

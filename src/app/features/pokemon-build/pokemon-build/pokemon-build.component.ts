@@ -11,6 +11,7 @@ import { CalcStore, CombinedAttacker } from "@store/calc-store"
 import { pokemonInputLabel } from "@store/utils/select-pokemon-label"
 import { CustomSet } from "@store/custom-set"
 import { FieldStore } from "@store/field-store"
+import { StageSelectComponent } from "@shared/stage-select/stage-select.component"
 import { MenuStore } from "@store/menu-store"
 import { MAX_SPS, remainingSps, spToEv } from "@multicalc/utils"
 import { AbilityComboBoxComponent } from "@features/pokemon-build/ability-combo-box/ability-combo-box.component"
@@ -48,6 +49,7 @@ import { EndureItemButtonComponent } from "@features/buttons/endure-item-button/
   templateUrl: "./pokemon-build.component.html",
   styleUrls: ["./pokemon-build.component.scss"],
   imports: [
+    StageSelectComponent,
     NgStyle,
     NgClass,
     LowerCasePipe,
@@ -92,6 +94,7 @@ export class PokemonBuildComponent {
   optimizationCoverage = input<TargetCoverage | null>(null)
   optimizationCosts = input<OptimizationCost[]>([])
   combinedAttackers = input<CombinedAttacker[]>([])
+  offerAccuracyStage = input<boolean>(false)
 
   selected = output()
   optimizeRequested = output<{ updateNature: boolean; keepOffensiveSps: boolean; survivalThreshold: SurvivalThreshold }>()
@@ -179,6 +182,7 @@ export class PokemonBuildComponent {
     return id != undefined ? this.store.findNullablePokemonById(id) : undefined
   })
   pokemon = computed(() => this.resolvedPokemon()!)
+  showAccuracyStage = computed(() => this.offerAccuracyStage() && this.pokemon().moveSet.moves.some(move => move.raisesUserAccuracy()))
 
   private damageCalc = new DamageCalc()
 

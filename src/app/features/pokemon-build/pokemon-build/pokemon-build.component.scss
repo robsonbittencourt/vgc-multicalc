@@ -133,6 +133,14 @@ app-endure-item-button {
   width: 15em;
 }
 
+.accuracy-stage {
+  margin-top: auto;
+
+  + app-ability-combo-box {
+    margin-top: var(--space-sm);
+  }
+}
+
 .tera-type-ability-no-tera {
   justify-content: flex-start;
   gap: 0;

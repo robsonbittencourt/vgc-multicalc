@@ -174,6 +174,20 @@ describe("State Mapper", () => {
     })
   })
 
+  describe("accuracy stage", () => {
+    it("should carry the accuracy stage from state to Pokémon", () => {
+      const miloticState: PokemonState = { ...pikachuState, name: "Milotic", accuracyStage: 1 }
+
+      expect(stateToPokemon(miloticState).accuracyStage).toBe(1)
+    })
+
+    it("should carry the accuracy stage from Pokémon to state", () => {
+      const milotic = new Pokemon("Milotic", { id: "456", accuracyStage: -2 })
+
+      expect(pokemonToState(milotic).accuracyStage).toBe(-2)
+    })
+  })
+
   describe("Battle Bond", () => {
     it("should carry the Battle Bond from state to Pokémon", () => {
       const greninjaState: PokemonState = { ...pikachuState, name: "Greninja-Bond", ability: "Battle Bond", battleBondActive: true }

@@ -10,6 +10,37 @@ describe("Move", () => {
     expect(move.alliesFainted).toBe("1")
   })
 
+  it("should always hit when the move has no accuracy check", () => {
+    const move = new Move("Aerial Ace")
+
+    expect(move.alwaysHits).toBe(true)
+    expect(move.accuracy).toBe(100)
+  })
+
+  it("should not always hit when the move has an accuracy check", () => {
+    const move = new Move("Rock Slide")
+
+    expect(move.alwaysHits).toBe(false)
+  })
+
+  it("should not always hit when the move does not exist", () => {
+    const move = new Move("")
+
+    expect(move.alwaysHits).toBe(false)
+  })
+
+  it.each(["Coil", "Hone Claws"])("should raise the user accuracy with %s", moveName => {
+    const move = new Move(moveName)
+
+    expect(move.raisesUserAccuracy()).toBe(true)
+  })
+
+  it("should not raise the user accuracy with a move that lowers the target accuracy", () => {
+    const move = new Move("Mud-Slap")
+
+    expect(move.raisesUserAccuracy()).toBe(false)
+  })
+
   it("should return correct possible hits for Population Bomb", () => {
     const move = new Move("Population Bomb")
 

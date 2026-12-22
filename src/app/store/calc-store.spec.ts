@@ -350,6 +350,31 @@ describe("Calc Store", () => {
         expect(store.team().activePokemon()!.abilityActive).toBe(true)
       })
 
+      it("should update the accuracy stage of only the given Pokémon", () => {
+        store.accuracyStage(defaultId, -2)
+
+        const [first, second] = store.team().teamMembers
+
+        expect(first.pokemon.accuracyStage).toBe(-2)
+        expect(second.pokemon.accuracyStage).toBe(0)
+      })
+
+      it("should keep the accuracy stage when the Pokémon Mega Evolves", () => {
+        store.accuracyStage(defaultId, 1)
+
+        store.name(defaultId, "Houndoom-Mega")
+
+        expect(store.team().activePokemon()!.accuracyStage).toBe(1)
+      })
+
+      it("should clear the accuracy stage when another Pokémon is loaded", () => {
+        store.accuracyStage(defaultId, 1)
+
+        store.loadPokemonInfo(defaultId, "Rillaboom")
+
+        expect(store.team().activePokemon()!.accuracyStage).toBe(0)
+      })
+
       it("should turn the Fire Boost on", () => {
         store.name(defaultId, "Houndoom-Mega")
         store.fireBoost(defaultId, true)

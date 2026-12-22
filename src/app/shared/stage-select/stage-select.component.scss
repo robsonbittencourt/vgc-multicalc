@@ -1,0 +1,8 @@
+:host {
+  display: block;
+  width: 6em;
+
+  @media only screen and (max-width: 1279px) {
+    width: 100%;
+  }
+}

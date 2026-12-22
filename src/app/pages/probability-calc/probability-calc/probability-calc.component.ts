@@ -6,8 +6,10 @@ import { GeneralProbabilityComponent } from "@app/pages/probability-calc/general
 import { PokemonProbabilityComponent } from "@app/pages/probability-calc/pokemon-probability/pokemon-probability.component"
 import { ProbabilityFieldComponent } from "@app/pages/probability-calc/probability-field/probability-field.component"
 import { TeamProbabilityComponent } from "@app/pages/probability-calc/team-probability/team-probability.component"
+import { ProbabilityTargetComponent } from "@app/pages/probability-calc/probability-target/probability-target.component"
 import { CalcStore } from "@store/calc-store"
 import { FieldStore } from "@store/field-store"
+import { AccuracyConditionsStore } from "@store/accuracy-conditions-store"
 import { FIELD_CONTEXT } from "@store/tokens/field-context.token"
 import { AutomaticFieldService } from "@store/automatic-field/automatic-field-service"
 import { Pokemon } from "@multicalc/model"
@@ -16,8 +18,8 @@ import { Pokemon } from "@multicalc/model"
   selector: "app-probability-calc",
   templateUrl: "./probability-calc.component.html",
   styleUrl: "./probability-calc.component.scss",
-  imports: [TeamComponent, TeamsDesktopComponent, GeneralProbabilityComponent, CombinedProbabilityComponent, PokemonProbabilityComponent, ProbabilityFieldComponent, TeamProbabilityComponent],
-  providers: [FieldStore, AutomaticFieldService, { provide: FIELD_CONTEXT, useValue: "probability" }]
+  imports: [TeamComponent, TeamsDesktopComponent, GeneralProbabilityComponent, CombinedProbabilityComponent, PokemonProbabilityComponent, ProbabilityFieldComponent, ProbabilityTargetComponent, TeamProbabilityComponent],
+  providers: [FieldStore, AccuracyConditionsStore, AutomaticFieldService, { provide: FIELD_CONTEXT, useValue: "probability" }]
 })
 export class ProbabilityCalcComponent {
   store = inject(CalcStore)

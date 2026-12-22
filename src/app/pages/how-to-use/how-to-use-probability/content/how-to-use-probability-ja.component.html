@@ -30,6 +30,20 @@
 </div>
 
 <div class="subsection">
+  <h3 class="subsection-title">命中率と回避率</h3>
+  <app-how-to-use-figure [image]="images.opponent" alt="相手">相手の回避率と、それを変えるもの。</app-how-to-use-figure>
+  <p>
+    <strong>相手</strong
+    >で相手の<strong>回避率</strong>のランクを選び、ひかりのこな、すながくれ、ゆきがくれ、ちどりあしをオンにできます。すながくれはすなあらしのとき、ゆきがくれはゆきのとき、ちどりあしは相手がこんらんしているときだけ有効です。全体技では相手2体の両方に適用されます。
+  </p>
+  <p>
+    自分のポケモンの<strong>命中ランク</strong>は技の横にあります。<span class="desktop-only">とぐろをまくのように命中率を上げる技を覚えているときは、ビルドの特性の上にも表示されます。</span
+    >命中率と回避率のランクは打ち消し合います。命中+1と回避+1なら通常の命中率のままです。
+  </p>
+  <p>するどいめは相手の回避率を無視し、かたやぶりはすながくれ、ゆきがくれ、ちどりあしを無視します。フォーカスレンズを持っているときは、相手が先に行動したら<strong>相手がすでに行動した</strong>で命中率が上がります。</p>
+</div>
+
+<div class="subsection">
   <h3 class="subsection-title">複合確率</h3>
   <p class="mobile-only">複合確率と参考表は<strong>全般</strong>タブにあります。</p>
   <app-how-to-use-figure [image]="images.combinedProbability" alt="複合確率">2つの出来事の少なくとも1つが起こる確率。</app-how-to-use-figure>

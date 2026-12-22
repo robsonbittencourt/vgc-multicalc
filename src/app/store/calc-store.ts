@@ -63,6 +63,7 @@ export type PokemonState = {
   automaticAbilityOn: boolean
   seedBoostedStat?: string
   abilityBoosts?: Partial<Stats>
+  accuracyStage?: number
   higherStat?: string
   overrideTypes?: string[]
   baseFormAbility?: string
@@ -711,6 +712,10 @@ export class CalcStore extends signalStore(
     this.updatePokemonById(pokemonId, () => ({ boosts }))
   }
 
+  accuracyStage(pokemonId: string, accuracyStage: number) {
+    this.updatePokemonById(pokemonId, () => ({ accuracyStage }))
+  }
+
   bonusBoosts(pokemonId: string, bonusBoosts: Partial<Stats>) {
     this.updatePokemonById(pokemonId, () => ({ bonusBoosts }))
   }
@@ -1271,7 +1276,7 @@ export class CalcStore extends signalStore(
   }
 
   private adjustBoosts(pokemonId: string, pokemonName: string) {
-    this.updatePokemonById(pokemonId, () => ({ seedBoostedStat: undefined, abilityBoosts: undefined }))
+    this.updatePokemonById(pokemonId, () => ({ seedBoostedStat: undefined, abilityBoosts: undefined, accuracyStage: 0 }))
 
     if (pokemonName.startsWith("Zacian")) {
       this.boosts(pokemonId, { atk: 1, def: 0, spa: 0, spd: 0, spe: 0 })

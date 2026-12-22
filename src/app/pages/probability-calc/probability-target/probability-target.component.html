@@ -1,0 +1,18 @@
+<app-widget [title]="'Opponent'">
+  <div class="target">
+    <div class="controls">
+      <app-stage-select label="Evasion" [stage]="conditionsStore.evasionStage()" (stageChange)="conditionsStore.updateEvasionStage($event)" data-cy="probability-target-evasion-stage" />
+
+      <div class="modifiers">
+        <mat-button-toggle data-cy="probability-target-bright-powder" [checked]="conditionsStore.brightPowder()" (change)="conditionsStore.toggleBrightPowder()">{{ "Bright Powder" | localizeName: "items" }}</mat-button-toggle>
+        <mat-button-toggle data-cy="probability-target-sand-veil" [checked]="conditionsStore.sandVeil()" (change)="conditionsStore.toggleSandVeil()">{{ "Sand Veil" | localizeName: "abilities" }}</mat-button-toggle>
+        <mat-button-toggle data-cy="probability-target-snow-cloak" [checked]="conditionsStore.snowCloak()" (change)="conditionsStore.toggleSnowCloak()">{{ "Snow Cloak" | localizeName: "abilities" }}</mat-button-toggle>
+        <mat-button-toggle data-cy="probability-target-tangled-feet" [checked]="conditionsStore.tangledFeet()" (change)="conditionsStore.toggleTangledFeet()">{{ "Tangled Feet" | localizeName: "abilities" }}</mat-button-toggle>
+      </div>
+    </div>
+
+    @if (hasZoomLens()) {
+      <mat-button-toggle data-cy="probability-target-already-moved" [checked]="conditionsStore.targetAlreadyMoved()" (change)="conditionsStore.toggleTargetAlreadyMoved()">{{ "Target Already Moved" | t }}</mat-button-toggle>
+    }
+  </div>
+</app-widget>

@@ -39,6 +39,7 @@ const PLEDGES = ["Fire Pledge", "Water Pledge", "Grass Pledge"]
 const LAST_MOVE_FAILED_MOVES = ["Stomping Tantrum", "Temper Flare"]
 const TARGET_ALREADY_MOVED_MOVES = ["Payback", "Bolt Beak", "Fishious Rend"]
 const DAMAGED_BY_TARGET_MOVES = ["Avalanche", "Revenge"]
+const USER_ACCURACY_RAISING_MOVES = ["Coil", "Hone Claws"]
 const TYPE_ADDING_MOVES: Record<string, TypeName> = { "Trick-or-Treat": "Ghost", "Forest's Curse": "Grass" }
 
 const EMPTY_MOVE_DEFAULTS: MoveDetailsResolved = {
@@ -54,6 +55,7 @@ export class Move {
   readonly name: string
   readonly possibleHits: string[]
   readonly multiaccuracy: boolean
+  readonly alwaysHits: boolean
   readonly hits: string
   readonly possibleHitsTaken: string[]
   readonly hitsTaken: string
@@ -77,6 +79,7 @@ export class Move {
     this.name = name ?? ""
     this.possibleHits = this.moveHits(name)
     this.multiaccuracy = getMoveData(name)?.multiaccuracy ?? false
+    this.alwaysHits = getMoveData(name)?.accuracy === true
     this.hits = this.hitsValue(name, options)
     this.possibleHitsTaken = this.moveHitsTaken(name)
     this.hitsTaken = options.hitsTaken ?? this.possibleHitsTaken[this.possibleHitsTaken.length - 1] ?? "0"
@@ -122,6 +125,10 @@ export class Move {
 
   isSound(): boolean {
     return !!getMoveData(this.name)?.flags.sound
+  }
+
+  raisesUserAccuracy(): boolean {
+    return USER_ACCURACY_RAISING_MOVES.includes(this.name)
   }
 
   addedTypeOnTarget(): TypeName | undefined {

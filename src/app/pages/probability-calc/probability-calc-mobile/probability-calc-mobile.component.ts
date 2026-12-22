@@ -4,6 +4,7 @@ import { LanguageStore } from "@store/language-store"
 import { pokemonInputLabel } from "@store/utils/select-pokemon-label"
 import { CustomSet } from "@store/custom-set"
 import { FieldStore } from "@store/field-store"
+import { AccuracyConditionsStore } from "@store/accuracy-conditions-store"
 import { FIELD_CONTEXT } from "@store/tokens/field-context.token"
 import { AutomaticFieldService } from "@store/automatic-field/automatic-field-service"
 import { BackNavigationService } from "@app/services/back-navigation.service"
@@ -17,6 +18,7 @@ import { CombinedProbabilityComponent } from "@app/pages/probability-calc/combin
 import { PokemonProbabilityComponent } from "@app/pages/probability-calc/pokemon-probability/pokemon-probability.component"
 import { TeamProbabilityComponent } from "@app/pages/probability-calc/team-probability/team-probability.component"
 import { ProbabilityFieldComponent } from "@app/pages/probability-calc/probability-field/probability-field.component"
+import { ProbabilityTargetComponent } from "@app/pages/probability-calc/probability-target/probability-target.component"
 import { MobileTableOverlayComponent } from "@features/pokemon-build/tables/mobile-table-overlay/mobile-table-overlay.component"
 import { MobileTableOverlayService } from "@features/pokemon-build/tables/mobile-table-overlay/mobile-table-overlay.service"
 import { MobileBuildEditingService } from "@features/pokemon-build/mobile-build-editing/mobile-build-editing.service"
@@ -50,6 +52,7 @@ type ProbabilityCalcTab = "general" | "detailed" | "teams" | "build"
     PokemonProbabilityComponent,
     TeamProbabilityComponent,
     ProbabilityFieldComponent,
+    ProbabilityTargetComponent,
     MobileTableOverlayComponent,
     ImportPokemonButtonComponent,
     SaveSetButtonComponent,
@@ -57,7 +60,7 @@ type ProbabilityCalcTab = "general" | "detailed" | "teams" | "build"
     LocalizeNamePipe,
     TranslatePipe
   ],
-  providers: [FieldStore, AutomaticFieldService, MobileTableOverlayService, MobileBuildEditingService, MobileCreationFlowService, { provide: FIELD_CONTEXT, useValue: "probability" }]
+  providers: [FieldStore, AccuracyConditionsStore, AutomaticFieldService, MobileTableOverlayService, MobileBuildEditingService, MobileCreationFlowService, { provide: FIELD_CONTEXT, useValue: "probability" }]
 })
 export class ProbabilityCalcMobileComponent implements OnDestroy {
   @ViewChild("scrollContainer") scrollContainer?: ElementRef<HTMLDivElement>

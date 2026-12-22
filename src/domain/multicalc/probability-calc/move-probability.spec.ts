@@ -2,7 +2,7 @@ import { Ability } from "@multicalc/model/ability"
 import { Field } from "@multicalc/model/field"
 import { Move } from "@multicalc/model/move"
 import { Pokemon } from "@multicalc/model/pokemon"
-import { MoveProbability } from "@multicalc/probability-calc/move-probability"
+import { MoveProbability, NEUTRAL_ACCURACY_CONDITIONS } from "@multicalc/probability-calc/move-probability"
 
 describe("MoveProbability", () => {
   let service: MoveProbability
@@ -198,6 +198,315 @@ describe("MoveProbability", () => {
       expect(oneAttempt.missBoth).toBe(1 - (1 - missBothST))
       expect(threeAttempts.missBoth).toBe(1 - Math.pow(1 - missBothST, 3))
       expect(threeAttempts.missBoth).toBeGreaterThan(oneAttempt.missBoth)
+    })
+  })
+
+  describe("accuracy conditions", () => {
+    it("should lower single target probabilities when the target raised its evasion", () => {
+      const move = new Move("Iron Tail")
+
+      const result = service.calculateSingleTargetProbabilities(move, 1, "normal", attacker, field, { ...NEUTRAL_ACCURACY_CONDITIONS, evasionStage: 1 })
+
+      expect(result.hitAllTurns).toBe(0.56)
+    })
+
+    it("should lower spread probabilities when the targets raised their evasion", () => {
+      const move = new Move("Rock Slide")
+
+      const result = service.calculateSpreadTargetProbabilities(move, 1, "allAdjacentFoes", attacker, field, { ...NEUTRAL_ACCURACY_CONDITIONS, evasionStage: 1 })
+
+      expect(result.hitBoth).toBeCloseTo(0.5041, 10)
+    })
+
+    it("should lower multi hit probabilities when the target raised its evasion", () => {
+      const move = new Move("Population Bomb")
+
+      const result = service.calculateMultiHitProbabilities(move, attacker, field, { ...NEUTRAL_ACCURACY_CONDITIONS, evasionStage: 1 })
+
+      expect(result[0]).toEqual({ hits: 1, chance: 0.67 })
+    })
+
+    it("should raise accuracy with a positive accuracy stage", () => {
+      const move = new Move("Iron Tail")
+
+      const result = service.effectiveAccuracy(move, attacker, field, { ...NEUTRAL_ACCURACY_CONDITIONS, accuracyStage: 1 })
+
+      expect(result).toBe(1)
+    })
+
+    it("should lower accuracy with Minimize evasion stage", () => {
+      const move = new Move("Rock Slide")
+
+      const result = service.effectiveAccuracy(move, attacker, field, { ...NEUTRAL_ACCURACY_CONDITIONS, evasionStage: 2 })
+
+      expect(result).toBe(0.57)
+    })
+
+    it("should cancel accuracy and evasion stages", () => {
+      const move = new Move("Rock Slide")
+
+      const result = service.effectiveAccuracy(move, attacker, field, { ...NEUTRAL_ACCURACY_CONDITIONS, accuracyStage: 1, evasionStage: 1 })
+
+      expect(result).toBe(0.95)
+    })
+
+    it("should clamp the combined stage at -6", () => {
+      const move = new Move("Thunderbolt")
+
+      const result = service.effectiveAccuracy(move, attacker, field, { ...NEUTRAL_ACCURACY_CONDITIONS, accuracyStage: -3, evasionStage: 6 })
+
+      expect(result).toBe(0.33)
+    })
+
+    it("should ignore evasion for moves that always hit", () => {
+      const move = new Move("Aerial Ace")
+
+      const result = service.effectiveAccuracy(move, attacker, field, { ...NEUTRAL_ACCURACY_CONDITIONS, evasionStage: 6, brightPowder: true })
+
+      expect(result).toBe(1)
+    })
+
+    it("should lower accuracy with Sand Veil in Sand", () => {
+      const move = new Move("Thunderbolt")
+
+      const result = service.effectiveAccuracy(move, attacker, new Field({ weather: "Sand" }), { ...NEUTRAL_ACCURACY_CONDITIONS, sandVeil: true })
+
+      expect(result).toBe(0.8)
+    })
+
+    it("should not lower accuracy with Sand Veil without Sand", () => {
+      const move = new Move("Thunderbolt")
+
+      const result = service.effectiveAccuracy(move, attacker, field, { ...NEUTRAL_ACCURACY_CONDITIONS, sandVeil: true })
+
+      expect(result).toBe(1)
+    })
+
+    it("should lower accuracy with Snow Cloak in Snow", () => {
+      const move = new Move("Thunderbolt")
+
+      const result = service.effectiveAccuracy(move, attacker, new Field({ weather: "Snow" }), { ...NEUTRAL_ACCURACY_CONDITIONS, snowCloak: true })
+
+      expect(result).toBe(0.8)
+    })
+
+    it("should not lower accuracy with Snow Cloak without Snow", () => {
+      const move = new Move("Thunderbolt")
+
+      const result = service.effectiveAccuracy(move, attacker, field, { ...NEUTRAL_ACCURACY_CONDITIONS, snowCloak: true })
+
+      expect(result).toBe(1)
+    })
+
+    it("should lower accuracy with Bright Powder", () => {
+      const move = new Move("Thunderbolt")
+
+      const result = service.effectiveAccuracy(move, attacker, field, { ...NEUTRAL_ACCURACY_CONDITIONS, brightPowder: true })
+
+      expect(result).toBe(0.9)
+    })
+  })
+
+  describe("Showdown parity", () => {
+    it("should apply the modifiers before the stages", () => {
+      const move = new Move("Rock Slide")
+      const wideLensAttacker = new Pokemon("Pikachu", { item: "Wide Lens" })
+
+      const result = service.effectiveAccuracy(move, wideLensAttacker, new Field({ isGravity: true }), { ...NEUTRAL_ACCURACY_CONDITIONS, evasionStage: 3 })
+
+      expect(result).toBe(0.87)
+    })
+
+    it("should chain the modifiers and round only once", () => {
+      const move = new Move("Dynamic Punch")
+      const wideLensAttacker = new Pokemon("Pikachu", { item: "Wide Lens" })
+
+      const result = service.effectiveAccuracy(move, wideLensAttacker, new Field({ isGravity: true }))
+
+      expect(result).toBe(0.92)
+    })
+
+    it("should chain attacker and target modifiers before a negative accuracy stage", () => {
+      const move = new Move("Dynamic Punch")
+      const compoundEyesAttacker = new Pokemon("Pikachu", { ability: new Ability("Compound Eyes"), item: "Wide Lens" })
+
+      const result = service.effectiveAccuracy(move, compoundEyesAttacker, new Field({ weather: "Sand", isGravity: true }), { ...NEUTRAL_ACCURACY_CONDITIONS, accuracyStage: -6, evasionStage: -1, sandVeil: true })
+
+      expect(result).toBe(0.36)
+    })
+
+    it("should not raise the accuracy of a one-hit KO move", () => {
+      const move = new Move("Fissure")
+
+      const result = service.effectiveAccuracy(move, attacker, new Field({ isGravity: true }), { ...NEUTRAL_ACCURACY_CONDITIONS, accuracyStage: 6 })
+
+      expect(result).toBe(0.3)
+    })
+
+    it("should not lower the accuracy of a one-hit KO move", () => {
+      const move = new Move("Fissure")
+
+      const result = service.effectiveAccuracy(move, attacker, field, { ...NEUTRAL_ACCURACY_CONDITIONS, evasionStage: 6, brightPowder: true })
+
+      expect(result).toBe(0.3)
+    })
+
+    it("should lower Sheer Cold accuracy when the attacker is not Ice type", () => {
+      const move = new Move("Sheer Cold")
+
+      const result = service.effectiveAccuracy(move, attacker, field)
+
+      expect(result).toBe(0.2)
+    })
+
+    it("should keep Sheer Cold accuracy when the attacker is Ice type", () => {
+      const move = new Move("Sheer Cold")
+
+      const result = service.effectiveAccuracy(move, new Pokemon("Glaceon"), field)
+
+      expect(result).toBe(0.3)
+    })
+
+    it("should always hit with a one-hit KO move when the attacker has No Guard", () => {
+      const move = new Move("Fissure")
+      const noGuardAttacker = new Pokemon("Machamp", { ability: new Ability("No Guard") })
+
+      const result = service.effectiveAccuracy(move, noGuardAttacker, field)
+
+      expect(result).toBe(1)
+    })
+  })
+
+  describe("ignored conditions", () => {
+    it.each(["Keen Eye", "Mind's Eye", "Illuminate", "Unaware"])("should ignore the evasion stage when the attacker has %s", ability => {
+      const move = new Move("Iron Tail")
+      const user = new Pokemon("Pikachu", { ability: new Ability(ability) })
+
+      const result = service.effectiveAccuracy(move, user, field, { ...NEUTRAL_ACCURACY_CONDITIONS, accuracyStage: -1, evasionStage: 2 })
+
+      expect(result).toBe(0.56)
+    })
+
+    it("should also ignore a lowered evasion stage", () => {
+      const move = new Move("Iron Tail")
+      const user = new Pokemon("Pikachu", { ability: new Ability("Keen Eye") })
+
+      const result = service.effectiveAccuracy(move, user, field, { ...NEUTRAL_ACCURACY_CONDITIONS, evasionStage: -1 })
+
+      expect(result).toBe(0.75)
+    })
+
+    it("should not ignore Bright Powder when the attacker ignores the evasion stage", () => {
+      const move = new Move("Iron Tail")
+      const user = new Pokemon("Pikachu", { ability: new Ability("Keen Eye") })
+
+      const result = service.effectiveAccuracy(move, user, field, { ...NEUTRAL_ACCURACY_CONDITIONS, brightPowder: true })
+
+      expect(result).toBe(0.67)
+    })
+
+    it.each(["Sacred Sword", "Darkest Lariat", "Chip Away", "Nihil Light"])("should ignore the evasion stage with %s", moveName => {
+      const move = new Move(moveName)
+
+      const result = service.effectiveAccuracy(move, attacker, field, { ...NEUTRAL_ACCURACY_CONDITIONS, evasionStage: 2 })
+
+      expect(result).toBe(1)
+    })
+
+    it("should halve the accuracy with Tangled Feet", () => {
+      const move = new Move("Iron Tail")
+
+      const result = service.effectiveAccuracy(move, attacker, field, { ...NEUTRAL_ACCURACY_CONDITIONS, tangledFeet: true })
+
+      expect(result).toBe(0.37)
+    })
+
+    it("should raise the accuracy with Zoom Lens when the target already moved", () => {
+      const move = new Move("Iron Tail")
+      const user = new Pokemon("Pikachu", { item: "Zoom Lens" })
+
+      const result = service.effectiveAccuracy(move, user, field, { ...NEUTRAL_ACCURACY_CONDITIONS, targetAlreadyMoved: true })
+
+      expect(result).toBe(0.9)
+    })
+
+    it("should not raise the accuracy with Zoom Lens when the target has not moved", () => {
+      const move = new Move("Iron Tail")
+      const user = new Pokemon("Pikachu", { item: "Zoom Lens" })
+
+      const result = service.effectiveAccuracy(move, user, field, { ...NEUTRAL_ACCURACY_CONDITIONS, targetAlreadyMoved: false })
+
+      expect(result).toBe(0.75)
+    })
+
+    it("should not raise the accuracy without Zoom Lens when the target already moved", () => {
+      const move = new Move("Iron Tail")
+
+      const result = service.effectiveAccuracy(move, attacker, field, { ...NEUTRAL_ACCURACY_CONDITIONS, targetAlreadyMoved: true })
+
+      expect(result).toBe(0.75)
+    })
+
+    it.each(["Mold Breaker", "Teravolt", "Turboblaze"])("should ignore Sand Veil when the attacker has %s", ability => {
+      const move = new Move("Iron Tail")
+      const user = new Pokemon("Pikachu", { ability: new Ability(ability) })
+
+      const result = service.effectiveAccuracy(move, user, new Field({ weather: "Sand" }), { ...NEUTRAL_ACCURACY_CONDITIONS, sandVeil: true })
+
+      expect(result).toBe(0.75)
+    })
+
+    it("should ignore Snow Cloak when the attacker has Mold Breaker", () => {
+      const move = new Move("Iron Tail")
+      const user = new Pokemon("Pikachu", { ability: new Ability("Mold Breaker") })
+
+      const result = service.effectiveAccuracy(move, user, new Field({ weather: "Snow" }), { ...NEUTRAL_ACCURACY_CONDITIONS, snowCloak: true })
+
+      expect(result).toBe(0.75)
+    })
+
+    it("should ignore Tangled Feet when the attacker has Mold Breaker", () => {
+      const move = new Move("Iron Tail")
+      const user = new Pokemon("Pikachu", { ability: new Ability("Mold Breaker") })
+
+      const result = service.effectiveAccuracy(move, user, field, { ...NEUTRAL_ACCURACY_CONDITIONS, tangledFeet: true })
+
+      expect(result).toBe(0.75)
+    })
+
+    it("should ignore Tangled Feet with a status move when the attacker has Mycelium Might", () => {
+      const move = new Move("Spore")
+      const user = new Pokemon("Toedscruel", { ability: new Ability("Mycelium Might") })
+
+      const result = service.effectiveAccuracy(move, user, field, { ...NEUTRAL_ACCURACY_CONDITIONS, tangledFeet: true })
+
+      expect(result).toBe(1)
+    })
+
+    it("should not ignore Tangled Feet with a damaging move when the attacker has Mycelium Might", () => {
+      const move = new Move("Iron Tail")
+      const user = new Pokemon("Toedscruel", { ability: new Ability("Mycelium Might") })
+
+      const result = service.effectiveAccuracy(move, user, field, { ...NEUTRAL_ACCURACY_CONDITIONS, tangledFeet: true })
+
+      expect(result).toBe(0.37)
+    })
+
+    it("should not ignore Bright Powder when the attacker has Mold Breaker", () => {
+      const move = new Move("Iron Tail")
+      const user = new Pokemon("Pikachu", { ability: new Ability("Mold Breaker") })
+
+      const result = service.effectiveAccuracy(move, user, field, { ...NEUTRAL_ACCURACY_CONDITIONS, brightPowder: true })
+
+      expect(result).toBe(0.67)
+    })
+
+    it.each(["Sunsteel Strike", "Moongeist Beam", "Photon Geyser"])("should ignore Sand Veil with %s", moveName => {
+      const move = new Move(moveName)
+
+      const result = service.effectiveAccuracy(move, attacker, new Field({ weather: "Sand" }), { ...NEUTRAL_ACCURACY_CONDITIONS, sandVeil: true })
+
+      expect(result).toBe(1)
     })
   })
 

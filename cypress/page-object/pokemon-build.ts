@@ -1353,6 +1353,23 @@ export class PokemonBuild {
     this.container().find('[data-cy="nature"]').invoke("text").invoke("trim").as(alias)
   }
 
+  selectAccuracyStage(stage: string): PokemonBuild {
+    this.container().find('[data-cy="build-accuracy-stage"]').find('[data-cy="input-select"]').click()
+    cy.get("mat-option").contains(stage).click()
+    cy.get("mat-option").should("not.exist")
+    return this
+  }
+
+  accuracyStageIs(stage: string): PokemonBuild {
+    this.container().find('[data-cy="build-accuracy-stage"]').find('[data-cy="input-select"]').should("contain.text", stage)
+    return this
+  }
+
+  accuracyStageIsHidden(): PokemonBuild {
+    this.container().find('[data-cy="build-accuracy-stage"]').should("not.exist")
+    return this
+  }
+
   natureIsTheStored(alias: string) {
     cy.get<string>(`@${alias}`).then(nature => this.natureIs(nature))
   }

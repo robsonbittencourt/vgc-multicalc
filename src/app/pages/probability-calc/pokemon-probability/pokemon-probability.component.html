@@ -20,6 +20,7 @@
               </div>
             }
           </div>
+          <app-stage-select class="accuracy-stage" label="Accuracy Stage" [stage]="effectivePokemon().accuracyStage" (stageChange)="store.accuracyStage(effectivePokemon().id, $event)" data-cy="pokemon-probability-accuracy-stage" />
         </div>
       </div>
 

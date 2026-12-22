@@ -1,12 +1,3 @@
-\:host ::ng-deep app-widget {
-  display: flex;
-  flex-direction: column;
-}
-
-:host ::ng-deep app-widget .header {
-  flex-shrink: 0;
-}
-
 .container {
   display: flex;
   align-items: stretch;
@@ -34,15 +25,7 @@
 
 .empty-message {
   display: flex;
-  align-items: center;
-  height: auto;
-  min-height: auto;
-  margin-top: 0;
-  padding: var(--space-lg) 0;
   box-sizing: border-box;
-}
-
-.empty-message {
   justify-content: center;
   align-items: center;
   height: auto;

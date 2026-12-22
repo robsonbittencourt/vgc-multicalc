@@ -41,6 +41,7 @@ export class TeamComponent {
   optimizationCoverage = input<TargetCoverage | null>(null)
   optimizationCosts = input<OptimizationCost[]>([])
   combinedAttackers = input<CombinedAttacker[]>([])
+  offerAccuracyStage = input<boolean>(false)
 
   teamMemberSelected = output<string>()
   targetAddedByName = output<string>()

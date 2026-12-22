@@ -23,6 +23,7 @@ export type PokemonParameters = {
   bonusBoosts?: Partial<Stats>
   seedBoostedStat?: StatIDExceptHP
   abilityBoosts?: Partial<Stats>
+  accuracyStage?: number
   status?: Status
   toxicCounter?: number
   ivs?: Partial<Stats>

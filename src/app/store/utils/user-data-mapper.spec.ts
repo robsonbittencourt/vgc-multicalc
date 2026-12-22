@@ -743,6 +743,24 @@ describe("User Data Mapper", () => {
     })
   })
 
+  describe("accuracy stage", () => {
+    it("should save the accuracy stage in user data", () => {
+      const milotic: PokemonState = { ...pikachuState, name: "Milotic", accuracyStage: 3 }
+
+      const result = buildUserData(milotic, milotic, [], [], "MC", "high", "medium", "low", "high")
+
+      expect(result.leftPokemon.accuracyStage).toBe(3)
+    })
+
+    it("should restore the accuracy stage from user data", () => {
+      const milotic = { ...pikachuUserData, name: "Milotic", accuracyStage: 3 }
+
+      const result = buildState({ leftPokemon: milotic, rightPokemon: milotic, teams: [], targets: [] }) as CalcState
+
+      expect(result.leftPokemonState.accuracyStage).toBe(3)
+    })
+  })
+
   describe("Battle Bond", () => {
     it("should save the Battle Bond in user data", () => {
       const greninja: PokemonState = { ...pikachuState, name: "Greninja-Bond", ability: "Battle Bond", battleBondActive: true }

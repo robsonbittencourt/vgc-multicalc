@@ -30,8 +30,8 @@ export const CARD_IMAGES: HowToUseCardImages = {
     dark: { src: "assets/media/how-to-use/zh-Hant/menu/speed-calc-card-dark-9122ce90.webp", width: 1240, height: 590 }
   },
   probabilityCalc: {
-    light: { src: "assets/media/how-to-use/zh-Hant/menu/probability-calc-card-dace1f27.webp", width: 664, height: 316 },
-    dark: { src: "assets/media/how-to-use/zh-Hant/menu/probability-calc-card-dark-0d69ff23.webp", width: 664, height: 316 }
+    light: { src: "assets/media/how-to-use/zh-Hant/menu/probability-calc-card-9d7da4ef.webp", width: 664, height: 331 },
+    dark: { src: "assets/media/how-to-use/zh-Hant/menu/probability-calc-card-dark-deb27d50.webp", width: 664, height: 331 }
   },
   typeCalc: {
     light: { src: "assets/media/how-to-use/zh-Hant/type-calc/offensive-coverage-e1ba0efb.webp", width: 940, height: 802 },

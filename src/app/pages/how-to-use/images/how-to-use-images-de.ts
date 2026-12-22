@@ -30,8 +30,8 @@ export const CARD_IMAGES: HowToUseCardImages = {
     dark: { src: "assets/media/how-to-use/de/menu/speed-calc-card-dark-05c77674.webp", width: 1240, height: 590 }
   },
   probabilityCalc: {
-    light: { src: "assets/media/how-to-use/de/menu/probability-calc-card-98d5fa6f.webp", width: 664, height: 316 },
-    dark: { src: "assets/media/how-to-use/de/menu/probability-calc-card-dark-aa4171c2.webp", width: 664, height: 316 }
+    light: { src: "assets/media/how-to-use/de/menu/probability-calc-card-c817b8c9.webp", width: 664, height: 317 },
+    dark: { src: "assets/media/how-to-use/de/menu/probability-calc-card-dark-6599c59a.webp", width: 664, height: 317 }
   },
   typeCalc: {
     light: { src: "assets/media/how-to-use/de/type-calc/offensive-coverage-bcff9435.webp", width: 940, height: 766 },

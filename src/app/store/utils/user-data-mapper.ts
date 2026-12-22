@@ -101,6 +101,7 @@ function buildPokemonToUserData(pokemon: PokemonState) {
     bonusBoosts: pokemon.bonusBoosts,
     seedBoostedStat: pokemon.seedBoostedStat,
     abilityBoosts: pokemon.abilityBoosts,
+    accuracyStage: pokemon.accuracyStage,
     ivs: pokemon.ivs,
     moveSet: [pokemon.moveSet[0].name, pokemon.moveSet[1].name, pokemon.moveSet[2].name, pokemon.moveSet[3].name]
   }
@@ -134,6 +135,7 @@ function buildPokemonState(pokemon: any): PokemonState {
     bonusBoosts: pokemon.bonusBoosts,
     seedBoostedStat: pokemon.seedBoostedStat,
     abilityBoosts: pokemon.abilityBoosts,
+    accuracyStage: pokemon.accuracyStage,
     evs: pokemon.evs,
     ivs: pokemon.ivs,
     hpPercentage: pokemon.hpPercentage,
