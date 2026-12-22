@@ -19,6 +19,10 @@ export function totalsKey() {
   return "stats/totals.json"
 }
 
+export function aliasesKey() {
+  return "stats/aliases.json"
+}
+
 export function rankingKey() {
   return "api/teams/most-viewed.json"
 }
@@ -72,6 +76,29 @@ export function sumCounts(counts) {
   counts.forEach(count => Object.entries(count).forEach(([pasteId, uses]) => (sums[pasteId] = (sums[pasteId] ?? 0) + uses)))
 
   return sums
+}
+
+export function resolveAliases(counts, aliases) {
+  const resolved = {}
+
+  Object.entries(counts).forEach(([pasteId, uses]) => {
+    const target = currentPasteId(pasteId, aliases)
+    resolved[target] = (resolved[target] ?? 0) + uses
+  })
+
+  return resolved
+}
+
+function currentPasteId(pasteId, aliases) {
+  const seen = new Set([pasteId])
+  let current = pasteId
+
+  while (aliases[current] && !seen.has(aliases[current])) {
+    current = aliases[current]
+    seen.add(current)
+  }
+
+  return current
 }
 
 export function ranking(counts) {

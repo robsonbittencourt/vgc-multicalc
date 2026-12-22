@@ -1,6 +1,6 @@
 import assert from "node:assert/strict"
 import { describe, it } from "node:test"
-import { countUses, dailyStatsKey, lastDays, logPrefix, nextRefresh, previousDay, ranking, rankingKey, sumCounts, totalsKey, usedPasteIds } from "../lambda/stats-core.mjs"
+import { aliasesKey, countUses, dailyStatsKey, lastDays, logPrefix, nextRefresh, previousDay, ranking, rankingKey, resolveAliases, sumCounts, totalsKey, usedPasteIds } from "../lambda/stats-core.mjs"
 import { runTeamStats } from "../lambda/stats-job.mjs"
 
 const HEADER = "#Version: 1.0\n#Fields: date time x-edge-location sc-bytes c-ip cs-method cs(Host) cs-uri-stem sc-status cs(Referer) cs(User-Agent) cs-uri-query"
@@ -17,6 +17,7 @@ describe("stats keys and days", () => {
   it("keeps the daily stats and totals private and the ranking public", () => {
     assert.equal(dailyStatsKey("2026-10-12"), "stats/daily/2026-10-12.json")
     assert.equal(totalsKey(), "stats/totals.json")
+    assert.equal(aliasesKey(), "stats/aliases.json")
     assert.equal(rankingKey(), "api/teams/most-viewed.json")
   })
 
@@ -60,6 +61,16 @@ describe("counts and ranking", () => {
 
   it("adds the counts of several days", () => {
     assert.deepEqual(sumCounts([{ a1B2c3D4e5: 2 }, { a1B2c3D4e5: 1, f6G7h8I9j0: 4 }, {}]), { a1B2c3D4e5: 3, f6G7h8I9j0: 4 })
+  })
+
+  it("moves the uses of a replaced paste to the paste that replaced it, following every replacement", () => {
+    const aliases = { oldPaste01: "midPaste01", midPaste01: "newPaste01", gonePaste1: "keptPaste1" }
+
+    assert.deepEqual(resolveAliases({ oldPaste01: 3, midPaste01: 2, newPaste01: 1, keptPaste1: 4, otherPaste: 5 }, aliases), { newPaste01: 6, keptPaste1: 4, otherPaste: 5 })
+  })
+
+  it("stops at a replacement that points back to a paste already visited", () => {
+    assert.deepEqual(resolveAliases({ loopPaste1: 2, loopPaste2: 3 }, { loopPaste1: "loopPaste2", loopPaste2: "loopPaste1" }), { loopPaste2: 2, loopPaste1: 3 })
   })
 
   it("ranks the 20 most used pastes, breaking ties by id", () => {
@@ -132,6 +143,16 @@ describe("runTeamStats", () => {
 
     assert.deepEqual(store.saved.get("stats/daily/2026-10-12.json"), { uZ5ATN1fRy: 2, kR2kYIhDtY: 2 })
     assert.deepEqual(store.saved.get("stats/totals.json"), { uZ5ATN1fRy: 5, kR2kYIhDtY: 2 })
+  })
+
+  it("totals and ranks the uses of replaced pastes under the paste that replaced them, keeping the daily stats as logged", async () => {
+    const store = memoryStore({ logs, json: { "stats/daily/2026-10-11.json": { oldPaste01: 7 }, "stats/aliases.json": { oldPaste01: "kR2kYIhDtY", uZ5ATN1fRy: "kR2kYIhDtY" } } })
+
+    await runTeamStats({ store, distributionId: "E1P9W3D5YSMZFY", day: "2026-10-12", now: NOW })
+
+    assert.deepEqual(store.saved.get("stats/daily/2026-10-12.json"), { uZ5ATN1fRy: 2, kR2kYIhDtY: 2 })
+    assert.deepEqual(store.saved.get("stats/totals.json"), { kR2kYIhDtY: 11 })
+    assert.deepEqual(store.saved.get("api/teams/most-viewed.json"), [{ pasteId: "kR2kYIhDtY", uses: 11 }])
   })
 
   it("keeps the ranking of a day without daily stats of the week before", async () => {
