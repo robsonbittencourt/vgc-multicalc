@@ -816,9 +816,9 @@ export const UI_TEXTS: Record<string, string> = {
   "Pokémon Damage Calculator — Many vs Team": "ポケモン ダメージ計算 — 多数対チーム",
   "Calculate how much damage multiple Pokémon deal to a single target. Evaluate defensive durability across your entire team for Pokémon Champions and VGC.":
     "複数のポケモンから1匹が受けるダメージをまとめて計算。Pokémon ChampionsとVGCに向けて、チーム全体の耐久を確認できます。",
-  "Pokémon Champions Speed Tiers & Speed Calculator for VGC": "ポケモンチャンピオンズ 素早さリスト・素早さ計算ツール（VGC対応）",
+  "Pokémon Champions Speed Tiers & Speed Calculator for VGC": "【ポケモンチャンピオンズ】素早さ計算ツール・素早さ早見表（ダブル対応）",
   "Pokémon speed calculator for Pokémon Champions and VGC. Compare speed tiers, Tailwind, Trick Room and nature modifiers to master initiative order.":
-    "Pokémon ChampionsとVGCに対応した素早さ計算ツール。素早さリスト、おいかぜ、トリックルーム、性格補正を比べて、行動順を把握できます。",
+    "ポケモンチャンピオンズの素早さ計算ツールと早見表。自分のチームと環境のポケモンの素早さを実数値で比較。おいかぜ、トリックルーム、こだわりスカーフ、まひにも対応。",
   "Pokémon Type Calculator for Champions & VGC": "ポケモン タイプ相性計算ツール｜ポケモンチャンピオンズ・VGC対応",
   "Pokémon type calculator for Pokémon Champions and VGC. Analyze offensive and defensive type coverage against your team.": "Pokémon ChampionsとVGCに対応したタイプ相性計算ツール。チーム全体の攻撃面と防御面の相性を確認できます。",
   "Pokémon Move Probability Calculator for Champions & VGC": "ポケモン 技の確率計算ツール｜ポケモンチャンピオンズ・VGC対応",
