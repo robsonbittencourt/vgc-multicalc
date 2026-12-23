@@ -1,4 +1,6 @@
 export const UI_TEXTS: Record<string, string> = {
+  "You can now import a team from a Pokémon Champions screenshot. Choose or paste the image, or paste the link of an X post, in any of the game's languages. Find it in Import, under Replica Team.":
+    "이제 포켓몬 챔피언스 스크린샷에서 팀을 가져올 수 있습니다. 이미지를 선택하거나 붙여넣거나, X 게시물 링크를 붙여넣으세요. 게임의 모든 언어를 지원합니다. 가져오기의 팀 매니지먼트에서 사용할 수 있습니다.",
   "VGC Multi Calc is now available in 10 more languages: Spanish (Spain), Spanish (Latin America), Japanese, French, German, Italian, Korean, Simplified Chinese, Traditional Chinese and Portuguese (Brazil). Choose yours in the Menu, under Language.":
     "VGC Multi Calc가 이제 10개 언어를 추가로 지원합니다: 스페인어(스페인), 스페인어(중남미), 일본어, 프랑스어, 독일어, 이탈리아어, 한국어, 중국어 간체, 중국어 번체, 포르투갈어(브라질). 메뉴의 언어에서 선택하세요.",
   "2nd": "두 번째",

@@ -1,4 +1,6 @@
 export const UI_TEXTS: Record<string, string> = {
+  "You can now import a team from a Pokémon Champions screenshot. Choose or paste the image, or paste the link of an X post, in any of the game's languages. Find it in Import, under Replica Team.":
+    "Vous pouvez maintenant importer une équipe depuis une capture de Pokémon Champions. Choisissez ou collez l’image, ou collez le lien d’un post X, dans n’importe quelle langue du jeu. C’est dans Importer, sous Équipe calquée.",
   "VGC Multi Calc is now available in 10 more languages: Spanish (Spain), Spanish (Latin America), Japanese, French, German, Italian, Korean, Simplified Chinese, Traditional Chinese and Portuguese (Brazil). Choose yours in the Menu, under Language.":
     "VGC Multi Calc est maintenant disponible dans 10 langues de plus : espagnol (Espagne), espagnol (Amérique latine), japonais, français, allemand, italien, coréen, chinois simplifié, chinois traditionnel et portugais (Brésil). Choisissez la vôtre dans le Menu, sous Langue.",
   "2nd": "2e",

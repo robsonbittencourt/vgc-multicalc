@@ -1,5 +1,26 @@
 @use "shared/announcement-popup/popup";
 
+.popup {
+  border-color: var(--input-border);
+}
+
+.popup:has(.preview-video) {
+  max-width: min(1280px, 90%, 115dvh);
+  gap: var(--space-xl);
+
+  .title {
+    font-size: var(--font-size-2xl);
+  }
+
+  .item {
+    gap: var(--space-xl);
+  }
+
+  .message {
+    font-size: var(--font-size-lg);
+  }
+}
+
 .item {
   display: flex;
   flex-direction: column;
@@ -21,8 +42,9 @@
 }
 
 .preview-video {
-  max-width: 100%;
-  max-height: 280px;
-  align-self: center;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  box-sizing: border-box;
+  border: 1px solid var(--text-muted);
   border-radius: var(--radius-sm);
 }
