@@ -10,6 +10,7 @@ type MenuState = {
   speedCalcActivated: boolean
   probabilityCalcActivated: boolean
   typeCalcActivated: boolean
+  boxesActivated: boolean
   communityTeamsActivated: boolean
   howToUseActivated: boolean
   oneVsManyBestMoveActivated: boolean
@@ -27,6 +28,7 @@ const navigationState = {
   speedCalcActivated: false,
   probabilityCalcActivated: false,
   typeCalcActivated: false,
+  boxesActivated: false,
   communityTeamsActivated: false,
   howToUseActivated: false
 }
@@ -81,6 +83,10 @@ export class MenuStore extends signalStore(
 
   enableTypeCalc() {
     patchState(this, () => ({ ...this.allOptionsTurnedOff(), typeCalcActivated: true }))
+  }
+
+  enableBoxes() {
+    patchState(this, () => ({ ...this.allOptionsTurnedOff(), boxesActivated: true }))
   }
 
   enableCommunityTeams() {

@@ -1,0 +1,20 @@
+:host {
+  display: grid;
+  grid-template-columns: minmax(0, 31fr) minmax(0, 69fr);
+  gap: var(--space-lg);
+  align-items: start;
+  margin: var(--space-lg);
+}
+
+app-boxes-teams {
+  position: sticky;
+  top: var(--space-lg);
+  height: calc(100vh - 2 * var(--space-lg));
+}
+
+.right-column {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+  min-width: 0;
+}

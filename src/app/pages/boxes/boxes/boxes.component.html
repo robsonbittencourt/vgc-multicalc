@@ -1,0 +1,6 @@
+<app-boxes-teams />
+
+<div class="right-column">
+  <app-team [pokemonId]="pokemonId()" (teamMemberSelected)="boxes.selectSet(null)" (boxSetDuplicated)="boxes.duplicateSet($event)" (boxSetDeleted)="boxes.deleteSet($event)" />
+  <app-pokemon-boxes />
+</div>

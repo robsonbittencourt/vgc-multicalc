@@ -1,4 +1,4 @@
-<app-widget [title]="'Your Team'" data-cy="your-team">
+<app-widget [title]="boxSetOnEdit() ? 'Box' : 'Your Team'" data-cy="your-team">
   <right-header>
     <div class="tabs">
       @if (isEditingCustomSet()) {
@@ -36,6 +36,24 @@
       <app-save-set-button [pokemonId]="pokemonId() ?? ''" [showMatchingSet]="true" (openPokemonTable)="openBuildPokemonTable()" />
     }
 
+    @if (boxSetOnEdit()) {
+      @if (isBuildLocked()) {
+        <div class="box-action" (click)="store.editBoxSet(pokemonId()!)" data-cy="edit-box-set">
+          <mat-icon class="icon">edit</mat-icon>
+          <label>{{ "Edit" | t }}</label>
+        </div>
+      } @else {
+        <div class="box-action" (click)="exitCustomSetEditMode()" data-cy="done-box-set">
+          <mat-icon class="icon">check</mat-icon>
+          <label>{{ "Done" | t }}</label>
+        </div>
+      }
+      <div class="box-action" (click)="boxSetDuplicated.emit(pokemonId()!)" data-cy="duplicate-box-set">
+        <mat-icon class="icon">content_copy</mat-icon>
+        <label>{{ "Duplicate" | t }}</label>
+      </div>
+    }
+
     @if (canDuplicatePokemon()) {
       <div class="duplicate-pokemon" (click)="duplicatePokemon()" data-cy="duplicate-pokemon-button">
         <mat-icon class="icon">content_copy</mat-icon>
@@ -57,6 +75,13 @@
       </div>
     }
 
+    @if (boxSetOnEdit()) {
+      <div class="box-action" (click)="boxSetDeleted.emit(pokemonId()!)" data-cy="delete-box-set">
+        <mat-icon class="icon">delete</mat-icon>
+        <label>{{ "Delete" | t }}</label>
+      </div>
+    }
+
     @if (canShowDeleteButton()) {
       <div [hidden]="!teamMemberOnEdit() || isEditingCustomSet() || isAddMode()" class="delete-pokemon" (click)="removePokemon()" data-cy="delete-from-team-button">
         <mat-icon class="icon">delete</mat-icon>
@@ -67,6 +92,7 @@
 
   <app-pokemon-build
     #pokemonBuild
+    [attr.inert]="isBuildLocked() ? '' : null"
     [pokemonId]="buildPokemonId()"
     (pokemonAdded)="pokemonAdded($event)"
     (customSetAdded)="customSetAdded($event)"

@@ -1,0 +1,224 @@
+button {
+  font: inherit;
+  color: inherit;
+  border: 0;
+  cursor: pointer;
+}
+
+.search {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  margin-top: var(--space-md);
+}
+
+.search-field {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-xs);
+  min-height: calc(var(--control-height) + var(--space-xs));
+  box-sizing: border-box;
+  padding: var(--space-xs) var(--space-sm);
+  border: 1px solid var(--input-border);
+  border-radius: var(--radius-sm);
+
+  &:focus-within {
+    border-color: var(--highlight-border);
+  }
+
+  input {
+    flex: 1;
+    min-width: 10em;
+    border: 0;
+    outline: 0;
+    background: none;
+    color: var(--text);
+    font: inherit;
+  }
+}
+
+.filter {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  padding: var(--space-xs) var(--space-sm);
+  background-color: var(--primary);
+  color: var(--primary-contrast);
+
+  mat-icon {
+    width: 1em;
+    height: 1em;
+    font-size: var(--font-size-md);
+  }
+}
+
+.suggestions {
+  position: absolute;
+  bottom: calc(100% + var(--space-2xs));
+  left: 0;
+  right: 0;
+  z-index: 5;
+  background-color: var(--widget-background);
+  border: 1px solid var(--input-border);
+  box-shadow: var(--shadow-lg);
+}
+
+.suggestion {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  padding: var(--space-sm) var(--space-md);
+  cursor: pointer;
+
+  &:hover,
+  &.highlighted {
+    background-color: var(--highlight);
+  }
+}
+
+.suggestion-kind {
+  width: 6em;
+}
+
+.suggestion-label {
+  font-weight: 500;
+}
+
+.suggestion-count {
+  margin-left: auto;
+}
+
+.type {
+  min-width: 5em;
+  padding: var(--space-xs);
+  border: 1px solid black;
+  text-align: center;
+  text-transform: uppercase;
+  font-weight: 500;
+  color: white;
+  text-shadow:
+    -1px -1px 0 rgba(0, 0, 0, 0.6),
+    1px -1px 0 rgba(0, 0, 0, 0.6),
+    -1px 1px 0 rgba(0, 0, 0, 0.6),
+    1px 1px 0 rgba(0, 0, 0, 0.6);
+}
+
+.types {
+  display: grid;
+  grid-template-columns: repeat(18, 1fr);
+  gap: var(--space-2xs);
+  margin: var(--space-md) 0;
+
+  .type {
+    min-width: 0;
+    padding: var(--space-xs) 0;
+    overflow: hidden;
+    font-size: var(--font-size-sm);
+  }
+
+  .type:hover {
+    filter: brightness(1.15);
+  }
+
+  &.filtered .type:not(.active) {
+    filter: grayscale(0.85) brightness(0.75);
+  }
+}
+
+.tabs {
+  display: flex;
+  gap: var(--space-xs);
+}
+
+.tab {
+  padding: var(--space-sm) var(--space-lg);
+  border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+  background-color: var(--filterable-table-header);
+  color: var(--text);
+  font-weight: 500;
+
+  &.active {
+    background-color: var(--highlight);
+  }
+
+  &.drop-target {
+    background-color: var(--primary);
+    color: var(--primary-contrast);
+  }
+}
+
+.box {
+  height: 18.5em;
+  box-sizing: border-box;
+  padding: var(--space-xs);
+  overflow-y: auto;
+  scrollbar-width: thin;
+  background-color: var(--highlight);
+}
+
+.box-name {
+  display: block;
+  padding: var(--space-xs);
+  font-weight: 500;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(15, minmax(0, 1fr));
+  gap: var(--space-xs);
+}
+
+.cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  height: 8.75em;
+  box-sizing: border-box;
+  padding: var(--space-2xs);
+  border: 2px solid transparent;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+
+  app-box-sprite {
+    --sprite-size: var(--sprite-md);
+  }
+
+  &:not(.empty):hover {
+    border-color: var(--highlight-border);
+  }
+
+  &.empty {
+    cursor: default;
+  }
+
+  &.selected,
+  &.drop-target {
+    background-color: var(--primary);
+    color: var(--primary-contrast);
+  }
+}
+
+.dragging .cell.empty {
+  border: 2px dashed var(--highlight-border);
+}
+
+.pokemon-name,
+.set-name {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pokemon-name {
+  font-weight: 500;
+}
+
+.empty-message {
+  grid-column: 1 / -1;
+  text-align: center;
+}

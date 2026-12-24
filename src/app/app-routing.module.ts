@@ -17,6 +17,7 @@ const pages: Routes = [
   { path: "speed-calc", loadComponent: () => import("@app/routes/speed-calc-route.component").then(m => m.SpeedCalcRouteComponent) },
   { path: "type-calc", loadComponent: () => import("@app/routes/type-calc-route.component").then(m => m.TypeCalcRouteComponent) },
   { path: "probability-calc", loadComponent: () => import("@app/routes/probability-calc-route.component").then(m => m.ProbabilityCalcRouteComponent) },
+  { path: "boxes", loadComponent: () => import("@app/routes/boxes-route.component").then(m => m.BoxesRouteComponent) },
   { path: "teams", loadComponent: () => import("@app/routes/community-teams-route.component").then(m => m.CommunityTeamsRouteComponent) },
   {
     path: "how-to-use",

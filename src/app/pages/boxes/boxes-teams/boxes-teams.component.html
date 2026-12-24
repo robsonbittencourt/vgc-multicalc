@@ -1,0 +1,58 @@
+<app-widget title="Teams" stretchContent data-cy="boxes-teams">
+  <right-header>
+    <div class="buttons">
+      <button mat-flat-button (click)="createTeam()" data-cy="add-team-button">{{ "Create" | t }}</button>
+      <app-import-pokemon-button [singlePokemon]="false" (teamNameImportedEvent)="teamNameImported($event)" (pokemonImportedEvent)="pokemonImported($event)" />
+    </div>
+  </right-header>
+
+  <div class="active-team">
+    <label>{{ "Name" | t }}</label>
+    <mat-form-field appearance="outline" class="team-name-input" subscriptSizing="dynamic">
+      <input type="text" matInput [ngModel]="store.team().name === typedTeamName() ? typedTeamName() : (store.team().name | teamName)" (input)="updateTeamName($event)" (blur)="typedTeamName.set(null)" data-cy="team-name" />
+    </mat-form-field>
+    <button mat-flat-button (click)="exportPdf()" [disabled]="store.team().isEmpty()">{{ "Team List" | t }}</button>
+    <button mat-flat-button (click)="export()" [disabled]="store.team().isEmpty()">{{ "Export Paste" | t }}</button>
+    <button mat-flat-button class="warn" (click)="deleteTeam()">{{ "Delete" | t }}</button>
+  </div>
+
+  <div class="teams" [class.dragging]="boxes.dragged()">
+    @for (team of teams(); track team.id) {
+      <div
+        class="team"
+        [class.active]="team.active"
+        [class.drop-target]="boxes.dragged() && dropTarget() === team.id"
+        [class.dragged]="draggedTeamIndex() === $index"
+        [class.drop-before]="dropTarget() === team.id && draggedTeamIndex() !== null && draggedTeamIndex()! > $index"
+        [class.drop-after]="dropTarget() === team.id && draggedTeamIndex() !== null && draggedTeamIndex()! < $index"
+        draggable="true"
+        (dragstart)="dragTeam($event, $index)"
+        (dragend)="endTeamDrag()"
+        (click)="boxes.selectTeam(team.id)"
+        (dragover)="dragOver($event, team.id)"
+        (dragleave)="dropTarget.set(null)"
+        (drop)="drop($event, team.id)"
+        data-cy="boxes-team">
+        <label class="team-name">{{ team.name | teamName }}</label>
+        <div class="slots">
+          @for (slot of team.slots; track $index) {
+            @if (slot) {
+              <div
+                class="slot"
+                [class.selected]="slot.selected"
+                [class.dimmed]="slot.dimmed"
+                draggable="true"
+                (dragstart)="drag($event, team.id, slot.id, $index)"
+                (drop)="drop($event, team.id, $index)"
+                (click)="$event.stopPropagation(); boxes.selectTeam(team.id, slot.id)">
+                <app-box-sprite [name]="slot.name" [item]="slot.item" />
+              </div>
+            } @else {
+              <div class="slot empty"></div>
+            }
+          }
+        </div>
+      </div>
+    }
+  </div>
+</app-widget>

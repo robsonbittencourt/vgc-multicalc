@@ -14,8 +14,8 @@ export class SnackbarService {
     this._snackBar.open(this.translate(message), "", { duration: 1500, panelClass: ["center", "not-clickable"], verticalPosition: "bottom" })
   }
 
-  openWithAction(message: string, action: string, callback: () => void) {
-    const ref = this._snackBar.open(this.translate(message), this.translate(action), { duration: 10000, panelClass: "center", verticalPosition: "bottom" })
+  openWithAction(message: string, action: string, callback: () => void, duration = 10000) {
+    const ref = this._snackBar.open(this.translate(message), this.translate(action), { duration, panelClass: "center", verticalPosition: "bottom" })
     ref.onAction().subscribe(callback)
   }
 

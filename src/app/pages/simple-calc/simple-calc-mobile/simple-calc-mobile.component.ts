@@ -381,7 +381,6 @@ export class SimpleCalcMobileComponent implements OnDestroy {
 
   onClosePokemonTable() {
     this.overlay.close()
-    this.pokemonInput()?.setValue(this.inputDisplay())
     this.pokemonInput()?.blur()
   }
 
