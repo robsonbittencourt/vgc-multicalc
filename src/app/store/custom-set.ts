@@ -5,5 +5,6 @@ export type CustomSet = {
   setName: string
   basePokemonName: string
   createdAt: number
+  boxPosition?: number
   state: PokemonState
 }

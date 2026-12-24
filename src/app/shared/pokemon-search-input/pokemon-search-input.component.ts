@@ -1,4 +1,4 @@
-import { Component, ElementRef, input, output, viewChild } from "@angular/core"
+import { Component, computed, ElementRef, input, linkedSignal, output, viewChild } from "@angular/core"
 import { MatIcon } from "@angular/material/icon"
 
 @Component({
@@ -21,18 +21,24 @@ export class PokemonSearchInputComponent {
   cleared = output()
   valueChanged = output<string>()
 
+  private typedValue = linkedSignal<{ value: string; searching: boolean }, string | null>({
+    source: () => ({ value: this.value(), searching: this.searching() }),
+    computation: () => null
+  })
+
+  displayedValue = computed(() => this.typedValue() ?? this.value())
+
   private inputElement = viewChild<ElementRef<HTMLInputElement>>("inputRef")
 
   onInput(event: Event) {
-    this.valueChanged.emit((event.target as HTMLInputElement).value)
+    const value = (event.target as HTMLInputElement).value
+
+    this.typedValue.set(value)
+    this.valueChanged.emit(value)
   }
 
   setValue(value: string) {
-    const element = this.inputElement()?.nativeElement
-
-    if (element) {
-      element.value = value
-    }
+    this.typedValue.set(value)
   }
 
   blur() {

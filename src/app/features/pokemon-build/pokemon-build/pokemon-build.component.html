@@ -12,6 +12,7 @@
         [haveFocus]="pokemonHasFocus()"
         (selected)="pokemonSelectorOnClick()"
         (lostFocus)="newPokemonSelectorLostFocus()"
+        (keydown.tab)="pokemonSelectorTabPressed($event)"
         [tabIndex]="pokemonTabIndex()"
         [ariaLabel]="'Pokémon' | t"
         data-cy="pokemon-select" />
@@ -38,7 +39,7 @@
         [haveFocus]="pokemonHasFocus()"
         (selected)="pokemonSelectorOnClick()"
         (lostFocus)="pokemonSelectorLostFocus()"
-        (keydown.tab)="pokemonSelectorTabPressed()"
+        (keydown.tab)="pokemonSelectorTabPressed($event)"
         [tabIndex]="pokemonTabIndex()"
         [ariaLabel]="'Pokémon' | t"
         data-cy="pokemon-select" />
@@ -275,6 +276,7 @@
       (escapeWasPressed)="showDefaultView()"
       (pokemonSelected)="pokemonSelected($event)"
       (firstPokemonFromList)="firstPokemonFromList.set($event)"
+      (searchFilterAdded)="clearPokemonSearch()"
       (customSetSelected)="customSetSelected($event)"
       (customSetEditRequested)="onCustomSetEditRequested($event)" />
   }

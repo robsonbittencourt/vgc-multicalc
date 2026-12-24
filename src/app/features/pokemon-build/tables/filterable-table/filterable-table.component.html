@@ -1,7 +1,13 @@
 <div tabindex="0" (focus)="onFocus()" (blur)="onBlur()" class="container" animate.enter="fade-in">
-  @if (activeFilters().length > 0) {
+  @if (hasFilters()) {
     <div class="filters-bar">
       <span class="filter-label">{{ "Filters:" | t }}</span>
+      @for (label of extraFilters(); track label) {
+        <div class="filter-tag">
+          <span>{{ label }}</span>
+          <span class="remove-filter" (mousedown)="$event.preventDefault()" (click)="extraFilterRemoved.emit($index)">×</span>
+        </div>
+      }
       @for (filter of activeFilters(); track filter.field + filter.value) {
         <div class="filter-tag">
           <span>{{ filterTagLabel(filter) }}</span>
@@ -119,7 +125,7 @@
             </div>
           </cdk-virtual-scroll-viewport>
         </div>
-      } @else {
+      } @else if (!hideEmptyMessage()) {
         <div class="no-types">{{ "No results found for the selected filters." | t }}</div>
       }
     </div>

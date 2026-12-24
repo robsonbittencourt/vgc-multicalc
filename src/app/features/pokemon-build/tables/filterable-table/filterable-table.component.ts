@@ -37,11 +37,15 @@ export class FilterableTableComponent<T extends Record<string, any>> implements 
   itemSize = input<number>(45)
   fillHeight = input<boolean>(false)
   rowHeightEm = input<number>()
+  extraFilters = input<string[]>([])
+  markFirstEntry = input<boolean>()
+  hideEmptyMessage = input<boolean>(false)
 
   entrySelected = output<string>()
   firstListEntry = output<string>()
   escapeWasPressed = output()
   subRowSelected = output<any>()
+  extraFilterRemoved = output<number>()
 
   rows = viewChildren("row", { read: ElementRef })
   scroll = viewChild(CdkVirtualScrollViewport)
@@ -111,6 +115,8 @@ export class FilterableTableComponent<T extends Record<string, any>> implements 
   currentFilterConfig = computed(() => {
     return this.columns().find(col => col.field === this.currentFilterField())
   })
+
+  hasFilters = computed(() => this.activeFilters().length > 0 || this.extraFilters().length > 0)
 
   filterTagLabel(filter: ActiveFilter): string {
     const column = this.columns().find(col => String(col.field) === filter.field)
@@ -445,7 +451,7 @@ export class FilterableTableComponent<T extends Record<string, any>> implements 
   panelStyle() {
     if (!this.isMobile()) {
       const expandedHeight = "630px"
-      const defaultHeight = this.activeFilters().length > 0 ? "22em" : "24em"
+      const defaultHeight = this.hasFilters() ? "22em" : "24em"
 
       if (this.expanded()) return { height: expandedHeight }
 
@@ -463,10 +469,18 @@ export class FilterableTableComponent<T extends Record<string, any>> implements 
 
   getEntryClass(entry: LinkedTableData<T>): Record<string, boolean> {
     return {
-      "entry-active": entry.id === this.activeEntry()?.id || entry.selected,
+      "entry-active": entry.id === this.activeEntry()?.id || this.isMarkedFirstEntry(entry) || (entry.selected && !this.isMarkingTarget()),
       "disable-hover": !this.isHoverEnabled(),
       "sub-row": !!entry.isSubRow
     }
+  }
+
+  private isMarkedFirstEntry(entry: LinkedTableData<T>): boolean {
+    return this.isMarkingTarget() && !!this.markFirstEntry() && !this.activeEntry() && entry.prev === null
+  }
+
+  private isMarkingTarget(): boolean {
+    return this.markFirstEntry() !== undefined && this.dataFilter() !== ""
   }
 
   isEntryActive(entry: LinkedTableData<T>): boolean {
@@ -552,7 +566,7 @@ export class FilterableTableComponent<T extends Record<string, any>> implements 
     const nodes: LinkedTableData<T>[] = []
 
     for (const tableData of tableDataList) {
-      if (tableData.group != "") {
+      if (tableData.group != "" && tableData.data.length > 0) {
         nodes.push({
           id: tableData.group,
           group: tableData.group,

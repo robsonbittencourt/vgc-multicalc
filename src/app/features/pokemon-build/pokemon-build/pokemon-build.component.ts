@@ -8,6 +8,7 @@ import { MatIcon } from "@angular/material/icon"
 import { MatTooltip } from "@angular/material/tooltip"
 import { InputComponent } from "@shared/input/input.component"
 import { CalcStore, CombinedAttacker } from "@store/calc-store"
+import { localizedName } from "@data/i18n/localized-names"
 import { pokemonInputLabel } from "@store/utils/select-pokemon-label"
 import { CustomSet } from "@store/custom-set"
 import { FieldStore } from "@store/field-store"
@@ -261,6 +262,7 @@ export class PokemonBuildComponent {
     )
   })
 
+  pokemonTable = viewChild(PokemonTableComponent)
   pokemonInput = viewChild<InputComponent>("pokemonInput")
   itemInput = viewChild<InputComponent>("itemInput")
   abilityInput = viewChild<InputComponent>("abilityInput")
@@ -484,21 +486,43 @@ export class PokemonBuildComponent {
   }
 
   pokemonSelectorLostFocus() {
-    if (this.pokemonDataFilter() != "") {
+    if (this.pokemonDataFilter() != "" && this.firstPokemonFromList() != "") {
       this.store.loadPokemonInfo(this.editingId(), this.firstPokemonFromList())
-      this.pokemonDataFilter.set("")
     }
+
+    this.restorePokemonInput()
   }
 
-  pokemonSelectorTabPressed() {
+  clearPokemonSearch() {
+    this.pokemonInput()?.value.set("")
+    this.pokemonDataFilter.set("")
+  }
+
+  private restorePokemonInput() {
+    const label = this.isAddMode() ? this.selectPokemonLabel() : localizedName("pokemon", this.pokemon().name, this.languageStore.language())
+
+    this.pokemonInput()?.value.set(label)
+    this.pokemonDataFilter.set("")
+  }
+
+  pokemonSelectorTabPressed(event: Event) {
     if (this.pokemonDataFilter() == "") return
 
-    this.pokemonSelectorLostFocus()
+    const table = this.pokemonTable()
+
+    if (!table?.selectActiveEntry() && !table?.applyMarkedSuggestion(event)) {
+      if (this.isAddMode()) return
+
+      this.pokemonSelectorLostFocus()
+    }
+
     this.changeDetector.detectChanges()
   }
 
   newPokemonSelectorLostFocus() {
-    if (this.pokemonDataFilter() != "") {
+    if (this.pokemonDataFilter() == "" || this.firstPokemonFromList() == "") {
+      this.restorePokemonInput()
+    } else {
       if (this.isAddMode()) {
         this.pokemonAdded.emit(this.firstPokemonFromList())
       } else {

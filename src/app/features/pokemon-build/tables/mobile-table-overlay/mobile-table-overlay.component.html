@@ -6,6 +6,7 @@
       [haveFocus]="true"
       [isMobile]="true"
       (pokemonSelected)="onPokemonSelected($event)"
+      (searchFilterAdded)="buildEditing.clearPokemonSearch()"
       (customSetSelected)="onCustomSetSelected($event)"
       (customSetEditRequested)="onCustomSetEditRequested($event)"
       (escapeWasPressed)="close()" />

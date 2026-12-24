@@ -30,6 +30,7 @@
   margin-right: auto;
 }
 
+.box-action,
 .delete-pokemon,
 .combine-damage,
 .duplicate-pokemon {
@@ -38,6 +39,7 @@
   gap: var(--space-xs);
 }
 
+.box-action:hover,
 .delete-pokemon:hover,
 .combine-damage:hover > *,
 .duplicate-pokemon:hover {

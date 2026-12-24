@@ -43,6 +43,8 @@ export class TeamComponent {
   combinedAttackers = input<CombinedAttacker[]>([])
   offerAccuracyStage = input<boolean>(false)
 
+  boxSetDuplicated = output<string>()
+  boxSetDeleted = output<string>()
   teamMemberSelected = output<string>()
   targetAddedByName = output<string>()
   targetAddedByCustomSet = output<CustomSet>()
@@ -105,9 +107,14 @@ export class TeamComponent {
     const onEdit = this.pokemonOnEdit()
 
     if (onEdit == undefined) return false
+    if (this.boxSetOnEdit()) return true
 
     return this.store.isDisplayedOpponent(onEdit.id) && !this.store.team().teamMembers.some(member => member.pokemon.id === onEdit.id)
   })
+
+  boxSetOnEdit = computed(() => this.store.isBoxSet(this.pokemonId() ?? ""))
+
+  isBuildLocked = computed(() => this.boxSetOnEdit() && !this.isEditingCustomSet())
 
   isEditingCustomSet = computed(() => this.store.isEditingCustomSet())
 

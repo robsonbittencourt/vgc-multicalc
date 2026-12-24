@@ -334,6 +334,41 @@ export class CalcStore extends signalStore(
     patchState(this, state => ({ customSetsState: [...state.customSetsState, newSet], activeSetId: newSet.id, activeSetPokemonId: pokemonId, isEditingCustomSet: true }))
   }
 
+  saveToBox(pokemonId: string, setName: string, boxPosition: number): string {
+    const state = this.findPokemonStateById(pokemonId)!
+    const newSet: CustomSet = { id: uuid(), setName, basePokemonName: state.name, createdAt: Date.now(), boxPosition, state: { ...state } }
+
+    patchState(this, current => ({ customSetsState: [...current.customSetsState, newSet] }))
+
+    return newSet.id
+  }
+
+  arrangeBoxes(positions: ReadonlyMap<string, number>) {
+    patchState(this, state => ({ customSetsState: state.customSetsState.map(set => ({ ...set, boxPosition: positions.get(set.id) })) }))
+  }
+
+  editBoxSet(setId: string) {
+    patchState(this, () => ({ activeSetId: setId, activeSetPokemonId: setId, activeSetDirty: false, isEditingCustomSet: true }))
+  }
+
+  copyPokemon(sourceId: string, targetId: string) {
+    const source = this.findPokemonStateById(sourceId)
+
+    if (!source) return
+
+    this.updatePokemonById(targetId, () => ({ ...source, id: targetId }))
+  }
+
+  isBoxSet(pokemonId: string): boolean {
+    return this.customSetsState().some(set => set.id === pokemonId)
+  }
+
+  private boxSetState(pokemonId: string): PokemonState | undefined {
+    const set = this.customSetsState().find(s => s.id === pokemonId)
+
+    return set ? { ...set.state, id: set.id } : undefined
+  }
+
   removeCustomSet(setId: string) {
     patchState(this, state => ({
       customSetsState: state.customSetsState.filter(s => s.id !== setId),
@@ -940,6 +975,16 @@ export class CalcStore extends signalStore(
     })
   }
 
+  reorderTeams(previousIndex: number, currentIndex: number) {
+    patchState(this, state => {
+      const teamsState = [...state.teamsState]
+      const [moved] = teamsState.splice(previousIndex, 1)
+      teamsState.splice(currentIndex, 0, moved)
+
+      return { teamsState }
+    })
+  }
+
   addTeam(newTeam: Team) {
     patchState(this, state => {
       const updatedTeams = [...state.teamsState]
@@ -1172,6 +1217,10 @@ export class CalcStore extends signalStore(
 
     if (pokemonFromTransientTeam) return stateToPokemon(pokemonFromTransientTeam, this.teamIsAttacker(), offer)
 
+    const pokemonFromBox = this.boxSetState(pokemonId)
+
+    if (pokemonFromBox) return stateToPokemon(pokemonFromBox, this.teamIsAttacker(), offer)
+
     const pokemonFromTargets = this.targetPokemonState(pokemonId)
 
     return pokemonFromTargets ? stateToPokemon(pokemonFromTargets, !this.teamIsAttacker(), offer) : undefined
@@ -1328,7 +1377,19 @@ export class CalcStore extends signalStore(
 
     if (fromTransientTeam) return fromTransientTeam
 
-    return this.targetPokemonState(pokemonId)
+    return this.boxSetState(pokemonId) ?? this.targetPokemonState(pokemonId)
+  }
+
+  private updateBoxSet(setId: string, updateFn: (pokemon: PokemonState) => Partial<PokemonState>) {
+    patchState(this, state => ({
+      customSetsState: state.customSetsState.map(set => {
+        if (set.id !== setId) return set
+
+        const pokemon = { ...set.state, ...updateFn(set.state) }
+
+        return { ...set, basePokemonName: pokemon.name, state: pokemon }
+      })
+    }))
   }
 
   private updatePokemonById(pokemonId: string, updateFn: (pokemon: PokemonState) => Partial<PokemonState>) {
@@ -1348,6 +1409,8 @@ export class CalcStore extends signalStore(
       this.updateTransientTeamMember(pokemonId, updateFn)
     } else if (this.metaTargetsState().some(target => target.pokemon.id === pokemonId || target.secondPokemon?.id === pokemonId)) {
       this.metaTargetsState.update(targets => updatedTargetStates(targets, pokemonId, updateFn))
+    } else if (this.isBoxSet(pokemonId)) {
+      this.updateBoxSet(pokemonId, updateFn)
     } else {
       patchState(this, state => ({ targetsState: updatedTargetStates(state.targetsState, pokemonId, updateFn) }))
     }

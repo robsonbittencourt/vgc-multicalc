@@ -1,3 +1,38 @@
+.search-suggestions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  padding: var(--space-sm) 0;
+
+  &.mobile {
+    flex-wrap: nowrap;
+    padding: var(--space-sm) var(--space-md);
+    overflow-x: auto;
+    scrollbar-width: none;
+    white-space: nowrap;
+  }
+}
+
+.search-suggestion {
+  padding: var(--space-sm) var(--space-md);
+  border: 0;
+  border-radius: var(--radius-sm);
+  background-color: var(--highlight);
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+
+  &.marked,
+  &:hover {
+    background-color: var(--primary);
+    color: var(--primary-contrast);
+  }
+}
+
+.search-suggestion-label {
+  font-weight: 500;
+}
+
 .custom-set-row {
   display: flex;
   align-items: center;

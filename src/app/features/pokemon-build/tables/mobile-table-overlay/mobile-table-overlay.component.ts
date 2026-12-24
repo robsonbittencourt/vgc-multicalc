@@ -1,4 +1,5 @@
 import { Component, inject, input, output } from "@angular/core"
+import { MobileBuildEditingService } from "@features/pokemon-build/mobile-build-editing/mobile-build-editing.service"
 import { AbilitiesTableComponent } from "@features/pokemon-build/tables/abilities-table/abilities-table.component"
 import { ItemsTableComponent } from "@features/pokemon-build/tables/items-table/items-table.component"
 import { MovesTableComponent } from "@features/pokemon-build/tables/moves-table/moves-table.component"
@@ -27,6 +28,7 @@ export class MobileTableOverlayComponent {
   customSetEditRequested = output<CustomSet>()
   customSetSelected = output<CustomSet>()
 
+  buildEditing = inject(MobileBuildEditingService)
   overlay = inject(MobileTableOverlayService)
   abilitiesToggle = inject(AbilitiesToggleService)
 

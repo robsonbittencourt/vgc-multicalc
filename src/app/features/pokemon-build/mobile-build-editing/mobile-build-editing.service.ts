@@ -57,6 +57,11 @@ export class MobileBuildEditingService {
     this.overlay.setFilter("")
   }
 
+  clearPokemonSearch() {
+    this.target.pokemonInput()?.setValue("")
+    this.overlay.setFilter("")
+  }
+
   onItemClick() {
     this.clearSearch(this.target.itemInput())
   }

@@ -1,4 +1,18 @@
+@if (suggestions().length) {
+  <div class="search-suggestions" [class.mobile]="isMobile()" data-cy="pokemon-search-suggestions">
+    @for (suggestion of suggestions(); track suggestion.kind + suggestion.value) {
+      <button type="button" class="search-suggestion" [class.marked]="markedSuggestion() === suggestion" (mousedown)="$event.preventDefault()" (click)="addSearchFilter(suggestion)" [attr.data-cy]="'pokemon-search-' + suggestion.value">
+        {{ suggestion.kind | t }} <span class="search-suggestion-label">{{ suggestion.label }}</span>
+      </button>
+    }
+  </div>
+}
+
 <app-filterable-table
+  [markFirstEntry]="!markedSuggestion()"
+  [extraFilters]="searchFilterLabels()"
+  [hideEmptyMessage]="suggestions().length > 0"
+  (extraFilterRemoved)="removeSearchFilter($event)"
   [data]="pokemonData()"
   [selectedValues]="actualPokemon()"
   [columns]="pokemonColumns"
@@ -9,7 +23,7 @@
   [fillHeight]="fillHeight()"
   [itemSize]="isMobile() ? 65 : 45"
   (entrySelected)="pokemonSelected.emit($event)"
-  (firstListEntry)="firstPokemonFromList.emit($event)"
+  (firstListEntry)="onFirstPokemonChanged($event)"
   (escapeWasPressed)="escapeWasPressed.emit()"
   (subRowSelected)="selectCustomSet($event)">
   <ng-template #subRowTemplate let-set let-entry="entry" let-navActive="navActive">

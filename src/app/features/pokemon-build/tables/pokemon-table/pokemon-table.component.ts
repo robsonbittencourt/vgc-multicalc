@@ -1,10 +1,11 @@
-import { Component, computed, inject, input, output, signal } from "@angular/core"
+import { Component, computed, HostListener, inject, input, output, signal, viewChild } from "@angular/core"
 import { CalcStore } from "@store/calc-store"
 import { CustomSet } from "@store/custom-set"
 import { FilterableTableComponent } from "@features/pokemon-build/tables/filterable-table/filterable-table.component"
 import { ColumnConfig, TableData } from "@features/pokemon-build/tables/filterable-table/filtered-table-types"
 import { PokemonSpriteComponent } from "@features/pokemon-sprite/pokemon-sprite.component"
 import { PokemonDetail, pokemonTableData } from "@features/pokemon-build/tables/pokemon-table/pokemon-table-data"
+import { hasExactName, matchesSearchFilters, PokemonSearchFilter, searchFilterLabel, searchSuggestions } from "@features/pokemon-build/tables/pokemon-table/pokemon-search"
 import { PokemonTypes, Stats } from "@multicalc/types"
 import { evToSp } from "@multicalc/utils"
 import { FeatureFlagsStore } from "@store/feature-flags-store"
@@ -37,10 +38,45 @@ export class PokemonTableComponent {
   escapeWasPressed = output()
   customSetSelected = output<CustomSet>()
   customSetEditRequested = output<CustomSet>()
+  searchFilterAdded = output()
 
   store = inject(CalcStore)
 
   pokemon = computed(() => this.store.findNullablePokemonById(this.pokemonId() ?? ""))
+
+  searchFilters = signal<PokemonSearchFilter[]>([])
+
+  private table = viewChild<FilterableTableComponent<PokemonDetail>>(FilterableTableComponent)
+
+  private firstPokemon = signal("")
+
+  private activeEntry = computed(() => this.table()?.activeEntry())
+
+  searchFilterLabels = computed(() => this.searchFilters().map(filter => `${uiText(filter.kind, this.languageStore.language())}: ${searchFilterLabel(filter, this.languageStore.language())}`))
+
+  suggestions = computed(() => {
+    if (this.dataFilter() === "") return []
+
+    const names = this.pokemonData().flatMap(group => group.data.map(pokemon => pokemon.name))
+
+    return searchSuggestions(names, this.dataFilter(), this.searchFilters(), this.languageStore.language())
+  })
+
+  private exactSuggestion = computed(() => {
+    const [suggestion] = this.suggestions()
+
+    if (!suggestion || !hasExactName([suggestion.label, suggestion.value], this.dataFilter())) return undefined
+
+    const isPokemonName = this.pokemonData().some(group => group.data.some(pokemon => hasExactName([pokemon.label, pokemon.name], this.dataFilter())))
+
+    return isPokemonName ? undefined : suggestion
+  })
+
+  markedSuggestion = computed(() => {
+    if (this.activeEntry()) return undefined
+
+    return this.exactSuggestion() ?? (this.firstPokemon() === "" ? this.suggestions()[0] : undefined)
+  })
 
   customSetActionId = signal<string | null>(null)
 
@@ -56,6 +92,51 @@ export class PokemonTableComponent {
   private longPressTriggered = false
   private touchStartX = 0
   private touchStartY = 0
+
+  @HostListener("window:keydown.enter", ["$event"])
+  onEnter(event: Event) {
+    if (!this.haveFocus() || this.dataFilter() === "" || (event as KeyboardEvent).isComposing || this.activeEntry()) return
+
+    if (this.applyMarkedSuggestion(event) || this.firstPokemon() === "") return
+
+    event.preventDefault()
+    this.pokemonSelected.emit(this.firstPokemon())
+  }
+
+  applyMarkedSuggestion(event: Event): boolean {
+    const suggestion = this.markedSuggestion()
+
+    if (!suggestion) return false
+
+    event.preventDefault()
+    this.addSearchFilter(suggestion)
+
+    return true
+  }
+
+  selectActiveEntry(): boolean {
+    const entry = this.activeEntry()
+
+    if (!entry) return false
+
+    this.table()?.selectEntry(entry)
+
+    return true
+  }
+
+  addSearchFilter({ kind, value }: PokemonSearchFilter) {
+    this.searchFilters.update(filters => [...filters, { kind, value }])
+    this.searchFilterAdded.emit()
+  }
+
+  removeSearchFilter(index: number) {
+    this.searchFilters.update(filters => filters.filter((_, position) => position !== index))
+  }
+
+  onFirstPokemonChanged(name: string) {
+    this.firstPokemon.set(name)
+    this.firstPokemonFromList.emit(this.exactSuggestion() ? "" : name)
+  }
 
   onCustomSetTouchStart(event: TouchEvent, setId: string) {
     event.stopPropagation()
@@ -207,11 +288,13 @@ export class PokemonTableComponent {
 
     return pokemonTableData(this.featureFlags.allowAllPokes(), this.languageStore.language()).map(group => ({
       group: group.group,
-      data: group.data.map(pokemon => {
-        const subRows = customSetsByPokemon.get(pokemon.name)
+      data: group.data
+        .filter(pokemon => matchesSearchFilters(pokemon.name, this.searchFilters()))
+        .map(pokemon => {
+          const subRows = customSetsByPokemon.get(pokemon.name)
 
-        return { ...pokemon, ...(subRows ? { subRows } : {}) }
-      })
+          return { ...pokemon, ...(subRows ? { subRows } : {}) }
+        })
     }))
   }
 }
