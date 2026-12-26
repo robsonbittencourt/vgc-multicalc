@@ -102,7 +102,7 @@ A result with too few teams, a large drop in teams or a very different top 30 is
 
 The same run adds to the Teams page the Limitless tournaments with more than 50 players: every team with a final placement gets a paste, a record and an entry in the public list. The published tournaments are kept in `meta/limitless/published.json`, and paste ids come from the tournament and the player, so a repeated run never duplicates a team. A failure here is only a warning; the usage data is still published.
 
-Each run sends a short email with what changed, or with the error, to the feedback recipient. The `meta_email` variable of the `pastes` module chooses what is sent: `all` (default), `errors` or `off`.
+Each run sends a short email with what changed, or with the error, to the feedback recipient. The `meta_email` variable of the `pastes` module chooses what is sent: `all` (default), `errors` or `off`. In dev the daily run (`meta_schedule_enabled`) and the email are off: invoke the Lambda by hand when needed.
 
 ```bash
 npm run meta -- dev               # same code, reading the dev bucket; writes only to tmp/meta and meta-report.html

@@ -70,6 +70,11 @@ variable "meta_schedule" {
   default = "cron(0 9 * * ? *)"
 }
 
+variable "meta_schedule_enabled" {
+  type    = bool
+  default = true
+}
+
 variable "meta_email" {
   type    = string
   default = "all"

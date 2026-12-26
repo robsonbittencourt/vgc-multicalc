@@ -122,6 +122,7 @@ resource "aws_iam_role_policy" "generate_meta_schedule" {
 resource "aws_scheduler_schedule" "generate_meta" {
   name                = "${var.name_prefix}-generate-meta"
   schedule_expression = var.meta_schedule
+  state               = var.meta_schedule_enabled ? "ENABLED" : "DISABLED"
 
   flexible_time_window {
     mode = "OFF"
