@@ -35,7 +35,7 @@ describe("SnackbarService", () => {
 
       service.openWithAction("Team deleted", "Undo", callback)
 
-      expect(snackBarSpy.open).toHaveBeenCalledWith("Team deleted", "Undo", { panelClass: "center", verticalPosition: "bottom" })
+      expect(snackBarSpy.open).toHaveBeenCalledWith("Team deleted", "Undo", { duration: 10000, panelClass: "center", verticalPosition: "bottom" })
       expect(callback).toHaveBeenCalled()
     })
   })

@@ -6,6 +6,7 @@ import { DomSanitizer } from "@angular/platform-browser"
 import { AnnouncementPopupComponent } from "@shared/announcement-popup/announcement-popup.component"
 import { FeedbackReplyPopupComponent } from "@shared/feedback-reply-popup/feedback-reply-popup.component"
 import { splitLanguagePath } from "@app/i18n/language-path"
+import { AppUpdateService } from "@app/services/app-update.service"
 import { ChunkErrorRecoveryService } from "@app/services/chunk-error-recovery.service"
 import { FeedbackReplyService } from "@app/services/feedback-reply.service"
 import { ThemeService } from "@app/services/theme.service"
@@ -23,6 +24,7 @@ type PopupCandidates = Record<AppPopup, boolean>
   imports: [RouterOutlet, AnnouncementPopupComponent, FeedbackReplyPopupComponent, TranslatePipe]
 })
 export class AppComponent implements OnInit {
+  private appUpdateService = inject(AppUpdateService)
   private chunkErrorRecoveryService = inject(ChunkErrorRecoveryService)
   private feedbackReplyService = inject(FeedbackReplyService)
   private themeService = inject(ThemeService)
@@ -71,6 +73,7 @@ export class AppComponent implements OnInit {
   }
 
   ngOnInit() {
+    this.appUpdateService.init()
     this.chunkErrorRecoveryService.init()
     this.feedbackReplyService.check()
   }
