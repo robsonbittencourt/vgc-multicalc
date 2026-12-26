@@ -1,4 +1,8 @@
 import teams from "@cy-support/community-teams.json"
+import { CommunityTeamSummary } from "@data/community-teams/community-team-data"
+import { packOpeningTeams, packTeams, sortCommunityTeams } from "@multicalc/community-teams/community-team-list"
+
+const TEAMS = sortCommunityTeams(teams as CommunityTeamSummary[])
 
 export const SUBMITTED_PASTE_ID = "FakeTeam01"
 const SUBMITTED_TOKEN = "fake-delete-token"
@@ -6,9 +10,10 @@ const SUBMITTED_TOKEN = "fake-delete-token"
 type Use = { pasteId: string; uses: number }
 
 export function fakeCommunityTeamsBackend(state: { mostViewed: Use[]; offline?: boolean } = { mostViewed: [] }) {
-  cy.intercept("GET", "/api/teams/index/*", { statusCode: 200, body: [] }).as("teamsIndex")
-  cy.intercept("GET", "/api/teams/index/m-d.json", req => req.reply(state.offline ? { statusCode: 503, body: "" } : { statusCode: 200, body: teams })).as("currentTeams")
-  cy.intercept("GET", "/api/teams/most-viewed.json", req => req.reply({ statusCode: 200, body: state.mostViewed })).as("mostViewed")
+  cy.intercept("GET", "/api/teams/index/**", { statusCode: 404, body: "" }).as("teamsIndex")
+  cy.intercept("GET", "/api/teams/index/first/m-d.json", req => req.reply(state.offline ? { statusCode: 503, body: "" } : { statusCode: 200, body: packOpeningTeams("M-D", TEAMS) })).as("openingTeams")
+  cy.intercept("GET", "/api/teams/index/all/m-d.json", req => req.reply(state.offline ? { statusCode: 503, body: "" } : { statusCode: 200, body: packTeams("M-D", TEAMS) })).as("allTeams")
+  cy.intercept("GET", "/api/teams/most-viewed.json", req => req.reply({ statusCode: 200, body: state.mostViewed.map(use => ({ ...use, team: TEAMS.find(team => team.pasteId === use.pasteId) })) })).as("mostViewed")
   cy.intercept("POST", "/api/teams", { statusCode: 201, body: { pasteId: SUBMITTED_PASTE_ID, token: SUBMITTED_TOKEN } }).as("submitTeam")
   cy.intercept("DELETE", "/api/teams/*", { statusCode: 204, body: "" }).as("deleteTeam")
   cy.intercept("GET", "/api/events/use.json*", { statusCode: 200, body: {} }).as("useSignal")

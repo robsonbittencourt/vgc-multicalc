@@ -253,6 +253,7 @@ export const UI_TEXTS: Record<string, string> = {
   "Link copied to clipboard!": "Link copiado para a área de transferência!",
   "Loaded from": "Carregado de",
   "Loading paste...": "Carregando o Paste...",
+  "Loading teams...": "Carregando os times...",
   Low: "Baixo",
   "M. Room": "M. Room",
   Management: "Gerenciar",

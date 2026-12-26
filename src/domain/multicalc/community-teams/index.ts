@@ -1,4 +1,20 @@
-export { communityTeamEvents, communityTeamPokemon, filterCommunityTeams, isSubmittedTeam, matchesSearch, mostUsedTeams, placementRank, recentCommunityTeamEvents, sortCommunityTeams } from "@multicalc/community-teams/community-team-filter"
+export { filterCommunityTeams, matchesSearch, mostUsedTeams } from "@multicalc/community-teams/community-team-filter"
+export {
+  communityTeamEvents,
+  communityTeamPokemon,
+  isSubmittedTeam,
+  OPENING_TEAMS,
+  packOpeningTeams,
+  packTeams,
+  placementRank,
+  recentCommunityTeamEvents,
+  sortCommunityTeams,
+  TEAM_LIST_VERSION,
+  teamFacets,
+  unpackOpeningTeams,
+  unpackTeams
+} from "@multicalc/community-teams/community-team-list"
+export type { OpeningTeams, PackedOpeningTeams, PackedTeams, TeamFacets } from "@multicalc/community-teams/community-team-list"
 export type { CommunityTeamFilter, CommunityTeamOrigin, CommunityTeamPlacement, CommunityTeamUse } from "@multicalc/community-teams/community-team-filter"
 export { teamLegalityError } from "@multicalc/community-teams/community-team-legality"
 export type { CommunityTeamSet } from "@multicalc/community-teams/community-team-legality"

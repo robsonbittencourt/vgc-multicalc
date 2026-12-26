@@ -68,6 +68,19 @@ describe("Community teams list", () => {
   })
 })
 
+describe("Loading of the teams", () => {
+  it("Should open with the first teams and load every team only when the list is filtered", () => {
+    fakeCommunityTeamsBackend()
+    header.openTeams()
+
+    teams.compactRowsExist()
+    cy.get("@allTeams.all").should("have.length", 0)
+
+    teams.filterBySource("vgcpastes").compactRowsExist().everyOriginIs("VGCPastes")
+    cy.get("@allTeams.all").should("have.length", 1)
+  })
+})
+
 describe("Teams that could not be loaded", () => {
   it("Should show the error and list the teams after trying again", () => {
     const state = fakeCommunityTeamsBackend({ mostViewed: [], offline: true })

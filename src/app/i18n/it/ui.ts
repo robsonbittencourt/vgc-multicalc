@@ -253,6 +253,7 @@ export const UI_TEXTS: Record<string, string> = {
   "Link copied to clipboard!": "Link copiato negli appunti!",
   "Loaded from": "Caricato da",
   "Loading paste...": "Caricamento del paste...",
+  "Loading teams...": "Caricamento delle squadre...",
   Low: "Basso",
   "M. Room": "Magicozona",
   Management: "Gestione",

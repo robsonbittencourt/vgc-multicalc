@@ -1,3 +1,4 @@
+import { teamEntryKey, teamIndexEntry } from "./core.mjs"
 import { aliasesKey, countUses, dailyStatsKey, lastDays, logPrefix, nextRefresh, RANKING_DAYS, ranking, rankingKey, resolveAliases, sumCounts, totalsKey, usedPasteIds } from "./stats-core.mjs"
 
 export async function runTeamStats({ store, distributionId, day, now }) {
@@ -16,7 +17,15 @@ export async function runTeamStats({ store, distributionId, day, now }) {
   const week = await Promise.all(lastDays(day, RANKING_DAYS).map(async current => (current === day ? daily : ((await store.getJson(dailyStatsKey(current))) ?? {}))))
   const top = ranking(resolveAliases(sumCounts(week), aliases))
 
-  await store.putJson(rankingKey(), top, { cacheControl: "public", expires: nextRefresh(now) })
+  const ranked = await Promise.all(top.map(use => withTeam(store, use)))
+
+  await store.putJson(rankingKey(), ranked, { cacheControl: "public", expires: nextRefresh(now) })
 
   return { day, logFiles: logKeys.length, uses: Object.values(daily).reduce((sum, uses) => sum + uses, 0), ranked: top.length, daysInTotals: dailyKeys.length }
+}
+
+async function withTeam(store, use) {
+  const record = await store.getJson(teamEntryKey(use.pasteId))
+
+  return record && !record.hidden ? { ...use, team: teamIndexEntry(record) } : use
 }

@@ -247,6 +247,7 @@ export const UI_TEXTS: Record<string, string> = {
   "Link copied to clipboard!": "連結已複製到剪貼簿！",
   "Loaded from": "載入來源",
   "Loading paste...": "正在載入Paste...",
+  "Loading teams...": "正在載入隊伍...",
   Low: "低",
   "M. Room": "魔法空間",
   Management: "管理",

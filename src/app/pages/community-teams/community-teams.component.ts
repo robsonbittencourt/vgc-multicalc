@@ -30,18 +30,16 @@ import {
   CommunityTeamOrigin,
   CommunityTeamPlacement,
   CommunityTeamListParams,
-  communityTeamEvents,
   communityTeamListParams,
   communityTeamListState,
-  communityTeamPokemon,
   filterCommunityTeams,
-  isSubmittedTeam,
   matchesSearch,
   mostUsedTeams,
   pageCount,
   pageItems,
-  recentCommunityTeamEvents,
-  sortCommunityTeams
+  sortCommunityTeams,
+  TeamFacets,
+  teamFacets
 } from "@multicalc/community-teams"
 import { Pokemon } from "@multicalc/model"
 import { CommunityTeamsService } from "@app/services/community-teams.service"
@@ -64,7 +62,6 @@ const FILTERS_PARAM = "filters"
 const MAX_POKEMON_FILTERS = 6
 const MOBILE_PAGE_SIZE = 10
 const SIDE_TEAMS = 3
-const RECENT_EVENTS = 4
 const ORIGIN_LABELS: Record<CommunityTeamOrigin, string> = { all: "", vgcpastes: "VGCPastes", community: "Community" }
 const PLACEMENT_LABELS: Record<CommunityTeamPlacement, string> = { all: "", top8: "Top 8", winners: "Winners" }
 
@@ -155,60 +152,99 @@ export class CommunityTeamsComponent {
   pageSizes = signal<Record<TeamsView, number>>({ compact: PAGE_SIZE_OPTIONS.compact[0], detailed: PAGE_SIZE_OPTIONS.detailed[0] })
   pageSize = computed(() => this.pageSizes()[this.view()])
   pageSizeOptions = computed(() => PAGE_SIZE_OPTIONS[this.view()].map(size => String(size)))
-  private regulationTeams = resource({
+  private openingTeams = resource({
     params: () => this.regulation(),
+    loader: ({ params }) => this.communityTeams.openingTeams(params)
+  })
+
+  private filter = computed(() => ({
+    team: this.isMobile() ? "" : this.teamQuery(),
+    creator: this.isMobile() ? "" : this.creatorQuery(),
+    origin: this.origin(),
+    event: this.event() || undefined,
+    placement: this.placement(),
+    withReplicaCode: this.withReplicaCode(),
+    withSps: this.withSps(),
+    pokemon: this.pokemonFilters().filter(Boolean)
+  }))
+
+  private filtering = computed(() => this.activeFilterCount() > 0 || !!this.filter().team || !!this.filter().creator || (this.isMobile() && !!this.searchQuery()))
+  private listChanged = computed(() => !!this.recentSubmissions().length || !!this.removedPasteIds().length)
+
+  private pastOpeningTeams = computed(() => {
+    if (!this.openingTeams.hasValue()) return false
+
+    const { teams, total } = this.openingTeams.value()
+
+    return total > teams.length && this.page() * (this.isMobile() ? MOBILE_PAGE_SIZE : this.pageSize()) > teams.length
+  })
+
+  private needsAllTeams = linkedSignal<{ regulation: string; needed: boolean }, boolean>({
+    source: () => ({ regulation: this.regulation(), needed: this.filtering() || this.listChanged() || this.pastOpeningTeams() }),
+    computation: ({ regulation, needed }, previous) => needed || (!!previous?.value && previous.source.regulation === regulation)
+  })
+
+  private allTeams = resource({
+    params: () => (this.needsAllTeams() ? this.regulation() : undefined),
     loader: ({ params }) => this.communityTeams.teams(params)
   })
 
-  teams = linkedSignal<CommunityTeamSummary[] | undefined, CommunityTeamSummary[]>({
-    source: () => {
-      if (this.regulationTeams.status() === "error") return []
+  private loadedTeams = computed<CommunityTeamSummary[] | undefined>(() => {
+    if (this.needsAllTeams()) return this.allTeams.status() === "error" ? [] : this.allTeams.hasValue() ? this.visibleTeams(this.allTeams.value()) : undefined
 
-      return this.regulationTeams.hasValue() ? this.visibleTeams(this.regulationTeams.value()) : undefined
-    },
+    return this.openingTeams.status() === "error" ? [] : this.openingTeams.hasValue() ? this.openingTeams.value().teams : undefined
+  })
+
+  teams = linkedSignal<CommunityTeamSummary[] | undefined, CommunityTeamSummary[]>({
+    source: this.loadedTeams,
     computation: (teams, previous) => teams ?? previous?.value ?? []
   })
 
+  loadingTeams = computed(() => !this.loadedTeams())
+
   private visibleTeams(teams: CommunityTeamSummary[]): CommunityTeamSummary[] {
+    if (!this.listChanged()) return teams
+
     const removed = this.removedPasteIds()
     const recent = this.recentSubmissions().filter(team => team.regulation === this.regulation() && !teams.some(current => current.pasteId === team.pasteId))
 
     return sortCommunityTeams([...teams, ...recent].filter(team => !removed.includes(team.pasteId)))
   }
 
-  eventOptions = computed(() => eventFilterOptions(communityTeamEvents(this.teams()), this.languageStore.language()))
+  private loadedFacets = computed<TeamFacets | undefined>(() => {
+    if (this.listChanged() && this.allTeams.hasValue()) return teamFacets(this.teams())
+    if (this.openingTeams.status() === "error") return teamFacets([])
 
-  recentTeams = computed(() =>
-    this.teams()
-      .filter(isSubmittedTeam)
-      .sort((first, second) => second.date.localeCompare(first.date))
-      .slice(0, SIDE_TEAMS)
-  )
-
-  recentEvents = computed(() => recentCommunityTeamEvents(this.teams(), RECENT_EVENTS))
-  private allTeams = resource({
-    params: () => (this.isBrowser && this.teams().length ? true : undefined),
-    loader: async () => (await Promise.all(TEAM_REGULATIONS.map(async regulation => sortCommunityTeams(await this.communityTeams.teams(regulation).catch(() => []))))).flat()
+    return this.openingTeams.hasValue() ? this.openingTeams.value() : undefined
   })
+
+  private facets = linkedSignal<TeamFacets | undefined, TeamFacets>({
+    source: this.loadedFacets,
+    computation: (facets, previous) => facets ?? previous?.value ?? teamFacets([])
+  })
+
+  eventOptions = computed(() => eventFilterOptions(this.facets().events, this.languageStore.language()))
+  recentTeams = computed(() => this.facets().recentTeams)
+  recentEvents = computed(() => this.facets().recentEvents)
 
   private mostViewedUses = resource({
     loader: () => this.teamUsage.mostViewed()
   })
 
+  private submissionTeams = resource({
+    params: () => (this.submitOpen() && this.regulation() !== this.submissionRegulation ? this.submissionRegulation : undefined),
+    loader: ({ params }) => this.communityTeams.openingTeams(params)
+  })
+
   submissionEvents = computed(() => {
-    const teams = this.allTeams.hasValue() ? this.allTeams.value() : this.teams()
+    if (this.regulation() === this.submissionRegulation) return this.facets().events
 
-    return communityTeamEvents(teams.filter(team => team.regulation === this.submissionRegulation))
+    return this.submissionTeams.hasValue() ? this.submissionTeams.value().events : []
   })
 
-  mostViewedTeams = computed(() => {
-    const removed = this.removedPasteIds()
-    const teams = [...(this.allTeams.hasValue() ? this.allTeams.value() : []), ...this.recentSubmissions()].filter(team => !removed.includes(team.pasteId))
+  mostViewedTeams = computed(() => mostUsedTeams(this.mostViewedUses.hasValue() ? this.mostViewedUses.value() : [], this.removedPasteIds(), SIDE_TEAMS))
 
-    return mostUsedTeams(this.mostViewedUses.hasValue() ? this.mostViewedUses.value() : [], teams, SIDE_TEAMS)
-  })
-
-  pokemonOptions = computed(() => communityTeamPokemon(this.teams()))
+  pokemonOptions = computed(() => this.facets().pokemon)
   private languageStore = inject(LanguageStore)
   dateFormat = computed(() => DATE_FORMATS[this.languageStore.language()])
   dateLocale = computed(() => (this.languageStore.language() === "en" ? "en-US" : this.languageStore.language()))
@@ -221,25 +257,30 @@ export class CommunityTeamsComponent {
   filtersOpen = computed(() => this.isMobile() && !this.detailOpen() && !!this.queryParams()?.has(FILTERS_PARAM))
   private filtersOpenedHere = false
 
-  filteredTeams = computed(() => {
-    const filter = {
-      team: this.isMobile() ? "" : this.teamQuery(),
-      creator: this.isMobile() ? "" : this.creatorQuery(),
-      origin: this.origin(),
-      event: this.event() || undefined,
-      placement: this.placement(),
-      withReplicaCode: this.withReplicaCode(),
-      withSps: this.withSps(),
-      pokemon: this.pokemonFilters().filter(Boolean)
-    }
+  filteredTeams = linkedSignal<CommunityTeamSummary[] | undefined, CommunityTeamSummary[]>({
+    source: () => (this.loadingTeams() ? undefined : this.matchingTeams()),
+    computation: (teams, previous) => teams ?? previous?.value ?? []
+  })
 
-    const teams = filterCommunityTeams(this.teams(), filter)
+  private matchingTeams(): CommunityTeamSummary[] {
+    if (!this.filtering()) return this.teams()
+
+    const teams = filterCommunityTeams(this.teams(), this.filter())
 
     return this.isMobile() && this.searchQuery() ? teams.filter(team => matchesSearch(team, this.searchQuery())) : teams
+  }
+
+  teamCount = linkedSignal<number | undefined, number>({
+    source: () => {
+      if (this.loadingTeams()) return undefined
+
+      return this.needsAllTeams() || !this.openingTeams.hasValue() ? this.filteredTeams().length : this.openingTeams.value().total
+    },
+    computation: (count, previous) => count ?? previous?.value ?? 0
   })
 
   mobileTeams = computed(() => this.filteredTeams().slice(0, this.page() * MOBILE_PAGE_SIZE))
-  canShowMore = computed(() => this.mobileTeams().length < this.filteredTeams().length)
+  canShowMore = computed(() => this.mobileTeams().length < this.teamCount())
 
   activeFilterCount = computed(() => [this.origin() !== "all", !!this.event(), this.placement() !== "all", this.withReplicaCode(), this.withSps()].filter(Boolean).length + this.pokemonFilters().filter(Boolean).length)
 
@@ -280,10 +321,13 @@ export class CommunityTeamsComponent {
     )
   )
 
-  noTeamsMatch = computed(() => !this.filteredTeams().length && !!this.teams().length)
-  noRegulationTeams = computed(() => this.regulationTeams.hasValue() && !this.teams().length)
-  pageCount = computed(() => pageCount(this.filteredTeams().length, this.pageSize()))
-  pageTeams = computed(() => pageItems(this.filteredTeams(), this.page(), this.pageSize()))
+  noTeamsMatch = computed(() => !this.loadingTeams() && !this.filteredTeams().length && !!this.teams().length)
+  noRegulationTeams = computed(() => !this.loadingTeams() && !this.loadFailed() && !this.teams().length)
+  pageCount = computed(() => pageCount(this.teamCount(), this.pageSize()))
+  pageTeams = linkedSignal<CommunityTeamSummary[] | undefined, CommunityTeamSummary[]>({
+    source: () => (this.loadingTeams() ? undefined : pageItems(this.filteredTeams(), this.page(), this.pageSize())),
+    computation: (teams, previous) => teams ?? previous?.value ?? []
+  })
 
   private pageViews = resource({
     params: () => (this.view() === "detailed" && this.pageTeams().length ? this.pageTeams() : undefined),
@@ -302,11 +346,10 @@ export class CommunityTeamsComponent {
     computation: (teams, previous) => teams ?? previous?.value ?? []
   })
 
-  loadFailed = computed(() => this.regulationTeams.status() === "error" || this.pageViews.status() === "error")
+  loadFailed = computed(() => [this.openingTeams, this.allTeams, this.pageViews].some(({ status }) => status() === "error"))
 
   retryLoad() {
-    if (this.regulationTeams.status() === "error") this.regulationTeams.reload()
-    if (this.pageViews.status() === "error") this.pageViews.reload()
+    for (const failed of [this.openingTeams, this.allTeams, this.pageViews]) if (failed.status() === "error") failed.reload()
   }
 
   private async teamViews(teams: CommunityTeamSummary[]): Promise<Record<string, CommunityTeamView>> {

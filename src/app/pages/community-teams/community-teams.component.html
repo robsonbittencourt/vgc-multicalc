@@ -173,7 +173,13 @@
 
           <div class="mobile-summary">
             <span>{{ filterSummary() }}</span>
-            <strong data-cy="teams-page-status">{{ filteredTeams().length }} {{ (filteredTeams().length === 1 ? "Team" : "Teams") | t }}</strong>
+            <strong data-cy="teams-page-status">
+              @if (loadingTeams()) {
+                {{ "Loading teams..." | t }}
+              } @else {
+                {{ teamCount() }} {{ (teamCount() === 1 ? "Team" : "Teams") | t }}
+              }
+            </strong>
           </div>
 
           @if (noTeamsMatch()) {
@@ -239,8 +245,8 @@
           @if (canShowMore()) {
             <button mat-flat-button class="mobile-show-more" type="button" (click)="showMore()" data-cy="teams-show-more">{{ "Show more teams" | t }}</button>
           }
-          @if (filteredTeams().length) {
-            <span class="mobile-showing">{{ "Showing {shown} of {total} Teams" | t: { shown: mobileTeams().length, total: filteredTeams().length } }}</span>
+          @if (teamCount()) {
+            <span class="mobile-showing">{{ "Showing {shown} of {total} Teams" | t: { shown: mobileTeams().length, total: teamCount() } }}</span>
           }
 
           @if (recentEvents().length) {
@@ -260,7 +266,7 @@
             <div class="filters-sheet-footer">
               <button mat-flat-button type="button" (click)="clearFilters()" data-cy="teams-clear-filters">{{ "Clear" | t }}</button>
               <button mat-flat-button class="primary-action" type="button" (click)="closeFilters()" data-cy="teams-apply-filters">
-                {{ (filteredTeams().length === 1 ? "Show {count} Team" : "Show {count} Teams") | t: { count: filteredTeams().length } }}
+                {{ (teamCount() === 1 ? "Show {count} Team" : "Show {count} Teams") | t: { count: teamCount() } }}
               </button>
             </div>
           </app-action-sheet>
@@ -446,7 +452,13 @@
   @if (!detailOpen() && !isMobile()) {
     <div class="pagination">
       <button mat-flat-button class="primary-action" type="button" [disabled]="page() === 1" (click)="previousPage()" data-cy="teams-previous-page">{{ "Previous" | t }}</button>
-      <span data-cy="teams-page-status">{{ (filteredTeams().length === 1 ? "Page {page} of {pages}, {count} Team" : "Page {page} of {pages}, {count} Teams") | t: { page: page(), pages: pageCount(), count: filteredTeams().length } }}</span>
+      <span data-cy="teams-page-status">
+        @if (loadingTeams()) {
+          {{ "Loading teams..." | t }}
+        } @else {
+          {{ (teamCount() === 1 ? "Page {page} of {pages}, {count} Team" : "Page {page} of {pages}, {count} Teams") | t: { page: page(), pages: pageCount(), count: teamCount() } }}
+        }
+      </span>
       <button mat-flat-button class="primary-action" type="button" [disabled]="page() === pageCount()" (click)="nextPage()" data-cy="teams-next-page">{{ "Next" | t }}</button>
       <div class="page-size">
         <span>{{ "Per Page" | t }}</span>

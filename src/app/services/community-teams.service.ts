@@ -2,11 +2,14 @@ import { isPlatformBrowser } from "@angular/common"
 import { inject, Injectable, PLATFORM_ID, signal } from "@angular/core"
 import { CommunityTeamSummary } from "@data/community-teams/community-team-data"
 import { API_ORIGIN } from "@app/services/api-origin"
+import { OpeningTeams, PackedOpeningTeams, PackedTeams, TEAM_LIST_VERSION, unpackOpeningTeams, unpackTeams } from "@multicalc/community-teams"
 import { postJson, serverReason, TooManyPastesError } from "@app/services/paste.service"
 import { SharedTeam } from "@store/paste/shared-team"
 
 const TEAMS_API = "/api/teams"
 const TOKENS_KEY = "communityTeamTokens"
+
+const NO_TEAMS: OpeningTeams = { total: 0, teams: [], events: [], pokemon: [], recentEvents: [], recentTeams: [] }
 
 export type TeamSubmission = SharedTeam & {
   name: string
@@ -31,17 +34,29 @@ export class CommunityTeamsService {
 
   private tokens = signal<Record<string, string>>(this.readTokens())
 
-  async teams(regulation: string): Promise<CommunityTeamSummary[]> {
-    const response = await fetch(`${this.apiOrigin}${TEAMS_API}/index/${regulation.toLowerCase()}.json`)
+  async openingTeams(regulation: string): Promise<OpeningTeams> {
+    const opening = await this.list<PackedOpeningTeams>("first", regulation)
 
-    if (response.status === 404) return []
+    return opening ? unpackOpeningTeams(opening) : NO_TEAMS
+  }
+
+  private async list<T extends { version: number }>(name: string, regulation: string): Promise<T | null> {
+    const response = await fetch(`${this.apiOrigin}${TEAMS_API}/index/${name}/${regulation.toLowerCase()}.json`)
+
+    if (response.status === 404) return null
     if (!response.ok) throw new Error(`Teams not loaded (${response.status})`)
 
-    const index = await response.json()
+    const list = await response.json()
 
-    if (!Array.isArray(index)) throw new Error("Teams not loaded (unexpected list)")
+    if (list?.version !== TEAM_LIST_VERSION) throw new Error("Teams not loaded (unexpected list)")
 
-    return index
+    return list
+  }
+
+  async teams(regulation: string): Promise<CommunityTeamSummary[]> {
+    const list = await this.list<PackedTeams>("all", regulation)
+
+    return list ? unpackTeams(list) : []
   }
 
   async submit(team: TeamSubmission): Promise<string> {

@@ -248,6 +248,7 @@ export const UI_TEXTS: Record<string, string> = {
   "Link copied to clipboard!": "링크를 클립보드에 복사했습니다!",
   "Loaded from": "불러온 곳",
   "Loading paste...": "Paste 불러오는 중...",
+  "Loading teams...": "팀을 불러오는 중...",
   Low: "낮음",
   "M. Room": "매직룸",
   Management: "관리",

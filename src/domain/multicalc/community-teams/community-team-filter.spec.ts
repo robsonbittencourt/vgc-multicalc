@@ -293,16 +293,16 @@ describe("communityTeamPokemon", () => {
 })
 
 describe("mostUsedTeams", () => {
-  it("should keep the order of the uses, skip pastes of unknown teams and stop at the limit", () => {
-    const teams = [team("MC558", { pasteId: "pasteMC558" }), team("MC557", { pasteId: "pasteMC557" }), submitted("CommRain01")]
+  it("should keep the order of the uses, skip pastes without a team and removed teams, and stop at the limit", () => {
     const uses = [
-      { pasteId: "CommRain01", uses: 9 },
+      { pasteId: "CommRain01", uses: 9, team: submitted("CommRain01") },
       { pasteId: "goneTeam01", uses: 7 },
-      { pasteId: "pasteMC557", uses: 5 },
-      { pasteId: "pasteMC558", uses: 2 }
+      { pasteId: "removed001", uses: 6, team: submitted("removed001") },
+      { pasteId: "pasteMC557", uses: 5, team: team("MC557") },
+      { pasteId: "pasteMC558", uses: 2, team: team("MC558") }
     ]
 
-    expect(mostUsedTeams(uses, teams, 2).map(t => t.id)).toEqual(["CommRain01", "MC557"])
+    expect(mostUsedTeams(uses, ["removed001"], 2).map(t => t.id)).toEqual(["CommRain01", "MC557"])
   })
 })
 

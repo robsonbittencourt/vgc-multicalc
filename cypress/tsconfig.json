@@ -5,7 +5,8 @@
     "paths": {
       "@page-object/*": ["../cypress/page-object/*"],
       "@cy-support/*": ["../cypress/support/*"],
-      "@data/*": ["../src/domain/data/*"]
+      "@data/*": ["../src/domain/data/*"],
+      "@multicalc/*": ["../src/domain/multicalc/*"]
     }
   },
   "include": ["**/*.ts"],

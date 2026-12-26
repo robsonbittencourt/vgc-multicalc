@@ -250,6 +250,7 @@ export class CommunityTeams {
   mobileStatusShowsTeams(): CommunityTeams {
     cy.get('[data-cy="teams-page-status"]')
       .invoke("text")
+      .invoke("trim")
       .should("match", /^\d+ Teams?$/)
     return this
   }

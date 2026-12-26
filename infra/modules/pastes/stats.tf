@@ -54,6 +54,11 @@ data "aws_iam_policy_document" "team_stats" {
     actions   = ["s3:GetObject", "s3:PutObject"]
     resources = ["${aws_s3_bucket.pastes.arn}/stats/*", "${aws_s3_bucket.pastes.arn}/api/teams/most-viewed.json"]
   }
+
+  statement {
+    actions   = ["s3:GetObject"]
+    resources = ["${aws_s3_bucket.pastes.arn}/teams/entries/*"]
+  }
 }
 
 resource "aws_iam_role_policy" "team_stats" {

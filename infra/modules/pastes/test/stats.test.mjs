@@ -160,6 +160,23 @@ describe("runTeamStats", () => {
     assert.deepEqual(store.saved.get("api/teams/most-viewed.json"), [{ pasteId: "kR2kYIhDtY", uses: 11 }])
   })
 
+  it("adds the team of each ranked paste, leaving out hidden teams and pastes that are not teams", async () => {
+    const record = { pasteId: "uZ5ATN1fRy", name: "Rain", player: "Eric Rios", regulation: "M-D", createdAt: "2026-10-12T10:00:00.000Z", hasSps: true, members: [{ name: "Pelipper" }], tokenHash: "secret", hidden: false }
+    const store = memoryStore({ logs, json: { "teams/entries/uZ5ATN1fRy.json": record, "teams/entries/oldPaste01.json": { ...record, pasteId: "oldPaste01", hidden: true }, "stats/daily/2026-10-10.json": { oldPaste01: 5 } } })
+
+    await runTeamStats({ store, distributionId: "E1P9W3D5YSMZFY", day: "2026-10-12", now: NOW })
+
+    assert.deepEqual(store.saved.get("api/teams/most-viewed.json"), [
+      { pasteId: "oldPaste01", uses: 5 },
+      { pasteId: "kR2kYIhDtY", uses: 2 },
+      {
+        pasteId: "uZ5ATN1fRy",
+        uses: 2,
+        team: { id: "uZ5ATN1fRy", pasteId: "uZ5ATN1fRy", description: "Rain", player: "Eric Rios", regulation: "M-D", date: "2026-10-12T10:00:00.000Z", hasSps: true, members: [{ name: "Pelipper" }], source: "community" }
+      }
+    ])
+  })
+
   it("keeps the ranking of a day without daily stats of the week before", async () => {
     const store = memoryStore({ logs: {}, json: { "stats/daily/2026-10-11.json": null } })
 

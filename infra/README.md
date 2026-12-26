@@ -113,6 +113,22 @@ The site reads `/api/meta/<regulation>.json` when a calc opens. Until it arrives
 - A new regulation needs its start date and exclusive Pokémon in `modules/pastes/lambda/meta/regulations.mjs`.
 - The Lambda carries the Pokémon data of the site: run `npm run meta-game-data` and `apply` when Pokémon, items, moves or default sets change.
 
+## Teams page lists
+
+`api/teams/index/<regulation>.json` holds every public team and is the only list anything writes to. Each change to it runs the `team-lists` Lambda, which writes the two files the page reads:
+
+- `api/teams/index/first/<regulation>.json`: the newest 100 teams plus the filter options and the total, read when the page opens.
+- `api/teams/index/all/<regulation>.json`: every team in a compact format, read only when the visitor searches, filters or goes past the first 100.
+
+The format lives in `src/domain/multicalc/community-teams/community-team-list.ts`, shared by the site and the Lambda. After changing it, run `npm run team-list` and `apply`; `npm run check` fails while the Lambda copy is outdated. Raise `TEAM_LIST_VERSION` when an older site could not read the new format.
+
+The Lambda only runs on changes. In a new environment, or after changing the format, run it once for each regulation:
+
+```bash
+aws lambda invoke --function-name <prefix>-team-lists --cli-binary-format raw-in-base64-out \
+  --payload '{"Records":[{"s3":{"object":{"key":"api/teams/index/m-d.json"}}}]}' /dev/stdout
+```
+
 ## Rebuilding the paste page Lambda
 
 | When this changes                | Run                                                      |

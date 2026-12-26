@@ -249,6 +249,7 @@ export const UI_TEXTS: Record<string, string> = {
   "Link copied to clipboard!": "リンクをクリップボードにコピーしました！",
   "Loaded from": "読み込み元",
   "Loading paste...": "Pasteを読み込み中...",
+  "Loading teams...": "チームを読み込み中...",
   Low: "低",
   "M. Room": "マジックルーム",
   Management: "管理",
