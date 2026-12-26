@@ -1,11 +1,14 @@
-import { failureEmail, successEmail } from "./email.mjs"
+import { dailyEmail, problemsOf } from "./email.mjs"
 
 const EMAIL_MARGIN_MS = 30000
 
-export async function runAndNotify({ run, send, level, environment, regulation, logGroup, remainingMs, warn }) {
-  async function notify(email) {
+export async function runAndNotify({ run, send, level, environment, regulation, logGroup, remainingMs, warn, readCollection }) {
+  async function notify(outcome) {
     try {
-      await send(email)
+      const collection = await readCollection()
+      const isNeeded = level === "all" || (level === "errors" && (outcome.error || problemsOf({ ...outcome, collection }).length))
+
+      if (isNeeded) await send(dailyEmail({ environment, regulation, logGroup, collection, ...outcome }))
     } catch (error) {
       warn(`Email not sent: ${error.message}`)
     }
@@ -14,11 +17,11 @@ export async function runAndNotify({ run, send, level, environment, regulation, 
   try {
     const result = await beforeDeadline(run(), remainingMs - EMAIL_MARGIN_MS)
 
-    if (level === "all") await notify(successEmail({ environment, result }))
+    await notify({ result })
 
     return result
   } catch (error) {
-    if (level !== "off") await notify(failureEmail({ environment, regulation, error, logGroup }))
+    await notify({ error })
 
     throw error
   }

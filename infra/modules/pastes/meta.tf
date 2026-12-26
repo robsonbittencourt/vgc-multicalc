@@ -1,5 +1,5 @@
 locals {
-  meta_files = concat(["core.mjs", "generate-meta.mjs", "s3-store.mjs", "stats-core.mjs", "team-list.mjs"], [for file in fileset("${path.module}/lambda", "meta/*.mjs") : file], ["meta/game-data.json"])
+  meta_files = concat(["collect/report.mjs", "collect/text.mjs", "core.mjs", "generate-meta.mjs", "s3-store.mjs", "stats-core.mjs", "team-list.mjs"], [for file in fileset("${path.module}/lambda", "meta/*.mjs") : file], ["meta/game-data.json"])
 }
 
 data "archive_file" "generate_meta" {
@@ -38,8 +38,8 @@ data "aws_iam_policy_document" "generate_meta" {
   }
 
   statement {
-    actions   = ["s3:GetObject", "s3:PutObject"]
-    resources = ["${aws_s3_bucket.pastes.arn}/teams/entries/*", "${aws_s3_bucket.pastes.arn}/api/pastes/*", "${aws_s3_bucket.pastes.arn}/api/teams/index/*"]
+    actions   = ["s3:GetObject"]
+    resources = ["${aws_s3_bucket.pastes.arn}/teams/entries/*", "${aws_s3_bucket.pastes.arn}/api/pastes/*", "${aws_s3_bucket.pastes.arn}/collect/report.json"]
   }
 
   statement {

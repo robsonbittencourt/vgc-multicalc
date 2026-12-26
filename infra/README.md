@@ -96,13 +96,11 @@ The dev domain is written by hand in `public_origin` (`dev/main.tf`) and in `pro
 
 ## Usage data (meta)
 
-The `generate-meta` Lambda runs every day. Every run adds the new Limitless teams to the Teams page; on Tuesdays and Saturdays, and every day in the first 14 days of a regulation, it also writes the usage order, default sets, meta moves and items, and speed statistics of the current regulation to `api/meta/<regulation>.json` in the pastes bucket. It reads the published teams, the [Limitless](https://play.limitlesstcg.com) tournaments (only new ones are downloaded, and kept in `meta/limitless/`), the official ladder from the [Battle Data API](https://championsbattledata.com) and, once published, the [Showdown stats](https://www.smogon.com/stats) of the regulation. The code is in `modules/pastes/lambda/meta/`.
+The `generate-meta` Lambda runs every day at 09:00 UTC, but only writes on Tuesdays and Saturdays, and every day in the first 14 days of a regulation. It publishes the usage order, default sets, meta moves and items, and speed statistics of the current regulation to `api/meta/<regulation>.json` in the pastes bucket. It reads the published teams, the [Limitless](https://play.limitlesstcg.com) tournaments (kept in `meta/limitless/`), the official ladder from the [Battle Data API](https://championsbattledata.com) and, once published, the [Showdown stats](https://www.smogon.com/stats) of the regulation. The code is in `modules/pastes/lambda/meta/`.
 
 A result with too few teams, a large drop in teams or a very different top 30 is not published: the run fails, the last version stays, and the refused one goes to `meta/blocked/`. After checking it, publish with `{"force": true}` as the event. Every published version is kept in `meta/history/`. A publication that fails is tried again the next day. Browsers keep the file until the next publication day (`publication.mjs`). `force` also publishes on any other day.
 
-The same run adds to the Teams page the Limitless tournaments with more than 50 players: every team with a final placement gets a paste, a record and an entry in the public list. The published tournaments are kept in `meta/limitless/published.json`, and paste ids come from the tournament and the player, so a repeated run never duplicates a team. A failure here is only a warning; the usage data is still published.
-
-Each run sends a short email with what changed, or with the error, to the feedback recipient. The `meta_email` variable of the `pastes` module chooses what is sent: `all` (default), `errors` or `off`. In dev the daily run (`meta_schedule_enabled`) and the email are off: invoke the Lambda by hand when needed.
+It also sends the daily email: what the team collection found, the problems and, on publication days, what changed in the usage data. The `meta_email` variable of the `pastes` module chooses what is sent: `all` (default), `errors` (only days with a problem) or `off`. In dev the daily runs (`collect_schedule_enabled`, `meta_schedule_enabled`) and the email are off: invoke the Lambdas by hand when needed.
 
 ```bash
 npm run meta -- dev               # same code, reading the dev bucket; writes only to tmp/meta and meta-report.html
@@ -114,6 +112,30 @@ The site reads `/api/meta/<regulation>.json` when a calc opens. Until it arrives
 
 - A new regulation needs its start date and exclusive Pokémon in `modules/pastes/lambda/meta/regulations.mjs`.
 - The Lambda carries the Pokémon data of the site: run `npm run meta-game-data` and `apply` when Pokémon, items, moves or default sets change.
+
+## Team collection
+
+The `collect-teams` Lambda runs every day at 08:30 UTC and adds the new teams to the Teams page. The code is in `modules/pastes/lambda/collect/`. The sources are:
+
+- the VGCPastes sheet of the current regulation, and of the previous one for 30 days;
+- the Victory Road pages of the events that ended, found through its season calendar;
+- the Victory Road Circuit, until the page of the event is published;
+- MetaVGC, only when Victory Road has no lists a week after the event;
+- the Victory Road replica codes;
+- the Limitless tournaments with more than 50 players.
+
+Rules:
+
+- **Only what is new.** `collect/state.json` keeps what was already read, and each paste is downloaded once to `collect/pastes/`. A run without news writes no team and no list.
+- **One team, one link.** A team found in two sources is matched by event and player, or by event, placement and Pokémon. The version with more detail wins and is written to the paste that is already published.
+- Teams sent by visitors and teams hidden by moderation are never changed.
+- A team that leaves the VGCPastes sheet is hidden after 14 days, and comes back if it returns to the sheet.
+- An event is read until it has no news for 14 days, for at most 45 days.
+- A source that fails does not stop the others. Each run downloads at most 300 pastes; the rest waits for the next day.
+
+Manual fixes go in `collect/corrections.mjs`: event names and the handle, replica code or paste of a team (`<event slug>/<division>-<rank>`).
+
+A new regulation needs its start date and sheet in `collect/regulations.mjs`; the email warns when the calendar already has events of a regulation that is not there.
 
 ## Teams page lists
 

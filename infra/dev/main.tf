@@ -31,6 +31,7 @@ module "pastes" {
   feedback_recipient            = data.terraform_remote_state.email.outputs.feedback_recipient
   public_origin                 = "https://daxlgsrbxnzt9.cloudfront.net"
   meta_schedule_enabled         = false
+  collect_schedule_enabled      = false
   meta_email                    = "off"
 }
 

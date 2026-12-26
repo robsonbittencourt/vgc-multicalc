@@ -21,6 +21,10 @@ export function s3PasteStore(bucket) {
       return conditionalPut({ Bucket: bucket, Key: pasteKey(id), Body: JSON.stringify(paste), ContentType: "application/json", CacheControl: cacheControl, IfNoneMatch: "*" })
     },
 
+    async putPaste(id, paste, cacheControl) {
+      await s3.send(new PutObjectCommand({ Bucket: bucket, Key: pasteKey(id), Body: JSON.stringify(paste), ContentType: "application/json", CacheControl: cacheControl }))
+    },
+
     async deletePaste(id) {
       await s3.send(new DeleteObjectCommand({ Bucket: bucket, Key: pasteKey(id) }))
     },
@@ -33,6 +37,10 @@ export function s3PasteStore(bucket) {
 
     async putEntryIfAbsent(id, entry) {
       return conditionalPut({ Bucket: bucket, Key: teamEntryKey(id), Body: JSON.stringify(entry), ContentType: "application/json", IfNoneMatch: "*" })
+    },
+
+    async putEntry(id, entry) {
+      await s3.send(new PutObjectCommand({ Bucket: bucket, Key: teamEntryKey(id), Body: JSON.stringify(entry), ContentType: "application/json" }))
     },
 
     async deleteEntry(id) {

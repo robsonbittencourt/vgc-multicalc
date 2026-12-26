@@ -75,6 +75,16 @@ variable "meta_schedule_enabled" {
   default = true
 }
 
+variable "collect_schedule" {
+  type    = string
+  default = "cron(30 8 * * ? *)"
+}
+
+variable "collect_schedule_enabled" {
+  type    = bool
+  default = true
+}
+
 variable "meta_email" {
   type    = string
   default = "all"

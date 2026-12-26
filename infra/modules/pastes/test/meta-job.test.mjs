@@ -12,14 +12,13 @@ const record = overrides => ({ pasteId: "own1", regulation: "M-D", player: "Ana"
 
 function setup(teams, files = {}) {
   const standings = Array.from({ length: teams }, (_, index) => ({ player: `player${index}`, placing: index + 1, decklist: [pokemon] }))
-  const store = memoryStore({ "teams/entries/own1.json": record(), "api/pastes/own1": { showdown }, ...files })
-  const tournament = { id: "t1", name: "Weekly M-D", date: "2026-12-20T00:00:00.000Z", players: teams }
+  const tournament = { id: "t1", name: "Weekly M-D", date: "2026-12-20T00:00:00.000Z", players: teams, downloaded: true }
+  const store = memoryStore({ "meta/limitless/tournaments.json": { t1: tournament }, "meta/limitless/standings/t1.json": standings, "teams/entries/own1.json": record(), "api/pastes/own1": { showdown }, ...files })
   const options = {
     store,
     regulation: "M-D",
     gameData,
     now,
-    getLimitless: async url => (url.includes("standings") ? standings : [tournament, { id: "old", date: "2026-11-01T00:00:00.000Z" }]),
     getJson: async url => (url.includes("rankings") ? { rankings: [] } : assert.fail(url)),
     getText: assert.fail,
     warn: assert.fail
@@ -63,12 +62,10 @@ describe("runMeta", () => {
 
     assert.deepEqual(result, {
       regulation: "M-D",
-      tournaments: 1,
-      newTournaments: [{ name: "Weekly M-D", players: 500 }],
-      published: null,
-      own: 1,
       nextUpdate: "2026-12-29",
       metaPublished: true,
+      tournaments: 1,
+      own: 1,
       teams: 501,
       counted: 500,
       showdown: null,
@@ -81,34 +78,6 @@ describe("runMeta", () => {
     assert.match(store.files["meta/reports/m-d.html"], /501 times lidos, 500 contados/)
   })
 
-  it("should hand the teams to the Teams page and report how many were added", async () => {
-    const { options } = setup(500)
-    const received = []
-
-    const result = await runMeta({
-      ...options,
-      publishTeams: async teams => {
-        received.push([teams.limitless.length, teams.own.length])
-
-        return { tournaments: 1, teams: 499 }
-      }
-    })
-
-    assert.deepEqual(received, [[500, 1]])
-    assert.deepEqual(result.published, { tournaments: 1, teams: 499 })
-  })
-
-  it("should publish the meta even when the teams cannot be added to the Teams page", async () => {
-    const { store, options } = setup(500)
-    const warnings = []
-
-    const result = await runMeta({ ...options, publishTeams: () => Promise.reject(new Error("offline")), warn: message => warnings.push(message) })
-
-    assert.equal(result.published, null)
-    assert.deepEqual(warnings, ["Limitless teams not added to the Teams page: offline"])
-    assert.deepEqual(store.files["api/meta/m-d.json"].usage, ["Charizard"])
-  })
-
   it("should let the published file be cached until the next publication", async () => {
     const { store, options } = setup(500)
 
@@ -117,23 +86,14 @@ describe("runMeta", () => {
     assert.deepEqual(store.options["api/meta/m-d.json"], { cacheControl: "public", expires: new Date("2026-12-29T09:10:00.000Z") })
   })
 
-  it("should only add the teams on a day without publication", async () => {
+  it("should do nothing on a day without publication", async () => {
     const good = { usage: ["Clefable"], sets: {} }
     const status = { generatedAt: "2026-12-26", counted: 500, usage: ["Clefable"] }
     const { store, options } = setup(500, { "api/meta/m-d.json": good, "meta/status/m-d.json": status })
 
-    const result = await runMeta({ ...options, now: Date.parse("2026-12-27T09:00:00.000Z"), getJson: assert.fail, publishTeams: async () => ({ tournaments: 1, teams: 499 }) })
+    const result = await runMeta({ ...options, now: Date.parse("2026-12-27T09:00:00.000Z"), getJson: assert.fail })
 
-    assert.deepEqual(result, {
-      regulation: "M-D",
-      tournaments: 1,
-      newTournaments: [{ name: "Weekly M-D", players: 500 }],
-      published: { tournaments: 1, teams: 499 },
-      own: 1,
-      nextUpdate: "2026-12-29",
-      metaPublished: false,
-      warnings: []
-    })
+    assert.deepEqual(result, { regulation: "M-D", nextUpdate: "2026-12-29", metaPublished: false, warnings: [] })
     assert.deepEqual([store.files["api/meta/m-d.json"], store.files["meta/status/m-d.json"]], [good, status])
   })
 

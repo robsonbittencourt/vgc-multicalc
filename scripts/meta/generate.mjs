@@ -5,7 +5,8 @@ import { fileURLToPath } from "node:url"
 import { promisify } from "node:util"
 import { getJson, getText } from "../../infra/modules/pastes/lambda/meta/http.mjs"
 import { runMeta } from "../../infra/modules/pastes/lambda/meta/job.mjs"
-import { limitlessClient } from "../../infra/modules/pastes/lambda/meta/limitless.mjs"
+import { limitlessClient, updateLimitless } from "../../infra/modules/pastes/lambda/meta/limitless.mjs"
+import { REGULATIONS } from "../../infra/modules/pastes/lambda/meta/regulations.mjs"
 import { fileStore } from "./file-store.mjs"
 
 const ENVIRONMENTS = {
@@ -45,16 +46,18 @@ const store = {
 
 if (!offline) await Promise.all(SYNCED_PREFIXES.map(prefix => run("aws", ["s3", "sync", `s3://${environment.bucket}/${prefix}`, `${directory}/${prefix}`, "--delete", "--only-show-errors"])))
 
+const now = Date.now()
+
+if (!offline) await updateLimitless({ store, get: limitlessClient(), since: REGULATIONS[gameData.regulation].start, now })
+
 const result = await runMeta({
   store,
   regulation: gameData.regulation,
   gameData,
-  now: Date.now(),
-  getLimitless: limitlessClient(),
+  now,
   getJson,
   getText,
   warn: message => console.warn(message),
-  skipLimitless: offline,
   force: true
 })
 const report = resolve(root, "meta-report.html")
