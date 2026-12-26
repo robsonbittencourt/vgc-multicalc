@@ -7,34 +7,64 @@ const plural = (count, one, many) => `${count.toLocaleString("pt-BR")} ${count =
 const decimal = value => value.toFixed(1).replace(".", ",")
 const day = date => date.split("-").reverse().join("/")
 
-export function successEmail({ environment, result }) {
-  const { regulation, newTournaments, counted, changes, warnings, showdown } = result
+export function successEmail(options) {
+  return options.result.metaPublished ? metaEmail(options) : teamsEmail(options)
+}
+
+function metaEmail({ environment, result }) {
+  const { regulation, newTournaments, counted, changes, warnings, showdown, nextUpdate } = result
   const sections = [
     {
       title: "Dados",
       lines: [
-        `${plural(newTournaments.length, "torneio novo", "torneios novos")} do Limitless (${result.tournaments} no total)`,
+        tournamentsLine(result),
         `${plural(counted, "time contado", "times contados")}${changes.countedBefore ? ` (antes: ${changes.countedBefore.toLocaleString("pt-BR")})` : ""}`,
-        ...(result.published?.teams ? [`${plural(result.published.teams, "time novo", "times novos")} na página Teams, de ${plural(result.published.tournaments, "torneio", "torneios")}`] : []),
-        `Showdown: ${showdown ?? `ainda sem dados da ${regulation}`}`
+        ...publishedLines(result),
+        `Showdown: ${showdown ?? `ainda sem dados da ${regulation}`}`,
+        `Próxima atualização do meta: ${day(nextUpdate)}`
       ]
     },
     { title: "Avisos", lines: warnings },
     { title: "Top 10", lines: changes.top.map(topLine) },
     ...(changes.first ? [{ title: "Mudanças", lines: ["Primeira geração, sem versão anterior para comparar."] }] : changeSections(changes)),
-    {
-      title: "Torneios novos",
-      lines: limited(
-        newTournaments.map(({ name, players }) => `${name} (${players} jogadores)`),
-        MAX_TOURNAMENTS
-      )
-    }
+    tournamentsSection(newTournaments)
   ]
 
   return {
-    subject: `${prefix(environment)}Meta ${regulation} atualizado: ${plural(newTournaments.length, "torneio novo", "torneios novos")}${warnings.length ? `, ${plural(warnings.length, "aviso", "avisos")}` : ""}`,
+    subject: `${prefix(environment)}Meta ${regulation} atualizado: ${plural(newTournaments.length, "torneio novo", "torneios novos")}${warningsSuffix(warnings)}`,
     ...render(sections)
   }
+}
+
+function teamsEmail({ environment, result }) {
+  const { regulation, newTournaments, published, warnings, nextUpdate } = result
+
+  return {
+    subject: `${prefix(environment)}Teams ${regulation}: ${plural(published?.teams ?? 0, "time novo", "times novos")}${warningsSuffix(warnings)}`,
+    ...render([{ title: "Dados", lines: [tournamentsLine(result), ...publishedLines(result), `Hoje não é dia de atualizar o meta. Próxima atualização: ${day(nextUpdate)}`] }, { title: "Avisos", lines: warnings }, tournamentsSection(newTournaments)])
+  }
+}
+
+function tournamentsLine({ newTournaments, tournaments }) {
+  return `${plural(newTournaments.length, "torneio novo", "torneios novos")} do Limitless (${tournaments} no total)`
+}
+
+function publishedLines({ published }) {
+  return published?.teams ? [`${plural(published.teams, "time novo", "times novos")} na página Teams, de ${plural(published.tournaments, "torneio", "torneios")}`] : []
+}
+
+function tournamentsSection(tournaments) {
+  return {
+    title: "Torneios novos",
+    lines: limited(
+      tournaments.map(({ name, players }) => `${name} (${players} jogadores)`),
+      MAX_TOURNAMENTS
+    )
+  }
+}
+
+function warningsSuffix(warnings) {
+  return warnings.length ? `, ${plural(warnings.length, "aviso", "avisos")}` : ""
 }
 
 export function failureEmail({ environment, regulation, error, logGroup }) {

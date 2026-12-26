@@ -18,7 +18,7 @@ function compare(usage, previousUsage, changedSets) {
   })
 }
 
-const resultWith = changes => ({ regulation: "M-D", tournaments: 212, newTournaments: [{ name: "Cup <1>", players: 64 }], counted: 1100, showdown: null, changes, warnings: [] })
+const resultWith = changes => ({ regulation: "M-D", metaPublished: true, nextUpdate: "2026-12-29", tournaments: 212, newTournaments: [{ name: "Cup <1>", players: 64 }], counted: 1100, showdown: null, changes, warnings: [] })
 
 describe("metaChanges", () => {
   it("should find who entered, left and moved", () => {
@@ -46,6 +46,7 @@ describe("successEmail", () => {
 
     assert.equal(subject, "[dev] Meta M-D atualizado: 1 torneio novo")
     assert.match(text, /- 1\.100 times contados \(antes: 1\.000\)/)
+    assert.match(text, /- Próxima atualização do meta: 29\/12\/2026/)
     assert.match(text, /- 1º P2: 20,5% \(\+1,2, era 2º\)/)
     assert.match(text, /Grupo Meta \(top 50\)\n- Entram: New\n- Saem: P50/)
     assert.match(text, /- P1: nature/)
@@ -59,6 +60,23 @@ describe("successEmail", () => {
     assert.match(text, /Mudanças\n- Nenhuma desde a versão de 25\/12\/2026\./)
     assert.match(text, /Avisos\n- Ladder unavailable/)
     assert.doesNotMatch(text, /Torneios novos/)
+  })
+
+  it("should tell only about the teams on a day without a new meta", () => {
+    const { subject, text } = successEmail({
+      environment: "prod",
+      result: { regulation: "M-D", metaPublished: false, nextUpdate: "2026-12-29", tournaments: 212, newTournaments: [{ name: "Weekly", players: 64 }], published: { teams: 60, tournaments: 1 }, own: 399, warnings: [] }
+    })
+
+    assert.equal(subject, "Teams M-D: 60 times novos")
+    assert.equal(text, "Dados\n- 1 torneio novo do Limitless (212 no total)\n- 60 times novos na página Teams, de 1 torneio\n- Hoje não é dia de atualizar o meta. Próxima atualização: 29/12/2026\n\nTorneios novos\n- Weekly (64 jogadores)")
+  })
+
+  it("should show the warnings when the teams could not be added on a day without a new meta", () => {
+    const { subject, text } = successEmail({ environment: "prod", result: { regulation: "M-D", metaPublished: false, nextUpdate: "2026-12-29", tournaments: 212, newTournaments: [], published: null, own: 399, warnings: ["Teams offline"] } })
+
+    assert.equal(subject, "Teams M-D: 0 times novos, 1 aviso")
+    assert.match(text, /Avisos\n- Teams offline/)
   })
 
   it("should work in the first generation", () => {

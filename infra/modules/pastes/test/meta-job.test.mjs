@@ -67,6 +67,8 @@ describe("runMeta", () => {
       newTournaments: [{ name: "Weekly M-D", players: 500 }],
       published: null,
       own: 1,
+      nextUpdate: "2026-12-29",
+      metaPublished: true,
       teams: 501,
       counted: 500,
       showdown: null,
@@ -107,12 +109,47 @@ describe("runMeta", () => {
     assert.deepEqual(store.files["api/meta/m-d.json"].usage, ["Charizard"])
   })
 
-  it("should let the published file be cached until the next daily run", async () => {
+  it("should let the published file be cached until the next publication", async () => {
     const { store, options } = setup(500)
 
     await runMeta({ ...options, now: Date.parse("2026-12-26T17:30:00.000Z") })
 
-    assert.deepEqual(store.options["api/meta/m-d.json"], { cacheControl: "public", expires: new Date("2026-12-27T09:10:00.000Z") })
+    assert.deepEqual(store.options["api/meta/m-d.json"], { cacheControl: "public", expires: new Date("2026-12-29T09:10:00.000Z") })
+  })
+
+  it("should only add the teams on a day without publication", async () => {
+    const good = { usage: ["Clefable"], sets: {} }
+    const status = { generatedAt: "2026-12-26", counted: 500, usage: ["Clefable"] }
+    const { store, options } = setup(500, { "api/meta/m-d.json": good, "meta/status/m-d.json": status })
+
+    const result = await runMeta({ ...options, now: Date.parse("2026-12-27T09:00:00.000Z"), getJson: assert.fail, publishTeams: async () => ({ tournaments: 1, teams: 499 }) })
+
+    assert.deepEqual(result, {
+      regulation: "M-D",
+      tournaments: 1,
+      newTournaments: [{ name: "Weekly M-D", players: 500 }],
+      published: { tournaments: 1, teams: 499 },
+      own: 1,
+      nextUpdate: "2026-12-29",
+      metaPublished: false,
+      warnings: []
+    })
+    assert.deepEqual([store.files["api/meta/m-d.json"], store.files["meta/status/m-d.json"]], [good, status])
+  })
+
+  it("should publish on the next day when the last publication failed", async () => {
+    const { store, options } = setup(500, { "meta/status/m-d.json": { generatedAt: "2026-12-22", counted: 500, usage: ["Charizard"] } })
+
+    const result = await runMeta({ ...options, now: Date.parse("2026-12-27T09:00:00.000Z") })
+
+    assert.equal(result.metaPublished, true)
+    assert.equal(store.files["meta/status/m-d.json"].generatedAt, "2026-12-27")
+  })
+
+  it("should publish on any day when forced", async () => {
+    const { options } = setup(500, { "meta/status/m-d.json": { generatedAt: "2026-12-26", counted: 500, usage: ["Charizard"] } })
+
+    assert.equal((await runMeta({ ...options, now: Date.parse("2026-12-27T09:00:00.000Z"), force: true })).metaPublished, true)
   })
 
   it("should keep the last good version when the result is suspicious", async () => {
