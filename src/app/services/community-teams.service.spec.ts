@@ -70,6 +70,44 @@ describe("CommunityTeamsService", () => {
       expect(fetchSpy).toHaveBeenCalledWith("/api/teams/index/all/m-c.json")
     })
 
+    it("should read the weeks named by the opening list and put them together", async () => {
+      const older = { ...TEAM, id: "older00001", pasteId: "older00001", date: "2026-10-01T00:00:00.000Z" }
+      const answers: Record<string, unknown> = {
+        "/api/teams/index/first/m-c.json": packOpeningTeams("M-C", [TEAM], ["week1", "week2"]),
+        "/api/teams/index/parts/m-c/week1.json": packTeams("M-C", [older]),
+        "/api/teams/index/parts/m-c/week2.json": packTeams("M-C", [TEAM])
+      }
+      const fetchSpy = vi.spyOn(globalThis, "fetch").mockImplementation(async url => ({ ok: true, status: 200, json: async () => answers[url as string] }) as Response)
+      const service = createService()
+
+      await service.openingTeams("M-C")
+
+      expect(await service.teams("M-C")).toEqual([TEAM, older])
+      expect(fetchSpy.mock.calls.map(([url]) => url)).toEqual(Object.keys(answers))
+    })
+
+    it.each([[404], [503]])("should read the full list when a week answers %s", async status => {
+      vi.spyOn(globalThis, "fetch").mockImplementation(async url => {
+        if (`${url}`.includes("/parts/")) return { ok: false, status } as Response
+
+        return { ok: true, status: 200, json: async () => (`${url}`.includes("/first/") ? packOpeningTeams("M-C", [], ["week1"]) : packTeams("M-C", [TEAM])) } as Response
+      })
+      const service = createService()
+
+      await service.openingTeams("M-C")
+
+      expect(await service.teams("M-C")).toEqual([TEAM])
+    })
+
+    it.each([[404], [503]])("should read the full list when the opening list answers %s", async status => {
+      vi.spyOn(globalThis, "fetch").mockImplementation(async url => (`${url}`.includes("/first/") ? { ok: false, status } : { ok: true, status: 200, json: async () => packTeams("M-C", [TEAM]) }) as Response)
+      const service = createService()
+
+      await service.openingTeams("M-C").catch(() => null)
+
+      expect(await service.teams("M-C")).toEqual([TEAM])
+    })
+
     it("should answer no teams for a regulation without a list", async () => {
       vi.spyOn(globalThis, "fetch").mockResolvedValue({ ok: false, status: 404 } as Response)
 

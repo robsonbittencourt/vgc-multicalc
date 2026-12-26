@@ -2,7 +2,7 @@ import { isPlatformBrowser } from "@angular/common"
 import { inject, Injectable, PLATFORM_ID, signal } from "@angular/core"
 import { CommunityTeamSummary } from "@data/community-teams/community-team-data"
 import { API_ORIGIN } from "@app/services/api-origin"
-import { OpeningTeams, PackedOpeningTeams, PackedTeams, TEAM_LIST_VERSION, unpackOpeningTeams, unpackTeams } from "@multicalc/community-teams"
+import { OpeningTeams, PackedOpeningTeams, PackedTeams, sortCommunityTeams, TEAM_LIST_VERSION, unpackOpeningTeams, unpackTeams } from "@multicalc/community-teams"
 import { postJson, serverReason, TooManyPastesError } from "@app/services/paste.service"
 import { SharedTeam } from "@store/paste/shared-team"
 
@@ -34,14 +34,26 @@ export class CommunityTeamsService {
 
   private tokens = signal<Record<string, string>>(this.readTokens())
 
+  private parts = new Map<string, Promise<string[]>>()
+
   async openingTeams(regulation: string): Promise<OpeningTeams> {
-    const opening = await this.list<PackedOpeningTeams>("first", regulation)
+    const loading = this.list<PackedOpeningTeams>(`first/${regulation.toLowerCase()}`)
+
+    this.parts.set(
+      regulation,
+      loading.then(
+        list => list?.parts ?? [],
+        () => []
+      )
+    )
+
+    const opening = await loading
 
     return opening ? unpackOpeningTeams(opening) : NO_TEAMS
   }
 
-  private async list<T extends { version: number }>(name: string, regulation: string): Promise<T | null> {
-    const response = await fetch(`${this.apiOrigin}${TEAMS_API}/index/${name}/${regulation.toLowerCase()}.json`)
+  private async list<T extends { version: number }>(name: string): Promise<T | null> {
+    const response = await fetch(`${this.apiOrigin}${TEAMS_API}/index/${name}.json`)
 
     if (response.status === 404) return null
     if (!response.ok) throw new Error(`Teams not loaded (${response.status})`)
@@ -54,9 +66,22 @@ export class CommunityTeamsService {
   }
 
   async teams(regulation: string): Promise<CommunityTeamSummary[]> {
-    const list = await this.list<PackedTeams>("all", regulation)
+    const teams = await this.teamsInParts(regulation).catch(() => null)
+
+    if (teams) return teams
+
+    const list = await this.list<PackedTeams>(`all/${regulation.toLowerCase()}`)
 
     return list ? unpackTeams(list) : []
+  }
+
+  private async teamsInParts(regulation: string): Promise<CommunityTeamSummary[] | null> {
+    const parts = (await this.parts.get(regulation)) ?? []
+    const lists = await Promise.all(parts.map(part => this.list<PackedTeams>(`parts/${regulation.toLowerCase()}/${part}`)))
+
+    if (!lists.length || lists.includes(null)) return null
+
+    return sortCommunityTeams(lists.flatMap(list => unpackTeams(list!)))
   }
 
   async submit(team: TeamSubmission): Promise<string> {

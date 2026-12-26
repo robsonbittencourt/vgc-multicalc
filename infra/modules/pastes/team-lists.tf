@@ -37,6 +37,22 @@ data "aws_iam_policy_document" "team_lists" {
     actions   = ["s3:PutObject"]
     resources = ["${aws_s3_bucket.pastes.arn}/api/teams/index/first/*", "${aws_s3_bucket.pastes.arn}/api/teams/index/all/*"]
   }
+
+  statement {
+    actions   = ["s3:PutObject", "s3:DeleteObject"]
+    resources = ["${aws_s3_bucket.pastes.arn}/api/teams/index/parts/*"]
+  }
+
+  statement {
+    actions   = ["s3:ListBucket"]
+    resources = [aws_s3_bucket.pastes.arn]
+
+    condition {
+      test     = "StringLike"
+      variable = "s3:prefix"
+      values   = ["api/teams/index/parts/*"]
+    }
+  }
 }
 
 resource "aws_iam_role_policy" "team_lists" {

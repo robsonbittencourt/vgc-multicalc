@@ -4,6 +4,8 @@ import { unpackOpeningTeams, unpackTeams } from "../lambda/team-list.mjs"
 import { buildTeamLists } from "../lambda/team-lists-job.mjs"
 
 const KEY = "api/teams/index/m-d.json"
+const NOW = Date.UTC(2026, 11, 26)
+const DAY = 86400000
 
 function team(number, overrides = {}) {
   const pasteId = `paste${String(number).padStart(5, "0")}`
@@ -23,10 +25,14 @@ function team(number, overrides = {}) {
 
 function memoryStore(...indexes) {
   const lists = new Map()
+  const parts = new Map()
+  const written = []
   let reads = 0
 
   return {
     lists,
+    parts,
+    written,
     async readIndex() {
       const position = Math.min(reads++, indexes.length - 1)
 
@@ -34,6 +40,16 @@ function memoryStore(...indexes) {
     },
     async putList(key, list) {
       lists.set(key, JSON.parse(JSON.stringify(list)))
+    },
+    async listParts(prefix) {
+      return [...parts].filter(([key]) => key.startsWith(prefix)).map(([key, { modified }]) => ({ key, modified }))
+    },
+    async putPart(key, text) {
+      written.push(key)
+      parts.set(key, { text, modified: NOW })
+    },
+    async deletePart(key) {
+      parts.delete(key)
     }
   }
 }
@@ -67,6 +83,42 @@ describe("buildTeamLists", () => {
     const store = { ...memoryStore([]), readIndex: async () => ({ index: [], version: String(version++) }) }
 
     await assert.rejects(buildTeamLists({ store, key: KEY }), /The M-D list kept changing/)
+  })
+
+  it("writes each week once and rewrites only the week that changed", async () => {
+    const store = memoryStore([])
+    const build = async index => {
+      store.readIndex = async () => ({ index, version: "same" })
+      store.written.length = 0
+      await buildTeamLists({ store, key: KEY, now: NOW })
+
+      return store.lists.get("api/teams/index/first/m-d.json").parts
+    }
+    const index = [team(1), team(2), team(10)]
+
+    const first = await build(index)
+    const again = await build([...index].reverse())
+    const rewritten = [...store.written]
+    const changed = await build([...index, team(11)])
+
+    assert.deepEqual([first.length, again, rewritten], [2, first, []])
+    assert.deepEqual([changed[1], store.written], [first[1], [`api/teams/index/parts/m-d/${changed[0]}.json`]])
+    assert.deepEqual(
+      changed.flatMap(part => unpackTeams(JSON.parse(store.parts.get(`api/teams/index/parts/m-d/${part}.json`).text)).map(({ player }) => player)),
+      ["Player 10", "Player 11", "Player 1", "Player 2"]
+    )
+  })
+
+  it("deletes the parts nobody uses after a week", async () => {
+    const store = memoryStore([team(1)])
+    store.readIndex = async () => ({ index: [team(1)], version: "same" })
+    store.parts.set("api/teams/index/parts/m-d/old.json", { modified: NOW - 8 * DAY })
+    store.parts.set("api/teams/index/parts/m-d/recent.json", { modified: NOW - 6 * DAY })
+
+    await buildTeamLists({ store, key: KEY, now: NOW })
+
+    const [part] = store.lists.get("api/teams/index/first/m-d.json").parts
+    assert.deepEqual([...store.parts.keys()], ["api/teams/index/parts/m-d/recent.json", `api/teams/index/parts/m-d/${part}.json`])
   })
 
   it("ignores the lists it writes", async () => {

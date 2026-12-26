@@ -1,5 +1,5 @@
 import { CommunityTeamSummary } from "@data/community-teams/community-team-data"
-import { OPENING_TEAMS, packOpeningTeams, packTeams, sortCommunityTeams, unpackOpeningTeams, unpackTeams } from "@multicalc/community-teams"
+import { OPENING_TEAMS, packOpeningTeams, packTeams, sortCommunityTeams, teamsByWeek, unpackOpeningTeams, unpackTeams } from "@multicalc/community-teams"
 
 function team(pasteId: string, overrides: Partial<CommunityTeamSummary> = {}): CommunityTeamSummary {
   return { id: pasteId, pasteId, description: "Rain", player: "Eric Rios", regulation: "M-D", date: "2026-12-12T12:00:00.000Z", hasSps: false, members: [{ name: "Pelipper", item: "Damp Rock" }, { name: "Archaludon" }], ...overrides }
@@ -17,6 +17,21 @@ describe("sortCommunityTeams", () => {
     ])
 
     expect(sorted.map(({ id }) => id)).toEqual(["official01", "limitless1"])
+  })
+
+  it("should give the same order for any order of the list", () => {
+    const teams = [team("b000000001", { event: "Local Cup" }), team("a000000001", { event: "Local Cup" }), team("c000000001", { event: "Local Cup" }), team("a000000001", { event: "Local Cup" })]
+
+    expect(sortCommunityTeams(teams).map(({ id }) => id)).toEqual(["a000000001", "a000000001", "b000000001", "c000000001"])
+    expect(sortCommunityTeams([...teams].reverse()).map(({ id }) => id)).toEqual(["a000000001", "a000000001", "b000000001", "c000000001"])
+  })
+})
+
+describe("teamsByWeek", () => {
+  it("should group the teams by week, newest first, in a fixed order", () => {
+    const weeks = teamsByWeek([team("b000000001", { date: "2026-12-18T00:00:00.000Z" }), team("old0000001", { date: "2026-12-10T00:00:00.000Z" }), team("a000000001", { date: "2026-12-23T00:00:00.000Z" })])
+
+    expect(weeks.map(week => week.map(({ id }) => id))).toEqual([["a000000001", "b000000001"], ["old0000001"]])
   })
 })
 

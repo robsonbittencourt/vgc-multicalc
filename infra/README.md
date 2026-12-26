@@ -139,10 +139,11 @@ A new regulation needs its start date and sheet in `collect/regulations.mjs`; th
 
 ## Teams page lists
 
-`api/teams/index/<regulation>.json` holds every public team and is the only list anything writes to. Each change to it runs the `team-lists` Lambda, which writes the two files the page reads:
+`api/teams/index/<regulation>.json` holds every public team and is the only list anything writes to. Each change to it runs the `team-lists` Lambda, which writes the files the page reads:
 
 - `api/teams/index/first/<regulation>.json`: the newest 100 teams plus the filter options and the total, read when the page opens.
-- `api/teams/index/all/<regulation>.json`: every team in a compact format, read only when the visitor searches, filters or goes past the first 100.
+- `api/teams/index/parts/<regulation>/<hash>.json`: the teams of one week in a compact format. The first file lists the parts, and the page reads them only when the visitor searches, filters or goes past the first 100. The name is a hash of the content, so browsers keep each part for a year and download again only the weeks that changed. Parts no longer used are deleted after 7 days.
+- `api/teams/index/all/<regulation>.json`: every team in one file, read by older versions of the site and when a part fails.
 
 The format lives in `src/domain/multicalc/community-teams/community-team-list.ts`, shared by the site and the Lambda. After changing it, run `npm run team-list` and `apply`; `npm run check` fails while the Lambda copy is outdated. Raise `TEAM_LIST_VERSION` when an older site could not read the new format.
 

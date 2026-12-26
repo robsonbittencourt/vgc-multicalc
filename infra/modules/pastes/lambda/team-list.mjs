@@ -1,5 +1,6 @@
 export const TEAM_LIST_VERSION = 1
 export const OPENING_TEAMS = 100
+const WEEK_MS = 7 * 86400000
 const RECENT_TEAMS = 3
 const RECENT_EVENTS = 4
 const NONE = -1
@@ -48,17 +49,25 @@ function uniqueEvents(teams, key) {
 }
 export function sortCommunityTeams(teams) {
   const eventDates = eventDays(teams)
-  return [...teams].sort(
-    (first, second) =>
-      eventWeight(first) - eventWeight(second) ||
-      eventDates.get(eventGroup(second)).localeCompare(eventDates.get(eventGroup(first))) ||
-      eventTier(first) - eventTier(second) ||
-      eventGroup(first).localeCompare(eventGroup(second)) ||
-      divisionWeight(first) - divisionWeight(second) ||
-      sortRank(first) - sortRank(second) ||
-      Number(isSubmittedTeam(first)) - Number(isSubmittedTeam(second)) ||
-      second.date.localeCompare(first.date)
-  )
+  return teams
+    .map(team => ({ team, weight: eventWeight(team), group: eventGroup(team), day: eventDates.get(eventGroup(team)), tier: eventTier(team), division: divisionWeight(team), rank: sortRank(team), submitted: Number(isSubmittedTeam(team)) }))
+    .sort(
+      (first, second) =>
+        first.weight - second.weight ||
+        compareText(second.day, first.day) ||
+        first.tier - second.tier ||
+        first.group.localeCompare(second.group) ||
+        first.division - second.division ||
+        first.rank - second.rank ||
+        first.submitted - second.submitted ||
+        compareText(second.team.date, first.team.date) ||
+        compareText(first.team.pasteId, second.team.pasteId)
+    )
+    .map(({ team }) => team)
+}
+function compareText(first, second) {
+  if (first === second) return 0
+  return first < second ? -1 : 1
 }
 function eventDays(teams) {
   const counts = new Map()
@@ -107,11 +116,21 @@ export function teamFacets(teams) {
       .slice(0, RECENT_TEAMS)
   }
 }
-export function packOpeningTeams(regulation, teams) {
-  const facets = teamFacets(teams)
-  return { ...facets, version: TEAM_LIST_VERSION, total: teams.length, teams: packTeams(regulation, teams.slice(0, OPENING_TEAMS)), recentTeams: packTeams(regulation, facets.recentTeams) }
+export function teamsByWeek(teams) {
+  const weeks = new Map()
+  teams.forEach(team => {
+    const week = Math.floor(Date.parse(team.date) / WEEK_MS)
+    const weekTeams = weeks.get(week)
+    if (weekTeams) weekTeams.push(team)
+    else weeks.set(week, [team])
+  })
+  return [...weeks.entries()].sort(([first], [second]) => second - first).map(([, weekTeams]) => weekTeams.sort((first, second) => compareText(first.pasteId, second.pasteId)))
 }
-export function unpackOpeningTeams({ version: _version, ...opening }) {
+export function packOpeningTeams(regulation, teams, parts) {
+  const facets = teamFacets(teams)
+  return { ...facets, ...(parts ? { parts } : {}), version: TEAM_LIST_VERSION, total: teams.length, teams: packTeams(regulation, teams.slice(0, OPENING_TEAMS)), recentTeams: packTeams(regulation, facets.recentTeams) }
+}
+export function unpackOpeningTeams({ version: _version, parts: _parts, ...opening }) {
   return { ...opening, teams: unpackTeams(opening.teams), recentTeams: unpackTeams(opening.recentTeams) }
 }
 export function packTeams(regulation, teams) {

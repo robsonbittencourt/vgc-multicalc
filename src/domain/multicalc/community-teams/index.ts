@@ -11,6 +11,7 @@ export {
   sortCommunityTeams,
   TEAM_LIST_VERSION,
   teamFacets,
+  teamsByWeek,
   unpackOpeningTeams,
   unpackTeams
 } from "@multicalc/community-teams/community-team-list"
