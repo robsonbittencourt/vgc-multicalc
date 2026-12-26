@@ -65,7 +65,7 @@ describe("Meta", () => {
 
     opponents.selectSource("Meta")
 
-    opponents.lengthIs(60)
+    opponents.lengthIs(50)
     opponents.addIsHidden()
     opponents.addButtonIsHidden()
     opponents.listActionsAreHidden()
@@ -106,7 +106,7 @@ describe("Meta", () => {
 
     opponents.combine("Sneasler", "Rillaboom")
 
-    opponents.lengthIs(59)
+    opponents.lengthIs(49)
     opponents.doesNotExists("Sneasler")
     opponents.get("Rillaboom").attackerSpritesAre(["Sneasler", "Rillaboom"])
   })

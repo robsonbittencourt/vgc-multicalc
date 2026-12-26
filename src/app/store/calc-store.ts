@@ -1,4 +1,5 @@
 import { computed, effect, inject, Injectable, signal } from "@angular/core"
+import { META_SIZE } from "@data/meta"
 import { currentMovesets, getMoveset } from "@data/moveset-data"
 import { CustomSet } from "./custom-set"
 import { initialCalcState } from "./utils/initial-calc-state"
@@ -18,8 +19,6 @@ export type CombinedAttacker = { pokemonId: string; name: string }
 
 export const MY_LIST_SOURCE = "my-list"
 export const META_SOURCE = "meta"
-
-const META_QUANTITY = 60
 
 export type TargetLayout = { pokemonId: string; secondPokemonId?: string }
 
@@ -1115,7 +1114,7 @@ export class CalcStore extends signalStore(
   }
 
   private setInitialMetaTargets(pokemonIds: string[] = []) {
-    const metaPokemon = pokemonByRegulation("MD", META_QUANTITY, currentMovesets(), false).map((pokemon, index) => pokemon.clone({ id: pokemonIds[index] ?? pokemon.id }))
+    const metaPokemon = pokemonByRegulation("MD", META_SIZE, currentMovesets(), false).map((pokemon, index) => pokemon.clone({ id: pokemonIds[index] ?? pokemon.id }))
 
     this.initialMetaTargets = metaPokemon.map(pokemon => this.targetToStateKeepingAbilityFlags(new Target(withOrbStatus(pokemon))))
     this.metaTargetsState.set(this.initialMetaTargets)

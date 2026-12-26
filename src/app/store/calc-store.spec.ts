@@ -1323,12 +1323,12 @@ describe("Calc Store", () => {
         expect(store.displayedTargets()).toEqual(store.targets())
       })
 
-      it("should load the 60 most used Pokémon of the format when Meta is selected", () => {
+      it("should load the 50 most used Pokémon of the format when Meta is selected", () => {
         store.selectOpponentSource(META_SOURCE)
 
         expect(store.activeOpponentSource()).toBe(META_SOURCE)
         expect(store.isMyListSource()).toBe(false)
-        expect(store.displayedTargets().length).toBe(60)
+        expect(store.displayedTargets().length).toBe(50)
         expect(
           store
             .displayedTargets()
@@ -1384,8 +1384,8 @@ describe("Calc Store", () => {
 
           await arrive()
 
-          expect(store.displayedTargets().map(target => target.pokemon.name)).toEqual(embedded.usage.slice(0, 60))
-          expect(new Set(store.displayedTargets().map(target => target.pokemon.id)).size).toBe(60)
+          expect(store.displayedTargets().map(target => target.pokemon.name)).toEqual(embedded.usage.slice(0, 50))
+          expect(new Set(store.displayedTargets().map(target => target.pokemon.id)).size).toBe(50)
         })
 
         it("should keep the Meta Pokémon that were already changed", async () => {
@@ -1395,7 +1395,7 @@ describe("Calc Store", () => {
 
           await arrive()
 
-          expect(store.displayedTargets().length).toBe(60)
+          expect(store.displayedTargets().length).toBe(50)
           expect(store.displayedTargets()[0].pokemon.item).toBe("Iron Ball")
         })
 
@@ -1581,7 +1581,7 @@ describe("Calc Store", () => {
           const reloaded = reloadStore()
 
           expect(reloaded.activeOpponentSource()).toBe(META_SOURCE)
-          expect(reloaded.displayedTargets().length).toBe(60)
+          expect(reloaded.displayedTargets().length).toBe(50)
         })
 
         it("should restore the team chosen as the opponent source after reloading", () => {

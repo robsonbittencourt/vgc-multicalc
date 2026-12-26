@@ -1,6 +1,7 @@
 import { AVAILABLE_POKEMON } from "@configuration/available-pokemon"
 import { getAbilityData } from "@data/ability-data"
 import { Language, localizedName } from "@data/i18n/localized-names"
+import { META_SIZE } from "@data/meta"
 import { POKEMON_DATA } from "@data/pokemon-data"
 import { PokemonDataCore } from "@data/types"
 import { Pokemon } from "@multicalc/model"
@@ -27,7 +28,6 @@ export interface PokemonTableGroup {
 }
 
 const GROUP_ORDER = ["Meta", "Low usage", "Regular"]
-const META_SIZE = 50
 
 export function pokemonTableData(allowAllPokes: boolean, language: Language, topUsage: string[]): PokemonTableGroup[] {
   const availableIds = new Set<string>(AVAILABLE_POKEMON)

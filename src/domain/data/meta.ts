@@ -23,6 +23,8 @@ export interface Meta {
   speed: Record<string, SpeedData>
 }
 
+export const META_SIZE = 50
+
 let current: Meta = EMBEDDED_META
 
 export function currentMeta(): Meta {
