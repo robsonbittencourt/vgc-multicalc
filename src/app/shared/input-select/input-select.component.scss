@@ -73,6 +73,10 @@
   font-weight: 500;
 }
 
+.option-name:only-child {
+  padding-block: var(--space-sm);
+}
+
 .option-stats {
   font-size: var(--font-size-sm);
   opacity: 0.8;
