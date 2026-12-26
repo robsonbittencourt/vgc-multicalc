@@ -15,7 +15,7 @@ export type CommunityTeamListState = {
 
 export type CommunityTeamListParams = Record<string, string | null>
 
-const ORIGINS: CommunityTeamOrigin[] = ["all", "vgcpastes", "community"]
+const ORIGINS: CommunityTeamOrigin[] = ["all", "vgcpastes", "limitless", "community"]
 const PLACEMENTS: CommunityTeamPlacement[] = ["all", "top8", "winners"]
 const MAX_POKEMON = 6
 const ENABLED = "1"

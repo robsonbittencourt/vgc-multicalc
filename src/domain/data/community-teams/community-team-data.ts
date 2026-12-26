@@ -16,5 +16,5 @@ export type CommunityTeamSummary = {
   pasteId: string
   hasSps: boolean
   members: CommunityTeamSpecies[]
-  origin?: "vgcpastes"
+  origin?: "vgcpastes" | "limitless"
 }

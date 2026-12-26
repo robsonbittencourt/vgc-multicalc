@@ -129,6 +129,8 @@ function eventWeight(team: CommunityTeamSummary): number {
 }
 
 function eventTier(team: CommunityTeamSummary): number {
+  if (team.origin === "limitless") return EVENT_TIERS.other
+
   const event = searchable(team.event ?? "")
 
   if (OFFICIAL_EVENT.test(event)) return EVENT_TIERS.official

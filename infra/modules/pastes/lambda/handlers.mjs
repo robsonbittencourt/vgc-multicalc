@@ -15,12 +15,14 @@ import {
   removeFromIndex,
   renderPastePage,
   TEAM_SOURCE,
+  TEAM_PASTE_CACHE_CONTROL,
   teamIndexEntry,
   teamMembers,
   teamTokenHash,
   validatePaste,
   validateTeamSubmission,
-  validateUnlock
+  validateUnlock,
+  updateIndex
 } from "./core.mjs"
 
 const MAX_ID_ATTEMPTS = 3
@@ -29,7 +31,6 @@ const HTML_HEADERS = { "content-type": "text/html; charset=utf-8" }
 const PAGE_CACHE_CONTROL = "public, max-age=0, must-revalidate, s-maxage=31536000"
 const IMAGE_CACHE_CONTROL = "public, max-age=86400, s-maxage=31536000"
 const NOT_FOUND_CACHE_CONTROL = "public, max-age=0, s-maxage=300"
-const TEAM_PASTE_CACHE_CONTROL = "public, max-age=86400"
 const TEAM_PAGE_CACHE_CONTROL = "public, max-age=0, must-revalidate, s-maxage=86400"
 const TEAM_IMAGE_CACHE_CONTROL = "public, max-age=86400, s-maxage=86400"
 const OG_IMAGE_PATH = /^\/paste\/([^/]+)\/og\.png$/
@@ -37,7 +38,6 @@ const UNLOCK_PATH = /^\/api\/pastes\/([^/]+)\/unlock$/
 const MAX_UNLOCK_WRITES = 3
 const TEAMS_PATH = /^\/api\/teams\/?$/
 const TEAM_PATH = /^\/api\/teams\/([^/]+)$/
-const MAX_INDEX_WRITES = 5
 
 export function pasteApiHandler({ createPaste, unlockPaste, createTeam, deleteTeam }) {
   return request => {
@@ -159,16 +159,6 @@ async function saveTeamPaste(store, paste, randomIndex) {
   }
 
   return null
-}
-
-async function updateIndex(store, regulation, change) {
-  for (let attempt = 0; attempt < MAX_INDEX_WRITES; attempt++) {
-    const { index, version } = await store.getIndex(regulation)
-
-    if (await store.replaceIndex(regulation, change(index), version)) return true
-  }
-
-  return false
 }
 
 export function deleteTeamHandler({ store, now, allowRequest }) {

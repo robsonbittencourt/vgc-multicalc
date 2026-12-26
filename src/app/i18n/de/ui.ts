@@ -42,7 +42,7 @@ export const UI_TEXTS: Record<string, string> = {
   Regular: "Übrige",
   "(none)": "(keins)",
   "+Stat": "+Wert",
-  ", together with teams submitted by the community.": ", zusammen mit Teams aus der Community.",
+  ", together with Limitless tournaments and teams submitted by the community.": ", zusammen mit Turnieren von Limitless und Teams aus der Community.",
   "1st": "1.",
   "3 spikes": "3 Stachler",
   "<b>{speed}</b> Speed is used by <b>{percentage}%</b> of {name} and allows it to outspeed or tie with <b>{percentile}%</b> of other {name}.":
@@ -499,8 +499,8 @@ export const UI_TEXTS: Record<string, string> = {
   Teams: "Teams",
   "Teams are moderated and can be removed without notice.": "Teams werden moderiert und können ohne Ankündigung entfernt werden.",
   "Teams from Regionals, Worlds and Global Challenges, with replica codes. Collected by": "Teams von Regionals, Weltmeisterschaften und Global Challenges, mit Team-ID. Gesammelt von",
-  "Teams from Regionals, Worlds and Global Challenges, with replica codes. Collected by VGCPastes, together with teams submitted by the community.":
-    "Teams von Regionals, Weltmeisterschaften und Global Challenges, mit Team-ID. Gesammelt von VGCPastes, zusammen mit Teams aus der Community.",
+  "Teams from Regionals, Worlds and Global Challenges, with replica codes. Collected by VGCPastes, together with Limitless tournaments and teams submitted by the community.":
+    "Teams von Regionals, Weltmeisterschaften und Global Challenges, mit Team-ID. Gesammelt von VGCPastes, zusammen mit Turnieren von Limitless und Teams aus der Community.",
   "Teams view": "Teamansicht",
   "Tera Blast": "Tera-Ausbruch",
   "Tera Type": "Tera-Typ",
@@ -545,6 +545,7 @@ export const UI_TEXTS: Record<string, string> = {
   Update: "Aktualisieren",
   "VGC Guide - Competitive Pokémon is less luck than you think": "VGC Guide - Competitive Pokémon is less luck than you think",
   "VGC Multi Calc": "VGC Multi Calc",
+  Limitless: "Limitless",
   VGCPastes: "VGCPastes",
   "VGCPastes publishes the teams of each event. Follow them for the newest ones.": "VGCPastes veröffentlicht die Teams jedes Events. Folge ihnen für die neuesten.",
   "Vessel of Ruin (-spa)": "Unheilsgefäß (-SpAng)",

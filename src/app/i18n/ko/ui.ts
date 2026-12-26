@@ -41,7 +41,7 @@ export const UI_TEXTS: Record<string, string> = {
   Regular: "기타",
   "(none)": "(없음)",
   "+Stat": "+능력",
-  ", together with teams submitted by the community.": ", 커뮤니티가 등록한 팀도 포함합니다.",
+  ", together with Limitless tournaments and teams submitted by the community.": ", Limitless 대회의 팀과 커뮤니티가 등록한 팀도 포함합니다.",
   "1st": "첫 번째",
   "3 spikes": "압정뿌리기 3회",
   "<b>{speed}</b> Speed is used by <b>{percentage}%</b> of {name} and allows it to outspeed or tie with <b>{percentile}%</b> of other {name}.":
@@ -492,8 +492,8 @@ export const UI_TEXTS: Record<string, string> = {
   Teams: "팀",
   "Teams are moderated and can be removed without notice.": "팀은 관리되며 예고 없이 삭제될 수 있습니다.",
   "Teams from Regionals, Worlds and Global Challenges, with replica codes. Collected by": "지역 대회, 월드 챔피언십, 글로벌 챌린지의 팀을 팀 ID와 함께 제공합니다. 수집:",
-  "Teams from Regionals, Worlds and Global Challenges, with replica codes. Collected by VGCPastes, together with teams submitted by the community.":
-    "지역 대회, 월드 챔피언십, 글로벌 챌린지의 팀을 팀 ID와 함께 제공합니다. VGCPastes가 수집하며, 커뮤니티가 등록한 팀도 포함합니다.",
+  "Teams from Regionals, Worlds and Global Challenges, with replica codes. Collected by VGCPastes, together with Limitless tournaments and teams submitted by the community.":
+    "지역 대회, 월드 챔피언십, 글로벌 챌린지의 팀을 팀 ID와 함께 제공합니다. VGCPastes가 수집하며, Limitless 대회의 팀과 커뮤니티가 등록한 팀도 포함합니다.",
   "Teams view": "팀 보기",
   "Tera Blast": "테라버스트",
   "Tera Type": "테라스탈 타입",
@@ -538,6 +538,7 @@ export const UI_TEXTS: Record<string, string> = {
   Update: "업데이트",
   "VGC Guide - Competitive Pokémon is less luck than you think": "VGC Guide - Competitive Pokémon is less luck than you think",
   "VGC Multi Calc": "VGC Multi Calc",
+  Limitless: "Limitless",
   VGCPastes: "VGCPastes",
   "VGCPastes publishes the teams of each event. Follow them for the newest ones.": "VGCPastes는 각 대회의 팀을 공개합니다. 최신 팀은 팔로우해서 확인하세요.",
   "Vessel of Ruin (-spa)": "재앙의그릇 (-특공)",

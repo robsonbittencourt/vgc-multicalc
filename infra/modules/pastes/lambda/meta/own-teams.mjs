@@ -2,6 +2,7 @@ import { pasteKey } from "../core.mjs"
 import { inParallel } from "./parallel.mjs"
 
 export const VGCPASTES_SOURCE = "vgcpastes"
+export const LIMITLESS_SOURCE = "limitless"
 
 const ENTRIES_PREFIX = "teams/entries/"
 const STAT_IDS = { HP: "hp", Atk: "atk", Def: "def", SpA: "spa", SpD: "spd", Spe: "spe" }
@@ -82,5 +83,7 @@ export async function ownTeams({ store, regulation, normalize }) {
 }
 
 function isCounted(record) {
+  if (record.source === LIMITLESS_SOURCE) return false
+
   return !record.hidden || record.source === VGCPASTES_SOURCE
 }

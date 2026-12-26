@@ -173,7 +173,7 @@
 }
 
 .origin-group {
-  grid-template-columns: repeat(3, auto);
+  grid-template-columns: repeat(2, 1fr);
 }
 
 .button-group ::ng-deep .mat-button-toggle-label-content {

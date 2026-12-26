@@ -42,7 +42,7 @@ export const UI_TEXTS: Record<string, string> = {
   Regular: "Outros",
   "(none)": "(nenhum)",
   "+Stat": "+Stat",
-  ", together with teams submitted by the community.": ", junto com times enviados pela comunidade.",
+  ", together with Limitless tournaments and teams submitted by the community.": ", junto com torneios do Limitless e times enviados pela comunidade.",
   "1st": "1º",
   "3 spikes": "3 Spikes",
   "<b>{speed}</b> Speed is used by <b>{percentage}%</b> of {name} and allows it to outspeed or tie with <b>{percentile}%</b> of other {name}.":
@@ -497,8 +497,8 @@ export const UI_TEXTS: Record<string, string> = {
   Teams: "Times",
   "Teams are moderated and can be removed without notice.": "Os times são moderados e podem ser removidos sem aviso.",
   "Teams from Regionals, Worlds and Global Challenges, with replica codes. Collected by": "Times de Regionais, Mundiais e Global Challenges, com replica codes. Coletados por",
-  "Teams from Regionals, Worlds and Global Challenges, with replica codes. Collected by VGCPastes, together with teams submitted by the community.":
-    "Times de Regionais, Mundiais e Global Challenges, com replica codes. Coletados pelo VGCPastes, junto com times enviados pela comunidade.",
+  "Teams from Regionals, Worlds and Global Challenges, with replica codes. Collected by VGCPastes, together with Limitless tournaments and teams submitted by the community.":
+    "Times de Regionais, Mundiais e Global Challenges, com replica codes. Coletados pelo VGCPastes, junto com torneios do Limitless e times enviados pela comunidade.",
   "Teams view": "Visualização dos times",
   "Tera Blast": "Tera Blast",
   "Tera Type": "Tipo Tera",
@@ -543,6 +543,7 @@ export const UI_TEXTS: Record<string, string> = {
   Update: "Atualizar",
   "VGC Guide - Competitive Pokémon is less luck than you think": "VGC Guide - Competitive Pokémon is less luck than you think",
   "VGC Multi Calc": "VGC Multi Calc",
+  Limitless: "Limitless",
   VGCPastes: "VGCPastes",
   "VGCPastes publishes the teams of each event. Follow them for the newest ones.": "O VGCPastes publica os times de cada evento. Siga para ver os mais novos.",
   "Vessel of Ruin (-spa)": "Vessel of Ruin (-spa)",

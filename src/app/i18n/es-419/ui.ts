@@ -42,7 +42,7 @@ export const UI_TEXTS: Record<string, string> = {
   Regular: "Resto",
   "(none)": "(ninguno)",
   "+Stat": "+Caract.",
-  ", together with teams submitted by the community.": ", junto con equipos enviados por la comunidad.",
+  ", together with Limitless tournaments and teams submitted by the community.": ", junto con torneos de Limitless y equipos enviados por la comunidad.",
   "1st": "1.º",
   "3 spikes": "3 Púas",
   "<b>{speed}</b> Speed is used by <b>{percentage}%</b> of {name} and allows it to outspeed or tie with <b>{percentile}%</b> of other {name}.":
@@ -498,8 +498,8 @@ export const UI_TEXTS: Record<string, string> = {
   Teams: "Equipos",
   "Teams are moderated and can be removed without notice.": "Los equipos se moderan y pueden eliminarse sin aviso.",
   "Teams from Regionals, Worlds and Global Challenges, with replica codes. Collected by": "Equipos de Regionales, Mundiales y Global Challenges, con su ID de equipo. Recopilados por",
-  "Teams from Regionals, Worlds and Global Challenges, with replica codes. Collected by VGCPastes, together with teams submitted by the community.":
-    "Equipos de Regionales, Mundiales y Global Challenges, con su ID de equipo. Recopilados por VGCPastes, junto con equipos enviados por la comunidad.",
+  "Teams from Regionals, Worlds and Global Challenges, with replica codes. Collected by VGCPastes, together with Limitless tournaments and teams submitted by the community.":
+    "Equipos de Regionales, Mundiales y Global Challenges, con su ID de equipo. Recopilados por VGCPastes, junto con torneos de Limitless y equipos enviados por la comunidad.",
   "Teams view": "Vista de equipos",
   "Tera Blast": "Teraexplosión",
   "Tera Type": "Teratipo",
@@ -544,6 +544,7 @@ export const UI_TEXTS: Record<string, string> = {
   Update: "Actualizar",
   "VGC Guide - Competitive Pokémon is less luck than you think": "VGC Guide - Competitive Pokémon is less luck than you think",
   "VGC Multi Calc": "VGC Multi Calc",
+  Limitless: "Limitless",
   VGCPastes: "VGCPastes",
   "VGCPastes publishes the teams of each event. Follow them for the newest ones.": "VGCPastes publica los equipos de cada evento. Síguelos para ver los más nuevos.",
   "Vessel of Ruin (-spa)": "Caldero Debacle (-AtEsp)",

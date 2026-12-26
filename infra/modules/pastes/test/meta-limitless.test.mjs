@@ -67,7 +67,7 @@ describe("updateLimitless", () => {
 
 describe("limitlessTeams", () => {
   it("should read the teams of the regulation and record the regulation of each tournament", async () => {
-    const player = { player: "ana", placing: 3, decklist: [{ id: "heatran", item: "Life Orb", ability: "Flash Fire", nature: "Modest", attacks: ["Protect"] }] }
+    const player = { player: "ana", name: "Ana", placing: 3, decklist: [{ id: "heatran", item: "Life Orb", ability: "Flash Fire", nature: "Modest", attacks: ["Protect"] }] }
     const store = memoryStore({
       "meta/limitless/tournaments.json": {
         a: { ...tournament("a", "2026-12-20T00:00:00.000Z"), downloaded: true },
@@ -85,7 +85,17 @@ describe("limitlessTeams", () => {
     assert.equal(result.tournaments, 1)
     assert.deepEqual(result.skipped, { notDownloaded: 1, withoutLists: 1, otherRegulation: [{ name: "Reg M-C Cup", regulation: "M-C", teams: 1 }] })
     assert.deepEqual(result.teams, [
-      { source: "limitless", id: "a/ana", event: "Weekly M-D", players: 40, player: "ana", placement: 3, date: "2026-12-20", members: [{ species: "heatran", item: "Life Orb", ability: "Flash Fire", nature: "Modest", moves: ["Protect"] }] }
+      {
+        source: "limitless",
+        id: "a/ana",
+        event: "Weekly M-D",
+        players: 40,
+        player: "ana",
+        playerName: "Ana",
+        placement: 3,
+        date: "2026-12-20",
+        members: [{ species: "heatran", item: "Life Orb", ability: "Flash Fire", nature: "Modest", moves: ["Protect"] }]
+      }
     ])
     assert.equal(store.files["meta/limitless/tournaments.json"].b.regulation, "M-C")
   })

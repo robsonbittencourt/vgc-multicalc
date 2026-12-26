@@ -15,6 +15,7 @@ export function successEmail({ environment, result }) {
       lines: [
         `${plural(newTournaments.length, "torneio novo", "torneios novos")} do Limitless (${result.tournaments} no total)`,
         `${plural(counted, "time contado", "times contados")}${changes.countedBefore ? ` (antes: ${changes.countedBefore.toLocaleString("pt-BR")})` : ""}`,
+        ...(result.published?.teams ? [`${plural(result.published.teams, "time novo", "times novos")} na página Teams, de ${plural(result.published.tournaments, "torneio", "torneios")}`] : []),
         `Showdown: ${showdown ?? `ainda sem dados da ${regulation}`}`
       ]
     },

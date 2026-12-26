@@ -15,6 +15,7 @@ const UNTRANSLATED = new Set([
   "SPs",
   "EVs",
   "VGCPastes",
+  "Limitless",
   "Champions",
   "OTS",
   "Paste",

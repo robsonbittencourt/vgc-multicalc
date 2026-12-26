@@ -3,7 +3,7 @@
     <aside class="side">
       <app-widget [title]="'Teams'">
         <div class="side-section about">
-          <p>{{ "Teams from Regionals, Worlds and Global Challenges, with replica codes. Collected by VGCPastes, together with teams submitted by the community." | t }}</p>
+          <p>{{ "Teams from Regionals, Worlds and Global Challenges, with replica codes. Collected by VGCPastes, together with Limitless tournaments and teams submitted by the community." | t }}</p>
           <p>{{ "VGCPastes publishes the teams of each event. Follow them for the newest ones." | t }}</p>
           <a class="about-handle" href="https://x.com/VGCPastes" target="_blank" rel="noopener" data-cy="teams-vgcpastes-link"><img src="assets/icons/twitter.svg" width="30" height="30" alt="" />&#64;VGCPastes</a>
         </div>
@@ -43,6 +43,7 @@
       <mat-button-toggle-group class="button-group origin-group" [hideSingleSelectionIndicator]="true" [value]="origin()" (change)="changeOrigin($event.value)" data-cy="teams-origin">
         <mat-button-toggle value="all">{{ "All" | t }}</mat-button-toggle>
         <mat-button-toggle value="vgcpastes">{{ "VGCPastes" | t }}</mat-button-toggle>
+        <mat-button-toggle value="limitless">{{ "Limitless" | t }}</mat-button-toggle>
         <mat-button-toggle value="community">{{ "Community" | t }}</mat-button-toggle>
       </mat-button-toggle-group>
     </div>
@@ -161,7 +162,7 @@
           </div>
           <p class="mobile-about">
             {{ "Teams from Regionals, Worlds and Global Challenges, with replica codes. Collected by" | t }} <a href="https://x.com/VGCPastes" target="_blank" rel="noopener">&#64;VGCPastes</a
-            >{{ ", together with teams submitted by the community." | t }}
+            >{{ ", together with Limitless tournaments and teams submitted by the community." | t }}
           </p>
 
           <div class="mobile-search-row">
@@ -204,7 +205,7 @@
                   } @else {
                     <span class="author-name">{{ team.player }}</span>
                   }
-                  , <span data-cy="community-team-origin">{{ (team.origin === "vgcpastes" ? "VGCPastes" : "Community") | t }}</span>
+                  , <span data-cy="community-team-origin">{{ originLabel(team) | t }}</span>
                 </span>
                 @if (team.placement || cardDetails(team)) {
                   <span>
@@ -296,12 +297,12 @@
                 <a class="compact-player creator-link" [href]="'https://x.com/' + team.handle" target="_blank" (click)="$event.stopPropagation()" data-cy="community-team-creator">
                   <span class="author-name">{{ team.player }}</span>
                   <span class="author-handle">&#64;{{ team.handle }}</span>
-                  <span class="team-origin" data-cy="community-team-origin">{{ (team.origin === "vgcpastes" ? "VGCPastes" : "Community") | t }}</span>
+                  <span class="team-origin" data-cy="community-team-origin">{{ originLabel(team) | t }}</span>
                 </a>
               } @else {
                 <div class="compact-player" data-cy="community-team-creator">
                   <span class="author-name">{{ team.player }}</span>
-                  <span class="team-origin" data-cy="community-team-origin">{{ (team.origin === "vgcpastes" ? "VGCPastes" : "Community") | t }}</span>
+                  <span class="team-origin" data-cy="community-team-origin">{{ originLabel(team) | t }}</span>
                 </div>
               }
 
@@ -380,7 +381,7 @@
                 } @else {
                   <span class="author-name" data-cy="community-team-creator">{{ team.player }}</span>
                 }
-                <span class="team-origin" data-cy="community-team-origin">{{ (team.origin === "vgcpastes" ? "VGCPastes" : "Community") | t }}</span>
+                <span class="team-origin" data-cy="community-team-origin">{{ originLabel(team) | t }}</span>
                 <span class="event">
                   @if (team.placement) {
                     <strong>{{ team.placement }}</strong>,

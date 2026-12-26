@@ -1,5 +1,5 @@
 import { CommunityTeamSummary } from "@data/community-teams/community-team-data"
-import { OPENING_TEAMS, packOpeningTeams, packTeams, unpackOpeningTeams, unpackTeams } from "@multicalc/community-teams"
+import { OPENING_TEAMS, packOpeningTeams, packTeams, sortCommunityTeams, unpackOpeningTeams, unpackTeams } from "@multicalc/community-teams"
 
 function team(pasteId: string, overrides: Partial<CommunityTeamSummary> = {}): CommunityTeamSummary {
   return { id: pasteId, pasteId, description: "Rain", player: "Eric Rios", regulation: "M-D", date: "2026-12-12T12:00:00.000Z", hasSps: false, members: [{ name: "Pelipper", item: "Damp Rock" }, { name: "Archaludon" }], ...overrides }
@@ -8,6 +8,17 @@ function team(pasteId: string, overrides: Partial<CommunityTeamSummary> = {}): C
 function throughTheNetwork<T>(value: T): T {
   return JSON.parse(JSON.stringify(value))
 }
+
+describe("sortCommunityTeams", () => {
+  it("should not treat a Limitless tournament as official because of its name", () => {
+    const sorted = sortCommunityTeams([
+      team("limitless1", { event: "Friday Regional Practice", origin: "limitless", date: "2026-12-24T00:00:00.000Z" }),
+      team("official01", { event: "Recife Regional 2027", origin: "vgcpastes", date: "2026-12-05T00:00:00.000Z" })
+    ])
+
+    expect(sorted.map(({ id }) => id)).toEqual(["official01", "limitless1"])
+  })
+})
 
 describe("packTeams", () => {
   it("should give back every field of each team", () => {

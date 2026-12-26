@@ -31,7 +31,13 @@ function setup(teams, files = {}) {
 describe("ownTeams", () => {
   it("should read the listed and the VGCPastes teams of the regulation, but not the ones hidden by moderation", async () => {
     const files = { "api/pastes/own1": { showdown } }
-    const records = [record({ event: "VR December Challenge", placement: "3rd" }), record({ pasteId: "vgc1", hidden: true, source: "vgcpastes" }), record({ pasteId: "hidden1", hidden: true }), record({ pasteId: "old1", regulation: "M-C" })]
+    const records = [
+      record({ event: "VR December Challenge", placement: "3rd" }),
+      record({ pasteId: "vgc1", hidden: true, source: "vgcpastes" }),
+      record({ pasteId: "hidden1", hidden: true }),
+      record({ pasteId: "old1", regulation: "M-C" }),
+      record({ pasteId: "limit1", source: "limitless" })
+    ]
 
     records.forEach(current => (files[`teams/entries/${current.pasteId}.json`] = current))
     files["api/pastes/vgc1"] = { showdown }
@@ -59,6 +65,7 @@ describe("runMeta", () => {
       regulation: "M-D",
       tournaments: 1,
       newTournaments: [{ name: "Weekly M-D", players: 500 }],
+      published: null,
       own: 1,
       teams: 501,
       counted: 500,
@@ -70,6 +77,34 @@ describe("runMeta", () => {
     assert.deepEqual(store.files["meta/history/m-d/2026-12-26.json"], store.files["api/meta/m-d.json"])
     assert.deepEqual(store.files["meta/status/m-d.json"], { generatedAt: "2026-12-26", counted: 500, usage: ["Charizard"], percentages: { Charizard: 100 } })
     assert.match(store.files["meta/reports/m-d.html"], /501 times lidos, 500 contados/)
+  })
+
+  it("should hand the teams to the Teams page and report how many were added", async () => {
+    const { options } = setup(500)
+    const received = []
+
+    const result = await runMeta({
+      ...options,
+      publishTeams: async teams => {
+        received.push([teams.limitless.length, teams.own.length])
+
+        return { tournaments: 1, teams: 499 }
+      }
+    })
+
+    assert.deepEqual(received, [[500, 1]])
+    assert.deepEqual(result.published, { tournaments: 1, teams: 499 })
+  })
+
+  it("should publish the meta even when the teams cannot be added to the Teams page", async () => {
+    const { store, options } = setup(500)
+    const warnings = []
+
+    const result = await runMeta({ ...options, publishTeams: () => Promise.reject(new Error("offline")), warn: message => warnings.push(message) })
+
+    assert.equal(result.published, null)
+    assert.deepEqual(warnings, ["Limitless teams not added to the Teams page: offline"])
+    assert.deepEqual(store.files["api/meta/m-d.json"].usage, ["Charizard"])
   })
 
   it("should let the published file be cached until the next daily run", async () => {

@@ -42,7 +42,7 @@ export const UI_TEXTS: Record<string, string> = {
   Regular: "Autres",
   "(none)": "(aucun)",
   "+Stat": "+Stat",
-  ", together with teams submitted by the community.": ", avec des équipes envoyées par la communauté.",
+  ", together with Limitless tournaments and teams submitted by the community.": ", avec des tournois Limitless et des équipes envoyées par la communauté.",
   "1st": "1re",
   "3 spikes": "3 Picots",
   "<b>{speed}</b> Speed is used by <b>{percentage}%</b> of {name} and allows it to outspeed or tie with <b>{percentile}%</b> of other {name}.":
@@ -498,8 +498,8 @@ export const UI_TEXTS: Record<string, string> = {
   Teams: "Équipes",
   "Teams are moderated and can be removed without notice.": "Les équipes sont modérées et peuvent être supprimées sans préavis.",
   "Teams from Regionals, Worlds and Global Challenges, with replica codes. Collected by": "Équipes des Régionaux, des Championnats du Monde et des Global Challenges, avec leur ID d’équipe. Recueillies par",
-  "Teams from Regionals, Worlds and Global Challenges, with replica codes. Collected by VGCPastes, together with teams submitted by the community.":
-    "Équipes des Régionaux, des Championnats du Monde et des Global Challenges, avec leur ID d’équipe. Recueillies par VGCPastes, avec des équipes envoyées par la communauté.",
+  "Teams from Regionals, Worlds and Global Challenges, with replica codes. Collected by VGCPastes, together with Limitless tournaments and teams submitted by the community.":
+    "Équipes des Régionaux, des Championnats du Monde et des Global Challenges, avec leur ID d’équipe. Recueillies par VGCPastes, avec des tournois Limitless et des équipes envoyées par la communauté.",
   "Teams view": "Affichage des équipes",
   "Tera Blast": "Téra Explosion",
   "Tera Type": "Type Téra",
@@ -545,6 +545,7 @@ export const UI_TEXTS: Record<string, string> = {
   Update: "Mettre à jour",
   "VGC Guide - Competitive Pokémon is less luck than you think": "VGC Guide - Competitive Pokémon is less luck than you think",
   "VGC Multi Calc": "VGC Multi Calc",
+  Limitless: "Limitless",
   VGCPastes: "VGCPastes",
   "VGCPastes publishes the teams of each event. Follow them for the newest ones.": "VGCPastes publie les équipes de chaque événement. Suivez-les pour les plus récentes.",
   "Vessel of Ruin (-spa)": "Urne du Fléau (-Atq Spé)",

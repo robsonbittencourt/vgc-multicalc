@@ -1,10 +1,10 @@
 import { CommunityTeamSpecies, CommunityTeamSummary } from "@data/community-teams/community-team-data"
-import { eventKey, isSubmittedTeam, placementRank, searchable } from "@multicalc/community-teams/community-team-list"
+import { eventKey, placementRank, searchable } from "@multicalc/community-teams/community-team-list"
 import { getBaseName } from "@multicalc/model"
 
 export type CommunityTeamPlacement = "all" | "top8" | "winners"
 
-export type CommunityTeamOrigin = "all" | "vgcpastes" | "community"
+export type CommunityTeamOrigin = "all" | "vgcpastes" | "limitless" | "community"
 
 export type CommunityTeamUse = {
   pasteId: string
@@ -50,9 +50,7 @@ export function matchesSearch(team: CommunityTeamSummary, query: string): boolea
 }
 
 function matchesOrigin(team: CommunityTeamSummary, origin: CommunityTeamOrigin): boolean {
-  if (origin === "all") return true
-
-  return isSubmittedTeam(team) === (origin === "community")
+  return origin === "all" || (team.origin ?? "community") === origin
 }
 
 function isPokemon(member: CommunityTeamSpecies, name: string): boolean {

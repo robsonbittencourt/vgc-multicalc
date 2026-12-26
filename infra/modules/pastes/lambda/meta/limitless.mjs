@@ -117,6 +117,7 @@ export async function limitlessTeams({ store, regulation, normalize }) {
         event: tournament.name,
         players: tournament.players,
         player: player.player,
+        playerName: player.name || player.player,
         placement: player.placing,
         date: tournament.date.slice(0, 10),
         members: player.decklist.map(pokemon => normalize({ species: pokemon.id, item: pokemon.item, ability: pokemon.ability, nature: pokemon.nature, moves: pokemon.attacks }))

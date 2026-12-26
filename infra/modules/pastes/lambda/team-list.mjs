@@ -74,6 +74,7 @@ function eventWeight(team) {
   return eventTier(team) === EVENT_TIERS.other ? 1 : 0
 }
 function eventTier(team) {
+  if (team.origin === "limitless") return EVENT_TIERS.other
   const event = searchable(team.event ?? "")
   if (OFFICIAL_EVENT.test(event)) return EVENT_TIERS.official
   if (VR_CHALLENGE.test(event)) return EVENT_TIERS.vrChallenge

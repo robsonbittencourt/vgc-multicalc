@@ -62,7 +62,7 @@ const FILTERS_PARAM = "filters"
 const MAX_POKEMON_FILTERS = 6
 const MOBILE_PAGE_SIZE = 10
 const SIDE_TEAMS = 3
-const ORIGIN_LABELS: Record<CommunityTeamOrigin, string> = { all: "", vgcpastes: "VGCPastes", community: "Community" }
+const ORIGIN_LABELS: Record<CommunityTeamOrigin, string> = { all: "", vgcpastes: "VGCPastes", limitless: "Limitless", community: "Community" }
 const PLACEMENT_LABELS: Record<CommunityTeamPlacement, string> = { all: "", top8: "Top 8", winners: "Winners" }
 
 @Component({
@@ -362,6 +362,10 @@ export class CommunityTeamsComponent {
     const paste = await this.pasteService.get(pasteId)
 
     return isSharedTeam(paste) ? paste : null
+  }
+
+  originLabel({ origin }: Pick<CommunityTeamSummary, "origin">): string {
+    return ORIGIN_LABELS[origin ?? "community"]
   }
 
   itemSprite(item: string | undefined): string | undefined {

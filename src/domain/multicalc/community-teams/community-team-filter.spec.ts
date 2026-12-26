@@ -104,6 +104,7 @@ describe("filterCommunityTeams", () => {
   it("should keep only the teams of the chosen origin", () => {
     expect(ids({ origin: "vgcpastes" })).toEqual(["MC558", "MC557", "MC556", "MC555"])
     expect(ids({ origin: "community" })).toEqual(["CommRain01"])
+    expect(filterCommunityTeams([...TEAMS, team("Limit00001", { origin: "limitless" })], { ...NO_FILTER, origin: "limitless" }).map(({ id }) => id)).toEqual(["Limit00001"])
   })
 
   it("should find a submitted team without a Twitter handle by the name of the creator", () => {

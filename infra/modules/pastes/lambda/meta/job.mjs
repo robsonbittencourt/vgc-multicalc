@@ -16,7 +16,7 @@ export function metaKey(regulation) {
   return `api/meta/${regulation.toLowerCase()}.json`
 }
 
-export async function runMeta({ store, regulation, gameData, now, getLimitless, getJson, getText, warn: log, skipLimitless = false, force = false }) {
+export async function runMeta({ store, regulation, gameData, now, getLimitless, getJson, getText, warn: log, publishTeams, skipLimitless = false, force = false }) {
   const rules = REGULATIONS[regulation]
 
   if (!rules) throw new Error(`Regulation ${regulation} has no meta rules`)
@@ -35,6 +35,7 @@ export async function runMeta({ store, regulation, gameData, now, getLimitless, 
 
   const limitless = await limitlessTeams({ store, regulation, normalize })
   const own = await ownTeams({ store, regulation, normalize })
+  const published = await publishedTeams(publishTeams, { limitless: limitless.teams, own }, warn)
   const teams = [...limitless.teams, ...own]
   const species = usedPokemon(teams, today).map(({ name }) => gameData.pokemon[baseSpecies(name, gameData)].name)
   const ladder = await ladderData({ store, pokemon: species, day: today, getJson, warn })
@@ -48,6 +49,7 @@ export async function runMeta({ store, regulation, gameData, now, getLimitless, 
     regulation,
     tournaments: limitless.tournaments,
     newTournaments: update?.downloaded ?? [],
+    published,
     own: own.length,
     teams: teams.length,
     counted: status.counted,
@@ -69,6 +71,18 @@ export async function runMeta({ store, regulation, gameData, now, getLimitless, 
   await store.putJson(`meta/status/${slug}.json`, status)
 
   return result
+}
+
+async function publishedTeams(publish, teams, warn) {
+  if (!publish) return null
+
+  try {
+    return await publish(teams)
+  } catch (error) {
+    warn(`Limitless teams not added to the Teams page: ${error.message}`)
+
+    return null
+  }
 }
 
 function usagePercentages(ranking, usage) {

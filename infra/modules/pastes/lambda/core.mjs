@@ -13,8 +13,10 @@ export const MAX_LOCK_MINUTES = 60
 export const MAX_PLAYER_LENGTH = 40
 export const MAX_EVENT_LENGTH = 60
 export const TEAM_SOURCE = "community-team"
+export const TEAM_PASTE_CACHE_CONTROL = "public, max-age=86400"
 
 const DAY_MS = 86400000
+const MAX_INDEX_WRITES = 5
 const MAX_TRACKED_KEYS = 10000
 
 const ID_ALPHABET = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz"
@@ -215,6 +217,16 @@ export function addToIndex(index, entry) {
 
 export function removeFromIndex(index, pasteId) {
   return index.filter(entry => entry.pasteId !== pasteId)
+}
+
+export async function updateIndex(store, regulation, change) {
+  for (let attempt = 0; attempt < MAX_INDEX_WRITES; attempt++) {
+    const { index, version } = await store.getIndex(regulation)
+
+    if (await store.replaceIndex(regulation, change(index), version)) return true
+  }
+
+  return false
 }
 
 function validateProtectedPaste(body) {
