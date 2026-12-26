@@ -1,9 +1,9 @@
 import { execFile } from "node:child_process"
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs"
+import { mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs"
 import { tmpdir } from "node:os"
 import { join } from "node:path"
 import { promisify } from "node:util"
-import { pasteKey, TEAM_SOURCE, teamEntryKey, teamIndexEntry, teamIndexKey } from "../infra/modules/pastes/lambda/core.mjs"
+import { addToIndex, pasteKey, removeFromIndex, TEAM_SOURCE, teamEntryKey, teamIndexEntry, teamIndexKey } from "../infra/modules/pastes/lambda/core.mjs"
 import { VGCPASTES_SOURCE } from "../infra/modules/pastes/lambda/meta/own-teams.mjs"
 
 const ENVIRONMENTS = {
@@ -16,6 +16,7 @@ const PASTES_PREFIX = "api/pastes/"
 const INDEX_CACHE_CONTROL = "public, max-age=60"
 const MAX_INDEX_WRITES = 5
 const READ_CONCURRENCY = 8
+const ID_GROUPS = ["0-9", "A-I", "J-R", "S-Z", "a-i", "j-r", "s-z"]
 const DEFAULT_DAYS = 7
 const DAY_MS = 86400000
 
@@ -114,10 +115,11 @@ async function inBatches(items, read) {
 }
 
 async function records() {
-  const objects = await listObjects(ENTRIES_PREFIX)
-  const found = await inBatches(objects, async object => (await readJson(object.key))?.value)
+  const folder = mkdtempSync(join(workDir, "entries-"))
 
-  return found.filter(Boolean)
+  await Promise.all(ID_GROUPS.map(group => aws("s3", "cp", `s3://${environment.bucket}/${ENTRIES_PREFIX}`, folder, "--recursive", "--only-show-errors", "--exclude", "*", "--include", `[${group}]*`)))
+
+  return readdirSync(folder).map(file => JSON.parse(readFileSync(join(folder, file), "utf8")))
 }
 
 function option(name, fallback) {
@@ -147,13 +149,10 @@ async function list() {
   console.log(recent.length ? recent.map(describe).join("\n\n") : `No teams submitted in the last ${days} days.`)
 }
 
-async function rebuildIndex(regulation) {
+async function updateIndex(regulation, change) {
   for (let attempt = 0; attempt < MAX_INDEX_WRITES; attempt++) {
     const current = await readJson(teamIndexKey(regulation))
-    const index = (await records())
-      .filter(record => record.regulation === regulation && !record.hidden)
-      .sort((first, second) => first.createdAt.localeCompare(second.createdAt))
-      .map(teamIndexEntry)
+    const index = await change(current?.value ?? [])
 
     if (await putJson(teamIndexKey(regulation), index, { cacheControl: INDEX_CACHE_CONTROL, ...(current ? { ifMatch: current.etag } : { ifNoneMatch: "*" }) })) {
       console.log(`${regulation}: ${index.length} teams in the public list.`)
@@ -161,7 +160,16 @@ async function rebuildIndex(regulation) {
     }
   }
 
-  throw new Error(`The ${regulation} list kept changing; run rebuild-index again.`)
+  throw new Error(`The ${regulation} list kept changing; run rebuild-index ${regulation}.`)
+}
+
+async function rebuildIndex(regulation) {
+  await updateIndex(regulation, async () =>
+    (await records())
+      .filter(record => record.regulation === regulation && !record.hidden)
+      .sort((first, second) => first.createdAt.localeCompare(second.createdAt))
+      .map(teamIndexEntry)
+  )
 }
 
 async function requiredRecord(pasteId) {
@@ -183,7 +191,7 @@ async function setHidden(pasteId, hidden) {
   if (!(await putJson(teamEntryKey(pasteId), { ...record, hidden }, { ifMatch: etag }))) throw new Error("The team changed meanwhile; try again.")
 
   console.log(`${record.name} is now ${hidden ? "hidden" : "visible"}.`)
-  await rebuildIndex(record.regulation)
+  await updateIndex(record.regulation, index => (hidden ? removeFromIndex(index, pasteId) : addToIndex(index, teamIndexEntry(record))))
 }
 
 async function remove(pasteId) {
@@ -193,8 +201,8 @@ async function remove(pasteId) {
   if (!found && paste?.value.source !== TEAM_SOURCE) throw new Error(`No submitted team with paste ${pasteId}.`)
 
   if (found) {
+    await updateIndex(found.value.regulation, index => removeFromIndex(index, pasteId))
     await deleteKey(teamEntryKey(pasteId))
-    await rebuildIndex(found.value.regulation)
   }
 
   if (paste) await deleteKey(pasteKey(pasteId))
@@ -205,11 +213,12 @@ async function remove(pasteId) {
 async function orphans() {
   const days = option("--days", DEFAULT_DAYS)
   const recentPastes = (await listObjects(PASTES_PREFIX)).filter(object => object.modified >= since(days))
-  const pasteIds = recentPastes.map(object => object.key.slice(PASTES_PREFIX.length))
+  const recorded = new Set((await listObjects(ENTRIES_PREFIX)).map(object => object.key.slice(ENTRIES_PREFIX.length, -".json".length)))
+  const pasteIds = recentPastes.map(object => object.key.slice(PASTES_PREFIX.length)).filter(pasteId => !recorded.has(pasteId))
   const checked = await inBatches(pasteIds, async pasteId => {
     const paste = await readJson(pasteKey(pasteId))
 
-    return paste?.value.source === TEAM_SOURCE && !(await readJson(teamEntryKey(pasteId))) ? pasteId : null
+    return paste?.value.source === TEAM_SOURCE ? pasteId : null
   })
   const found = checked.filter(Boolean)
 
