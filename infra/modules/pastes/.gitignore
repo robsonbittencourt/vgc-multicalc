@@ -1,3 +1,4 @@
 .build/
 lambda/node_modules/
 lambda/og-assets/
+lambda/meta/game-data.json

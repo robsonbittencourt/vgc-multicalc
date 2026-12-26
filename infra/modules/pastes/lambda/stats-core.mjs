@@ -108,10 +108,10 @@ export function ranking(counts) {
     .map(([pasteId, uses]) => ({ pasteId, uses }))
 }
 
-export function nextRefresh(now) {
-  const refresh = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate(), STATS_HOUR_UTC, REFRESH_MARGIN_MINUTES))
+export function nextRefresh(now, hour = STATS_HOUR_UTC) {
+  const refresh = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate(), hour, REFRESH_MARGIN_MINUTES))
 
-  if (now.getUTCHours() >= STATS_HOUR_UTC) refresh.setUTCDate(refresh.getUTCDate() + 1)
+  if (now.getUTCHours() >= hour) refresh.setUTCDate(refresh.getUTCDate() + 1)
 
   return refresh
 }

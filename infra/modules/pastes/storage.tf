@@ -33,7 +33,7 @@ data "aws_iam_policy_document" "pastes_bucket" {
   statement {
     sid       = "AllowCloudFrontRead"
     actions   = ["s3:GetObject"]
-    resources = ["${aws_s3_bucket.pastes.arn}/api/pastes/*", "${aws_s3_bucket.pastes.arn}/api/teams/index/*", "${aws_s3_bucket.pastes.arn}/api/teams/most-viewed.json", "${aws_s3_bucket.pastes.arn}/api/events/*", "${aws_s3_bucket.pastes.arn}/api/feedback/status/*"]
+    resources = ["${aws_s3_bucket.pastes.arn}/api/pastes/*", "${aws_s3_bucket.pastes.arn}/api/teams/index/*", "${aws_s3_bucket.pastes.arn}/api/teams/most-viewed.json", "${aws_s3_bucket.pastes.arn}/api/events/*", "${aws_s3_bucket.pastes.arn}/api/feedback/status/*", "${aws_s3_bucket.pastes.arn}/api/meta/*"]
 
     principals {
       type        = "Service"

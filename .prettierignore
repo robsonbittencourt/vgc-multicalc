@@ -5,3 +5,5 @@ history/*
 infra/modules/pastes/.build/
 infra/modules/pastes/lambda/node_modules/
 infra/modules/pastes/lambda/og-assets/
+infra/modules/pastes/lambda/meta/game-data.json
+cypress/support/meta.json

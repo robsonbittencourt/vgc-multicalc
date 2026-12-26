@@ -32,6 +32,11 @@ describe("stats keys and days", () => {
     assert.equal(nextRefresh(new Date("2026-10-13T03:10:00.000Z")).toISOString(), "2026-10-14T03:10:00.000Z")
   })
 
+  it("expires at the hour of another daily run", () => {
+    assert.equal(nextRefresh(new Date("2026-10-13T08:59:59.000Z"), 9).toISOString(), "2026-10-13T09:10:00.000Z")
+    assert.equal(nextRefresh(new Date("2026-10-13T09:00:15.000Z"), 9).toISOString(), "2026-10-14T09:10:00.000Z")
+  })
+
   it("processes the day before the run and goes back day by day", () => {
     assert.equal(previousDay(new Date("2026-10-13T03:00:00.000Z")), "2026-10-12")
     assert.deepEqual(lastDays("2026-10-02", 3), ["2026-10-02", "2026-10-01", "2026-09-30"])

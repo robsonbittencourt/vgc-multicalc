@@ -54,3 +54,6 @@ Thumbs.db
 
 # Preview image rendered by npm run og-sample
 /og-sample.png
+
+# Report rendered by npm run meta
+/meta-report.html

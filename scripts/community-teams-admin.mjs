@@ -4,6 +4,7 @@ import { tmpdir } from "node:os"
 import { join } from "node:path"
 import { promisify } from "node:util"
 import { pasteKey, TEAM_SOURCE, teamEntryKey, teamIndexEntry, teamIndexKey } from "../infra/modules/pastes/lambda/core.mjs"
+import { VGCPASTES_SOURCE } from "../infra/modules/pastes/lambda/meta/own-teams.mjs"
 
 const ENVIRONMENTS = {
   dev: { bucket: "vgcmulticalc-dev-pastes", origin: "https://daxlgsrbxnzt9.cloudfront.net" },
@@ -141,7 +142,7 @@ function describe(record) {
 
 async function list() {
   const days = option("--days", DEFAULT_DAYS)
-  const recent = (await records()).filter(record => record.createdAt >= since(days)).sort((first, second) => second.createdAt.localeCompare(first.createdAt))
+  const recent = (await records()).filter(record => record.source !== VGCPASTES_SOURCE && record.createdAt >= since(days)).sort((first, second) => second.createdAt.localeCompare(first.createdAt))
 
   console.log(recent.length ? recent.map(describe).join("\n\n") : `No teams submitted in the last ${days} days.`)
 }

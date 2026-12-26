@@ -65,6 +65,21 @@ variable "team_stats_schedule" {
   default = "cron(0 3 * * ? *)"
 }
 
+variable "meta_schedule" {
+  type    = string
+  default = "cron(0 9 * * ? *)"
+}
+
+variable "meta_email" {
+  type    = string
+  default = "all"
+
+  validation {
+    condition     = contains(["all", "errors", "off"], var.meta_email)
+    error_message = "Use all, errors or off."
+  }
+}
+
 variable "feedback_identity" {
   type = string
 }

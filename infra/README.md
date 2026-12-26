@@ -35,6 +35,7 @@ They are not committed, and `terraform plan` fails without them:
 ```bash
 npm run og-assets
 npm run build-paste-page
+npm run meta-game-data
 ```
 
 **3. Create the state storage (once per AWS account)**
@@ -91,6 +92,25 @@ The dev domain is written by hand in `public_origin` (`dev/main.tf`) and in `pro
 2. Read the new domain with `terraform -chdir=infra/dev output -raw distribution_domain_name`.
 3. Update both files.
 4. Run `apply` again.
+
+## Usage data (meta)
+
+The `generate-meta` Lambda runs every day and writes the usage order, default sets, meta moves and items, and speed statistics of the current regulation to `api/meta/<regulation>.json` in the pastes bucket. It reads the published teams, the [Limitless](https://play.limitlesstcg.com) tournaments (only new ones are downloaded, and kept in `meta/limitless/`), the official ladder from the [Battle Data API](https://championsbattledata.com) and, once published, the [Showdown stats](https://www.smogon.com/stats) of the regulation. The code is in `modules/pastes/lambda/meta/`.
+
+A result with too few teams, a large drop in teams or a very different top 30 is not published: the run fails, the last version stays, and the refused one goes to `meta/blocked/`. After checking it, publish with `{"force": true}` as the event. Every published version is kept in `meta/history/`.
+
+Each run sends a short email with what changed, or with the error, to the feedback recipient. The `meta_email` variable of the `pastes` module chooses what is sent: `all` (default), `errors` or `off`.
+
+```bash
+npm run meta -- dev               # same code, reading the dev bucket; writes only to tmp/meta and meta-report.html
+npm run meta -- dev --offline     # reuses what was already downloaded
+npm run meta-embed -- <file|URL>  # rewrites the data embedded in the site from a published meta file
+```
+
+The site reads `/api/meta/<regulation>.json` when a calc opens. Until it arrives, or if it fails, the site uses the embedded data, so refresh it with `meta-embed` from time to time.
+
+- A new regulation needs its start date and exclusive Pokémon in `modules/pastes/lambda/meta/regulations.mjs`.
+- The Lambda carries the Pokémon data of the site: run `npm run meta-game-data` and `apply` when Pokémon, items, moves or default sets change.
 
 ## Rebuilding the paste page Lambda
 
