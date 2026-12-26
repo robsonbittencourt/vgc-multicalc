@@ -25,7 +25,7 @@ const environment = ENVIRONMENTS[environmentName]
 if (!environment) throw new Error("Usage: npm run meta -- <dev|prod> [--offline]")
 
 const directory = resolve(root, "tmp/meta", environmentName)
-const gameData = JSON.parse(readFileSync(resolve(root, "infra/modules/pastes/lambda/meta/game-data.json"), "utf8"))
+const gameData = JSON.parse(readFileSync(resolve(root, "tmp/meta/game-data.json"), "utf8"))
 const offline = options.includes("--offline")
 
 const files = fileStore(directory)

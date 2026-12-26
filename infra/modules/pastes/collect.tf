@@ -1,5 +1,5 @@
 locals {
-  collect_files = concat(["collect-teams.mjs", "core.mjs", "s3-store.mjs", "team-list.mjs", "meta/game-data.json"], [for file in fileset("${path.module}/lambda", "{collect,meta}/*.mjs") : file])
+  collect_files = concat(["collect-teams.mjs", "core.mjs", "s3-store.mjs", "team-list.mjs"], [for file in fileset("${path.module}/lambda", "{collect,meta}/*.mjs") : file])
 }
 
 data "archive_file" "collect_teams" {
@@ -46,6 +46,11 @@ data "aws_iam_policy_document" "collect_teams" {
       "${aws_s3_bucket.pastes.arn}/api/pastes/*",
       "${aws_s3_bucket.pastes.arn}/api/teams/index/*"
     ]
+  }
+
+  statement {
+    actions   = ["s3:GetObject"]
+    resources = ["${aws_s3_bucket.pastes.arn}/meta/game-data.json"]
   }
 
   statement {

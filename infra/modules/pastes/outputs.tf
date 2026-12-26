@@ -12,3 +12,7 @@ output "origins" {
 output "bucket_name" {
   value = aws_s3_bucket.pastes.id
 }
+
+output "game_data_arn" {
+  value = "${aws_s3_bucket.pastes.arn}/meta/game-data.json"
+}

@@ -19,6 +19,7 @@ jobs:
       SITE_BUCKET: ${{ vars.SITE_BUCKET }}
       DISTRIBUTION_ID: ${{ vars.DISTRIBUTION_ID }}
       ACTIVE_RELEASE_PARAMETER: ${{ vars.ACTIVE_RELEASE_PARAMETER }}
+      PASTES_BUCKET: ${{ vars.PASTES_BUCKET }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7.0.1
@@ -45,7 +46,7 @@ jobs:
         run: node -e 'Object.keys(require("./package.json").optionalDependencies ?? {}).forEach(name => fs.accessSync(`node_modules/${name}`))'
 
       - name: Build project
-        run: npm run build
+        run: npm run build-release
 
       - name: Configure AWS credentials
         uses: aws-actions/configure-aws-credentials@v6.3.3

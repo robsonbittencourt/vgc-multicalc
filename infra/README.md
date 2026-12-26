@@ -2,7 +2,7 @@
 
 Terraform for the AWS hosting. Infrastructure changes are applied from a local machine; the GitHub pipeline only deploys site releases and never runs Terraform.
 
-The GitHub pipeline reads the deploy target from repository variables: `AWS_REGION`, `AWS_DEPLOY_ROLE`, `SITE_BUCKET`, `DISTRIBUTION_ID` and `ACTIVE_RELEASE_PARAMETER`.
+The GitHub pipeline reads the deploy target from repository variables: `AWS_REGION`, `AWS_DEPLOY_ROLE`, `SITE_BUCKET`, `DISTRIBUTION_ID`, `ACTIVE_RELEASE_PARAMETER` and `PASTES_BUCKET`.
 
 | Folder       | Purpose                                                |
 | ------------ | ------------------------------------------------------ |
@@ -35,7 +35,6 @@ They are not committed, and `terraform plan` fails without them:
 ```bash
 npm run og-assets
 npm run build-paste-page
-npm run meta-game-data
 ```
 
 **3. Create the state storage (once per AWS account)**
@@ -73,15 +72,16 @@ Use `site` instead of `dev` for production.
 The environment serves nothing until a release is deployed:
 
 ```bash
-npm run build
+npm run build-release
 SITE_BUCKET=$(terraform -chdir=infra/dev output -raw site_bucket_name) \
 DISTRIBUTION_ID=$(terraform -chdir=infra/dev output -raw distribution_id) \
 ACTIVE_RELEASE_PARAMETER=$(terraform -chdir=infra/dev output -raw active_release_parameter_name) \
+PASTES_BUCKET=$(terraform -chdir=infra/dev output -raw pastes_bucket_name) \
 RELEASES_TO_KEEP=2 \
 scripts/aws/deploy-site.sh dev
 ```
 
-- Build with `npm run build`, not `ng build`: the npm script also produces the `404.html` the deploy requires.
+- Build with `npm run build-release`, not `ng build`: it also produces the `404.html` and the `game-data.json` the deploy requires. It embeds the published usage data and, if that fails, builds with the data of the repository. The source files are restored at the end.
 - The build downloads the team lists for the prerendered Teams page from the live site and fails when they are missing, so the lists must be published before the build. Set `API_ORIGIN` to read them from another environment.
 - The deploy scripts have no default target and stop when a variable is missing. For production, use the outputs of `infra/site` or the repository variables (`gh variable list`).
 
@@ -105,13 +105,13 @@ It also sends the daily email: what the team collection found, the problems and,
 ```bash
 npm run meta -- dev               # same code, reading the dev bucket; writes only to tmp/meta and meta-report.html
 npm run meta -- dev --offline     # reuses what was already downloaded
-npm run meta-embed -- <file|URL>  # rewrites the data embedded in the site from a published meta file
+npm run meta-embed -- [file|URL]  # rewrites the data embedded in the repository; reads the live site by default
 ```
 
-The site reads `/api/meta/<regulation>.json` when a calc opens. Until it arrives, or if it fails, the site uses the embedded data, so refresh it with `meta-embed` from time to time.
+The site reads `/api/meta/<regulation>.json` when a calc opens. Until it arrives, or if it fails, the site uses the embedded data. Each deploy embeds the data published at that moment. The Cypress tests run on another build, with the data of the repository, so new usage data never breaks the pipeline.
 
 - A new regulation needs its start date and exclusive Pokémon in `modules/pastes/lambda/meta/regulations.mjs`.
-- The Lambda carries the Pokémon data of the site: run `npm run meta-game-data` and `apply` when Pokémon, items, moves or default sets change.
+- The Pokémon, items, moves and default sets come from the site: each deploy writes them to `meta/game-data.json` in the pastes bucket, and `generate-meta` and `collect-teams` read them from there. Both fail until the first deploy writes the file.
 
 ## Team collection
 

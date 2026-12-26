@@ -53,6 +53,12 @@ data "aws_iam_policy_document" "github_deploy" {
   }
 
   statement {
+    sid       = "WriteGameData"
+    actions   = ["s3:PutObject"]
+    resources = [module.pastes.game_data_arn]
+  }
+
+  statement {
     sid       = "SwitchRelease"
     actions   = ["cloudfront:GetDistribution", "cloudfront:GetDistributionConfig", "cloudfront:UpdateDistribution", "cloudfront:CreateInvalidation", "cloudfront:GetInvalidation"]
     resources = [module.site.distribution_arn]

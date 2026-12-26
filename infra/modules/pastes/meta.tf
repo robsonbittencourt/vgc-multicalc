@@ -1,5 +1,5 @@
 locals {
-  meta_files = concat(["collect/report.mjs", "collect/text.mjs", "core.mjs", "generate-meta.mjs", "s3-store.mjs", "stats-core.mjs", "team-list.mjs"], [for file in fileset("${path.module}/lambda", "meta/*.mjs") : file], ["meta/game-data.json"])
+  meta_files = concat(["collect/report.mjs", "collect/text.mjs", "core.mjs", "generate-meta.mjs", "s3-store.mjs", "stats-core.mjs", "team-list.mjs"], [for file in fileset("${path.module}/lambda", "meta/*.mjs") : file])
 }
 
 data "archive_file" "generate_meta" {

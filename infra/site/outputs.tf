@@ -2,6 +2,10 @@ output "site_bucket_name" {
   value = module.site.bucket_name
 }
 
+output "pastes_bucket_name" {
+  value = module.pastes.bucket_name
+}
+
 output "certificate_arn" {
   value = aws_acm_certificate.site.arn
 }
