@@ -204,6 +204,7 @@ export function teamIndexEntry(record) {
   if (record.event) entry.event = record.event
   if (record.replicaCode) entry.replicaCode = record.replicaCode
   if (record.placement) entry.placement = record.placement
+  if (record.source) entry.origin = record.source
 
   return entry
 }

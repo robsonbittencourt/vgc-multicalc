@@ -254,6 +254,7 @@ describe("team index", () => {
       replicaCode: "A4RBRNN9YE",
       placement: "5th"
     })
+    assert.deepEqual(teamIndexEntry({ ...record, source: "vgcpastes" }), { ...teamIndexEntry(record), origin: "vgcpastes" })
   })
 
   it("adds an entry at the end, replacing an older one of the same paste", () => {
