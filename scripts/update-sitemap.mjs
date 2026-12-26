@@ -7,6 +7,8 @@ const __dirname = dirname(fileURLToPath(import.meta.url))
 const sitemapPath = resolve(__dirname, "../dist/browser/sitemap.xml")
 const languagePathSource = readFileSync(resolve(__dirname, "../src/app/i18n/language-path.ts"), "utf8")
 
+const BUILD_DATE = new Date().toISOString().slice(0, 10)
+
 const routeSources = {
   "https://vgcmulticalc.com/": ["src/app/pages/multi-calc", "src/app/pages/simple-calc", "src/app/layout", "src/app/index.html"],
   "https://vgcmulticalc.com/team-vs-many/": ["src/app/pages/multi-calc", "src/app/layout"],
@@ -14,7 +16,7 @@ const routeSources = {
   "https://vgcmulticalc.com/speed-calc/": ["src/app/pages/speed-calc", "src/app/layout"],
   "https://vgcmulticalc.com/type-calc/": ["src/app/pages/type-calc", "src/app/layout"],
   "https://vgcmulticalc.com/probability-calc/": ["src/app/pages/probability-calc", "src/app/layout"],
-  "https://vgcmulticalc.com/teams/": ["src/app/pages/community-teams", "src/domain/data/community-teams", "src/app/layout"],
+  "https://vgcmulticalc.com/teams/": BUILD_DATE,
   "https://vgcmulticalc.com/how-to-use/": ["src/app/pages/how-to-use"],
   "https://vgcmulticalc.com/how-to-use/video/": ["src/app/pages/how-to-use/how-to-use-video"],
   "https://vgcmulticalc.com/how-to-use/one-vs-one/": ["src/app/pages/how-to-use/how-to-use-simple-calc"],
@@ -42,7 +44,7 @@ function lastCommitDate(paths) {
 let sitemap = readFileSync(sitemapPath, "utf8")
 
 for (const [loc, paths] of Object.entries(routeSources)) {
-  const date = lastCommitDate(paths)
+  const date = paths === BUILD_DATE ? BUILD_DATE : lastCommitDate(paths)
   const blockRegex = new RegExp(`(<loc>${loc.replace(/[.*+?^${}()|[\\]\\\\]/g, "\\\\$&")}</loc>\\s*<lastmod>)[^<]+(</lastmod>)`)
   sitemap = sitemap.replace(blockRegex, `$1${date}$2`)
 }

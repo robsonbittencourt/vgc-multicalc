@@ -1,10 +1,13 @@
+import teams from "@cy-support/community-teams.json"
+
 export const SUBMITTED_PASTE_ID = "FakeTeam01"
 const SUBMITTED_TOKEN = "fake-delete-token"
 
 type Use = { pasteId: string; uses: number }
 
-export function fakeCommunityTeamsBackend(state: { mostViewed: Use[] } = { mostViewed: [] }) {
+export function fakeCommunityTeamsBackend(state: { mostViewed: Use[]; offline?: boolean } = { mostViewed: [] }) {
   cy.intercept("GET", "/api/teams/index/*", { statusCode: 200, body: [] }).as("teamsIndex")
+  cy.intercept("GET", "/api/teams/index/m-d.json", req => req.reply(state.offline ? { statusCode: 503, body: "" } : { statusCode: 200, body: teams })).as("currentTeams")
   cy.intercept("GET", "/api/teams/most-viewed.json", req => req.reply({ statusCode: 200, body: state.mostViewed })).as("mostViewed")
   cy.intercept("POST", "/api/teams", { statusCode: 201, body: { pasteId: SUBMITTED_PASTE_ID, token: SUBMITTED_TOKEN } }).as("submitTeam")
   cy.intercept("DELETE", "/api/teams/*", { statusCode: 204, body: "" }).as("deleteTeam")

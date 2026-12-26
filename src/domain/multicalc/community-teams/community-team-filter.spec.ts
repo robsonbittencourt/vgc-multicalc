@@ -1,7 +1,7 @@
-import { SubmittedTeam, VgcPastesTeam } from "@data/community-teams/community-team-data"
-import { CommunityTeamFilter, communityTeamEvents, communityTeamPokemon, filterCommunityTeams, isSubmittedTeam, matchesSearch, mergeCommunityTeams, mostUsedTeams, placementRank, recentCommunityTeamEvents } from "@multicalc/community-teams"
+import { CommunityTeamSummary } from "@data/community-teams/community-team-data"
+import { CommunityTeamFilter, communityTeamEvents, communityTeamPokemon, filterCommunityTeams, isSubmittedTeam, matchesSearch, mostUsedTeams, placementRank, recentCommunityTeamEvents, sortCommunityTeams } from "@multicalc/community-teams"
 
-function submitted(id: string, overrides: Partial<SubmittedTeam> = {}): SubmittedTeam {
+function submitted(id: string, overrides: Partial<CommunityTeamSummary> = {}): CommunityTeamSummary {
   return {
     id,
     description: `${id} Team`,
@@ -11,12 +11,11 @@ function submitted(id: string, overrides: Partial<SubmittedTeam> = {}): Submitte
     pasteId: id,
     hasSps: false,
     members: [{ name: "Pelipper" }],
-    source: "community",
     ...overrides
   }
 }
 
-function team(id: string, overrides: Partial<VgcPastesTeam> = {}): VgcPastesTeam {
+function team(id: string, overrides: Partial<CommunityTeamSummary> = {}): CommunityTeamSummary {
   return {
     id,
     description: `${id} Team`,
@@ -26,8 +25,8 @@ function team(id: string, overrides: Partial<VgcPastesTeam> = {}): VgcPastesTeam
     date: "2026-10-04",
     pasteId: "paste",
     hasSps: true,
-    setsBlock: 0,
     members: [{ name: "Incineroar" }],
+    origin: "vgcpastes",
     ...overrides
   }
 }
@@ -181,7 +180,7 @@ describe("recentCommunityTeamEvents", () => {
   })
 })
 
-describe("mergeCommunityTeams", () => {
+describe("sortCommunityTeams", () => {
   it("should list the teams of the major events before the other teams, whatever their source", () => {
     const local = team("MC010", { event: "Alpensee Tour #75", date: "2026-10-12" })
     const worlds = submitted("CommWorld1", { event: "2027 World Championships", date: "2026-08-01T10:00:00.000Z" })
@@ -190,7 +189,7 @@ describe("mergeCommunityTeams", () => {
     const regionalChallenge = team("MC013", { event: "Baltimore Regional Challenge", date: "2026-04-01" })
     const noEvent = team("MC014", { date: "2026-10-12" })
 
-    expect(mergeCommunityTeams([local, international, globalChallenge, regionalChallenge, noEvent], [worlds]).map(t => t.id)).toEqual(["CommWorld1", "MC011", "MC012", "MC013", "MC010", "MC014"])
+    expect(sortCommunityTeams([local, international, globalChallenge, regionalChallenge, noEvent, worlds]).map(t => t.id)).toEqual(["CommWorld1", "MC011", "MC012", "MC013", "MC010", "MC014"])
   })
 
   it("should list the International, Special and Premier Ball League abbreviations as major events", () => {
@@ -199,7 +198,7 @@ describe("mergeCommunityTeams", () => {
     const special = submitted("CommSpe001", { event: "Buenos Aires SPE 2027", date: "2026-11-15T10:00:00.000Z" })
     const league = team("MC017", { event: "Taiwan PBL 2027 (Seniors)", date: "2026-11-08" })
 
-    expect(mergeCommunityTeams([local, laic, league], [special]).map(t => t.id)).toEqual(["MC016", "CommSpe001", "MC017", "MC015"])
+    expect(sortCommunityTeams([local, laic, league, special]).map(t => t.id)).toEqual(["MC016", "CommSpe001", "MC017", "MC015"])
   })
 
   it("should mix the sources of the same event by placement", () => {
@@ -208,14 +207,14 @@ describe("mergeCommunityTeams", () => {
     const communityTwentyFirst = submitted("CommVR0021", { event: "Louisville Regional 2027", placement: "21st", date: "2026-10-13T10:00:00.000Z" })
     const olderEvent = team("MC022", { event: "2027 Global Challenge I", date: "2026-09-01" })
 
-    expect(mergeCommunityTeams([olderEvent, vgcPastesTwentyFourth, vgcPastesChampion], [communityTwentyFirst]).map(t => t.id)).toEqual(["MC020", "CommVR0021", "MC021", "MC022"])
+    expect(sortCommunityTeams([olderEvent, vgcPastesTwentyFourth, vgcPastesChampion, communityTwentyFirst]).map(t => t.id)).toEqual(["MC020", "CommVR0021", "MC021", "MC022"])
   })
 
   it("should list the VGCPastes team before the community team of the same event and placement", () => {
     const community = submitted("CommRain01", { event: "Louisville Regional 2027", placement: "Champion", date: "2026-10-13T10:00:00.000Z" })
     const vgcPastes = team("MC020", { event: "Louisville Regional 2027", placement: "Champion", date: "2026-10-12" })
 
-    expect(mergeCommunityTeams([vgcPastes], [community]).map(t => t.id)).toEqual(["MC020", "CommRain01"])
+    expect(sortCommunityTeams([vgcPastes, community]).map(t => t.id)).toEqual(["MC020", "CommRain01"])
   })
 
   it("should list the events from the newest, dated by the newest day when their days tie", () => {
@@ -223,7 +222,7 @@ describe("mergeCommunityTeams", () => {
     const baltimoreFirst = team("MC031", { event: "Baltimore Regional 2027", placement: "Champion", date: "2026-09-10" })
     const baltimoreLast = team("MC032", { event: "Baltimore Regional 2027", placement: "Top 8", date: "2026-09-30" })
 
-    expect(mergeCommunityTeams([recife, baltimoreLast, baltimoreFirst], []).map(t => t.id)).toEqual(["MC031", "MC032", "MC030"])
+    expect(sortCommunityTeams([recife, baltimoreLast, baltimoreFirst]).map(t => t.id)).toEqual(["MC031", "MC032", "MC030"])
   })
 
   it("should date each event by the day most of its teams have, so a late team does not move it", () => {
@@ -232,7 +231,7 @@ describe("mergeCommunityTeams", () => {
     const frankfurtLate = submitted("CommFrank9", { event: "Frankfurt Regional 2027", placement: "9th", date: "2026-10-14T18:59:17.517Z" })
     const louisville = submitted("CommLouis1", { event: "Louisville Regional 2027", placement: "Champion", date: "2026-10-12T12:00:00.000Z" })
 
-    expect(mergeCommunityTeams([], [frankfurtLate, frankfurtSecond, louisville, frankfurtChampion]).map(t => t.id)).toEqual(["CommLouis1", "CommFrank1", "CommFrank2", "CommFrank9"])
+    expect(sortCommunityTeams([frankfurtLate, frankfurtSecond, louisville, frankfurtChampion]).map(t => t.id)).toEqual(["CommLouis1", "CommFrank1", "CommFrank2", "CommFrank9"])
   })
 
   it("should list the VR Challenges with the official events by date, the official event first on the same day", () => {
@@ -242,7 +241,7 @@ describe("mergeCommunityTeams", () => {
     const thirdChallenge = submitted("CommVROct3", { event: "VR October Challenge #3", date: "2026-10-18T12:00:00.000Z" })
     const nice = submitted("CommNice01", { event: "Nice Regional 2027", date: "2026-10-18T12:00:00.000Z" })
 
-    expect(mergeCommunityTeams([secondChallenge, louisville], [local, thirdChallenge, nice]).map(t => t.id)).toEqual(["CommNice01", "CommVROct3", "MC050", "MC051", "CommLocal1"])
+    expect(sortCommunityTeams([secondChallenge, louisville, local, thirdChallenge, nice]).map(t => t.id)).toEqual(["CommNice01", "CommVROct3", "MC050", "MC051", "CommLocal1"])
   })
 
   it("should keep each event together when two events share the newest date", () => {
@@ -250,7 +249,7 @@ describe("mergeCommunityTeams", () => {
     const baltimoreTop8 = team("MC041", { event: "Baltimore Regional 2027", placement: "Top 8" })
     const baltimoreChampion = team("MC042", { event: "Baltimore Regional 2027", placement: "Champion" })
 
-    expect(mergeCommunityTeams([recife, baltimoreTop8, baltimoreChampion], []).map(t => t.id)).toEqual(["MC042", "MC041", "MC040"])
+    expect(sortCommunityTeams([recife, baltimoreTop8, baltimoreChampion]).map(t => t.id)).toEqual(["MC042", "MC041", "MC040"])
   })
 
   it("should list Masters, then Seniors, then Juniors within an event, each by placement", () => {
@@ -261,7 +260,7 @@ describe("mergeCommunityTeams", () => {
     const mastersSecond = submitted("CommMaste2", { event: "louisville regional 2027", placement: "2nd" })
     const unplaced = submitted("CommNoRank", { event: "Louisville Regional 2027" })
 
-    expect(mergeCommunityTeams([], [junior, seniorTop4, unplaced, seniorChampion, mastersTop8, mastersSecond]).map(t => t.id)).toEqual(["CommMaste2", "CommMaste8", "CommNoRank", "CommSenio1", "CommSenio4", "CommJunior"])
+    expect(sortCommunityTeams([junior, seniorTop4, unplaced, seniorChampion, mastersTop8, mastersSecond]).map(t => t.id)).toEqual(["CommMaste2", "CommMaste8", "CommNoRank", "CommSenio1", "CommSenio4", "CommJunior"])
   })
 
   it("should list the teams of the same placement from the newest", () => {
@@ -269,7 +268,7 @@ describe("mergeCommunityTeams", () => {
     const newer = submitted("CommNew001", { event: "Local Tour", placement: "Top 4", date: "2026-10-10T12:00:00.000Z" })
     const submittedTeams = [older, newer]
 
-    expect(mergeCommunityTeams([], submittedTeams).map(t => t.id)).toEqual(["CommNew001", "CommOld001"])
+    expect(sortCommunityTeams(submittedTeams).map(t => t.id)).toEqual(["CommNew001", "CommOld001"])
     expect(submittedTeams).toEqual([older, newer])
   })
 })

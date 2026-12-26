@@ -8,7 +8,7 @@ import { MatIcon } from "@angular/material/icon"
 import { ActivatedRoute, Router } from "@angular/router"
 import { PokemonSpriteComponent } from "@features/pokemon-sprite/pokemon-sprite.component"
 import { PastePageComponent } from "@pages/paste/paste-page.component"
-import { calcTeamPokemon, CommunityTeamView, eventFilterOptions, pasteCalcPokemon, toCommunityTeamView, toSubmittedTeamView } from "@pages/community-teams/community-team-view"
+import { CommunityTeamView, eventFilterOptions, pasteCalcPokemon, toCommunityTeamView } from "@pages/community-teams/community-team-view"
 import { CommunityTeamSubmitComponent } from "@pages/community-teams/community-team-submit.component"
 import { TeamsService } from "@features/team/teams.service"
 import { CalcStore } from "@store/calc-store"
@@ -23,12 +23,12 @@ import { PasteCardComponent } from "@shared/paste-card/paste-card.component"
 import { SegmentedControlComponent, SegmentedOption } from "@shared/segmented-control/segmented-control.component"
 import { ActionSheetComponent } from "@shared/action-sheet/action-sheet.component"
 import { WidgetComponent } from "@shared/widget/widget.component"
-import { CommunityTeamSummary, SubmittedTeam, VgcPastesTeam } from "@data/community-teams/community-team-data"
+import { CommunityTeamSummary } from "@data/community-teams/community-team-data"
+import { CURRENT_TEAM_REGULATION, TEAM_REGULATIONS } from "@data/community-teams/current-team-regulation"
 import { getItemData } from "@data/item-data"
 import {
   CommunityTeamOrigin,
   CommunityTeamPlacement,
-  CommunityTeamsRepository,
   CommunityTeamListParams,
   communityTeamEvents,
   communityTeamListParams,
@@ -37,12 +37,13 @@ import {
   filterCommunityTeams,
   isSubmittedTeam,
   matchesSearch,
-  mergeCommunityTeams,
   mostUsedTeams,
   pageCount,
   pageItems,
-  recentCommunityTeamEvents
+  recentCommunityTeamEvents,
+  sortCommunityTeams
 } from "@multicalc/community-teams"
+import { Pokemon } from "@multicalc/model"
 import { CommunityTeamsService } from "@app/services/community-teams.service"
 import { TeamUsageService } from "@app/services/team-usage.service"
 import { PasteService } from "@app/services/paste.service"
@@ -106,7 +107,6 @@ export class CommunityTeamsComponent {
   private store = inject(CalcStore)
   private deviceDetector = inject(DeviceDetectorService)
   private snackBar = inject(SnackbarService)
-  private repository = new CommunityTeamsRepository()
 
   private queryParams = toSignal(this.route.queryParamMap)
   private openedFromList = false
@@ -119,13 +119,13 @@ export class CommunityTeamsComponent {
   submitOpen = computed(() => !this.openPasteId() && !!this.queryParams()?.has(SUBMIT_PARAM))
   detailOpen = computed(() => !!this.openPasteId() || this.submitOpen())
 
-  readonly regulationOptions = this.repository.regulationIds().map(id => ({ key: `Regulation ${id}`, value: id }))
+  readonly regulationOptions = TEAM_REGULATIONS.map(id => ({ key: `Regulation ${id}`, value: id }))
 
-  readonly submissionRegulation = this.repository.currentRegulation
+  readonly submissionRegulation = CURRENT_TEAM_REGULATION
 
-  private readonly defaultRegulation = this.repository.regulationIds()[0]
+  private readonly defaultRegulation = TEAM_REGULATIONS[0]
 
-  private readonly linkedFilters = communityTeamListState(this.route.snapshot.queryParams, this.repository.regulationIds())
+  private readonly linkedFilters = communityTeamListState(this.route.snapshot.queryParams, TEAM_REGULATIONS)
   private readonly openedOnMobile = !this.deviceDetector.isDesktop()
 
   readonly viewOptions: SegmentedOption<TeamsView>[] = [
@@ -149,7 +149,7 @@ export class CommunityTeamsComponent {
   confirmingDelete = signal<string | null>(null)
   removing = signal(false)
 
-  private recentSubmissions = signal<SubmittedTeam[]>([])
+  private recentSubmissions = signal<CommunityTeamSummary[]>([])
   private removedPasteIds = signal<string[]>([])
 
   pageSizes = signal<Record<TeamsView, number>>({ compact: PAGE_SIZE_OPTIONS.compact[0], detailed: PAGE_SIZE_OPTIONS.detailed[0] })
@@ -157,27 +157,23 @@ export class CommunityTeamsComponent {
   pageSizeOptions = computed(() => PAGE_SIZE_OPTIONS[this.view()].map(size => String(size)))
   private regulationTeams = resource({
     params: () => this.regulation(),
-    loader: async ({ params }) => {
-      const [vgcPastesTeams, submittedTeams] = await Promise.all([this.repository.teams(params), this.communityTeams.submittedTeams(params)])
-
-      return mergeCommunityTeams(vgcPastesTeams, submittedTeams)
-    }
+    loader: ({ params }) => this.communityTeams.teams(params)
   })
 
   teams = linkedSignal<CommunityTeamSummary[] | undefined, CommunityTeamSummary[]>({
-    source: () => (this.regulationTeams.hasValue() ? this.visibleTeams(this.regulationTeams.value()) : undefined),
+    source: () => {
+      if (this.regulationTeams.status() === "error") return []
+
+      return this.regulationTeams.hasValue() ? this.visibleTeams(this.regulationTeams.value()) : undefined
+    },
     computation: (teams, previous) => teams ?? previous?.value ?? []
   })
 
   private visibleTeams(teams: CommunityTeamSummary[]): CommunityTeamSummary[] {
     const removed = this.removedPasteIds()
     const recent = this.recentSubmissions().filter(team => team.regulation === this.regulation() && !teams.some(current => current.pasteId === team.pasteId))
-    const submittedTeams = [...teams.filter(isSubmittedTeam), ...recent].filter(team => !removed.includes(team.pasteId))
 
-    return mergeCommunityTeams(
-      teams.filter(team => !isSubmittedTeam(team)),
-      submittedTeams
-    )
+    return sortCommunityTeams([...teams, ...recent].filter(team => !removed.includes(team.pasteId)))
   }
 
   eventOptions = computed(() => eventFilterOptions(communityTeamEvents(this.teams()), this.languageStore.language()))
@@ -191,8 +187,8 @@ export class CommunityTeamsComponent {
 
   recentEvents = computed(() => recentCommunityTeamEvents(this.teams(), RECENT_EVENTS))
   private allTeams = resource({
-    params: () => (this.teams().length ? true : undefined),
-    loader: async () => (await Promise.all(this.repository.regulationIds().map(async regulation => mergeCommunityTeams(await this.repository.teams(regulation), await this.communityTeams.submittedTeams(regulation))))).flat()
+    params: () => (this.isBrowser && this.teams().length ? true : undefined),
+    loader: async () => (await Promise.all(TEAM_REGULATIONS.map(async regulation => sortCommunityTeams(await this.communityTeams.teams(regulation).catch(() => []))))).flat()
   })
 
   private mostViewedUses = resource({
@@ -290,12 +286,14 @@ export class CommunityTeamsComponent {
   pageTeams = computed(() => pageItems(this.filteredTeams(), this.page(), this.pageSize()))
 
   private pageViews = resource({
-    params: () => (this.view() === "detailed" && this.pageTeams().length ? { regulation: this.regulation(), teams: this.pageTeams() } : undefined),
-    loader: ({ params }) => this.teamViews(params.regulation, params.teams)
+    params: () => (this.view() === "detailed" && this.pageTeams().length ? this.pageTeams() : undefined),
+    loader: ({ params }) => this.teamViews(params)
   })
 
   detailedTeams = linkedSignal<CommunityTeamView[] | undefined, CommunityTeamView[]>({
     source: () => {
+      if (this.pageViews.status() === "error") return []
+
       const views = this.pageViews.hasValue() ? this.pageViews.value() : undefined
       const teams = this.pageTeams()
 
@@ -306,16 +304,19 @@ export class CommunityTeamsComponent {
 
   loadFailed = computed(() => this.regulationTeams.status() === "error" || this.pageViews.status() === "error")
 
-  private async teamViews(regulation: string, teams: CommunityTeamSummary[]): Promise<Record<string, CommunityTeamView>> {
-    const vgcPastesTeams = teams.filter((team): team is VgcPastesTeam => !isSubmittedTeam(team))
-    const sets = vgcPastesTeams.length ? await this.repository.sets(regulation, vgcPastesTeams) : {}
-    const submittedViews = await Promise.all(teams.filter(isSubmittedTeam).map(async team => toSubmittedTeamView(team, await this.sharedTeam(team.pasteId))))
+  retryLoad() {
+    if (this.regulationTeams.status() === "error") this.regulationTeams.reload()
+    if (this.pageViews.status() === "error") this.pageViews.reload()
+  }
 
-    return Object.fromEntries([...vgcPastesTeams.map(team => toCommunityTeamView(team, sets[team.id])), ...submittedViews].map(view => [view.id, view]))
+  private async teamViews(teams: CommunityTeamSummary[]): Promise<Record<string, CommunityTeamView>> {
+    const views = await Promise.all(teams.map(async team => toCommunityTeamView(team, await this.sharedTeam(team.pasteId))))
+
+    return Object.fromEntries(views.map(view => [view.id, view]))
   }
 
   private async sharedTeam(pasteId: string): Promise<SharedTeam | null> {
-    const paste = await this.pasteService.get(pasteId).catch(() => null)
+    const paste = await this.pasteService.get(pasteId)
 
     return isSharedTeam(paste) ? paste : null
   }
@@ -337,6 +338,9 @@ export class CommunityTeamsComponent {
 
     this.recordUse(team.pasteId)
     const pokemon = await this.calcPokemon(team)
+
+    if (!pokemon) return
+
     const isMobile = !this.deviceDetector.isDesktop()
 
     if (!isMobile) this.teamsService.ensureCorrectTeamCount()
@@ -349,16 +353,18 @@ export class CommunityTeamsComponent {
     return this.teams().find(team => team.id === teamId)!
   }
 
-  private async calcPokemon(team: CommunityTeamSummary) {
-    if (isSubmittedTeam(team)) {
+  private async calcPokemon(team: CommunityTeamSummary): Promise<Pokemon[] | undefined> {
+    try {
       const paste = await this.sharedTeam(team.pasteId)
 
-      return paste ? pasteCalcPokemon(paste) : []
+      if (paste) return await pasteCalcPokemon(paste)
+    } catch (error) {
+      console.error(error)
     }
 
-    const sets = await this.repository.sets(this.regulation(), [team])
+    this.snackBar.open("Could not open the paste. Try again.")
 
-    return calcTeamPokemon(team, sets[team.id] ?? [])
+    return undefined
   }
 
   async copyToOpponents(teamId: string) {
@@ -370,7 +376,11 @@ export class CommunityTeamsComponent {
     if (imported) {
       this.store.selectOpponentSource(imported.id)
     } else {
-      this.teamsService.pokemonImportedAsOpponents(await this.calcPokemon(team), team.description)
+      const pokemon = await this.calcPokemon(team)
+
+      if (!pokemon) return
+
+      this.teamsService.pokemonImportedAsOpponents(pokemon, team.description)
     }
 
     this.snackBar.open("Team added to Opponents")
@@ -558,7 +568,7 @@ export class CommunityTeamsComponent {
     this.router.navigate([], { relativeTo: this.route, queryParams: { [SUBMIT_PARAM]: "" }, queryParamsHandling: "merge" })
   }
 
-  teamSubmitted(team: SubmittedTeam) {
+  teamSubmitted(team: CommunityTeamSummary) {
     this.recentSubmissions.update(teams => [...teams, team])
     this.regulation.set(team.regulation)
     this.teamQuery.set("")
@@ -575,8 +585,8 @@ export class CommunityTeamsComponent {
     this.closeDetail()
   }
 
-  canDelete(team: Pick<CommunityTeamSummary, "source" | "pasteId">): boolean {
-    return team.source === "community" && this.communityTeams.canDelete(team.pasteId)
+  canDelete(team: Pick<CommunityTeamSummary, "pasteId">): boolean {
+    return this.communityTeams.canDelete(team.pasteId)
   }
 
   askDelete(pasteId: string) {

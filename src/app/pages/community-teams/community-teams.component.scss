@@ -513,8 +513,14 @@
 }
 
 .load-error {
-  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
   color: var(--error);
+}
+
+.load-error button {
+  flex-shrink: 0;
 }
 
 .pagination {

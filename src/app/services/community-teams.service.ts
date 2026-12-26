@@ -1,6 +1,7 @@
 import { isPlatformBrowser } from "@angular/common"
 import { inject, Injectable, PLATFORM_ID, signal } from "@angular/core"
-import { SubmittedTeam } from "@data/community-teams/community-team-data"
+import { CommunityTeamSummary } from "@data/community-teams/community-team-data"
+import { API_ORIGIN } from "@app/services/api-origin"
 import { postJson, serverReason, TooManyPastesError } from "@app/services/paste.service"
 import { SharedTeam } from "@store/paste/shared-team"
 
@@ -26,21 +27,21 @@ export class TeamSubmissionRejectedError extends Error {
 @Injectable({ providedIn: "root" })
 export class CommunityTeamsService {
   private platformId = inject(PLATFORM_ID)
+  private apiOrigin = inject(API_ORIGIN)
 
   private tokens = signal<Record<string, string>>(this.readTokens())
 
-  async submittedTeams(regulation: string): Promise<SubmittedTeam[]> {
-    try {
-      const response = await fetch(`${TEAMS_API}/index/${regulation.toLowerCase()}.json`)
+  async teams(regulation: string): Promise<CommunityTeamSummary[]> {
+    const response = await fetch(`${this.apiOrigin}${TEAMS_API}/index/${regulation.toLowerCase()}.json`)
 
-      if (!response.ok) return []
+    if (response.status === 404) return []
+    if (!response.ok) throw new Error(`Teams not loaded (${response.status})`)
 
-      const index = await response.json()
+    const index = await response.json()
 
-      return Array.isArray(index) ? index : []
-    } catch {
-      return []
-    }
+    if (!Array.isArray(index)) throw new Error("Teams not loaded (unexpected list)")
+
+    return index
   }
 
   async submit(team: TeamSubmission): Promise<string> {

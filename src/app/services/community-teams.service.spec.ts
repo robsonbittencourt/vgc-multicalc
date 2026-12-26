@@ -1,14 +1,15 @@
 import { PLATFORM_ID, provideZonelessChangeDetection } from "@angular/core"
 import { TestBed } from "@angular/core/testing"
-import { SubmittedTeam } from "@data/community-teams/community-team-data"
+import { CommunityTeamSummary } from "@data/community-teams/community-team-data"
 import { CommunityTeamsService, TeamSubmission, TeamSubmissionRejectedError } from "@app/services/community-teams.service"
+import { API_ORIGIN } from "@app/services/api-origin"
 import { TooManyPastesError } from "@app/services/paste.service"
 
 const TOKENS_KEY = "communityTeamTokens"
 
 const SUBMISSION: TeamSubmission = { kind: "team", version: 1, useSpsMode: true, showdown: "Pelipper @ Damp Rock", name: "Rain", player: "Eric Rios", handle: "Eric_Rios", event: "Recife Regional 2027" }
 
-const SUBMITTED: SubmittedTeam = {
+const TEAM: CommunityTeamSummary = {
   id: "uZ5ATN1fRy",
   pasteId: "uZ5ATN1fRy",
   description: "Rain",
@@ -16,8 +17,7 @@ const SUBMITTED: SubmittedTeam = {
   regulation: "M-C",
   date: "2026-10-12T15:22:34.523Z",
   hasSps: true,
-  members: [{ name: "Pelipper", item: "Damp Rock" }],
-  source: "community"
+  members: [{ name: "Pelipper", item: "Damp Rock" }]
 }
 
 function createService(platformId = "browser"): CommunityTeamsService {
@@ -35,29 +35,43 @@ describe("CommunityTeamsService", () => {
     vi.restoreAllMocks()
   })
 
-  describe("submittedTeams", () => {
-    it("should read the index of the regulation", async () => {
-      const fetchSpy = vi.spyOn(globalThis, "fetch").mockResolvedValue({ ok: true, json: async () => [SUBMITTED] } as Response)
+  describe("teams", () => {
+    it("should read the list of the regulation", async () => {
+      const fetchSpy = vi.spyOn(globalThis, "fetch").mockResolvedValue({ ok: true, status: 200, json: async () => [TEAM] } as Response)
 
-      const teams = await createService().submittedTeams("M-C")
+      const teams = await createService().teams("M-C")
 
-      expect(teams).toEqual([SUBMITTED])
+      expect(teams).toEqual([TEAM])
       expect(fetchSpy).toHaveBeenCalledWith("/api/teams/index/m-c.json")
     })
 
-    it("should answer no teams when the index is missing, malformed or unreachable", async () => {
+    it("should read the list from the given origin when the page is built", async () => {
+      const fetchSpy = vi.spyOn(globalThis, "fetch").mockResolvedValue({ ok: true, status: 200, json: async () => [TEAM] } as Response)
+      TestBed.configureTestingModule({ providers: [{ provide: API_ORIGIN, useValue: "https://vgcmulticalc.com" }] })
+
+      await createService("server").teams("M-D")
+
+      expect(fetchSpy).toHaveBeenCalledWith("https://vgcmulticalc.com/api/teams/index/m-d.json")
+    })
+
+    it("should answer no teams for a regulation without a list", async () => {
+      vi.spyOn(globalThis, "fetch").mockResolvedValue({ ok: false, status: 404 } as Response)
+
+      expect(await createService().teams("M-C")).toEqual([])
+    })
+
+    it("should fail when the list cannot be read, is malformed or is unreachable", async () => {
       const service = createService()
+      const fetchSpy = vi.spyOn(globalThis, "fetch")
 
-      vi.spyOn(globalThis, "fetch").mockResolvedValueOnce({ ok: false, status: 404 } as Response)
-      const missing = await service.submittedTeams("M-C")
+      fetchSpy.mockResolvedValueOnce({ ok: false, status: 503 } as Response)
+      await expect(service.teams("M-C")).rejects.toThrow("Teams not loaded (503)")
 
-      vi.spyOn(globalThis, "fetch").mockResolvedValueOnce({ ok: true, json: async () => ({ teams: [] }) } as Response)
-      const malformed = await service.submittedTeams("M-C")
+      fetchSpy.mockResolvedValueOnce({ ok: true, status: 200, json: async () => ({ teams: [] }) } as Response)
+      await expect(service.teams("M-C")).rejects.toThrow("Teams not loaded (unexpected list)")
 
-      vi.spyOn(globalThis, "fetch").mockRejectedValueOnce(new TypeError("Failed to fetch"))
-      const unreachable = await service.submittedTeams("M-C")
-
-      expect([missing, malformed, unreachable]).toEqual([[], [], []])
+      fetchSpy.mockRejectedValueOnce(new TypeError("Failed to fetch"))
+      await expect(service.teams("M-C")).rejects.toThrow("Failed to fetch")
     })
   })
 

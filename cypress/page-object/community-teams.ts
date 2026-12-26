@@ -26,6 +26,18 @@ export class CommunityTeams {
     return this
   }
 
+  loadErrorIsShown(): CommunityTeams {
+    cy.get('[data-cy="teams-load-error"]').should("be.visible")
+    cy.get('[data-cy="community-team-compact"]').should("not.exist")
+    return this
+  }
+
+  retryLoad(): CommunityTeams {
+    cy.get('[data-cy="teams-retry"]').click()
+    cy.get('[data-cy="teams-load-error"]').should("not.exist")
+    return this
+  }
+
   useDetailedView(): CommunityTeams {
     cy.get('[data-cy="teams-view-detailed"]').click({ force: true })
     return this

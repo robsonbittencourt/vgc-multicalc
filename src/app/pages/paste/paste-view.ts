@@ -57,8 +57,8 @@ function spread(sps: Stats, useSpsMode: boolean): PasteSpreadPoints[] {
   return STATS.filter(([stat]) => sps[stat] > 0).map(([stat, label]) => ({ points: useSpsMode ? sps[stat] : spToEv(sps[stat]), stat: label }))
 }
 
-export async function sharedTeamPokemon(team: SharedTeam): Promise<Pokemon[]> {
-  const { pokemon } = await parsePokepasteText(team.showdown, team.useSpsMode)
+export async function sharedTeamPokemon(team: SharedTeam, defaultItems = true): Promise<Pokemon[]> {
+  const { pokemon } = await parsePokepasteText(team.showdown, team.useSpsMode, defaultItems)
 
   if (pokemon.length === 0 || pokemon.length > MAX_TEAM_MEMBERS) throw new Error(`A paste team has 1 to ${MAX_TEAM_MEMBERS} Pokémon`)
 

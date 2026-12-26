@@ -5,7 +5,7 @@ import { InputComponent } from "@shared/input/input.component"
 import { InputAutocompleteComponent } from "@shared/input-autocomplete/input-autocomplete.component"
 import { SegmentedControlComponent, SegmentedOption } from "@shared/segmented-control/segmented-control.component"
 import { WidgetComponent } from "@shared/widget/widget.component"
-import { SubmittedTeam } from "@data/community-teams/community-team-data"
+import { CommunityTeamSummary } from "@data/community-teams/community-team-data"
 import { normalizeHandle, normalizeReplicaCode, PLACEMENT_SUGGESTIONS, submissionError, submittedTeam, teamLegalityError } from "@multicalc/community-teams"
 import { pasteCalcPokemon, teamSpecies } from "@pages/community-teams/community-team-view"
 import { CommunityTeamsService, TeamSubmissionRejectedError } from "@app/services/community-teams.service"
@@ -36,7 +36,7 @@ export class CommunityTeamSubmitComponent {
 
   events = input<string[]>([])
 
-  submitted = output<SubmittedTeam>()
+  submitted = output<CommunityTeamSummary>()
 
   readonly pointsModeOptions: SegmentedOption<boolean>[] = [
     { value: true, label: "SP", dataCy: "submit-team-points-mode-sp" },

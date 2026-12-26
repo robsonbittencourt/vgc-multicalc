@@ -1,4 +1,4 @@
-import { CommunityTeamSpecies, CommunityTeamSummary, SubmittedTeam } from "@data/community-teams/community-team-data"
+import { CommunityTeamSpecies, CommunityTeamSummary } from "@data/community-teams/community-team-data"
 import { getBaseName } from "@multicalc/model"
 
 export type CommunityTeamPlacement = "all" | "top8" | "winners"
@@ -54,8 +54,8 @@ export function matchesSearch(team: CommunityTeamSummary, query: string): boolea
   return [team.description, team.player, team.handle ?? "", team.event ?? ""].some(field => searchable(field).includes(text))
 }
 
-export function isSubmittedTeam(team: CommunityTeamSummary): team is SubmittedTeam {
-  return team.source === "community"
+export function isSubmittedTeam(team: CommunityTeamSummary): boolean {
+  return !team.origin
 }
 
 function matchesOrigin(team: CommunityTeamSummary, origin: CommunityTeamOrigin): boolean {
@@ -126,11 +126,10 @@ function uniqueEvents(teams: CommunityTeamSummary[], key: (team: CommunityTeamSu
   return [...events.values()]
 }
 
-export function mergeCommunityTeams(vgcPastesTeams: CommunityTeamSummary[], submittedTeams: SubmittedTeam[]): CommunityTeamSummary[] {
-  const teams = [...vgcPastesTeams, ...submittedTeams]
+export function sortCommunityTeams(teams: CommunityTeamSummary[]): CommunityTeamSummary[] {
   const eventDates = eventDays(teams)
 
-  return teams.sort(
+  return [...teams].sort(
     (first, second) =>
       eventWeight(first) - eventWeight(second) ||
       eventDates.get(eventGroup(second))!.localeCompare(eventDates.get(eventGroup(first))!) ||

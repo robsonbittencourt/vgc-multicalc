@@ -1,108 +1,85 @@
-import { CommunityTeamSet, CommunityTeamSpecies, SubmittedTeam, VgcPastesTeam } from "@data/community-teams/community-team-data"
-import { calcTeamPokemon, eventFilterOptions, pasteCalcPokemon, teamSpecies, toCommunityTeamView, toSubmittedTeamView } from "@pages/community-teams/community-team-view"
+import { CommunityTeamSummary } from "@data/community-teams/community-team-data"
+import { eventFilterOptions, pasteCalcPokemon, teamSpecies, toCommunityTeamView } from "@pages/community-teams/community-team-view"
 import { Pokemon, Status } from "@multicalc/model"
 import { SharedTeam } from "@store/paste/shared-team"
 import { spreadText } from "@shared/paste-card/paste-card"
 import { ENGLISH, registerUiTexts } from "@app/i18n/ui-text"
 import { UI_TEXTS as UI_ES } from "@app/i18n/es/ui"
 
-function team(members: CommunityTeamSpecies[]): VgcPastesTeam {
-  return {
-    id: "MB861",
-    description: "Takuma Yamazaki's Worlds 2026 Champion Team",
-    player: "Takuma Yamazaki",
-    handle: "natsumewato",
-    regulation: "M-B",
-    event: "Worlds 2026 San Francisco",
-    placement: "Champion",
-    date: "2026-08-31",
-    replicaCode: "A4RBRNN9YE",
-    pasteId: "Y0wdctlMvy",
-    hasSps: true,
-    setsBlock: 0,
-    members
-  }
+const TEAM: CommunityTeamSummary = {
+  id: "Y0wdctlMvy",
+  description: "Takuma Yamazaki's Worlds 2026 Champion Team",
+  player: "Takuma Yamazaki",
+  handle: "natsumewato",
+  regulation: "M-B",
+  event: "Worlds 2026 San Francisco",
+  placement: "Champion",
+  date: "2026-08-31T00:00:00.000Z",
+  replicaCode: "A4RBRNN9YE",
+  pasteId: "Y0wdctlMvy",
+  hasSps: true,
+  members: [{ name: "Incineroar", item: "Sitrus Berry" }],
+  origin: "vgcpastes"
 }
 
-const INCINEROAR_SET: CommunityTeamSet = {
-  ability: "Blaze",
-  nature: "Careful",
-  sps: { hp: 32, atk: 2, def: 16, spa: 0, spd: 16, spe: 0 },
-  moves: ["Fake Out", "Knock Off", "Parting Shot", "Protect"]
+function paste(...sets: string[]): SharedTeam {
+  return { kind: "team", version: 1, useSpsMode: true, showdown: sets.join("\n\n") }
 }
+
+const INCINEROAR = "Incineroar @ Sitrus Berry\nAbility: Blaze\nLevel: 50\nEVs: 32 HP / 2 Atk / 16 Def / 16 SpD\nCareful Nature\n- Fake Out\n- Knock Off\n- Parting Shot\n- Protect"
+const DRAGONITE = "Dragonite @ Dragoninite\nAbility: Multiscale\nModest Nature\n- Dragon Pulse"
 
 describe("toCommunityTeamView", () => {
-  it("should keep the team summary without its members", () => {
-    const view = toCommunityTeamView(team([{ name: "Incineroar", item: "Sitrus Berry" }]), [INCINEROAR_SET])
+  it("should keep the team summary without its members", async () => {
+    const view = await toCommunityTeamView(TEAM, paste(INCINEROAR))
 
-    expect(view.id).toBe("MB861")
+    expect(view.id).toBe("Y0wdctlMvy")
     expect(view.player).toBe("Takuma Yamazaki")
     expect(view.placement).toBe("Champion")
-    expect(view.pasteId).toBe("Y0wdctlMvy")
+    expect(view.origin).toBe("vgcpastes")
     expect("members" in view).toBe(false)
   })
 
-  it("should build each card from the species of the summary and the set of the paste", () => {
-    const [card] = toCommunityTeamView(team([{ name: "Incineroar", item: "Sitrus Berry" }]), [INCINEROAR_SET]).cards
+  it("should build each card from the paste", async () => {
+    const { cards } = await toCommunityTeamView(TEAM, paste(INCINEROAR, DRAGONITE))
 
-    expect(card.name).toBe("Incineroar")
-    expect(card.item).toBe("Sitrus Berry")
-    expect(card.ability).toBe("Blaze")
-    expect(card.nature).toBe("Careful")
-    expect(card.moves.map(move => move.name)).toEqual(["Fake Out", "Knock Off", "Parting Shot", "Protect"])
-    expect(spreadText(card.spread, ENGLISH)).toBe("32 HP / 2 Atk / 16 Def / 16 SpD")
+    expect(cards.map(card => card.name)).toEqual(["Incineroar", "Dragonite"])
+    expect(cards[0].item).toBe("Sitrus Berry")
+    expect(cards[0].ability).toBe("Blaze")
+    expect(cards[0].nature).toBe("Careful")
+    expect(cards[0].moves.map(move => move.name)).toEqual(["Fake Out", "Knock Off", "Parting Shot", "Protect"])
+    expect(spreadText(cards[0].spread, ENGLISH)).toBe("32\u00a0HP\u00a0/ 2\u00a0Atk\u00a0/ 16\u00a0Def\u00a0/ 16\u00a0SpD")
+    expect(cards[1].ability).toBe("Multiscale")
+    expect(cards[1].mega!.name).toBe("Dragonite-Mega")
   })
 
-  it("should show the ability of the paste on the base form of a Mega Evolution", () => {
-    const set: CommunityTeamSet = { ability: "Multiscale", nature: "Modest", moves: ["Dragon Pulse", "Heat Wave", "Extreme Speed", "Protect"] }
+  it("should show only what the paste declares", async () => {
+    const [card] = (await toCommunityTeamView(TEAM, paste("Garchomp"))).cards
 
-    const [card] = toCommunityTeamView(team([{ name: "Dragonite-Mega", item: "Dragoninite" }]), [set]).cards
-
-    expect(card.name).toBe("Dragonite")
-    expect(card.ability).toBe("Multiscale")
-    expect(card.mega!.name).toBe("Dragonite-Mega")
-  })
-
-  it("should show no nature and no spread for a set that does not declare them", () => {
-    const [card] = toCommunityTeamView(team([{ name: "Garchomp", item: "Choice Scarf" }]), [{ ability: "Rough Skin", moves: ["Earthquake", "Rock Slide"] }]).cards
-
-    expect(card.ability).toBe("Rough Skin")
+    expect(card.name).toBe("Garchomp")
+    expect(card.item).toBe("(none)")
+    expect(card.itemSprite).toBe("question")
+    expect(card.ability).toBeUndefined()
     expect(card.nature).toBeUndefined()
     expect(card.natureBoost).toBeUndefined()
     expect(card.natureDrop).toBeUndefined()
     expect(spreadText(card.spread, ENGLISH)).toBe("")
-    expect(card.moves.map(move => move.name)).toEqual(["Earthquake", "Rock Slide"])
-  })
-
-  it("should show no ability and no moves for a set that does not declare them", () => {
-    const [card] = toCommunityTeamView(team([{ name: "Incineroar" }]), [{ moves: [] }]).cards
-
-    expect(card.ability).toBeUndefined()
     expect(card.moves).toEqual([])
   })
 
-  it("should show only the species and the item for a member without a set", () => {
-    const [card] = toCommunityTeamView(team([{ name: "Garchomp", item: "Choice Scarf" }]), []).cards
+  it("should show a team without cards when its paste is gone or cannot be read", async () => {
+    const gone = await toCommunityTeamView(TEAM, null)
+    const unreadable = await toCommunityTeamView(TEAM, paste("Fakemon @ Leftovers\n- Tackle"))
 
-    expect(card.name).toBe("Garchomp")
-    expect(card.item).toBe("Choice Scarf")
-    expect(card.ability).toBeUndefined()
-    expect(card.nature).toBeUndefined()
-    expect(spreadText(card.spread, ENGLISH)).toBe("")
-    expect(card.moves).toEqual([])
-  })
-
-  it("should show no item for a member that holds nothing", () => {
-    const [card] = toCommunityTeamView(team([{ name: "Incineroar" }]), [INCINEROAR_SET]).cards
-
-    expect(card.item).toBe("(none)")
-    expect(card.itemSprite).toBe("question")
+    expect(gone.cards).toEqual([])
+    expect(gone.description).toBe("Takuma Yamazaki's Worlds 2026 Champion Team")
+    expect(unreadable.cards).toEqual([])
   })
 })
 
-describe("calcTeamPokemon", () => {
-  it("should build the Pokémon of the team with the sets of the paste", () => {
-    const [pokemon] = calcTeamPokemon(team([{ name: "Incineroar", item: "Sitrus Berry" }]), [INCINEROAR_SET])
+describe("pasteCalcPokemon", () => {
+  it("should build the Pokémon of the team with the sets of the paste", async () => {
+    const [pokemon] = await pasteCalcPokemon(paste(INCINEROAR))
 
     expect(pokemon.name).toBe("Incineroar")
     expect(pokemon.item).toBe("Sitrus Berry")
@@ -112,73 +89,24 @@ describe("calcTeamPokemon", () => {
     expect(pokemon.moveSet.moves.map(move => move.name)).toEqual(["Fake Out", "Knock Off", "Parting Shot", "Protect"])
   })
 
-  it("should import a Mega Evolution as its base form holding the Mega Stone", () => {
-    const set: CommunityTeamSet = { ability: "Multiscale", nature: "Modest", moves: ["Dragon Pulse"] }
+  it("should import a Mega Evolution as its base form holding the Mega Stone", async () => {
+    const [pokemon] = await pasteCalcPokemon(paste("Charizard-Mega-Y @ Charizardite Y\nAbility: Solar Power\nModest Nature\n- Heat Wave"))
 
-    const [pokemon] = calcTeamPokemon(team([{ name: "Dragonite-Mega", item: "Dragoninite" }]), [set])
-
-    expect(pokemon.name).toBe("Dragonite")
-    expect(pokemon.item).toBe("Dragoninite")
-    expect(pokemon.ability.name).toBe("Multiscale")
+    expect(pokemon.name).toBe("Charizard")
+    expect(pokemon.item).toBe("Charizardite Y")
+    expect(pokemon.ability.name).toBe("Solar Power")
   })
 
-  it("should build the Pokémon with the status of the orb it holds", () => {
-    const set: CommunityTeamSet = { ability: "Toxic Boost", nature: "Adamant", moves: ["Facade"] }
-
-    const [pokemon] = calcTeamPokemon(team([{ name: "Zangoose", item: "Toxic Orb" }]), [set])
+  it("should build the Pokémon with the status of the orb it holds", async () => {
+    const [pokemon] = await pasteCalcPokemon(paste("Zangoose @ Toxic Orb\nAbility: Toxic Boost\nAdamant Nature\n- Facade"))
 
     expect(pokemon.status).toBe(Status.BADLY_POISON)
   })
-})
 
-const SUBMITTED: SubmittedTeam = {
-  id: "uZ5ATN1fRy",
-  pasteId: "uZ5ATN1fRy",
-  description: "Rain",
-  player: "Eric Rios",
-  regulation: "M-C",
-  date: "2026-10-12T15:22:34.523Z",
-  hasSps: true,
-  members: [{ name: "Pelipper", item: "Damp Rock" }, { name: "Archaludon" }],
-  source: "community"
-}
+  it("should not give an item to a Pokémon that holds nothing", async () => {
+    const [pokemon] = await pasteCalcPokemon(paste("Talonflame\nAbility: Gale Wings\n- Tailwind"))
 
-const PASTE: SharedTeam = {
-  kind: "team",
-  version: 1,
-  useSpsMode: true,
-  showdown: "Pelipper @ Damp Rock\nAbility: Drizzle\nEVs: 2 HP / 32 SpA\nModest Nature\n- Hurricane\n\nDragonite @ Dragoninite\nAbility: Multiscale\n- Extreme Speed\n\nArchaludon\nAbility: Stamina\n- Electro Shot"
-}
-
-describe("toSubmittedTeamView", () => {
-  it("should build the cards of a submitted team from its paste", async () => {
-    const view = await toSubmittedTeamView(SUBMITTED, PASTE)
-
-    expect(view.id).toBe("uZ5ATN1fRy")
-    expect(view.source).toBe("community")
-    expect("members" in view).toBe(false)
-    expect(view.cards.map(card => card.name)).toEqual(["Pelipper", "Dragonite", "Archaludon"])
-    expect(view.cards[0].ability).toBe("Drizzle")
-    expect(view.cards[0].nature).toBe("Modest")
-    expect(spreadText(view.cards[0].spread, ENGLISH)).toBe("2\u00a0HP\u00a0/ 32\u00a0SpA")
-    expect(view.cards[1].mega!.name).toBe("Dragonite-Mega")
-  })
-
-  it("should show a submitted team without cards when its paste is gone", async () => {
-    const view = await toSubmittedTeamView(SUBMITTED, null)
-
-    expect(view.cards).toEqual([])
-    expect(view.description).toBe("Rain")
-  })
-})
-
-describe("pasteCalcPokemon", () => {
-  it("should build the Pokémon of a paste with Mega Evolutions in their base form", async () => {
-    const pokemon = await pasteCalcPokemon(PASTE)
-
-    expect(pokemon.map(member => member.name)).toEqual(["Pelipper", "Dragonite", "Archaludon"])
-    expect(pokemon[0].ability.name).toBe("Drizzle")
-    expect(pokemon[1].item).toBe("Dragoninite")
+    expect(pokemon.item).toBe("(none)")
   })
 })
 

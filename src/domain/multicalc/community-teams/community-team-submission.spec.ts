@@ -113,8 +113,7 @@ describe("submittedTeam", () => {
       placement: "Top 8",
       date: "2026-10-12T15:22:34.523Z",
       hasSps: true,
-      members: [{ name: "Pelipper", item: "Damp Rock" }],
-      source: "community"
+      members: [{ name: "Pelipper", item: "Damp Rock" }]
     })
   })
 

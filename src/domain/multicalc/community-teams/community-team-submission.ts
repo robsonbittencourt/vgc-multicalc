@@ -1,4 +1,4 @@
-import { CommunityTeamSpecies, SubmittedTeam } from "@data/community-teams/community-team-data"
+import { CommunityTeamSpecies, CommunityTeamSummary } from "@data/community-teams/community-team-data"
 
 export type CommunityTeamSubmissionFields = {
   name: string
@@ -71,8 +71,8 @@ export function submissionError(fields: CommunityTeamSubmissionFields, translate
   return undefined
 }
 
-export function submittedTeam(draft: SubmittedTeamDraft): SubmittedTeam {
-  const team: SubmittedTeam = {
+export function submittedTeam(draft: SubmittedTeamDraft): CommunityTeamSummary {
+  const team: CommunityTeamSummary = {
     id: draft.pasteId,
     pasteId: draft.pasteId,
     description: draft.name,
@@ -80,8 +80,7 @@ export function submittedTeam(draft: SubmittedTeamDraft): SubmittedTeam {
     regulation: draft.regulation,
     date: draft.date,
     hasSps: /^\s*EVs:/im.test(draft.showdown),
-    members: draft.members,
-    source: "community"
+    members: draft.members
   }
 
   if (draft.handle) team.handle = draft.handle

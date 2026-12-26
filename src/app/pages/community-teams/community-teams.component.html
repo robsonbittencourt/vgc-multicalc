@@ -147,7 +147,10 @@
       }
 
       @if (loadFailed()) {
-        <p class="load-error" role="alert" data-cy="teams-load-error">{{ "Could not load the teams. Check your connection and try again." | t }}</p>
+        <div class="load-error" role="alert" data-cy="teams-load-error">
+          <span>{{ "Could not load the teams. Check your connection and try again." | t }}</span>
+          <button mat-flat-button class="primary-action" type="button" (click)="retryLoad()" data-cy="teams-retry">{{ "Try again" | t }}</button>
+        </div>
       }
 
       @if (isMobile()) {
@@ -195,7 +198,7 @@
                   } @else {
                     <span class="author-name">{{ team.player }}</span>
                   }
-                  , <span data-cy="community-team-origin">{{ (team.source === "community" ? "Community" : "VGCPastes") | t }}</span>
+                  , <span data-cy="community-team-origin">{{ (team.origin === "vgcpastes" ? "VGCPastes" : "Community") | t }}</span>
                 </span>
                 @if (team.placement || cardDetails(team)) {
                   <span>
@@ -287,12 +290,12 @@
                 <a class="compact-player creator-link" [href]="'https://x.com/' + team.handle" target="_blank" (click)="$event.stopPropagation()" data-cy="community-team-creator">
                   <span class="author-name">{{ team.player }}</span>
                   <span class="author-handle">&#64;{{ team.handle }}</span>
-                  <span class="team-origin" data-cy="community-team-origin">{{ (team.source === "community" ? "Community" : "VGCPastes") | t }}</span>
+                  <span class="team-origin" data-cy="community-team-origin">{{ (team.origin === "vgcpastes" ? "VGCPastes" : "Community") | t }}</span>
                 </a>
               } @else {
                 <div class="compact-player" data-cy="community-team-creator">
                   <span class="author-name">{{ team.player }}</span>
-                  <span class="team-origin" data-cy="community-team-origin">{{ (team.source === "community" ? "Community" : "VGCPastes") | t }}</span>
+                  <span class="team-origin" data-cy="community-team-origin">{{ (team.origin === "vgcpastes" ? "VGCPastes" : "Community") | t }}</span>
                 </div>
               }
 
@@ -371,7 +374,7 @@
                 } @else {
                   <span class="author-name" data-cy="community-team-creator">{{ team.player }}</span>
                 }
-                <span class="team-origin" data-cy="community-team-origin">{{ (team.source === "community" ? "Community" : "VGCPastes") | t }}</span>
+                <span class="team-origin" data-cy="community-team-origin">{{ (team.origin === "vgcpastes" ? "VGCPastes" : "Community") | t }}</span>
                 <span class="event">
                   @if (team.placement) {
                     <strong>{{ team.placement }}</strong>,

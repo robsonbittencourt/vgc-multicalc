@@ -4,7 +4,7 @@
   "scripts": {
     "ng": "ng",
     "start": "ng serve",
-    "build": "ng build && cp dist/browser/404/index.html dist/browser/404.html && node scripts/update-sitemap.mjs",
+    "build": "ng build && cp dist/browser/404/index.html dist/browser/404.html && node scripts/update-sitemap.mjs && node scripts/check-teams-page.mjs",
     "watch": "ng build --watch --configuration development",
     "test": "ng test --watch=false --exclude='**/*.performance.spec.ts'",
     "test-domain": "ng run vgc-multicalc:test-domain --watch=false",

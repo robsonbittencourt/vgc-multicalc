@@ -82,6 +82,7 @@ scripts/aws/deploy-site.sh dev
 ```
 
 - Build with `npm run build`, not `ng build`: the npm script also produces the `404.html` the deploy requires.
+- The build downloads the team lists for the prerendered Teams page from the live site and fails when they are missing, so the lists must be published before the build. Set `API_ORIGIN` to read them from another environment.
 - The deploy scripts have no default target and stop when a variable is missing. For production, use the outputs of `infra/site` or the repository variables (`gh variable list`).
 
 ## Recreating the dev distribution

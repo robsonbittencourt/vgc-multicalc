@@ -68,6 +68,18 @@ describe("Community teams list", () => {
   })
 })
 
+describe("Teams that could not be loaded", () => {
+  it("Should show the error and list the teams after trying again", () => {
+    const state = fakeCommunityTeamsBackend({ mostViewed: [], offline: true })
+    header.openTeams()
+
+    teams.loadErrorIsShown()
+    cy.then(() => (state.offline = false))
+
+    teams.retryLoad().compactRowsExist()
+  })
+})
+
 describe("Recent events", () => {
   beforeEach(() => {
     fakeCommunityTeamsBackend()
