@@ -48,6 +48,10 @@
   margin-bottom: var(--space-lg);
 }
 
+.note a {
+  color: inherit;
+}
+
 @media only screen and (max-width: 1279px) {
   .note {
     margin-bottom: -1em;

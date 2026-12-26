@@ -103,7 +103,8 @@
       }
 
       <div class="note">
-        <p>{{ "These statistics are based on {name} usage in the Pokémon Showdown Bo3 ladder across all ratings during {date}." | t: { name: name, date: referenceDate() ?? "" } }}</p>
+        <p>{{ "These statistics are based on {name} usage in tournaments and on the official ladder, updated on {date}." | t: { name: name, date: referenceDate() ?? "" } }}</p>
+        <p>{{ "Ladder data from" | t }} <a data-cy="speed-insights-ladder-source" href="https://championsbattledata.com" target="_blank" rel="noopener">Battle Data API</a></p>
       </div>
     } @else if (hasSelection()) {
       <p>{{ "{name} doesn't have enough data in this Regulation to extract insights." | t: { name: (pokemonName() | localizeName: "pokemonDisplay") } }}</p>

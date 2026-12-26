@@ -38,6 +38,7 @@ export const UI_TEXTS: Record<string, string> = {
   "Pokémon specific items": "Objets propres à un Pokémon",
   "Useless items": "Objets sans effet",
   "This Pokémon": "Ce Pokémon",
+  "Ladder data from": "Données du ladder :",
   "Low usage": "Peu utilisés",
   Regular: "Autres",
   "(none)": "(aucun)",
@@ -512,8 +513,7 @@ export const UI_TEXTS: Record<string, string> = {
   "The calc could not read this paste.": "Le calculateur n’a pas pu lire ce paste.",
   "The replica code has 10 letters and numbers.": "L’ID d’équipe comporte 10 lettres et chiffres.",
   Themes: "Thèmes",
-  "These statistics are based on {name} usage in the Pokémon Showdown Bo3 ladder across all ratings during {date}.":
-    "Ces statistiques reposent sur l’utilisation de {name} sur le ladder Bo3 de Pokémon Showdown, tous classements confondus, en {date}.",
+  "These statistics are based on {name} usage in tournaments and on the official ladder, updated on {date}.": "Ces statistiques reposent sur l’utilisation de {name} en tournoi et sur le ladder officiel, mises à jour le {date}.",
   "This Pokémon has not been released in the main games yet. Its data is not accurate and calculations may change.": "Ce Pokémon n’est pas encore sorti dans les jeux principaux. Ses données ne sont pas exactes et les calculs peuvent changer.",
   "This Pokémon is using an item already used by another Pokémon": "Ce Pokémon utilise un objet déjà utilisé par un autre Pokémon",
   "This is the <b>most common</b> Speed.": "C’est la Vitesse <b>la plus courante</b>.",
