@@ -1,6 +1,6 @@
 import { CalcState } from "@store/calc-store"
 import { buildState } from "./user-data-mapper"
-import { readCustomSets, readGameData, readUserData } from "./user-data-storage"
+import { defaultBoxes, readActiveBox, readBoxes, readCustomSets, readGameData, readUserData } from "./user-data-storage"
 import { fixInvalidPokemon } from "./migrate-user-data"
 import { Status } from "@multicalc/model"
 import { uuid } from "@multicalc/utils"
@@ -15,7 +15,7 @@ export function initialCalcState(): CalcState {
   const useSpsMode = readUserData()?.useSpsMode ?? true
   const customSetsState = readCustomSets()
   const base = gameData?.leftPokemon ? { ...defaults, ...buildState(gameData), useSpsMode } : { ...defaults, useSpsMode }
-  return { ...base, customSetsState, activeSetId: null, activeSetPokemonId: null, activeSetDirty: false, isEditingCustomSet: false }
+  return { ...base, customSetsState, boxesState: readBoxes(), activeBox: readActiveBox(), activeSetId: null, activeSetPokemonId: null, activeSetDirty: false, isEditingCustomSet: false }
 }
 
 export function defaultState() {
@@ -417,6 +417,8 @@ export function defaultState() {
     manyVsTeamRollLevel: "high",
     useSpsMode: true,
     customSetsState: [],
+    boxesState: defaultBoxes(),
+    activeBox: 0,
     activeSetId: null,
     activeSetPokemonId: null,
     activeSetDirty: false,

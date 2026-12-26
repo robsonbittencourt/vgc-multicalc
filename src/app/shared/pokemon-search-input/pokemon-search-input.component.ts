@@ -14,6 +14,7 @@ export class PokemonSearchInputComponent {
   value = input.required<string>()
   ariaLabel = input.required<string>()
   dataCy = input.required<string>()
+  placeholder = input("")
   searching = input(false)
   fitContent = input(false)
 

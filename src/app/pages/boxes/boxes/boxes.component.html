@@ -1,6 +1,46 @@
 <app-boxes-teams />
 
 <div class="right-column">
-  <app-team [pokemonId]="pokemonId()" (teamMemberSelected)="boxes.selectSet(null)" (boxSetDuplicated)="boxes.duplicateSet($event)" (boxSetDeleted)="boxes.deleteSet($event)" />
-  <app-pokemon-boxes />
+  <div class="droppable">
+    <app-team
+      [pokemonId]="pokemonId()"
+      [copyDestination]="boxes.destinationBox().name"
+      [isOverCopyDestination]="isOverBox()"
+      (memberDragStarted)="boxes.draggedMember.set($event)"
+      (memberDragEnded)="boxes.draggedMember.set(null)"
+      (copyRequested)="boxes.copyToBox($event)"
+      (teamMemberSelected)="boxes.selectSet(null)"
+      (boxSetDuplicated)="boxes.duplicateSet($event)"
+      (boxSetReleased)="boxes.release($event)" />
+
+    @if (draggedPokemon(); as pokemon) {
+      <div
+        class="drop-area"
+        [class.available]="!store.team().isFull()"
+        [class.over]="isOverBuild()"
+        (dragenter)="isOverBuild.set(true)"
+        (dragover)="dragOverBuild($event)"
+        (dragleave)="isOverBuild.set(false)"
+        (drop)="dropOnBuild($event)"
+        data-cy="build-drop-area">
+        @if (isOverBuild()) {
+          @if (!store.team().isFull()) {
+            <app-box-sprite [name]="pokemon.name" [item]="pokemon.item" />
+          }
+          <span>{{ (store.team().isFull() ? "{destination} is full" : "Copy to {destination}") | t: { destination: boxes.teamName() } }}</span>
+        }
+      </div>
+    }
+  </div>
+  <div class="droppable" (mouseenter)="isOverBox.set(true)" (mouseleave)="isOverBox.set(false)">
+    <app-pokemon-boxes [isOver]="isOverBox()" />
+
+    @if (boxes.draggedMember()) {
+      <div class="box-frame" [class.over]="isOverBox()" data-cy="box-drop-area">
+        @if (isOverBox()) {
+          <span>{{ "Copy to {destination}" | t: { destination: boxes.copyTarget().name } }}</span>
+        }
+      </div>
+    }
+  </div>
 </div>

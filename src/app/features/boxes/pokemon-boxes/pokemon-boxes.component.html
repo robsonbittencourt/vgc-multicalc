@@ -1,0 +1,133 @@
+<app-widget title="Boxes" data-cy="pokemon-boxes">
+  <div class="toolbar">
+    <app-pokemon-search-input
+      class="search"
+      dataCy="boxes-search"
+      [value]="boxes.query()"
+      [ariaLabel]="'Search' | t"
+      [placeholder]="'Pokémon, type, move, ability, item' | t"
+      [searching]="true"
+      (valueChanged)="search($event)"
+      (keydown)="onKeydown($event)" />
+
+    @if (!picking()) {
+      <div class="box-actions" [class.unavailable]="boxes.isFiltering()">
+        @if (confirmingDelete()) {
+          <span class="filter-label">{{ "Delete {box} and its {count} Pokémon?" | t: { box: activeBox().name, count: activeBox().filled.length } }}</span>
+          <button mat-flat-button class="warn" (click)="boxes.deleteActiveBox()" data-cy="confirm-delete-box">{{ "Delete" | t }}</button>
+          <button mat-flat-button (click)="confirmingDelete.set(false)" data-cy="cancel-delete-box">{{ "Cancel" | t }}</button>
+        } @else {
+          <app-input leftLabel label="Name" [maxLength]="20" [value]="typedBoxName() ?? activeBox().name" (valueChange)="renameBox($event)" (lostFocus)="typedBoxName.set(null)" data-cy="box-name" />
+          <button mat-flat-button class="warn" (click)="deleteBox()" data-cy="delete-box">{{ "Delete Box" | t }}</button>
+        }
+      </div>
+    }
+  </div>
+
+  @if (boxes.suggestions().length) {
+    <div class="suggestions" data-cy="boxes-search-suggestions">
+      @for (suggestion of boxes.suggestions(); track suggestion.kind + suggestion.value) {
+        <button type="button" class="suggestion" [class.marked]="highlighted() === $index" (mousedown)="$event.preventDefault()" (click)="choose(suggestion)">
+          {{ suggestion.kind | t }} <span class="suggestion-label">{{ suggestion.label }}</span>
+        </button>
+      }
+    </div>
+  }
+
+  @if (boxes.filters().length) {
+    <div class="filters-bar">
+      <span class="filter-label">{{ "Filters:" | t }}</span>
+      @for (filter of boxes.filters(); track filter.kind + filter.value) {
+        <div class="filter-tag">
+          <span>{{ filter.kind | t }}: {{ boxes.label(filter) }}</span>
+          <span class="remove-filter" (mousedown)="$event.preventDefault()" (click)="boxes.toggleFilter(filter)">×</span>
+        </div>
+      }
+    </div>
+  }
+
+  <div class="tabs">
+    @for (box of boxes.boxes(); track box.index) {
+      <div
+        role="button"
+        tabindex="0"
+        class="tab"
+        [class.active]="!boxes.isFiltering() && boxes.activeBox() === box.index"
+        [class.drop-target]="(boxes.dragged() && dropTarget() === 'tab-' + box.index) || (boxes.hovered()?.box === box.index && boxes.hovered()?.index === undefined)"
+        [class.dragged]="draggedBox() === box.index"
+        [class.drop-before]="dropTarget() === 'tab-' + box.index && draggedBox() !== null && draggedBox()! > box.index"
+        [class.drop-after]="dropTarget() === 'tab-' + box.index && draggedBox() !== null && draggedBox()! < box.index"
+        [draggable]="!picking()"
+        (dragstart)="dragBox($event, box.index)"
+        (dragend)="endBoxDrag()"
+        (keydown.enter)="boxes.openBox(box.index)"
+        (keydown.space)="$event.preventDefault(); boxes.openBox(box.index)"
+        (mouseenter)="hoverTab(box.index)"
+        (mouseleave)="boxes.hovered.set(undefined)"
+        (click)="boxes.openBox(box.index)"
+        (dragover)="dragOverTab($event, box.index)"
+        (dragleave)="dropTarget.set(null)"
+        (drop)="dropOnTab($event, box.index)">
+        {{ box.name }}
+        {{ boxes.isFiltering() ? box.matches.length : box.filled.length + "/" + boxSize }}
+      </div>
+    }
+    @if (!picking()) {
+      <button class="tab" (click)="boxes.addBox()" [attr.aria-label]="'Create Box' | t">+</button>
+    }
+  </div>
+
+  <div class="box" [class.picking]="picking()" [class.dragging]="boxes.dragged() || boxes.draggedMember()" (keydown)="onBoxKeydown($event)">
+    @if (boxes.isFiltering()) {
+      @for (box of boxesWithMatches(); track box.index) {
+        <label class="box-name">{{ box.name }}</label>
+        <div class="grid">
+          @for (entry of box.matches; track entry.id) {
+            <ng-container *ngTemplateOutlet="cell; context: { $implicit: entry }" />
+          }
+        </div>
+      } @empty {
+        <p class="empty-message">{{ "No Pokémon found" | t }}</p>
+      }
+    } @else {
+      <div class="grid">
+        @for (entry of shownEntries(); track $index) {
+          @if (entry) {
+            <ng-container *ngTemplateOutlet="cell; context: { $implicit: entry }" />
+          } @else {
+            <div
+              class="cell empty"
+              [class.drop-target]="(boxes.dragged() && dropTarget() === 'slot-' + $index) || isCopySlot($index)"
+              (mouseenter)="hoverSlot($index)"
+              (mouseleave)="boxes.hovered.set(undefined)"
+              (dragover)="dragOverSlot($event, $index)"
+              (dragleave)="dropTarget.set(null)"
+              (drop)="drop($event, boxes.activeBox(), $index)"></div>
+          }
+        } @empty {
+          <p class="empty-message">{{ "No Pokémon found" | t }}</p>
+        }
+      </div>
+    }
+  </div>
+</app-widget>
+
+<ng-template #cell let-entry>
+  <div
+    class="cell"
+    [class.selected]="boxes.selectedSetId() === entry.id"
+    [attr.tabindex]="boxes.selectedSetId() === entry.id ? 0 : -1"
+    [attr.data-set-id]="entry.id"
+    [draggable]="!picking()"
+    [title]="entry.setName ?? ''"
+    (dragstart)="drag($event, entry)"
+    (click)="onEntryClick(entry)"
+    (dblclick)="onEntryDoubleClick(entry)"
+    data-cy="box-pokemon">
+    <app-box-sprite [name]="entry.name" [item]="entry.item" />
+    <span class="pokemon-name">{{ entry.name | localizeName: "pokemon" }}</span>
+    @if (entry.setName) {
+      <span class="set-name">{{ entry.setName }}</span>
+    }
+  </div>
+</ng-template>

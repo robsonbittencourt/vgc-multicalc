@@ -5,7 +5,7 @@ import { FilterableTableComponent } from "@features/pokemon-build/tables/filtera
 import { ColumnConfig, TableData } from "@features/pokemon-build/tables/filterable-table/filtered-table-types"
 import { PokemonSpriteComponent } from "@features/pokemon-sprite/pokemon-sprite.component"
 import { PokemonDetail, pokemonTableData } from "@features/pokemon-build/tables/pokemon-table/pokemon-table-data"
-import { hasExactName, matchesSearchFilters, PokemonSearchFilter, searchFilterLabel, searchSuggestions } from "@features/pokemon-build/tables/pokemon-table/pokemon-search"
+import { hasExactName, matchesSearchFilters, PokemonSearchFilter, searchFilterLabel, searchOptions, searchSuggestions } from "@features/pokemon-build/tables/pokemon-table/pokemon-search"
 import { PokemonTypes, Stats } from "@multicalc/types"
 import { evToSp } from "@multicalc/utils"
 import { FeatureFlagsStore } from "@store/feature-flags-store"
@@ -16,6 +16,8 @@ import { ActionSheetItemComponent } from "@shared/action-sheet/action-sheet-item
 import { LocalizeNamePipe } from "@shared/localize/localize-name.pipe"
 import { TranslatePipe } from "@shared/localize/translate.pipe"
 import { uiText } from "@app/i18n/ui-text"
+
+const SUGGESTION_LIMITS = { total: 8, perKind: 8 }
 
 @Component({
   selector: "app-pokemon-table",
@@ -54,12 +56,22 @@ export class PokemonTableComponent {
 
   searchFilterLabels = computed(() => this.searchFilters().map(filter => `${uiText(filter.kind, this.languageStore.language())}: ${searchFilterLabel(filter, this.languageStore.language())}`))
 
+  private roster = computed(() => pokemonTableData(this.featureFlags.allowAllPokes(), this.languageStore.language()).flatMap(group => group.data.map(pokemon => pokemon.name)))
+
+  private searchOptions = computed(() => searchOptions(this.roster(), this.languageStore.language()))
+
+  private presentOptions = computed(() => {
+    const names = this.roster().filter(name => matchesSearchFilters(name, this.searchFilters()))
+
+    return new Set(searchOptions(names, this.languageStore.language()).map(option => option.kind + option.value))
+  })
+
   suggestions = computed(() => {
     if (this.dataFilter() === "") return []
 
-    const names = this.pokemonData().flatMap(group => group.data.map(pokemon => pokemon.name))
+    const options = this.searchOptions().filter(option => !this.searchFilters().some(filter => filter.kind === option.kind && filter.value === option.value))
 
-    return searchSuggestions(names, this.dataFilter(), this.searchFilters(), this.languageStore.language())
+    return searchSuggestions(options, this.dataFilter(), option => this.presentOptions().has(option.kind + option.value), SUGGESTION_LIMITS)
   })
 
   private exactSuggestion = computed(() => {
@@ -248,7 +260,7 @@ export class PokemonTableComponent {
   })
 
   private hasActiveSetForSlot(): boolean {
-    return !!this.store.activeSetId() && this.store.activeSetPokemonId() === this.pokemonId()
+    return this.isMobile() && !!this.store.activeSetId() && this.store.activeSetPokemonId() === this.pokemonId()
   }
 
   pokemonData = computed(() => this.buildGroupedPokemonData() as TableData<PokemonDetail>[])
@@ -284,14 +296,14 @@ export class PokemonTableComponent {
   ]
 
   buildGroupedPokemonData(): TableData<PokemonDetail & { subRows?: CustomSet[] }>[] {
-    const customSetsByPokemon = this.store.customSetsByPokemon()
+    const customSetsByPokemon = this.isMobile() ? this.store.customSetsByPokemon() : undefined
 
     return pokemonTableData(this.featureFlags.allowAllPokes(), this.languageStore.language()).map(group => ({
       group: group.group,
       data: group.data
         .filter(pokemon => matchesSearchFilters(pokemon.name, this.searchFilters()))
         .map(pokemon => {
-          const subRows = customSetsByPokemon.get(pokemon.name)
+          const subRows = customSetsByPokemon?.get(pokemon.name)
 
           return { ...pokemon, ...(subRows ? { subRows } : {}) }
         })

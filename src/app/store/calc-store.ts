@@ -1,11 +1,11 @@
 import { computed, effect, inject, Injectable, signal } from "@angular/core"
 import { getMoveset, MOVESETS } from "@data/moveset-data"
-import { CustomSet } from "./custom-set"
+import { BoxState, CustomSet } from "./custom-set"
 import { initialCalcState } from "./utils/initial-calc-state"
 import { pokemonToState, stateToPokemon, stateToTargets, stateToTeam, stateToTeams, targetToState, teamToState } from "./utils/state-mapper"
 import { AddedTypeOffer, multiCalcAddedTypeOffers, sameAddedTypeOffers, simpleCalcAddedTypeOffers } from "./utils/added-types"
 import { buildUserData } from "./utils/user-data-mapper"
-import { readGameData, writeCustomSets, writeGameData, writeTopLevel } from "./utils/user-data-storage"
+import { readGameData, writeBoxes, writeCustomSets, writeGameData, writeTopLevel } from "./utils/user-data-storage"
 import { spToEv, uuid } from "@multicalc/utils"
 import { MovePosition, Pokemon, seedBoostedStat, Status, statusAfterItemChange, Target, Team, withOrbStatus } from "@multicalc/model"
 import { Regulation, Stats, Terrain } from "@multicalc/types"
@@ -103,6 +103,8 @@ export type CalcState = {
   manyVsTeamRollLevel: string
   useSpsMode: boolean
   customSetsState: CustomSet[]
+  boxesState: BoxState[]
+  activeBox: number
   activeSetId: string | null
   activeSetPokemonId: string | null
   activeSetDirty: boolean
@@ -148,6 +150,12 @@ export class CalcStore extends signalStore(
       effect(() => {
         if (store.updateLocalStorage()) {
           writeCustomSets(store.customSetsState())
+        }
+      })
+
+      effect(() => {
+        if (store.updateLocalStorage()) {
+          writeBoxes(store.boxesState(), store.activeBox())
         }
       })
     }
@@ -341,6 +349,14 @@ export class CalcStore extends signalStore(
     patchState(this, current => ({ customSetsState: [...current.customSetsState, newSet] }))
 
     return newSet.id
+  }
+
+  updateBoxes(boxesState: BoxState[]) {
+    patchState(this, () => ({ boxesState }))
+  }
+
+  openBox(activeBox: number) {
+    patchState(this, () => ({ activeBox }))
   }
 
   arrangeBoxes(positions: ReadonlyMap<string, number>) {

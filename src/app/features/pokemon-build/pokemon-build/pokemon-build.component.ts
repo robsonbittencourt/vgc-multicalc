@@ -1,6 +1,6 @@
-import { LowerCasePipe, NgClass, NgStyle } from "@angular/common"
+import { DOCUMENT, LowerCasePipe, NgClass, NgStyle } from "@angular/common"
 import { spsToEvs } from "@multicalc/utils"
-import { ChangeDetectorRef, Component, computed, effect, inject, input, model, output, signal, viewChild } from "@angular/core"
+import { ChangeDetectorRef, Component, computed, DestroyRef, effect, ElementRef, inject, input, model, output, signal, viewChild } from "@angular/core"
 import { FormsModule } from "@angular/forms"
 import { MatButton } from "@angular/material/button"
 import { MatCheckbox } from "@angular/material/checkbox"
@@ -10,7 +10,6 @@ import { InputComponent } from "@shared/input/input.component"
 import { CalcStore, CombinedAttacker } from "@store/calc-store"
 import { localizedName } from "@data/i18n/localized-names"
 import { pokemonInputLabel } from "@store/utils/select-pokemon-label"
-import { CustomSet } from "@store/custom-set"
 import { FieldStore } from "@store/field-store"
 import { StageSelectComponent } from "@shared/stage-select/stage-select.component"
 import { MenuStore } from "@store/menu-store"
@@ -104,7 +103,6 @@ export class PokemonBuildComponent {
   optimizationDiscarded = output<void>()
   optimizerSuccessChance = model(GUARANTEED_SUCCESS)
   pokemonAdded = output<string>()
-  customSetAdded = output<CustomSet>()
 
   store = inject(CalcStore)
   fieldStore = inject(FieldStore)
@@ -112,6 +110,10 @@ export class PokemonBuildComponent {
   megaStoneService = inject(MegaStoneService)
   spriteService = inject(SpriteService)
   changeDetector = inject(ChangeDetectorRef)
+
+  private document = inject(DOCUMENT)
+  private host = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement
+  private pressedOutsideTable = false
 
   readonly pointsModeOptions: SegmentedOption<boolean>[] = [
     { value: true, label: "SP", dataCy: "points-mode-sp" },
@@ -275,6 +277,8 @@ export class PokemonBuildComponent {
       this.shouldAnimate.set(true)
     })
 
+    this.closeTableOnOutsideClick()
+
     effect(() => {
       if (!this.showMovesTable() && !this.showAbilitiesTable() && !this.showItemsTable() && !this.showPokemonTable()) {
         this.activeTable.set("evs")
@@ -299,16 +303,34 @@ export class PokemonBuildComponent {
     })
   }
 
+  private closeTableOnOutsideClick() {
+    const onPress = (event: Event) => {
+      this.pressedOutsideTable = this.activeTable() !== "evs" && !this.isInsideSelect(event.target as Element)
+    }
+
+    const onClick = () => {
+      if (!this.pressedOutsideTable) return
+
+      this.pressedOutsideTable = false
+      this.showDefaultView()
+    }
+
+    this.document.addEventListener("mousedown", onPress, true)
+    this.document.addEventListener("click", onClick, true)
+
+    inject(DestroyRef).onDestroy(() => {
+      this.document.removeEventListener("mousedown", onPress, true)
+      this.document.removeEventListener("click", onClick, true)
+    })
+  }
+
+  private isInsideSelect(target: Element): boolean {
+    return this.host.contains(target) && target.closest("app-input, .build-body") !== null
+  }
+
   focusPokemonSelector() {
     this.pokemonHasFocus.set(true)
     this.pokemonInput()?.focus()
-  }
-
-  openPokemonTable() {
-    this.removeFocusFromAllFields()
-    this.pokemonHasFocus.set(true)
-    this.activeTable.set("pokemon")
-    this.selected.emit()
   }
 
   scrollToPokemonSelector() {
@@ -460,22 +482,6 @@ export class PokemonBuildComponent {
 
     this.showDefaultView()
     this.pokemonInput()?.blur()
-  }
-
-  customSetSelected(set: CustomSet) {
-    this.pokemonDataFilter.set("")
-
-    if (this.isAddMode()) {
-      this.customSetAdded.emit(set)
-    }
-
-    this.showDefaultView()
-    this.pokemonInput()?.blur()
-  }
-
-  onCustomSetEditRequested(set: CustomSet) {
-    this.store.enterCustomSetEditMode(this.editingId(), set.id)
-    this.showDefaultView()
   }
 
   pokemonSelectorOnClick() {

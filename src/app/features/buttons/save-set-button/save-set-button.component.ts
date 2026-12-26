@@ -38,7 +38,7 @@ export class SaveSetButtonComponent {
     if (!p) return null
 
     const sets = this.store.customSetsByPokemon().get(p.name) ?? []
-    return sets.find(s => setsMatch(s.state, p)) ?? null
+    return sets.find(s => s.id === p.id) ?? sets.find(s => setsMatch(s.state, p)) ?? null
   })
 
   savedSetName = computed(() => {

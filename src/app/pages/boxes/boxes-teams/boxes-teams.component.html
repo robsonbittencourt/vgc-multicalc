@@ -16,16 +16,21 @@
     <button mat-flat-button class="warn" (click)="deleteTeam()">{{ "Delete" | t }}</button>
   </div>
 
-  <div class="teams" [class.dragging]="boxes.dragged()">
+  <div class="teams">
     @for (team of teams(); track team.id) {
       <div
+        #teamCard
         class="team"
         [class.active]="team.active"
-        [class.drop-target]="boxes.dragged() && dropTarget() === team.id"
         [class.dragged]="draggedTeamIndex() === $index"
         [class.drop-before]="dropTarget() === team.id && draggedTeamIndex() !== null && draggedTeamIndex()! > $index"
         [class.drop-after]="dropTarget() === team.id && draggedTeamIndex() !== null && draggedTeamIndex()! < $index"
+        [attr.tabindex]="team.active ? 0 : -1"
         draggable="true"
+        (keydown.arrowup)="moveSelection($event, $index - 1)"
+        (keydown.arrowdown)="moveSelection($event, $index + 1)"
+        (keydown.delete)="deleteWithKeyboard($event)"
+        (keydown.backspace)="deleteWithKeyboard($event)"
         (dragstart)="dragTeam($event, $index)"
         (dragend)="endTeamDrag()"
         (click)="boxes.selectTeam(team.id)"
@@ -36,20 +41,11 @@
         <label class="team-name">{{ team.name | teamName }}</label>
         <div class="slots">
           @for (slot of team.slots; track $index) {
-            @if (slot) {
-              <div
-                class="slot"
-                [class.selected]="slot.selected"
-                [class.dimmed]="slot.dimmed"
-                draggable="true"
-                (dragstart)="drag($event, team.id, slot.id, $index)"
-                (drop)="drop($event, team.id, $index)"
-                (click)="$event.stopPropagation(); boxes.selectTeam(team.id, slot.id)">
+            <div class="slot" [class.dimmed]="slot?.dimmed">
+              @if (slot) {
                 <app-box-sprite [name]="slot.name" [item]="slot.item" />
-              </div>
-            } @else {
-              <div class="slot empty"></div>
-            }
+              }
+            </div>
           }
         </div>
       </div>

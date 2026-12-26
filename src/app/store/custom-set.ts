@@ -1,5 +1,10 @@
 import type { PokemonState } from "./calc-store"
 
+export type BoxState = {
+  number: number
+  name: string
+}
+
 export type CustomSet = {
   id: string
   setName: string
