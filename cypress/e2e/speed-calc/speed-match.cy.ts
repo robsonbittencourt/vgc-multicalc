@@ -19,7 +19,7 @@ describe("Matching a tier", () => {
 
     team.importPokemon(poke["porygon2"])
     team.selectPokemon("Ting-Lu")
-    speedCalc.filter("Reg M-C")
+    speedCalc.filter("Reg M-D")
     speedCalc.topUsage("60")
 
     speedCalc.scaleSettles()
@@ -46,7 +46,7 @@ describe("Matching a tier", () => {
     team.importPokemon(poke["ting-lu"])
     team.importPokemon(poke["porygon2"])
     team.selectPokemon("Ting-Lu")
-    speedCalc.filter("Reg M-C")
+    speedCalc.filter("Reg M-D")
     speedCalc.topUsage("60")
 
     speedCalc.scaleSettles()
@@ -96,7 +96,7 @@ describe("Matching a tier", () => {
 
     team.importPokemon(poke["porygon2"])
     team.selectPokemon("Ting-Lu")
-    speedCalc.filter("Reg M-C")
+    speedCalc.filter("Reg M-D")
     speedCalc.topUsage("60")
 
     speedCalc.scaleSettles()
@@ -111,7 +111,7 @@ describe("Matching a tier", () => {
     team.importPokemon(poke["ting-lu"])
     team.importPokemon(poke["porygon2"])
     team.selectPokemon("Ting-Lu")
-    speedCalc.filter("Reg M-C")
+    speedCalc.filter("Reg M-D")
     speedCalc.topUsage("60")
 
     speedCalc.scaleSettles()

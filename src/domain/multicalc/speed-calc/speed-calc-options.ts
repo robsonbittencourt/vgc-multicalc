@@ -1,4 +1,4 @@
-import { MOVESETS, Moveset } from "@data/moveset-data"
+import { currentMovesets, Moveset } from "@data/moveset-data"
 import { SpeedCalcMode } from "@multicalc/speed-calc/speed-calc-mode"
 import { Regulation } from "@multicalc/types"
 
@@ -36,7 +36,7 @@ export class SpeedCalcOptions {
   ) {
     this._topUsage = options.topUsage ?? "All"
     this.filterType = options.filterType ?? "regulation"
-    this.regulation = options.regulation ?? "MC"
+    this.regulation = options.regulation ?? "MD"
     this.teamId = options.teamId ?? ""
     this.showMyTeam = options.showMyTeam ?? false
     this.targetName = options.targetName ?? ""
@@ -45,7 +45,7 @@ export class SpeedCalcOptions {
     this.choiceScarfActive = options.choiceScarfActive ?? false
     this.speedDropActive = options.speedDropActive ?? false
     this.speedModifier = options.speedModifier ?? 0
-    this.setdex = options.setdex ?? MOVESETS
+    this.setdex = options.setdex ?? currentMovesets()
   }
 
   get topUsage(): number {

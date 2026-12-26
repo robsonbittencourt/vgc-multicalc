@@ -1,3 +1,4 @@
+import { getMoveset } from "@data/moveset-data"
 import { registerUiTexts, translateTo } from "@app/i18n/ui-text"
 import { UI_TEXTS as UI_ES } from "@app/i18n/es/ui"
 import { UI_TEXTS as UI_FR } from "@app/i18n/fr/ui"
@@ -18,7 +19,7 @@ describe("buildSharedTeamFromText", () => {
   it("should give a Pokémon without an item its default item", async () => {
     const team = await buildSharedTeamFromText("", "Archaludon\nAbility: Stamina\n- Electro Shot", options)
 
-    expect(team.showdown.split("\n")[0]).toBe("Archaludon @ Leftovers")
+    expect(team.showdown.split("\n")[0]).toBe(`Archaludon @ ${getMoveset("Archaludon")!.items[0]}`)
   })
 
   it("should keep a Pokémon without an item when the default items are off", async () => {

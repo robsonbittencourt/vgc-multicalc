@@ -1,7 +1,6 @@
 import { pokemonByRegulation } from "@pokemon-repository"
 import { SpeedData } from "@data/speed-data"
-import { SPEED_STATISTICS_REG_MC } from "@data/speed-statistics-reg-mc"
-import { topUsageByRegulation } from "@data/top-usage-regulation"
+import { currentMeta, Meta, speedStatisticsOf, topUsageOf } from "@data/meta"
 import { Ability } from "@multicalc/model/ability"
 import { Field } from "@multicalc/model/field"
 import { isMega } from "@multicalc/model/mega-stone"
@@ -37,7 +36,7 @@ export interface SpeedTeamPokemon {
 export class SpeedCalc {
   private metaPokemonCache?: { options: SpeedCalcOptions; pokemon: Pokemon[] }
 
-  constructor(private readonly statisticsByRegulation: Record<string, Record<string, SpeedData>> = { MC: SPEED_STATISTICS_REG_MC }) {}
+  constructor(private readonly meta: () => Meta = currentMeta) {}
 
   orderedPokemon(pokemon: Pokemon, field: Field, pokemonEachSide: number, teamPokemon: SpeedTeamPokemon, options: SpeedCalcOptions = new SpeedCalcOptions(), opponentsNoPaddingThreshold = 0): SpeedDefinition[] {
     let speedDefinitions: SpeedDefinition[] = [this.buildActual(pokemon, field, options), ...this.loadMyTeam(teamPokemon.myTeam, options, field), ...this.loadSpeedMeta(teamPokemon, options, field)]
@@ -334,15 +333,15 @@ export class SpeedCalc {
   }
 
   retrieveSpeedStatistics(pokemonName: string, regulation: Regulation): SpeedData | undefined {
-    return this.statisticsByRegulation[regulation]?.[pokemonName]
+    return speedStatisticsOf(this.meta(), regulation)[pokemonName]
   }
 
   hasStatisticsForRegulation(regulation: Regulation): boolean {
-    return Object.values(this.statisticsByRegulation[regulation] ?? {}).some(data => data.statistics.length > 0)
+    return Object.values(speedStatisticsOf(this.meta(), regulation)).some(data => data.statistics.length > 0)
   }
 
   hasUsageDataForRegulation(regulation: Regulation): boolean {
-    return (topUsageByRegulation[regulation] ?? []).length > 0
+    return topUsageOf(this.meta(), regulation).length > 0
   }
 
   private isTrickRoomPokemon(pokemon: Pokemon): boolean {

@@ -15,7 +15,7 @@ describe("Selecting a Pokémon on the scale", () => {
 
     team.importPokemon(poke["incineroar"])
 
-    speedCalc.filter("Reg M-C")
+    speedCalc.filter("Reg M-D")
     speedCalc.topUsage("100")
     speedCalc.scaleSettles()
   })

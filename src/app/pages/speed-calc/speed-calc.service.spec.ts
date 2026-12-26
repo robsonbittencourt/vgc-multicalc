@@ -21,15 +21,15 @@ describe("SpeedCalcService", () => {
   })
 
   it("should return the same speed statistics as the domain calc", () => {
-    const result = service.speedStatistics("Sneasler", "MC")
+    const result = service.speedStatistics("Sneasler", "MD")
 
-    expect(result).toEqual(speedCalc.retrieveSpeedStatistics("Sneasler", "MC"))
+    expect(result).toEqual(speedCalc.retrieveSpeedStatistics("Sneasler", "MD"))
   })
 
   it("should return the same ordered speeds as the domain calc", () => {
     const pokemon = new Pokemon("Raging Bolt", { sps: { spe: 13 } })
     const field = new Field()
-    const options = new SpeedCalcOptions({ regulation: "MC" })
+    const options = new SpeedCalcOptions({ regulation: "MD" })
 
     const result = service.orderedSpeeds(pokemon, field, 30, emptyTeamPokemon, options, 0)
 

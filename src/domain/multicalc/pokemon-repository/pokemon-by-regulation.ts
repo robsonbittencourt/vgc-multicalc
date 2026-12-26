@@ -1,5 +1,5 @@
 import { isCosmeticForm } from "@data/cosmetic-forms"
-import { topUsageByRegulation } from "@data/top-usage-regulation"
+import { currentMeta, topUsageOf } from "@data/meta"
 import { Ability } from "@multicalc/model/ability"
 import { Move } from "@multicalc/model/move"
 import { MoveSet } from "@multicalc/model/moveset"
@@ -7,14 +7,12 @@ import { Pokemon } from "@multicalc/model/pokemon"
 import { Regulation } from "@multicalc/types"
 
 export function pokemonByRegulation(regulation: Regulation, quantity: number | undefined, setdex: Record<string, any>, includeAllPokemon: boolean): Pokemon[] {
-  const regulationList = topUsageByRegulation[regulation]
-
   let result = Object.keys(setdex)
     .map(key => toPokemon(key, setdex))
     .filter(pokemon => filterBannedByRegulation(pokemon, regulation))
 
   if (!includeAllPokemon) {
-    const usageOrder = regulationList ?? []
+    const usageOrder = topUsageOf(currentMeta(), regulation)
 
     result = dedupeByName(result.filter(pokemon => usageOrder.includes(pokemon.name))).sort((a, b) => sortByRegulationOrder(a, b, usageOrder))
   } else {
@@ -41,15 +39,7 @@ function filterBannedByRegulation(pokemon: Pokemon, regulation: Regulation): boo
 }
 
 function dedupeByName(pokemon: Pokemon[]): Pokemon[] {
-  const seen = new Set<string>()
-
-  return pokemon.filter(p => {
-    if (seen.has(p.name)) return false
-
-    seen.add(p.name)
-
-    return true
-  })
+  return [...new Map(pokemon.map(p => [p.name, p])).values()]
 }
 
 function sortByRegulationOrder(pokemonA: Pokemon, pokemonB: Pokemon, regulationList: string[]): number {

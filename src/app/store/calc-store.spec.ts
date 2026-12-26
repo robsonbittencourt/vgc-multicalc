@@ -5,7 +5,8 @@ import { CalcStore, META_SOURCE, MY_LIST_SOURCE, PokemonState, TargetState, Team
 import { Ability, Move, MoveSet, Pokemon, Status, Target, Team, TeamMember } from "@multicalc/model"
 import { Regulation } from "@multicalc/types"
 import { getMoveset } from "@data/moveset-data"
-import { topUsageByRegulation } from "@data/top-usage-regulation"
+import { applyMeta, currentMeta, Meta } from "@data/meta"
+import { MetaService } from "@app/services/meta.service"
 
 describe("Calc Store", () => {
   let store: CalcStore
@@ -1333,8 +1334,78 @@ describe("Calc Store", () => {
             .displayedTargets()
             .map(t => t.pokemon.name)
             .slice(0, 3)
-        ).toEqual(topUsageByRegulation["MC"].slice(0, 3))
+        ).toEqual(currentMeta().usage.slice(0, 3))
         expect(store.targets().length).toBe(9)
+      })
+
+      describe("when the published meta arrives", () => {
+        const embedded = currentMeta()
+        const published: Meta = { ...embedded, usage: ["Incineroar", "Rillaboom"], sets: { Incineroar: { ...getMoveset("Incineroar")!, items: ["Rocky Helmet"] } } }
+
+        let arrive: () => Promise<void>
+
+        function reloadStore(meta: Meta) {
+          const metaService = { load: () => new Promise<void>(resolve => (arrive = async () => (applyMeta(meta), resolve()))) }
+
+          TestBed.resetTestingModule()
+          TestBed.configureTestingModule({ providers: [CalcStore, provideZonelessChangeDetection(), { provide: MetaService, useValue: metaService }] })
+          store = TestBed.inject(CalcStore)
+        }
+
+        afterEach(() => applyMeta(embedded))
+
+        it("should replace the Meta Pokémon keeping the ids already displayed", async () => {
+          reloadStore(published)
+          store.selectOpponentSource(META_SOURCE)
+          const displayedIds = store.displayedTargets().map(target => target.pokemon.id)
+
+          await arrive()
+
+          expect(store.displayedTargets().map(target => [target.pokemon.id, target.pokemon.name, target.pokemon.item])).toEqual([
+            [displayedIds[0], "Incineroar", "Rocky Helmet"],
+            [displayedIds[1], "Rillaboom", getMoveset("Rillaboom")!.items[0]]
+          ])
+        })
+
+        it("should replace the Meta Pokémon when only the best move was activated", async () => {
+          reloadStore(published)
+          store.selectOpponentSource(META_SOURCE)
+          store.activateMove(store.displayedTargets()[0].pokemon.id, 2)
+
+          await arrive()
+
+          expect(store.displayedTargets().map(target => target.pokemon.name)).toEqual(["Incineroar", "Rillaboom"])
+        })
+
+        it("should add the Pokémon that did not have a place in the previous list", async () => {
+          applyMeta(published)
+          reloadStore(embedded)
+          store.selectOpponentSource(META_SOURCE)
+
+          await arrive()
+
+          expect(store.displayedTargets().map(target => target.pokemon.name)).toEqual(embedded.usage.slice(0, 60))
+          expect(new Set(store.displayedTargets().map(target => target.pokemon.id)).size).toBe(60)
+        })
+
+        it("should keep the Meta Pokémon that were already changed", async () => {
+          reloadStore(published)
+          store.selectOpponentSource(META_SOURCE)
+          store.item(store.displayedTargets()[0].pokemon.id, "Iron Ball")
+
+          await arrive()
+
+          expect(store.displayedTargets().length).toBe(60)
+          expect(store.displayedTargets()[0].pokemon.item).toBe("Iron Ball")
+        })
+
+        it("should not load the Meta Pokémon before the Meta is selected", async () => {
+          reloadStore(published)
+
+          await arrive()
+
+          expect(store.metaTargetsState()).toEqual([])
+        })
       })
 
       it("should keep the changes made to a Meta Pokémon while the session lasts", () => {

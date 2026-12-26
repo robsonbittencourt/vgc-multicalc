@@ -2,7 +2,6 @@ import { AVAILABLE_POKEMON } from "@configuration/available-pokemon"
 import { getAbilityData } from "@data/ability-data"
 import { Language, localizedName } from "@data/i18n/localized-names"
 import { POKEMON_DATA } from "@data/pokemon-data"
-import { topUsageByRegulation } from "@data/top-usage-regulation"
 import { PokemonDataCore } from "@data/types"
 import { Pokemon } from "@multicalc/model"
 import { PokemonType } from "@multicalc/types"
@@ -28,25 +27,25 @@ export interface PokemonTableGroup {
 }
 
 const GROUP_ORDER = ["Meta", "Low usage", "Regular"]
+const META_SIZE = 50
 
-export function pokemonTableData(allowAllPokes: boolean, language: Language): PokemonTableGroup[] {
-  const topUsageOrder = topUsageByRegulation["MC"]
+export function pokemonTableData(allowAllPokes: boolean, language: Language, topUsage: string[]): PokemonTableGroup[] {
   const availableIds = new Set<string>(AVAILABLE_POKEMON)
 
   const allPokemon = Object.entries(POKEMON_DATA)
     .filter(([id]) => allowAllPokes || availableIds.has(id))
-    .map(([, p]) => toPokemonDetail(p, language))
+    .map(([, p]) => toPokemonDetail(p, language, topUsage))
 
   const groupedData = groupByGroup(allPokemon)
 
   for (const groupName of Object.keys(groupedData)) {
-    groupedData[groupName].sort((a, b) => compareByTopUsage(a, b, topUsageOrder))
+    groupedData[groupName].sort((a, b) => compareByTopUsage(a, b, topUsage))
   }
 
   return GROUP_ORDER.map(groupName => ({ group: groupName, data: groupedData[groupName] })).filter(group => group.data !== undefined)
 }
 
-function toPokemonDetail(p: PokemonDataCore, language: Language): PokemonDetail {
+function toPokemonDetail(p: PokemonDataCore, language: Language, topUsage: string[]): PokemonDetail {
   const pokemon = new Pokemon(p.name)
 
   const abilities = p.abilities!.map(ability => localizedName("abilities", getAbilityData(ability)!.name, language))
@@ -63,8 +62,16 @@ function toPokemonDetail(p: PokemonDataCore, language: Language): PokemonDetail 
     spd: pokemon.baseSpd,
     spe: pokemon.baseSpe,
     bst: pokemon.bst,
-    group: p.group!
+    group: usageGroup(pokemon.name, topUsage)
   }
+}
+
+function usageGroup(name: string, topUsage: string[]): string {
+  const position = topUsage.indexOf(name)
+
+  if (position === -1) return "Regular"
+
+  return position < META_SIZE ? "Meta" : "Low usage"
 }
 
 function groupByGroup(pokemon: PokemonDetail[]): Record<string, PokemonDetail[]> {

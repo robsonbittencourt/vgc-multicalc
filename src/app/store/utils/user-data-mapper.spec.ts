@@ -22,7 +22,7 @@ describe("User Data Mapper", () => {
         }
       ]
 
-      const result = buildUserData(leftPokemon, leftPokemon, teams, targets, "MC", "high", "medium", "low", "high")
+      const result = buildUserData(leftPokemon, leftPokemon, teams, targets, "MD", "high", "medium", "low", "high")
 
       expect(result.leftPokemon.name).toBe("Pikachu")
       expect(result.leftPokemon.nature).toBe("Timid")
@@ -58,7 +58,7 @@ describe("User Data Mapper", () => {
         }
       ]
 
-      const result = buildUserData(rightPokemon, rightPokemon, teams, targets, "MC", "high", "medium", "low", "high")
+      const result = buildUserData(rightPokemon, rightPokemon, teams, targets, "MD", "high", "medium", "low", "high")
 
       expect(result.rightPokemon.name).toBe("Pikachu")
       expect(result.rightPokemon.nature).toBe("Timid")
@@ -107,7 +107,7 @@ describe("User Data Mapper", () => {
         }
       ]
 
-      const result = buildUserData(teamPokemonOne, teamPokemonOne, teams, targets, "MC", "high", "medium", "low", "high")
+      const result = buildUserData(teamPokemonOne, teamPokemonOne, teams, targets, "MD", "high", "medium", "low", "high")
 
       expect(result.teams[0].active).toBe(true)
       expect(result.teams[0].name).toBe("Team 1")
@@ -144,7 +144,7 @@ describe("User Data Mapper", () => {
         }
       ]
 
-      const result = buildUserData(targetOne, targetOne, teams, targets, "MC", "high", "medium", "low", "high")
+      const result = buildUserData(targetOne, targetOne, teams, targets, "MD", "high", "medium", "low", "high")
 
       expect(result.targets.length).toBe(2)
       expect(result.targets[0].pokemon.name).toBe("Pikachu")
@@ -153,7 +153,7 @@ describe("User Data Mapper", () => {
     })
 
     it("should build user data for roll levels", () => {
-      const result = buildUserData(pikachuState, pikachuState, [], [], "MC", "low", "medium", "high", "medium")
+      const result = buildUserData(pikachuState, pikachuState, [], [], "MD", "low", "medium", "high", "medium")
 
       expect(result.simpleCalcLeftRollLevel).toBe("low")
       expect(result.simpleCalcRightRollLevel).toBe("medium")
@@ -223,7 +223,7 @@ describe("User Data Mapper", () => {
     it("should keep the seed boosted stat in user data", () => {
       const seeded: PokemonState = { ...pikachuState, item: "Electric Seed", seedBoostedStat: "def" }
 
-      const result = buildUserData(seeded, pikachuState, [], [], "MC", "high", "high", "high", "high")
+      const result = buildUserData(seeded, pikachuState, [], [], "MD", "high", "high", "high", "high")
 
       expect(result.leftPokemon.seedBoostedStat).toBe("def")
       expect(result.rightPokemon.seedBoostedStat).toBeUndefined()
@@ -232,7 +232,7 @@ describe("User Data Mapper", () => {
     it("should keep the applied ability boosts in user data", () => {
       const dondozo: PokemonState = { ...pikachuState, name: "Dondozo", commanderActive: true, abilityBoosts: { atk: 2, def: 1, spa: 2, spd: 2, spe: 2 } }
 
-      const result = buildUserData(dondozo, pikachuState, [], [], "MC", "high", "high", "high", "high")
+      const result = buildUserData(dondozo, pikachuState, [], [], "MD", "high", "high", "high", "high")
 
       expect(result.leftPokemon.abilityBoosts).toEqual({ atk: 2, def: 1, spa: 2, spd: 2, spe: 2 })
       expect(result.rightPokemon.abilityBoosts).toBeUndefined()
@@ -703,7 +703,7 @@ describe("User Data Mapper", () => {
     it("should save Stamina turned off in user data", () => {
       const archaludon: PokemonState = { ...pikachuState, name: "Archaludon", ability: "Stamina", staminaOff: true }
 
-      const result = buildUserData(archaludon, archaludon, [], [], "MC", "high", "medium", "low", "high")
+      const result = buildUserData(archaludon, archaludon, [], [], "MD", "high", "medium", "low", "high")
 
       expect(result.leftPokemon.staminaOff).toBe(true)
     })
@@ -729,7 +729,7 @@ describe("User Data Mapper", () => {
     it("should save the Fire Boost in user data", () => {
       const houndoom: PokemonState = { ...pikachuState, name: "Houndoom-Mega", ability: "Solar Power", baseFormAbility: "Flash Fire", fireBoost: true }
 
-      const result = buildUserData(houndoom, houndoom, [], [], "MC", "high", "medium", "low", "high")
+      const result = buildUserData(houndoom, houndoom, [], [], "MD", "high", "medium", "low", "high")
 
       expect(result.leftPokemon.fireBoost).toBe(true)
     })
@@ -747,7 +747,7 @@ describe("User Data Mapper", () => {
     it("should save the accuracy stage in user data", () => {
       const milotic: PokemonState = { ...pikachuState, name: "Milotic", accuracyStage: 3 }
 
-      const result = buildUserData(milotic, milotic, [], [], "MC", "high", "medium", "low", "high")
+      const result = buildUserData(milotic, milotic, [], [], "MD", "high", "medium", "low", "high")
 
       expect(result.leftPokemon.accuracyStage).toBe(3)
     })
@@ -765,7 +765,7 @@ describe("User Data Mapper", () => {
     it("should save the Battle Bond in user data", () => {
       const greninja: PokemonState = { ...pikachuState, name: "Greninja-Bond", ability: "Battle Bond", battleBondActive: true }
 
-      const result = buildUserData(greninja, greninja, [], [], "MC", "high", "medium", "low", "high")
+      const result = buildUserData(greninja, greninja, [], [], "MD", "high", "medium", "low", "high")
 
       expect(result.leftPokemon.battleBondActive).toBe(true)
     })
@@ -783,7 +783,7 @@ describe("User Data Mapper", () => {
     it("should persist overrideTypes in user data", () => {
       const leftPokemon = { ...pikachuState, overrideTypes: ["Ghost", "Steel"] }
 
-      const result = buildUserData(leftPokemon, leftPokemon, [], [], "MC", "high", "medium", "low", "high")
+      const result = buildUserData(leftPokemon, leftPokemon, [], [], "MD", "high", "medium", "low", "high")
 
       expect(result.leftPokemon.overrideTypes).toEqual(["Ghost", "Steel"])
     })
@@ -819,7 +819,7 @@ describe("User Data Mapper", () => {
     it("should persist the type adding move used and the added type turned on in user data", () => {
       const leftPokemon = { ...pikachuState, typeAddingMove: "Trick-or-Treat", addedTypeOn: true }
 
-      const result = buildUserData(leftPokemon, leftPokemon, [], [], "MC", "high", "medium", "low", "high")
+      const result = buildUserData(leftPokemon, leftPokemon, [], [], "MD", "high", "medium", "low", "high")
 
       expect(result.leftPokemon.typeAddingMove).toBe("Trick-or-Treat")
       expect(result.leftPokemon.addedTypeOn).toBe(true)
@@ -844,7 +844,7 @@ describe("User Data Mapper", () => {
     it("should persist the item turned on in user data", () => {
       const leftPokemon = { ...pikachuState, item: "Focus Sash", itemOn: true }
 
-      const result = buildUserData(leftPokemon, leftPokemon, [], [], "MC", "high", "medium", "low", "high")
+      const result = buildUserData(leftPokemon, leftPokemon, [], [], "MD", "high", "medium", "low", "high")
 
       expect(result.leftPokemon.itemOn).toBe(true)
     })
@@ -875,7 +875,7 @@ describe("User Data Mapper", () => {
     it("should persist baseFormAbility in user data", () => {
       const leftPokemon = { ...pikachuState, name: "Salamence-Mega", ability: "Aerilate", baseFormAbility: "Moxie" }
 
-      const result = buildUserData(leftPokemon, leftPokemon, [], [], "MC", "high", "medium", "low", "high")
+      const result = buildUserData(leftPokemon, leftPokemon, [], [], "MD", "high", "medium", "low", "high")
 
       expect(result.leftPokemon.baseFormAbility).toBe("Moxie")
     })

@@ -1,5 +1,5 @@
 import { computed, effect, inject, Injectable, signal } from "@angular/core"
-import { getMoveset, MOVESETS } from "@data/moveset-data"
+import { currentMovesets, getMoveset } from "@data/moveset-data"
 import { CustomSet } from "./custom-set"
 import { initialCalcState } from "./utils/initial-calc-state"
 import { pokemonToState, stateToPokemon, stateToTargets, stateToTeam, stateToTeams, targetToState, teamToState } from "./utils/state-mapper"
@@ -10,6 +10,7 @@ import { spToEv, uuid } from "@multicalc/utils"
 import { MovePosition, Pokemon, seedBoostedStat, Status, statusAfterItemChange, Target, Team, withOrbStatus } from "@multicalc/model"
 import { Regulation, Stats, Terrain } from "@multicalc/types"
 import { patchState, signalStore, withHooks, withState } from "@ngrx/signals"
+import { MetaService } from "@app/services/meta.service"
 import { MenuStore } from "./menu-store"
 import { pokemonByRegulation } from "@pokemon-repository"
 
@@ -154,10 +155,12 @@ export class CalcStore extends signalStore(
   }))
 ) {
   private menuStore = inject(MenuStore)
+  private metaService = inject(MetaService)
   private teamIsAttacker = computed(() => this.menuStore.oneVsManyActivated())
 
   readonly opponentSource = signal<string>(MY_LIST_SOURCE)
   readonly metaTargetsState = signal<TargetState[]>([])
+  private initialMetaTargets: TargetState[] = []
   readonly teamLayoutsState = signal<ReadonlyMap<string, TargetLayout[]>>(new Map())
   readonly transientTeamsState = signal<TeamState[]>([])
   readonly defaultSpsTeamIds = signal<ReadonlySet<string>>(new Set())
@@ -166,6 +169,7 @@ export class CalcStore extends signalStore(
     super()
 
     this.restoreOpponentSource()
+    this.metaService.load().then(() => this.refreshMetaTargets())
 
     effect(() => {
       if (this.updateLocalStorage()) {
@@ -1104,11 +1108,25 @@ export class CalcStore extends signalStore(
 
   selectOpponentSource(source: string) {
     if (source === META_SOURCE && this.metaTargetsState().length === 0) {
-      const metaPokemon = pokemonByRegulation("MC", META_QUANTITY, MOVESETS, false)
-      this.metaTargetsState.set(metaPokemon.map(pokemon => this.targetToStateKeepingAbilityFlags(new Target(withOrbStatus(pokemon)))))
+      this.setInitialMetaTargets()
     }
 
     this.opponentSource.set(source)
+  }
+
+  private setInitialMetaTargets(pokemonIds: string[] = []) {
+    const metaPokemon = pokemonByRegulation("MD", META_QUANTITY, currentMovesets(), false).map((pokemon, index) => pokemon.clone({ id: pokemonIds[index] ?? pokemon.id }))
+
+    this.initialMetaTargets = metaPokemon.map(pokemon => this.targetToStateKeepingAbilityFlags(new Target(withOrbStatus(pokemon))))
+    this.metaTargetsState.set(this.initialMetaTargets)
+  }
+
+  private refreshMetaTargets() {
+    const displayed = this.metaTargetsState()
+
+    if (displayed.length === 0 || withoutActiveMove(displayed) !== withoutActiveMove(this.initialMetaTargets)) return
+
+    this.setInitialMetaTargets(displayed.map(target => target.pokemon.id))
   }
 
   updateDisplayedTargets(targets: Target[]) {
@@ -1393,6 +1411,10 @@ export class CalcStore extends signalStore(
       }))
     )
   }
+}
+
+function withoutActiveMove(targets: TargetState[]): string {
+  return JSON.stringify(targets, (field, value) => (field === "activeMove" ? undefined : value))
 }
 
 function updatedTargetStates(targets: TargetState[], pokemonId: string, updateFn: (pokemon: PokemonState) => Partial<PokemonState>): TargetState[] {

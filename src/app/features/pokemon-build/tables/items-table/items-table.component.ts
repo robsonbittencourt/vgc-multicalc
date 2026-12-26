@@ -1,7 +1,7 @@
 import { Component, computed, inject, input, output } from "@angular/core"
 import { ITEM_DETAILS } from "@data/item-data"
 import { availableItemNames } from "@configuration/available-items"
-import { getPokemonMoveset } from "@data/pokemon-moveset"
+import { MetaService } from "@app/services/meta.service"
 import { CalcStore } from "@store/calc-store"
 import { FilterableTableComponent } from "@features/pokemon-build//tables/filterable-table/filterable-table.component"
 import { ColumnConfig, TableData } from "@features/pokemon-build/tables/filterable-table/filtered-table-types"
@@ -27,6 +27,7 @@ interface ItemRow {
 export class ItemsTableComponent {
   private featureFlags = inject(FeatureFlagsStore)
   private languageStore = inject(LanguageStore)
+  private metaService = inject(MetaService)
 
   pokemonId = input.required<string>()
   dataFilter = input.required<string>()
@@ -70,7 +71,7 @@ export class ItemsTableComponent {
 
   groupItemsByGroup(): TableData<ItemRow>[] {
     const currentPokemon = this.pokemon()
-    const pokemonMoveset = getPokemonMoveset(currentPokemon.name)
+    const pokemonMoveset = this.metaService.pokemonMoveset(currentPokemon.name)
     const metaItems = pokemonMoveset?.metaItems || []
 
     const availableNames = availableItemNames(this.featureFlags.allItems())

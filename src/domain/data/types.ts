@@ -108,7 +108,6 @@ export interface PokemonDataCore {
   readonly gender?: Gender
   readonly notFullyEvolved?: boolean
   readonly abilities?: readonly AbilityName[]
-  readonly group?: "Meta" | "Low usage" | "Regular"
   readonly unreleased?: boolean
 }
 

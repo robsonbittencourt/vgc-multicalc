@@ -56,7 +56,7 @@ describe("The scale", MOBILE_SUITE, () => {
 
   it("Should keep the scale sorted after the Top Usage changes", () => {
     bottomNav.goTo("Modifiers")
-    speedCalc.filter("Reg M-C")
+    speedCalc.filter("Reg M-D")
     speedCalc.topUsage("60")
 
     bottomNav.goTo("Speed")
@@ -76,7 +76,7 @@ describe("Filters on the Modifiers tab", MOBILE_SUITE, () => {
   })
 
   it("Should offer every mode while the filter is a regulation with statistics", () => {
-    speedCalc.filter("Reg M-C")
+    speedCalc.filter("Reg M-D")
 
     speedCalc.availableModesAre(["Stats and Meta", "Stats", "Meta", "Base"])
   })
@@ -88,7 +88,7 @@ describe("Filters on the Modifiers tab", MOBILE_SUITE, () => {
   })
 
   it("Should switch to Stats and lock the mode while Choice Scarf is on, then restore the previous mode", () => {
-    speedCalc.filter("Reg M-C")
+    speedCalc.filter("Reg M-D")
     speedCalc.mode("Meta")
 
     speedCalc.choiceScarf()

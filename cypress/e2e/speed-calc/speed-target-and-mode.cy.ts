@@ -17,7 +17,7 @@ describe("Mode restricted by the filter", () => {
   })
 
   it("Should offer every mode while the filter is a regulation with statistics", () => {
-    speedCalc.filter("Reg M-C")
+    speedCalc.filter("Reg M-D")
 
     speedCalc.availableModesAre(ALL_MODES)
   })
@@ -29,7 +29,7 @@ describe("Mode restricted by the filter", () => {
   })
 
   it("Should fall back to Stats when leaving a regulation with a meta mode selected", () => {
-    speedCalc.filter("Reg M-C")
+    speedCalc.filter("Reg M-D")
     speedCalc.mode("Stats and Meta")
 
     speedCalc.filter("Opponents")
@@ -53,7 +53,7 @@ describe("Mode locked by Choice Scarf", () => {
   })
 
   it("Should switch to Stats and lock the mode while Choice Scarf is on, then restore the previous mode", () => {
-    speedCalc.filter("Reg M-C")
+    speedCalc.filter("Reg M-D")
     speedCalc.mode("Meta")
 
     speedCalc.choiceScarf()
@@ -72,7 +72,7 @@ describe("Target Pokémon", () => {
   beforeEach(() => {
     header.openSpeedCalc()
     team.importPokemon(poke["tyranitar"])
-    speedCalc.filter("Reg M-C")
+    speedCalc.filter("Reg M-D")
     speedCalc.topUsage("All")
   })
 
@@ -138,7 +138,7 @@ describe("Target cleared by any other filter", () => {
   beforeEach(() => {
     header.openSpeedCalc()
     team.importPokemon(poke["tyranitar"])
-    speedCalc.filter("Reg M-C")
+    speedCalc.filter("Reg M-D")
     speedCalc.topUsage("All")
   })
 

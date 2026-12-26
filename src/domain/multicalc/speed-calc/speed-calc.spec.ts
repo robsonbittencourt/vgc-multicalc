@@ -12,6 +12,8 @@ import { MOVESETS } from "@data/moveset-data"
 import { SpeedCalcOptions } from "@multicalc/speed-calc/speed-calc-options"
 import { SpeedCalc, SpeedTeamPokemon } from "@multicalc/speed-calc/speed-calc"
 import { Regulation } from "@multicalc/types"
+import { EMBEDDED_META } from "@data/embedded-meta"
+import { applyMeta, currentMeta } from "@data/meta"
 import { SpeedData } from "@data/speed-data"
 
 const GARCHOMP_STATISTICS: SpeedData = {
@@ -127,7 +129,7 @@ describe("SpeedCalc", () => {
 
   describe("hasStatisticsForRegulation", () => {
     it("should report statistics for a regulation that has them", () => {
-      expect(service.hasStatisticsForRegulation("MC")).toBe(true)
+      expect(service.hasStatisticsForRegulation("MD")).toBe(true)
     })
 
     it("should report no statistics for a regulation absent from the dataset", () => {
@@ -137,7 +139,7 @@ describe("SpeedCalc", () => {
 
   describe("hasUsageDataForRegulation", () => {
     it("should report usage data for a regulation that has them", () => {
-      expect(service.hasUsageDataForRegulation("MC")).toBe(true)
+      expect(service.hasUsageDataForRegulation("MD")).toBe(true)
     })
 
     it("should report no usage data for a regulation absent from the dataset", () => {
@@ -151,7 +153,7 @@ describe("SpeedCalc", () => {
     })
 
     it("should return undefined for a Pokémon absent from a known regulation", () => {
-      expect(service.retrieveSpeedStatistics("Missingno", "MC")).toBeUndefined()
+      expect(service.retrieveSpeedStatistics("Missingno", "MD")).toBeUndefined()
     })
   })
 
@@ -160,7 +162,7 @@ describe("SpeedCalc", () => {
       const pokemon = new Pokemon("Raging Bolt", { sps: { spe: 13 } })
       const field = new Field()
       const pokemonEachSide = 30
-      const options = new SpeedCalcOptions({ regulation: "MC" })
+      const options = new SpeedCalcOptions({ regulation: "MD" })
 
       const inRange = service.orderedPokemon(pokemon, field, pokemonEachSide, teamPokemonFrom(store), options)
 
@@ -234,7 +236,7 @@ describe("SpeedCalc", () => {
     it("should not apply Choice Scarf to a Mega on a regulation filter when Choice Scarf option was activated", () => {
       const pokemon = new Pokemon("Raging Bolt", { sps: { spe: 13 } })
       const field = new Field()
-      const options = new SpeedCalcOptions({ targetName: "Lopunny-Mega", regulation: "MC", choiceScarfActive: true })
+      const options = new SpeedCalcOptions({ targetName: "Lopunny-Mega", regulation: "MD", choiceScarfActive: true })
 
       const inRange = service.orderedPokemon(pokemon, field, 30, teamPokemonFrom(store), options)
 
@@ -247,8 +249,8 @@ describe("SpeedCalc", () => {
     it("should show the Choice Scarf spread from the statistics on a regulation filter", () => {
       const pokemon = new Pokemon("Raging Bolt", { sps: { spe: 13 } })
       const field = new Field()
-      const options = new SpeedCalcOptions({ targetName: "Garchomp", regulation: "MC" })
-      const serviceWithStatistics = new SpeedCalc({ MC: { Garchomp: GARCHOMP_STATISTICS } })
+      const options = new SpeedCalcOptions({ targetName: "Garchomp", regulation: "MD" })
+      const serviceWithStatistics = new SpeedCalc(() => ({ ...currentMeta(), speed: { Garchomp: GARCHOMP_STATISTICS } }))
 
       const inRange = serviceWithStatistics.orderedPokemon(pokemon, field, 30, teamPokemonFrom(store), options)
 
@@ -260,8 +262,8 @@ describe("SpeedCalc", () => {
     it("should apply Choice Scarf to every spread on a regulation filter when Choice Scarf option was activated", () => {
       const pokemon = new Pokemon("Raging Bolt", { sps: { spe: 13 } })
       const field = new Field()
-      const options = new SpeedCalcOptions({ targetName: "Garchomp", regulation: "MC", choiceScarfActive: true })
-      const serviceWithStatistics = new SpeedCalc({ MC: { Garchomp: GARCHOMP_STATISTICS } })
+      const options = new SpeedCalcOptions({ targetName: "Garchomp", regulation: "MD", choiceScarfActive: true })
+      const serviceWithStatistics = new SpeedCalc(() => ({ ...currentMeta(), speed: { Garchomp: GARCHOMP_STATISTICS } }))
 
       const inRange = serviceWithStatistics.orderedPokemon(pokemon, field, 30, teamPokemonFrom(store), options)
 
@@ -274,7 +276,7 @@ describe("SpeedCalc", () => {
     it("should mark my Pokemon as Yours on a regulation filter", () => {
       const pokemon = new Pokemon("Raging Bolt", { sps: { spe: 13 } })
       const field = new Field()
-      const options = new SpeedCalcOptions({ regulation: "MC" })
+      const options = new SpeedCalcOptions({ regulation: "MD" })
 
       const inRange = service.orderedPokemon(pokemon, field, 30, teamPokemonFrom(store), options)
 
@@ -290,14 +292,14 @@ describe("SpeedCalc", () => {
 
       const pokemon = new Pokemon("Raging Bolt", { sps: { spe: 13 } })
       const field = new Field()
-      const options = new SpeedCalcOptions({ regulation: "MC", showMyTeam: false })
+      const options = new SpeedCalcOptions({ regulation: "MD", showMyTeam: false })
 
       const inRange = service.orderedPokemon(pokemon, field, 30, teamPokemonFrom(store), options)
 
       const actual = inRange.find(s => s.description.includes(ACTUAL))!
 
       expect(actual.description).toContain(YOUR_TEAM)
-      expect(inRange.filter(s => s.pokemonName === "Rillaboom")).toEqual([])
+      expect(inRange.filter(s => s.pokemonName === "Rillaboom" && s.description.includes(YOUR_TEAM))).toEqual([])
     })
 
     it("should mark Speed Tie when two equal opponents have the same speed", () => {
@@ -440,7 +442,7 @@ describe("SpeedCalc", () => {
       const pokemon = new Pokemon("Raging Bolt", { sps: { spe: 13 } })
       const field = new Field()
       const pokemonEachSide = 30
-      const options = new SpeedCalcOptions({ regulation: "MC", showMyTeam: true })
+      const options = new SpeedCalcOptions({ regulation: "MD", showMyTeam: true })
 
       const inRange = service.orderedPokemon(pokemon, field, pokemonEachSide, teamPokemonFrom(store), options)
 
@@ -451,7 +453,7 @@ describe("SpeedCalc", () => {
       const pokemon = new Pokemon("Raging Bolt", { sps: { spe: 13 } })
       const field = new Field()
       const pokemonEachSide = 30
-      const options = new SpeedCalcOptions({ regulation: "MC" })
+      const options = new SpeedCalcOptions({ regulation: "MD" })
 
       const inRange = service.orderedPokemon(pokemon, field, pokemonEachSide, teamPokemonFrom(store), options)
 
@@ -486,7 +488,7 @@ describe("SpeedCalc", () => {
       const pokemon = new Pokemon("Torkoal")
       const field = new Field()
       const setdex = { Incineroar: MOVESETS["Incineroar"], Rillaboom: MOVESETS["Rillaboom"] }
-      const options = new SpeedCalcOptions({ topUsage: "All", regulation: "MC", setdex })
+      const options = new SpeedCalcOptions({ topUsage: "All", regulation: "MD", setdex })
 
       const inRange = service.orderedPokemon(pokemon, field, 700, teamPokemonFrom(store), options)
 
@@ -522,7 +524,7 @@ describe("SpeedCalc", () => {
       const pokemon = new Pokemon("Lopunny-Mega", { sps: { spe: 13 } })
       const field = new Field()
       const pokemonEachSide = 30
-      const options = new SpeedCalcOptions({ targetName: "Lopunny-Mega", regulation: "MC" })
+      const options = new SpeedCalcOptions({ targetName: "Lopunny-Mega", regulation: "MD" })
 
       const inRange = service.orderedPokemon(pokemon, field, pokemonEachSide, teamPokemonFrom(store), options)
 
@@ -593,7 +595,7 @@ describe("SpeedCalc", () => {
       const pokemon = new Pokemon("Lopunny-Mega", { sps: { spe: 13 } })
       const field = new Field()
       const pokemonEachSide = 10
-      const options = new SpeedCalcOptions({ mode: SpeedCalcMode.Base, regulation: "MC" })
+      const options = new SpeedCalcOptions({ mode: SpeedCalcMode.Base, regulation: "MD" })
 
       const inRange = service.orderedPokemon(pokemon, field, pokemonEachSide, teamPokemonFrom(store), options)
 
@@ -605,6 +607,10 @@ describe("SpeedCalc", () => {
 
   describe("meta Pokémon reuse", () => {
     const metaEntries = <T extends { isPadding: boolean; description: string[] }>(inRange: T[]) => inRange.filter(s => !s.isPadding && !s.description.includes(ACTUAL))
+
+    beforeEach(() => applyMeta({ ...EMBEDDED_META, usage: ["Kingambit", "Incineroar", "Basculegion", "Rillaboom", "Sneasler", "Garchomp"] }))
+
+    afterEach(() => applyMeta(EMBEDDED_META))
 
     it("should reuse the meta Pokémon when the same options are used again", () => {
       const options = new SpeedCalcOptions({ mode: SpeedCalcMode.Base, topUsage: "5" })
@@ -1084,10 +1090,10 @@ describe("SpeedCalc", () => {
   })
 
   describe("statistics", () => {
-    it("should return meta speed description and Pokémon name from Regulation MC", () => {
+    it("should return meta speed description and Pokémon name from Regulation MD", () => {
       const pokemon = new Pokemon("Lopunny-Mega")
       const field = new Field()
-      const regulation = "MC"
+      const regulation = "MD"
 
       const speedDefinition = service.statistics(pokemon, field, regulation)
 
@@ -1096,11 +1102,11 @@ describe("SpeedCalc", () => {
       expect(speedDefinition[0].description.some((d: string) => /\d{1,3}% Usage/.test(d))).toBe(true)
     })
 
-    it("should return meta speed description and Pokémon name for slow Pokémon from Regulation MC", () => {
+    it("should return meta speed description and Pokémon name for slow Pokémon from Regulation MD", () => {
       const pokemon = new Pokemon("Tyranitar-Mega")
       const field = new Field()
-      const regulation = "MC"
-      const serviceWithStatistics = new SpeedCalc({ MC: { "Tyranitar-Mega": TYRANITAR_MEGA_STATISTICS } })
+      const regulation = "MD"
+      const serviceWithStatistics = new SpeedCalc(() => ({ ...currentMeta(), speed: { "Tyranitar-Mega": TYRANITAR_MEGA_STATISTICS } }))
 
       const speedDefinition = serviceWithStatistics.statistics(pokemon, field, regulation)
 
@@ -1109,12 +1115,12 @@ describe("SpeedCalc", () => {
       expect(speedDefinition[0].description.some((d: string) => /\d{1,3}% Usage/.test(d))).toBe(true)
     })
 
-    it("should return the Choice Scarf spread with its usage percentage from Regulation MC", () => {
+    it("should return the Choice Scarf spread with its usage percentage from Regulation MD", () => {
       const pokemon = new Pokemon("Garchomp")
       const field = new Field()
-      const serviceWithStatistics = new SpeedCalc({ MC: { Garchomp: GARCHOMP_STATISTICS } })
+      const serviceWithStatistics = new SpeedCalc(() => ({ ...currentMeta(), speed: { Garchomp: GARCHOMP_STATISTICS } }))
 
-      const speedDefinitions = serviceWithStatistics.statistics(pokemon, field, "MC")
+      const speedDefinitions = serviceWithStatistics.statistics(pokemon, field, "MD")
 
       const scarf = speedDefinitions[speedDefinitions.length - 1]
       expect(speedDefinitions.map(s => s.value)).toEqual([154, 169, 253])
@@ -1125,9 +1131,9 @@ describe("SpeedCalc", () => {
     it("should apply Choice Scarf to the usage spreads and omit the Choice Scarf spread when Choice Scarf is active", () => {
       const pokemon = new Pokemon("Garchomp")
       const field = new Field()
-      const serviceWithStatistics = new SpeedCalc({ MC: { Garchomp: GARCHOMP_STATISTICS } })
+      const serviceWithStatistics = new SpeedCalc(() => ({ ...currentMeta(), speed: { Garchomp: GARCHOMP_STATISTICS } }))
 
-      const speedDefinitions = serviceWithStatistics.statistics(pokemon, field, "MC", true)
+      const speedDefinitions = serviceWithStatistics.statistics(pokemon, field, "MD", true)
 
       expect(speedDefinitions.map(s => s.value)).toEqual([231, 253])
       expect(speedDefinitions.every(s => s.pokemon!.item === "Choice Scarf")).toBe(true)
@@ -1137,12 +1143,12 @@ describe("SpeedCalc", () => {
       ])
     })
 
-    it("should apply the speed SPs of each usage spread from Regulation MC", () => {
+    it("should apply the speed SPs of each usage spread from Regulation MD", () => {
       const pokemon = new Pokemon("Sneasler")
       const field = new Field()
-      const serviceWithStatistics = new SpeedCalc({ MC: { Sneasler: SNEASLER_STATISTICS } })
+      const serviceWithStatistics = new SpeedCalc(() => ({ ...currentMeta(), speed: { Sneasler: SNEASLER_STATISTICS } }))
 
-      const speedDefinitions = serviceWithStatistics.statistics(pokemon, field, "MC")
+      const speedDefinitions = serviceWithStatistics.statistics(pokemon, field, "MD")
 
       expect(speedDefinitions.map(s => s.value)).toEqual([170, 172, 189])
       expect(speedDefinitions.map(s => s.pokemon!.sps.spe)).toEqual([30, 32, 32])

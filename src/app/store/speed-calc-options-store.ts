@@ -1,5 +1,6 @@
 import { computed, inject, Injectable } from "@angular/core"
-import { MOVESETS, Moveset } from "@data/moveset-data"
+import { Moveset } from "@data/moveset-data"
+import { MetaService } from "@app/services/meta.service"
 import { availablePokemonIds } from "@configuration/available-pokemon"
 import { toID } from "@data/id"
 import { pokemonByRegulation } from "@pokemon-repository"
@@ -14,8 +15,7 @@ import { uiText } from "@app/i18n/ui-text"
 import { KeyValuePair } from "@shared/input-autocomplete/input-autocomplete.component"
 
 const REGULATION_FILTER_LABELS: Record<string, Regulation> = {
-  "Reg M-D": "MD",
-  "Reg M-C": "MC"
+  "Reg M-D": "MD"
 }
 
 const OPPONENTS_FILTER_LABEL = "Opponents"
@@ -51,10 +51,11 @@ const initialState: SpeedCalcOptionsState = {
 @Injectable({ providedIn: "root" })
 export class SpeedCalcOptionsStore extends signalStore({ protectedState: false }, withState(initialState)) {
   private featureFlags = inject(FeatureFlagsStore)
+  private metaService = inject(MetaService)
 
   private calcStore = inject(CalcStore)
   private languageStore = inject(LanguageStore)
-  private speedCalcService = new SpeedCalc()
+  private speedCalcService = new SpeedCalc(this.metaService.meta)
 
   constructor() {
     super()
@@ -108,8 +109,6 @@ export class SpeedCalcOptionsStore extends signalStore({ protectedState: false }
 
   readonly topUsageDisabled = computed(() => !this.speedCalcService.hasUsageDataForRegulation(this.regulation()))
 
-  readonly regulationsList = computed(() => ["MD", "MC"])
-
   readonly availableModes = computed(() => {
     if (this.filterType() !== "regulation" || !this.speedCalcService.hasStatisticsForRegulation(this.regulation())) {
       return SPEED_CALC_MODES.filter(m => m !== SpeedCalcMode.StatsAndMeta && m !== SpeedCalcMode.Meta)
@@ -137,7 +136,7 @@ export class SpeedCalcOptionsStore extends signalStore({ protectedState: false }
   private availableMovesets(): Record<string, Moveset> {
     const availableIds = new Set(availablePokemonIds(this.featureFlags.allowAllPokes(), this.regulation()))
 
-    return Object.fromEntries(Object.entries(MOVESETS).filter(([name]) => availableIds.has(toID(name))))
+    return Object.fromEntries(Object.entries(this.metaService.movesets()).filter(([name]) => availableIds.has(toID(name))))
   }
 
   private filteredPokemonNames(): string[] {

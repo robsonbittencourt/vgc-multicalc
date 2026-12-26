@@ -7,6 +7,7 @@ import { PokemonSpriteComponent } from "@features/pokemon-sprite/pokemon-sprite.
 import { PokemonDetail, pokemonTableData } from "@features/pokemon-build/tables/pokemon-table/pokemon-table-data"
 import { PokemonTypes, Stats } from "@multicalc/types"
 import { evToSp } from "@multicalc/utils"
+import { MetaService } from "@app/services/meta.service"
 import { FeatureFlagsStore } from "@store/feature-flags-store"
 import { LanguageStore } from "@store/language-store"
 import { pokemonDisplayName } from "@data/i18n/localized-names"
@@ -25,6 +26,7 @@ import { uiText } from "@app/i18n/ui-text"
 export class PokemonTableComponent {
   private featureFlags = inject(FeatureFlagsStore)
   private languageStore = inject(LanguageStore)
+  private metaService = inject(MetaService)
 
   pokemonId = input<string>()
   dataFilter = input.required<string>()
@@ -205,7 +207,7 @@ export class PokemonTableComponent {
   buildGroupedPokemonData(): TableData<PokemonDetail & { subRows?: CustomSet[] }>[] {
     const customSetsByPokemon = this.store.customSetsByPokemon()
 
-    return pokemonTableData(this.featureFlags.allowAllPokes(), this.languageStore.language()).map(group => ({
+    return pokemonTableData(this.featureFlags.allowAllPokes(), this.languageStore.language(), this.metaService.meta().usage).map(group => ({
       group: group.group,
       data: group.data.map(pokemon => {
         const subRows = customSetsByPokemon.get(pokemon.name)

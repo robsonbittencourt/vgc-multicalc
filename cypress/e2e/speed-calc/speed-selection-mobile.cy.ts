@@ -16,7 +16,7 @@ describe("Selecting a Pokémon on the scale", MOBILE_SUITE, () => {
     goToSpeedCalcMobile()
 
     bottomNav.goTo("Modifiers")
-    speedCalc.filter("Reg M-C")
+    speedCalc.filter("Reg M-D")
     speedCalc.topUsage("60")
     bottomNav.goTo("Speed")
 

@@ -1,7 +1,7 @@
 import { Component, computed, inject, input, output } from "@angular/core"
 import { MoveName } from "@data/types"
 import { getMoveData } from "@data/move-data"
-import { getPokemonMoveset } from "@data/pokemon-moveset"
+import { MetaService } from "@app/services/meta.service"
 import { CalcStore } from "@store/calc-store"
 import { LanguageStore } from "@store/language-store"
 import { localizedName } from "@data/i18n/localized-names"
@@ -46,11 +46,12 @@ export class MovesTableComponent {
 
   store = inject(CalcStore)
   private languageStore = inject(LanguageStore)
+  private metaService = inject(MetaService)
 
   pokemon = computed(() => this.store.findPokemonById(this.pokemonId()))
 
   movesData = computed(() => {
-    const pokemonMoveset = getPokemonMoveset(this.pokemon().name)
+    const pokemonMoveset = this.metaService.pokemonMoveset(this.pokemon().name)
     const metaMoves = this.getMoveDetails(pokemonMoveset?.metaMoves ?? [])
     const allMoves = this.getMoveDetails(pokemonMoveset?.learnset ?? [])
 

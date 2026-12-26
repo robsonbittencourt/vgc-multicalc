@@ -4,12 +4,12 @@ import { openSpeedCalcWithMetaScale } from "@cy-support/setup"
 import { SpeedCalc } from "@page-object/speed-calc"
 import { Team } from "@page-object/team"
 import { TeamsWidget } from "@page-object/teams-widget"
-import { SPEED_STATISTICS_REG_MC } from "@data/speed-statistics-reg-mc"
+import { META_SPEED } from "@cy-support/meta-backend"
 
 const teamsWidget = new TeamsWidget()
 const team = new Team()
 const speedCalc = new SpeedCalc()
-const [scarfUser, scarfUserData] = Object.entries(SPEED_STATISTICS_REG_MC).find(([name, data]) => !name.includes("-Mega") && data.statistics.some(s => s.type === "scarf"))!
+const [scarfUser, scarfUserData] = Object.entries(META_SPEED).find(([name, data]) => !name.includes("-Mega") && data.statistics.some(s => s.type === "scarf"))!
 const scarfSpeed = scarfUserData.statistics.find(s => s.type === "scarf")!.speed
 
 describe("The scale", () => {

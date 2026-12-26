@@ -16,6 +16,7 @@
 // Import commands.js using ES2015 syntax:
 import "cypress-real-events"
 import "./commands"
+import { fakeMetaBackend } from "@cy-support/meta-backend"
 import { registerSmokeFilter } from "@cy-support/smoke"
 
 registerSmokeFilter()
@@ -179,15 +180,19 @@ const nationalDexMode = {
 }
 
 export function visitApp() {
+  fakeMetaBackend()
   cy.visit("/", {
     onBeforeLoad(win) {
       win.localStorage.setItem("announcementBypass", "true")
       win.localStorage.setItem("featureFlags", JSON.stringify(nationalDexMode))
     }
   })
+  cy.wait("@meta")
 }
 
 beforeEach(() => {
+  fakeMetaBackend()
+
   if (Cypress.config("testIsolation") === false) return
 
   visitApp()

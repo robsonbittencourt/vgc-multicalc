@@ -1,9 +1,18 @@
-import { PokemonMoveset } from "@data/types"
+import { ItemName, MoveName, PokemonMoveset } from "@data/types"
 import { toID } from "@data/id"
 
 export function getPokemonMoveset(name: string): PokemonMoveset | undefined {
-  return POKEMON_MOVESETS[toID(name)]
+  const id = toID(name)
+  const published = publishedMetaMoves[id]
+
+  return published ? { ...POKEMON_MOVESETS[id], ...published } : POKEMON_MOVESETS[id]
 }
+
+export function publishMetaMoves(metaMoves: Record<string, { moves: MoveName[]; items: ItemName[] }>) {
+  publishedMetaMoves = Object.fromEntries(Object.entries(metaMoves).map(([name, { moves, items }]) => [toID(name), { metaMoves: moves, metaItems: items }]))
+}
+
+let publishedMetaMoves: Record<string, PokemonMoveset> = {}
 
 export const POKEMON_MOVESETS: Record<string, PokemonMoveset> = {
   aerodactyl: {
@@ -67,8 +76,8 @@ export const POKEMON_MOVESETS: Record<string, PokemonMoveset> = {
       "Whirlwind",
       "Wide Guard"
     ],
-    metaMoves: ["Dual Wingbeat", "Protect", "Rock Slide", "Tailwind", "Wide Guard"],
-    metaItems: ["Focus Sash"]
+    metaMoves: ["Rock Slide", "Tailwind", "Protect", "Dual Wingbeat", "Wide Guard", "Taunt", "Psychic Fangs"],
+    metaItems: ["Focus Sash", "Quick Claw", "Yache Berry"]
   },
   alakazam: {
     learnset: [
@@ -273,8 +282,8 @@ export const POKEMON_MOVESETS: Record<string, PokemonMoveset> = {
       "Wild Charge",
       "Will-O-Wisp"
     ],
-    metaMoves: [],
-    metaItems: []
+    metaMoves: ["Flare Blitz", "Extreme Speed", "Snarl", "Wild Charge", "Protect", "Will-O-Wisp", "Psychic Fangs", "Close Combat", "Heat Wave", "Flamethrower", "Scorching Sands", "Head Smash"],
+    metaItems: ["Assault Vest", "Sitrus Berry", "Focus Sash", "Choice Specs", "Mirror Herb", "Choice Band", "Rocky Helmet"]
   },
   articuno: {
     learnset: [
@@ -388,7 +397,7 @@ export const POKEMON_MOVESETS: Record<string, PokemonMoveset> = {
       "Venoshock",
       "X-Scissor"
     ],
-    metaMoves: [],
+    metaMoves: ["Poison Jab", "Protect", "U-turn", "Drill Run", "Knock Off", "Lunge", "String Shot"],
     metaItems: ["Beedrillite"]
   },
   bellsprout: {
@@ -526,7 +535,7 @@ export const POKEMON_MOVESETS: Record<string, PokemonMoveset> = {
       "Yawn",
       "Zen Headbutt"
     ],
-    metaMoves: [],
+    metaMoves: ["Water Spout", "Protect", "Dark Pulse", "Shell Smash", "Aura Sphere", "Fake Out", "Ice Beam", "Terrain Pulse", "Water Pulse"],
     metaItems: ["Blastoisinite"]
   },
   bulbasaur: {
@@ -742,8 +751,8 @@ export const POKEMON_MOVESETS: Record<string, PokemonMoveset> = {
       "Weather Ball",
       "Will-O-Wisp"
     ],
-    metaMoves: [],
-    metaItems: ["Charizardite X", "Charizardite Y"]
+    metaMoves: ["Protect", "Heat Wave", "Weather Ball", "Solar Beam", "Scorching Sands"],
+    metaItems: ["Charizardite Y"]
   },
   charmander: {
     learnset: [
@@ -969,8 +978,8 @@ export const POKEMON_MOVESETS: Record<string, PokemonMoveset> = {
       "Wonder Room",
       "Zen Headbutt"
     ],
-    metaMoves: ["Calm Mind", "Follow Me", "Helping Hand", "Icy Wind", "Life Dew", "Moonblast", "Protect"],
-    metaItems: ["Babiri Berry", "Bright Powder", "Leftovers", "Sitrus Berry"]
+    metaMoves: ["Follow Me", "Moonblast", "Protect", "Helping Hand", "Life Dew", "Ice Beam", "Psych Up", "Flamethrower", "Thunderbolt", "Moonlight", "Grass Knot"],
+    metaItems: ["Rocky Helmet", "Sitrus Berry", "Leftovers", "Babiri Berry", "Focus Band"]
   },
   clefairy: {
     learnset: [
@@ -1259,8 +1268,8 @@ export const POKEMON_MOVESETS: Record<string, PokemonMoveset> = {
   },
   ditto: {
     learnset: ["Transform"],
-    metaMoves: [],
-    metaItems: []
+    metaMoves: ["Transform"],
+    metaItems: ["Choice Scarf", "Quick Claw", "Focus Sash", "Bright Powder", "Sitrus Berry"]
   },
   dodrio: {
     learnset: [
@@ -1516,8 +1525,27 @@ export const POKEMON_MOVESETS: Record<string, PokemonMoveset> = {
       "Whirlwind",
       "Wrap"
     ],
-    metaMoves: ["Dragon Claw", "Extreme Speed", "Low Kick", "Protect"],
-    metaItems: ["Life Orb"]
+    metaMoves: [
+      "Extreme Speed",
+      "Dragon Claw",
+      "Stomping Tantrum",
+      "Low Kick",
+      "Protect",
+      "Ice Spinner",
+      "Outrage",
+      "Aerial Ace",
+      "Tailwind",
+      "Haze",
+      "Scale Shot",
+      "Rock Slide",
+      "Superpower",
+      "Earthquake",
+      "Fire Punch",
+      "Dragon Pulse",
+      "Dragon Dance",
+      "Thunder Punch"
+    ],
+    metaItems: ["Choice Band", "Life Orb", "Assault Vest", "Lum Berry", "Leftovers", "Sitrus Berry", "Weakness Policy", "Choice Scarf", "Mental Herb"]
   },
   dratini: {
     learnset: [
@@ -2291,7 +2319,7 @@ export const POKEMON_MOVESETS: Record<string, PokemonMoveset> = {
       "Will-O-Wisp",
       "Wonder Room"
     ],
-    metaMoves: [],
+    metaMoves: ["Protect", "Shadow Ball", "Sludge Bomb", "Perish Song", "Icy Wind", "Disable", "Substitute"],
     metaItems: ["Gengarite"]
   },
   geodude: {
@@ -2809,8 +2837,8 @@ export const POKEMON_MOVESETS: Record<string, PokemonMoveset> = {
       "Water Pulse",
       "Whirlpool"
     ],
-    metaMoves: [],
-    metaItems: ["Gyaradosite"]
+    metaMoves: ["Waterfall", "Taunt", "Thunder Wave", "Protect", "Helping Hand", "Ice Fang", "Dragon Dance", "Power Whip", "Stone Edge", "Crunch"],
+    metaItems: ["Sitrus Berry", "Leftovers", "Assault Vest", "Wacan Berry"]
   },
   haunter: {
     learnset: [
@@ -3375,8 +3403,8 @@ export const POKEMON_MOVESETS: Record<string, PokemonMoveset> = {
       "Wish",
       "Yawn"
     ],
-    metaMoves: [],
-    metaItems: []
+    metaMoves: ["Discharge", "Detect", "Thunderbolt", "Electroweb", "Protect", "Volt Switch", "Alluring Voice", "Shadow Ball", "Light Screen", "Charm", "Helping Hand", "Fake Tears", "Rising Voltage"],
+    metaItems: ["Focus Sash", "Flame Orb", "Life Orb", "Magnet", "Choice Specs"]
   },
   kangaskhan: {
     learnset: [
@@ -3448,8 +3476,8 @@ export const POKEMON_MOVESETS: Record<string, PokemonMoveset> = {
       "Uproar",
       "Whirlpool"
     ],
-    metaMoves: [],
-    metaItems: ["Kangaskhanite"]
+    metaMoves: ["Fake Out", "Last Resort", "Double-Edge", "Hammer Arm", "Sucker Punch", "Ice Punch", "Low Kick", "Brick Break"],
+    metaItems: ["Silk Scarf", "Life Orb", "Assault Vest"]
   },
   koffing: {
     learnset: [
@@ -4741,8 +4769,27 @@ export const POKEMON_MOVESETS: Record<string, PokemonMoveset> = {
       "Will-O-Wisp",
       "Zen Headbutt"
     ],
-    metaMoves: ["Fake Tears", "Heat Wave", "Overheat", "Protect", "Solar Beam"],
-    metaItems: ["Charcoal", "Choice Scarf"]
+    metaMoves: [
+      "Solar Beam",
+      "Heat Wave",
+      "Overheat",
+      "Protect",
+      "Snarl",
+      "Fake Tears",
+      "Will-O-Wisp",
+      "Encore",
+      "Aurora Veil",
+      "Blizzard",
+      "Scorching Sands",
+      "Helping Hand",
+      "Freeze-Dry",
+      "Weather Ball",
+      "Burning Jealousy",
+      "Flamethrower",
+      "Healing Wish",
+      "Nasty Plot"
+    ],
+    metaItems: ["Choice Scarf", "Life Orb", "Light Clay", "Heat Rock", "Choice Specs", "Focus Sash", "Charcoal", "Assault Vest"]
   },
   oddish: {
     learnset: [
@@ -4902,7 +4949,7 @@ export const POKEMON_MOVESETS: Record<string, PokemonMoveset> = {
       "U-turn",
       "Whirlwind"
     ],
-    metaMoves: [],
+    metaMoves: ["Heat Wave", "Hurricane", "Protect", "Tailwind"],
     metaItems: ["Pidgeotite"]
   },
   pikachu: {
@@ -4968,8 +5015,8 @@ export const POKEMON_MOVESETS: Record<string, PokemonMoveset> = {
       "Wish",
       "Zap Cannon"
     ],
-    metaMoves: [],
-    metaItems: []
+    metaMoves: ["Fake Out", "Endeavor", "Helping Hand", "Nuzzle", "Volt Switch", "Volt Tackle", "Protect", "Quick Attack", "Iron Tail", "Knock Off", "Grass Knot"],
+    metaItems: ["Focus Sash", "Light Ball"]
   },
   pinsir: {
     learnset: [
@@ -5498,8 +5545,8 @@ export const POKEMON_MOVESETS: Record<string, PokemonMoveset> = {
       "Wish",
       "Zap Cannon"
     ],
-    metaMoves: [],
-    metaItems: ["Raichunite X", "Raichunite Y"]
+    metaMoves: ["Fake Out", "Focus Blast", "Zap Cannon", "Protect", "Volt Switch", "Endeavor", "Nuzzle"],
+    metaItems: ["Assault Vest", "Focus Sash", "Zap Plate", "Sitrus Berry"]
   },
   rhydon: {
     learnset: [
@@ -6269,8 +6316,8 @@ export const POKEMON_MOVESETS: Record<string, PokemonMoveset> = {
       "Yawn",
       "Zen Headbutt"
     ],
-    metaMoves: ["Double-Edge", "Fissure", "Protect", "Smack Down", "Yawn"],
-    metaItems: ["Leftovers", "Sitrus Berry"]
+    metaMoves: ["Protect", "Fissure", "Stockpile", "Smack Down", "Body Press", "Double-Edge", "Yawn", "High Horsepower", "Curse", "Body Slam", "Ice Punch"],
+    metaItems: ["Leftovers", "Assault Vest", "Sitrus Berry"]
   },
   squirtle: {
     learnset: [
@@ -6398,7 +6445,7 @@ export const POKEMON_MOVESETS: Record<string, PokemonMoveset> = {
       "Wonder Room",
       "Zen Headbutt"
     ],
-    metaMoves: [],
+    metaMoves: ["Protect", "Liquidation", "Ice Spinner", "Psycho Cut", "Skill Swap", "Expanding Force", "Aqua Jet", "Bulk Up", "Flip Turn", "Ice Beam", "Psychic", "Zen Headbutt"],
     metaItems: ["Starminite"]
   },
   tauros: {
@@ -6651,8 +6698,8 @@ export const POKEMON_MOVESETS: Record<string, PokemonMoveset> = {
       "Wish",
       "Yawn"
     ],
-    metaMoves: [],
-    metaItems: []
+    metaMoves: ["Calm Mind", "Acid Armor", "Baton Pass", "Protect", "Stored Power", "Ice Beam", "Surf", "Alluring Voice", "Hydro Pump", "Blizzard", "Dig", "Scald"],
+    metaItems: ["Leftovers", "Wide Lens", "Mystic Water"]
   },
   venomoth: {
     learnset: [
@@ -6829,8 +6876,8 @@ export const POKEMON_MOVESETS: Record<string, PokemonMoveset> = {
       "Weather Ball",
       "Worry Seed"
     ],
-    metaMoves: ["Earth Power", "Leaf Storm", "Protect", "Sleep Powder", "Sludge Bomb", "Weather Ball"],
-    metaItems: ["Focus Sash", "Life Orb"]
+    metaMoves: ["Sludge Bomb", "Protect", "Sleep Powder", "Leaf Storm", "Earth Power", "Energy Ball"],
+    metaItems: ["Focus Sash", "Life Orb", "Wide Lens", "Sitrus Berry"]
   },
   victreebel: {
     learnset: [
@@ -6954,8 +7001,8 @@ export const POKEMON_MOVESETS: Record<string, PokemonMoveset> = {
       "Venoshock",
       "Weather Ball"
     ],
-    metaMoves: [],
-    metaItems: []
+    metaMoves: ["After You", "Sleep Powder", "Protect", "Leaf Storm", "Pollen Puff", "Energy Ball", "Sludge Bomb", "Helping Hand", "Weather Ball", "Solar Beam"],
+    metaItems: ["Focus Sash", "Occa Berry", "Life Orb", "Leftovers"]
   },
   voltorb: {
     learnset: [
@@ -7694,8 +7741,8 @@ export const POKEMON_MOVESETS: Record<string, PokemonMoveset> = {
       "Water Pulse",
       "Whirlpool"
     ],
-    metaMoves: [],
-    metaItems: []
+    metaMoves: ["Play Rough", "Aqua Jet", "Protect", "Belly Drum", "Liquidation", "Superpower", "Ice Spinner", "Knock Off"],
+    metaItems: ["Sitrus Berry", "Life Orb", "Mystic Water", "Assault Vest", "White Herb"]
   },
   bayleef: {
     learnset: [
@@ -10343,7 +10390,7 @@ export const POKEMON_MOVESETS: Record<string, PokemonMoveset> = {
       "Weather Ball",
       "Zen Headbutt"
     ],
-    metaMoves: [],
+    metaMoves: ["Solar Beam", "Weather Ball", "Protect", "Dazzling Gleam", "Earth Power"],
     metaItems: ["Meganiumite"]
   },
   misdreavus: {
@@ -10853,8 +10900,8 @@ export const POKEMON_MOVESETS: Record<string, PokemonMoveset> = {
       "Weather Ball",
       "Whirlpool"
     ],
-    metaMoves: ["Encore", "Hypnosis", "Ice Beam", "Muddy Water", "Perish Song", "Protect", "Weather Ball"],
-    metaItems: ["Mystic Water", "Sitrus Berry"]
+    metaMoves: ["Protect", "Weather Ball", "Ice Beam", "Haze", "Muddy Water", "Perish Song", "Icy Wind", "Encore", "Helping Hand", "Hypnosis"],
+    metaItems: ["Sitrus Berry", "Mystic Water", "Leftovers", "Life Orb", "Damp Rock", "Choice Specs"]
   },
   porygon2: {
     learnset: [
@@ -11308,8 +11355,8 @@ export const POKEMON_MOVESETS: Record<string, PokemonMoveset> = {
       "Vacuum Wave",
       "X-Scissor"
     ],
-    metaMoves: [],
-    metaItems: ["Scizorite"]
+    metaMoves: ["Bullet Punch", "Bug Bite", "Protect", "Close Combat", "Dual Wingbeat", "U-turn", "Swords Dance"],
+    metaItems: ["Life Orb", "Choice Band", "Assault Vest", "Silver Powder", "Metal Coat"]
   },
   sentret: {
     learnset: [
@@ -11433,7 +11480,7 @@ export const POKEMON_MOVESETS: Record<string, PokemonMoveset> = {
       "Whirlwind",
       "X-Scissor"
     ],
-    metaMoves: [],
+    metaMoves: ["Iron Head", "Protect", "Brave Bird", "Drill Run", "Tailwind", "Body Press", "Iron Defense", "Roost"],
     metaItems: ["Skarmorite"]
   },
   skiploom: {
@@ -13292,8 +13339,8 @@ export const POKEMON_MOVESETS: Record<string, PokemonMoveset> = {
       "Thunder Wave",
       "Uproar"
     ],
-    metaMoves: ["Dragon Dance", "Ice Punch", "Knock Off", "Low Kick", "Protect", "Rock Slide"],
-    metaItems: ["Choice Scarf", "Chople Berry", "Focus Sash", "Life Orb", "Passho Berry", "Roseli Berry", "Shuca Berry"]
+    metaMoves: ["Rock Slide", "Knock Off", "Low Kick", "Ice Punch", "Protect", "High Horsepower", "Superpower", "Snarl", "Iron Head", "Crunch", "Taunt"],
+    metaItems: ["Assault Vest", "Chople Berry", "Choice Scarf", "Focus Sash", "Grassy Seed", "Life Orb", "Weakness Policy", "Choice Band"]
   },
   tyrogue: {
     learnset: [
@@ -13405,8 +13452,8 @@ export const POKEMON_MOVESETS: Record<string, PokemonMoveset> = {
       "Wonder Room",
       "Yawn"
     ],
-    metaMoves: [],
-    metaItems: []
+    metaMoves: ["Foul Play", "Snarl", "Yawn", "Detect", "Moonlight", "Helping Hand", "Toxic", "Taunt", "Baton Pass", "Calm Mind"],
+    metaItems: ["Leftovers", "Sitrus Berry", "Chople Berry", "Choice Scarf", "Black Glasses"]
   },
   ursaring: {
     learnset: [
@@ -13679,8 +13726,8 @@ export const POKEMON_MOVESETS: Record<string, PokemonMoveset> = {
       "X-Scissor",
       "Zen Headbutt"
     ],
-    metaMoves: [],
-    metaItems: ["Absolite"]
+    metaMoves: ["Night Slash", "Shadow Claw", "Close Combat", "Detect", "Protect", "Psycho Cut", "Stone Edge", "Sucker Punch", "Shadow Sneak", "X-Scissor", "Taunt", "Rock Slide", "Aerial Ace"],
+    metaItems: ["Absolite Z"]
   },
   aggron: {
     learnset: [
@@ -13768,7 +13815,7 @@ export const POKEMON_MOVESETS: Record<string, PokemonMoveset> = {
       "Uproar",
       "Whirlpool"
     ],
-    metaMoves: [],
+    metaMoves: ["Body Press", "Iron Defense", "Heavy Slam", "Protect", "Rock Slide", "Iron Head", "Fire Punch"],
     metaItems: ["Aggronite"]
   },
   altaria: {
@@ -13840,7 +13887,7 @@ export const POKEMON_MOVESETS: Record<string, PokemonMoveset> = {
       "Will-O-Wisp",
       "Wonder Room"
     ],
-    metaMoves: [],
+    metaMoves: ["Protect", "Hyper Voice", "Tailwind", "Dragon Pulse", "Draco Meteor", "Haze", "Cotton Guard", "Perish Song", "Earthquake"],
     metaItems: ["Altarianite"]
   },
   azurill: {
@@ -14157,7 +14204,7 @@ export const POKEMON_MOVESETS: Record<string, PokemonMoveset> = {
       "Vacuum Wave",
       "Will-O-Wisp"
     ],
-    metaMoves: [],
+    metaMoves: ["Close Combat", "Flare Blitz", "Rock Slide", "Detect", "Protect", "Thunder Punch"],
     metaItems: ["Blazikenite"]
   },
   breloom: {
@@ -14468,7 +14515,7 @@ export const POKEMON_MOVESETS: Record<string, PokemonMoveset> = {
       "Yawn",
       "Zen Headbutt"
     ],
-    metaMoves: [],
+    metaMoves: ["Earth Power", "Protect", "Heat Wave", "Ancient Power"],
     metaItems: ["Cameruptite"]
   },
   castform: {
@@ -15382,8 +15429,28 @@ export const POKEMON_MOVESETS: Record<string, PokemonMoveset> = {
       "U-turn",
       "Vacuum Wave"
     ],
-    metaMoves: [],
-    metaItems: []
+    metaMoves: [
+      "Protect",
+      "Earthquake",
+      "Tailwind",
+      "Dragon Claw",
+      "Earth Power",
+      "First Impression",
+      "Dragon Rush",
+      "Rock Slide",
+      "Dragon Dance",
+      "Draco Meteor",
+      "Flamethrower",
+      "Struggle Bug",
+      "Alluring Voice",
+      "Boomburst",
+      "Thunder Punch",
+      "Facade",
+      "Stealth Rock",
+      "Outrage",
+      "Superpower"
+    ],
+    metaItems: ["Life Orb", "Focus Sash", "Yache Berry", "Choice Band", "Air Balloon"]
   },
   gardevoir: {
     learnset: [
@@ -15468,7 +15535,7 @@ export const POKEMON_MOVESETS: Record<string, PokemonMoveset> = {
       "Wonder Room",
       "Zen Headbutt"
     ],
-    metaMoves: [],
+    metaMoves: ["Hyper Voice", "Protect", "Expanding Force", "Calm Mind", "Thunderbolt", "Trick Room", "Aura Sphere", "Mystical Fire", "Psychic", "Shadow Ball"],
     metaItems: ["Gardevoirite"]
   },
   glalie: {
@@ -15840,8 +15907,8 @@ export const POKEMON_MOVESETS: Record<string, PokemonMoveset> = {
       "Whirlwind",
       "Zen Headbutt"
     ],
-    metaMoves: [],
-    metaItems: []
+    metaMoves: ["Earth Power", "Psychic", "Power Gem", "Icy Wind", "Snarl", "Calm Mind", "Trick Room", "Protect", "Hypnosis", "Psyshock", "Psychic Noise", "Belch", "Dazzling Gleam"],
+    metaItems: ["Assault Vest", "Sitrus Berry", "Grassy Seed"]
   },
   gulpin: {
     learnset: [
@@ -16398,8 +16465,8 @@ export const POKEMON_MOVESETS: Record<string, PokemonMoveset> = {
       "Wish",
       "Zen Headbutt"
     ],
-    metaMoves: [],
-    metaItems: []
+    metaMoves: ["Mist Ball", "Tailwind", "Draco Meteor", "Protect", "Recover", "Dragon Pulse", "Aura Sphere", "Calm Mind", "Roar", "Icy Wind", "Helping Hand", "Ice Beam"],
+    metaItems: ["Haban Berry", "Sitrus Berry", "Rocky Helmet", "Leftovers", "Grassy Seed", "Light Clay", "Assault Vest", "Roseli Berry", "Focus Sash", "Colbur Berry", "Electric Seed", "Mental Herb", "Latiosite"]
   },
   latiasmega: {
     learnset: [
@@ -16485,8 +16552,8 @@ export const POKEMON_MOVESETS: Record<string, PokemonMoveset> = {
       "Wish",
       "Zen Headbutt"
     ],
-    metaMoves: [],
-    metaItems: []
+    metaMoves: ["Mist Ball", "Protect", "Dragon Pulse", "Tailwind", "Draco Meteor", "Calm Mind", "Recover", "Aura Sphere"],
+    metaItems: ["Latiasite"]
   },
   latios: {
     learnset: [
@@ -16571,8 +16638,8 @@ export const POKEMON_MOVESETS: Record<string, PokemonMoveset> = {
       "Wonder Room",
       "Zen Headbutt"
     ],
-    metaMoves: [],
-    metaItems: []
+    metaMoves: ["Luster Purge", "Draco Meteor", "Protect", "Tailwind", "Aura Sphere", "Dragon Pulse", "Trick", "Flip Turn", "Icy Wind", "Ice Beam", "Thunderbolt"],
+    metaItems: ["Life Orb", "Choice Scarf", "Focus Sash", "Choice Specs", "Haban Berry", "Weakness Policy"]
   },
   latiosmega: {
     learnset: [
@@ -16657,8 +16724,8 @@ export const POKEMON_MOVESETS: Record<string, PokemonMoveset> = {
       "Wonder Room",
       "Zen Headbutt"
     ],
-    metaMoves: [],
-    metaItems: []
+    metaMoves: ["Luster Purge", "Protect", "Draco Meteor", "Tailwind", "Dragon Pulse", "Aura Sphere", "Calm Mind", "Ice Beam", "Flip Turn", "Simple Beam", "Thunderbolt"],
+    metaItems: ["Latiosite"]
   },
   lombre: {
     learnset: [
@@ -17253,7 +17320,7 @@ export const POKEMON_MOVESETS: Record<string, PokemonMoveset> = {
       "Thunder Punch",
       "Tickle"
     ],
-    metaMoves: [],
+    metaMoves: ["Protect", "Play Rough", "Sucker Punch", "Iron Head", "Rock Slide", "Swords Dance"],
     metaItems: ["Mawilite"]
   },
   medicham: {
@@ -17488,8 +17555,8 @@ export const POKEMON_MOVESETS: Record<string, PokemonMoveset> = {
       "Trick",
       "Zen Headbutt"
     ],
-    metaMoves: [],
-    metaItems: ["Metagrossite"]
+    metaMoves: ["Psychic Fangs", "Stomping Tantrum", "Bullet Punch", "Iron Head", "Protect", "Meteor Mash", "Ice Punch", "Steel Roller", "Aerial Ace", "Earthquake", "Double-Edge"],
+    metaItems: ["Assault Vest", "Life Orb", "Weakness Policy"]
   },
   metang: {
     learnset: [
@@ -17679,8 +17746,8 @@ export const POKEMON_MOVESETS: Record<string, PokemonMoveset> = {
       "Whirlpool",
       "Wrap"
     ],
-    metaMoves: ["Coil", "Hypnosis", "Ice Beam", "Icy Wind", "Life Dew", "Muddy Water", "Protect", "Scald"],
-    metaItems: ["Leftovers", "Rindo Berry", "Sitrus Berry"]
+    metaMoves: ["Protect", "Scald", "Ice Beam", "Icy Wind", "Haze", "Muddy Water", "Coil", "Hypnosis"],
+    metaItems: ["Sitrus Berry", "Leftovers", "Rindo Berry"]
   },
   minun: {
     learnset: [
@@ -18065,8 +18132,8 @@ export const POKEMON_MOVESETS: Record<string, PokemonMoveset> = {
       "Whirlpool",
       "Wide Guard"
     ],
-    metaMoves: ["Helping Hand", "Hurricane", "Protect", "Tailwind", "Weather Ball", "Wide Guard"],
-    metaItems: ["Choice Scarf", "Damp Rock", "Focus Sash", "Sitrus Berry"]
+    metaMoves: ["Hurricane", "Weather Ball", "Tailwind", "Wide Guard", "Protect", "Helping Hand"],
+    metaItems: ["Focus Sash", "Sitrus Berry", "Damp Rock", "Choice Scarf"]
   },
   plusle: {
     learnset: [
@@ -18468,8 +18535,8 @@ export const POKEMON_MOVESETS: Record<string, PokemonMoveset> = {
       "Thunder Wave",
       "Zap Cannon"
     ],
-    metaMoves: [],
-    metaItems: []
+    metaMoves: ["Blizzard", "Thunderbolt", "Ice Beam", "Protect", "Focus Blast", "Flash Cannon", "Icy Wind", "Mirror Coat", "Ancient Power"],
+    metaItems: ["Weakness Policy", "Assault Vest", "Choice Specs", "Leftovers", "Sitrus Berry", "Rocky Helmet"]
   },
   regirock: {
     learnset: [
@@ -18533,8 +18600,8 @@ export const POKEMON_MOVESETS: Record<string, PokemonMoveset> = {
       "Thunder Wave",
       "Zap Cannon"
     ],
-    metaMoves: [],
-    metaItems: []
+    metaMoves: ["Body Press", "Rock Slide", "Protect", "Iron Defense", "Ice Punch", "Heavy Slam", "Explosion", "Drain Punch"],
+    metaItems: ["Grassy Seed", "Leftovers", "Choice Band", "Assault Vest"]
   },
   registeel: {
     learnset: [
@@ -18597,8 +18664,8 @@ export const POKEMON_MOVESETS: Record<string, PokemonMoveset> = {
       "Thunder Wave",
       "Zap Cannon"
     ],
-    metaMoves: [],
-    metaItems: []
+    metaMoves: ["Body Press", "Protect", "Iron Defense", "Heavy Slam", "Iron Head", "Amnesia", "Steel Roller", "Flash Cannon"],
+    metaItems: ["Leftovers", "Grassy Seed", "Assault Vest", "Soft Sand"]
   },
   sableye: {
     learnset: [
@@ -18691,8 +18758,8 @@ export const POKEMON_MOVESETS: Record<string, PokemonMoveset> = {
       "X-Scissor",
       "Zen Headbutt"
     ],
-    metaMoves: ["Disable", "Encore", "Fake Out", "Foul Play", "Light Screen", "Quash", "Rain Dance", "Reflect", "Will-O-Wisp"],
-    metaItems: ["Light Clay", "Roseli Berry"]
+    metaMoves: ["Reflect", "Light Screen", "Encore", "Rain Dance", "Foul Play", "Will-O-Wisp", "Fake Out", "Disable", "Quash", "Helping Hand", "Sunny Day", "Detect", "Knock Off", "Snarl", "Gravity"],
+    metaItems: ["Light Clay", "Sitrus Berry", "Focus Sash", "Roseli Berry", "Mental Herb", "Wide Lens", "Eject Button", "Bright Powder"]
   },
   salamence: {
     learnset: [
@@ -18759,8 +18826,8 @@ export const POKEMON_MOVESETS: Record<string, PokemonMoveset> = {
       "Thrash",
       "Dragon Rush"
     ],
-    metaMoves: [],
-    metaItems: []
+    metaMoves: ["Protect", "Hyper Voice", "Tailwind", "Draco Meteor", "Double-Edge"],
+    metaItems: ["Salamencite"]
   },
   salamencemega: {
     learnset: [
@@ -18827,7 +18894,7 @@ export const POKEMON_MOVESETS: Record<string, PokemonMoveset> = {
       "Thrash",
       "Dragon Rush"
     ],
-    metaMoves: ["Draco Meteor", "Flamethrower", "Hyper Voice", "Protect", "Tailwind"],
+    metaMoves: ["Protect", "Hyper Voice", "Tailwind", "Draco Meteor", "Double-Edge"],
     metaItems: ["Salamencite"]
   },
   sceptile: {
@@ -18911,7 +18978,7 @@ export const POKEMON_MOVESETS: Record<string, PokemonMoveset> = {
       "Worry Seed",
       "X-Scissor"
     ],
-    metaMoves: [],
+    metaMoves: ["Dragon Pulse", "Earth Power", "Detect", "Energy Ball", "Leaf Storm", "Protect"],
     metaItems: ["Sceptilite"]
   },
   seedot: {
@@ -19923,8 +19990,8 @@ export const POKEMON_MOVESETS: Record<string, PokemonMoveset> = {
       "Wide Guard",
       "Yawn"
     ],
-    metaMoves: ["Flip Turn", "High Horsepower", "Protect", "Yawn"],
-    metaItems: ["Leftovers", "Sitrus Berry"]
+    metaMoves: ["High Horsepower", "Protect", "Yawn", "Flip Turn", "Wide Guard", "Wave Crash", "Ice Punch", "Liquidation", "Earth Power", "Icy Wind", "Surf", "Knock Off"],
+    metaItems: ["Sitrus Berry", "Leftovers", "Life Orb", "Choice Scarf", "White Herb", "Iron Ball"]
   },
   torchic: {
     learnset: [
@@ -20043,8 +20110,8 @@ export const POKEMON_MOVESETS: Record<string, PokemonMoveset> = {
       "Yawn",
       "Zen Headbutt"
     ],
-    metaMoves: ["Earth Power", "Eruption", "Heat Wave", "Helping Hand", "Protect", "Weather Ball"],
-    metaItems: ["Charcoal", "Life Orb"]
+    metaMoves: ["Eruption", "Earth Power", "Weather Ball", "Protect", "Heat Wave", "Solar Beam", "Helping Hand"],
+    metaItems: ["Charcoal", "Choice Specs", "Life Orb", "Sitrus Berry"]
   },
   trapinch: {
     learnset: [
@@ -20650,8 +20717,8 @@ export const POKEMON_MOVESETS: Record<string, PokemonMoveset> = {
       "X-Scissor",
       "Zen Headbutt"
     ],
-    metaMoves: [],
-    metaItems: []
+    metaMoves: ["Facade", "Fake Out", "Close Combat", "Knock Off", "Protect", "Detect", "Feint", "Throat Chop", "Quick Attack"],
+    metaItems: ["Toxic Orb"]
   },
   abomasnow: {
     learnset: [
@@ -20721,7 +20788,7 @@ export const POKEMON_MOVESETS: Record<string, PokemonMoveset> = {
       "Weather Ball",
       "Wood Hammer"
     ],
-    metaMoves: [],
+    metaMoves: ["Blizzard", "Protect", "Earth Power", "Energy Ball", "Giga Drain", "Ice Shard", "Aurora Veil", "Wood Hammer", "Leaf Storm", "Leech Seed"],
     metaItems: ["Abomasite"]
   },
   ambipom: {
@@ -22442,7 +22509,7 @@ export const POKEMON_MOVESETS: Record<string, PokemonMoveset> = {
       "Weather Ball",
       "Will-O-Wisp"
     ],
-    metaMoves: [],
+    metaMoves: ["Blizzard", "Shadow Ball", "Protect", "Aurora Veil"],
     metaItems: ["Froslassite"]
   },
   gabite: {
@@ -22615,8 +22682,8 @@ export const POKEMON_MOVESETS: Record<string, PokemonMoveset> = {
       "X-Scissor",
       "Zen Headbutt"
     ],
-    metaMoves: [],
-    metaItems: ["Galladite"]
+    metaMoves: ["Sacred Sword", "Psycho Cut", "Wide Guard", "Trick Room", "Protect", "Leaf Blade", "Night Slash", "X-Scissor"],
+    metaItems: ["Life Orb", "Focus Sash", "Iron Ball", "Choice Band", "Psychic Seed", "Grassy Seed", "Sitrus Berry", "Scope Lens", "Expert Belt"]
   },
   garchomp: {
     learnset: [
@@ -22680,8 +22747,8 @@ export const POKEMON_MOVESETS: Record<string, PokemonMoveset> = {
       "Thrash",
       "Thunder Fang"
     ],
-    metaMoves: ["Dragon Claw", "Earthquake", "Protect", "Rock Slide", "Stomping Tantrum"],
-    metaItems: ["Choice Scarf", "Life Orb", "Roseli Berry", "Sitrus Berry"]
+    metaMoves: ["Dragon Claw", "Rock Slide", "Stomping Tantrum", "Earthquake", "Protect", "Poison Jab"],
+    metaItems: ["Life Orb", "Choice Scarf", "Assault Vest", "Choice Band", "Sitrus Berry"]
   },
   gastrodon: {
     learnset: [
@@ -22998,8 +23065,8 @@ export const POKEMON_MOVESETS: Record<string, PokemonMoveset> = {
       "Wish",
       "Yawn"
     ],
-    metaMoves: [],
-    metaItems: []
+    metaMoves: ["Freeze-Dry", "Blizzard", "Protect", "Shadow Ball", "Ice Shard", "Mud Shot", "Mirror Coat", "Haze", "Calm Mind", "Icy Wind", "Detect"],
+    metaItems: ["Bright Powder", "Choice Specs"]
   },
   gliscor: {
     learnset: [
@@ -23079,8 +23146,8 @@ export const POKEMON_MOVESETS: Record<string, PokemonMoveset> = {
       "Venoshock",
       "X-Scissor"
     ],
-    metaMoves: [],
-    metaItems: []
+    metaMoves: ["Protect", "High Horsepower", "Tailwind", "Dual Wingbeat", "Earthquake", "Acrobatics", "Toxic", "Swords Dance", "Rock Slide", "U-turn", "Gunk Shot", "Facade", "Breaking Swipe"],
+    metaItems: ["Toxic Orb", "Grassy Seed", "Life Orb", "Assault Vest", "Choice Scarf", "Psychic Seed", "Sitrus Berry"]
   },
   grotle: {
     learnset: [
@@ -23248,8 +23315,8 @@ export const POKEMON_MOVESETS: Record<string, PokemonMoveset> = {
       "Uproar",
       "Will-O-Wisp"
     ],
-    metaMoves: [],
-    metaItems: []
+    metaMoves: ["Earth Power", "Protect", "Heat Wave", "Flash Cannon", "Substitute", "Magma Storm"],
+    metaItems: ["Shuca Berry", "Life Orb", "Leftovers", "Assault Vest"]
   },
   heatranmega: {
     learnset: [
@@ -23312,8 +23379,8 @@ export const POKEMON_MOVESETS: Record<string, PokemonMoveset> = {
       "Uproar",
       "Will-O-Wisp"
     ],
-    metaMoves: [],
-    metaItems: []
+    metaMoves: ["Protect", "Earth Power", "Heat Wave", "Flash Cannon", "Magma Storm", "Heavy Slam"],
+    metaItems: ["Heatranite"]
   },
   hippopotas: {
     learnset: [
@@ -23421,8 +23488,8 @@ export const POKEMON_MOVESETS: Record<string, PokemonMoveset> = {
       "Whirlwind",
       "Yawn"
     ],
-    metaMoves: ["High Horsepower", "Protect", "Stone Edge", "Yawn"],
-    metaItems: ["Leftovers", "Sitrus Berry"]
+    metaMoves: ["Protect", "Yawn", "High Horsepower", "Stone Edge", "Rock Slide", "Earthquake", "Slack Off", "Body Press", "Bulldoze", "Fissure"],
+    metaItems: ["Leftovers", "Sitrus Berry", "Smooth Rock", "Assault Vest"]
   },
   honchkrow: {
     learnset: [
@@ -23706,8 +23773,8 @@ export const POKEMON_MOVESETS: Record<string, PokemonMoveset> = {
       "X-Scissor",
       "Yawn"
     ],
-    metaMoves: [],
-    metaItems: []
+    metaMoves: ["Play Rough", "Leaf Blade", "Solar Blade", "Protect", "Knock Off", "Detect", "Fake Tears"],
+    metaItems: ["Focus Sash", "Life Orb", "Choice Band", "Miracle Seed"]
   },
   lopunny: {
     learnset: [
@@ -23788,7 +23855,7 @@ export const POKEMON_MOVESETS: Record<string, PokemonMoveset> = {
       "Uproar",
       "U-turn"
     ],
-    metaMoves: [],
+    metaMoves: ["Fake Out", "Close Combat", "Triple Axel", "Protect", "Encore", "U-turn", "After You", "High Jump Kick", "Drain Punch", "Giga Impact", "Assurance"],
     metaItems: ["Lopunnite"]
   },
   lucario: {
@@ -23877,8 +23944,8 @@ export const POKEMON_MOVESETS: Record<string, PokemonMoveset> = {
       "Water Pulse",
       "Zen Headbutt"
     ],
-    metaMoves: [],
-    metaItems: ["Lucarionite"]
+    metaMoves: ["Aura Sphere", "Flash Cannon", "Detect", "Protect", "Calm Mind", "Nasty Plot", "Dark Pulse", "Psychic", "Terrain Pulse"],
+    metaItems: ["Lucarionite Z", "Lucarionite"]
   },
   lumineon: {
     learnset: [
@@ -24253,8 +24320,8 @@ export const POKEMON_MOVESETS: Record<string, PokemonMoveset> = {
       "Throat Chop",
       "Trailblaze"
     ],
-    metaMoves: ["Earthquake", "High Horsepower", "Ice Shard", "Icicle Crash", "Protect", "Rock Tomb"],
-    metaItems: ["Expert Belt", "Focus Sash", "Life Orb"]
+    metaMoves: ["High Horsepower", "Icicle Crash", "Ice Shard", "Protect", "Rock Slide", "Earthquake"],
+    metaItems: ["Focus Sash", "Life Orb", "Choice Scarf", "Choice Band", "Assault Vest"]
   },
   manaphy: {
     learnset: [
@@ -24940,8 +25007,8 @@ export const POKEMON_MOVESETS: Record<string, PokemonMoveset> = {
       "Zap Cannon",
       "Zen Headbutt"
     ],
-    metaMoves: [],
-    metaItems: []
+    metaMoves: ["Tri Attack", "Ice Beam", "Volt Switch", "Hyper Beam", "Protect", "Shadow Ball", "Round", "Blizzard", "Dark Pulse", "Trick", "Thunderbolt", "Nasty Plot", "Psychic", "Trick Room"],
+    metaItems: ["Choice Specs", "Life Orb", "Silk Scarf", "Choice Scarf", "Chople Berry", "Focus Sash"]
   },
   prinplup: {
     learnset: [
@@ -25212,8 +25279,28 @@ export const POKEMON_MOVESETS: Record<string, PokemonMoveset> = {
       "Wide Guard",
       "Zen Headbutt"
     ],
-    metaMoves: [],
-    metaItems: []
+    metaMoves: [
+      "Protect",
+      "Drain Punch",
+      "Crush Grip",
+      "Knock Off",
+      "High Horsepower",
+      "Wide Guard",
+      "Body Slam",
+      "Double-Edge",
+      "Heavy Slam",
+      "Rock Slide",
+      "Thunder Wave",
+      "Superpower",
+      "Earthquake",
+      "Ice Punch",
+      "Substitute",
+      "Darkest Lariat",
+      "Icy Wind",
+      "Stomping Tantrum",
+      "Heat Crash"
+    ],
+    metaItems: ["Assault Vest", "Life Orb", "Leftovers", "Sitrus Berry", "Chople Berry", "Shell Bell", "Normal Gem"]
   },
   rhyperior: {
     learnset: [
@@ -25309,8 +25396,8 @@ export const POKEMON_MOVESETS: Record<string, PokemonMoveset> = {
       "Thunder Punch",
       "Uproar"
     ],
-    metaMoves: [],
-    metaItems: []
+    metaMoves: ["High Horsepower", "Rock Slide", "Protect", "Ice Punch", "Rock Wrecker", "Poison Jab", "Fire Punch", "Brick Break"],
+    metaItems: ["Life Orb", "Weakness Policy", "Assault Vest", "White Herb", "Choice Band"]
   },
   riolu: {
     learnset: [
@@ -25632,8 +25719,8 @@ export const POKEMON_MOVESETS: Record<string, PokemonMoveset> = {
       "Volt Switch",
       "Will-O-Wisp"
     ],
-    metaMoves: [],
-    metaItems: []
+    metaMoves: ["Overheat", "Volt Switch", "Discharge", "Trick", "Electroweb", "Will-O-Wisp", "Protect", "Thunderbolt", "Dark Pulse"],
+    metaItems: ["Choice Scarf", "Sitrus Berry", "Choice Specs"]
   },
   rotomfan: {
     learnset: [
@@ -25732,8 +25819,8 @@ export const POKEMON_MOVESETS: Record<string, PokemonMoveset> = {
       "Volt Switch",
       "Will-O-Wisp"
     ],
-    metaMoves: ["Electroweb", "Hydro Pump", "Light Screen", "Protect", "Thunderbolt", "Volt Switch", "Will-O-Wisp"],
-    metaItems: ["Choice Scarf", "Leftovers", "Magnet", "Sitrus Berry"]
+    metaMoves: ["Hydro Pump", "Will-O-Wisp", "Thunderbolt", "Volt Switch", "Electroweb", "Protect", "Light Screen", "Trick", "Discharge"],
+    metaItems: ["Sitrus Berry", "Leftovers", "Choice Scarf", "Wide Lens", "Focus Sash", "Rindo Berry"]
   },
   shaymin: {
     learnset: [
@@ -26204,8 +26291,8 @@ export const POKEMON_MOVESETS: Record<string, PokemonMoveset> = {
       "Will-O-Wisp",
       "Wonder Room"
     ],
-    metaMoves: [],
-    metaItems: []
+    metaMoves: ["Trick Room", "Snarl", "Will-O-Wisp", "Foul Play", "Helping Hand", "Destiny Bond", "Hex", "Dark Pulse", "Shadow Ball", "Ally Switch", "Body Slam", "Pain Split"],
+    metaItems: ["Roseli Berry", "Sitrus Berry", "Leftovers", "Lum Berry"]
   },
   staraptor: {
     learnset: [
@@ -26253,8 +26340,8 @@ export const POKEMON_MOVESETS: Record<string, PokemonMoveset> = {
       "U-turn",
       "Whirlwind"
     ],
-    metaMoves: [],
-    metaItems: ["Staraptite"]
+    metaMoves: ["Brave Bird", "Close Combat", "Tailwind", "Protect", "Roost", "U-turn", "Final Gambit", "Dual Wingbeat"],
+    metaItems: ["Choice Scarf", "Focus Sash", "Meganiumite", "Choice Band"]
   },
   staravia: {
     learnset: [
@@ -26489,8 +26576,8 @@ export const POKEMON_MOVESETS: Record<string, PokemonMoveset> = {
       "Worry Seed",
       "Zen Headbutt"
     ],
-    metaMoves: [],
-    metaItems: []
+    metaMoves: ["Headlong Rush", "Wood Hammer", "Protect", "Iron Head", "Rock Slide", "Shell Smash", "Earthquake", "Wide Guard"],
+    metaItems: ["White Herb", "Choice Band", "Occa Berry", "Assault Vest"]
   },
   toxicroak: {
     learnset: [
@@ -26866,8 +26953,8 @@ export const POKEMON_MOVESETS: Record<string, PokemonMoveset> = {
       "Water Pulse",
       "X-Scissor"
     ],
-    metaMoves: ["Fake Out", "Feint", "Ice Spinner", "Knock Off", "Low Kick", "Protect", "Rain Dance", "Triple Axel", "Upper Hand"],
-    metaItems: ["Focus Sash", "Life Orb", "Wide Lens"]
+    metaMoves: ["Fake Out", "Knock Off", "Triple Axel", "Protect", "Ice Spinner", "Fling", "Low Kick", "Ice Shard", "Throat Chop", "Icicle Crash", "Beat Up", "Ice Punch"],
+    metaItems: ["Focus Sash", "King's Rock", "Wide Lens", "Life Orb"]
   },
   yanmega: {
     learnset: [
@@ -27543,8 +27630,8 @@ export const POKEMON_MOVESETS: Record<string, PokemonMoveset> = {
       "Trick Room",
       "Will-O-Wisp"
     ],
-    metaMoves: [],
-    metaItems: ["Chandelurite"]
+    metaMoves: ["Shadow Ball", "Heat Wave", "Protect", "Trick Room", "Psychic", "Flamethrower", "Imprison", "Calm Mind", "Taunt"],
+    metaItems: ["Focus Sash", "Sitrus Berry", "Colbur Berry", "Grassy Seed", "Leftovers", "Choice Specs", "Life Orb", "Passho Berry", "Eject Button"]
   },
   cinccino: {
     learnset: [
@@ -27671,8 +27758,8 @@ export const POKEMON_MOVESETS: Record<string, PokemonMoveset> = {
       "X-Scissor",
       "Zen Headbutt"
     ],
-    metaMoves: [],
-    metaItems: []
+    metaMoves: ["Protect", "Body Press", "Iron Defense", "Iron Head", "Heavy Slam", "Sacred Sword", "Stone Edge", "Zen Headbutt", "Quick Guard", "Flash Cannon"],
+    metaItems: ["Grassy Seed", "Leftovers", "Life Orb", "Psychic Seed", "Electric Seed", "Assault Vest", "Expert Belt"]
   },
   cofagrigus: {
     learnset: [
@@ -27799,8 +27886,8 @@ export const POKEMON_MOVESETS: Record<string, PokemonMoveset> = {
       "Upper Hand",
       "Wide Guard"
     ],
-    metaMoves: [],
-    metaItems: []
+    metaMoves: ["Drain Punch", "Knock Off", "Mach Punch", "Protect", "Facade", "Close Combat", "Poison Jab", "Detect", "Ice Punch", "Thunder Punch", "Wide Guard", "Rock Slide", "High Horsepower", "Brick Break", "Bulk Up"],
+    metaItems: ["Flame Orb", "Assault Vest", "Life Orb"]
   },
   cottonee: {
     learnset: [
@@ -28406,7 +28493,7 @@ export const POKEMON_MOVESETS: Record<string, PokemonMoveset> = {
       "Zap Cannon",
       "Zen Headbutt"
     ],
-    metaMoves: [],
+    metaMoves: ["Protect", "Thunderbolt", "Flamethrower", "Muddy Water", "Thunder", "Discharge", "Giga Drain", "Coil", "Volt Switch"],
     metaItems: ["Eelektrossite"]
   },
   emboar: {
@@ -28492,7 +28579,7 @@ export const POKEMON_MOVESETS: Record<string, PokemonMoveset> = {
       "Yawn",
       "Zen Headbutt"
     ],
-    metaMoves: [],
+    metaMoves: ["Flare Blitz", "Drain Punch", "High Horsepower", "Wild Charge", "Protect", "Bulk Up", "Sucker Punch", "Close Combat", "Hammer Arm", "Slack Off"],
     metaItems: ["Emboarite"]
   },
   emolga: {
@@ -28545,8 +28632,8 @@ export const POKEMON_MOVESETS: Record<string, PokemonMoveset> = {
       "Volt Switch",
       "Wild Charge"
     ],
-    metaMoves: [],
-    metaItems: []
+    metaMoves: ["Tailwind", "Encore", "Protect", "Electroweb", "Thunderbolt", "Nuzzle", "Defog", "Air Slash", "Volt Switch"],
+    metaItems: ["Focus Sash", "Sitrus Berry"]
   },
   excadrill: {
     learnset: [
@@ -28605,7 +28692,7 @@ export const POKEMON_MOVESETS: Record<string, PokemonMoveset> = {
       "Throat Chop",
       "X-Scissor"
     ],
-    metaMoves: ["High Horsepower", "Iron Head", "Protect", "Rock Slide"],
+    metaMoves: ["Iron Head", "Protect", "High Horsepower", "Rock Slide"],
     metaItems: ["Focus Sash"]
   },
   foongus: {
@@ -28978,8 +29065,8 @@ export const POKEMON_MOVESETS: Record<string, PokemonMoveset> = {
       "Trick",
       "Zen Headbutt"
     ],
-    metaMoves: [],
-    metaItems: ["Golurkite"]
+    metaMoves: ["Poltergeist", "Protect", "Headlong Rush", "Stone Edge", "Ice Punch"],
+    metaItems: ["Focus Sash", "Life Orb"]
   },
   gothita: {
     learnset: [
@@ -29383,8 +29470,8 @@ export const POKEMON_MOVESETS: Record<string, PokemonMoveset> = {
       "U-turn",
       "Zen Headbutt"
     ],
-    metaMoves: ["Dark Pulse", "Draco Meteor", "Earth Power", "Flamethrower", "Heat Wave", "Protect", "Snarl"],
-    metaItems: ["Choice Scarf", "Chople Berry", "Haban Berry", "Life Orb", "Lum Berry"]
+    metaMoves: ["Dark Pulse", "Draco Meteor", "Earth Power", "Snarl", "Protect", "Heat Wave", "Dragon Pulse", "Tailwind", "Focus Blast", "Flamethrower"],
+    metaItems: ["Choice Scarf", "Assault Vest", "Focus Sash", "Life Orb", "Focus Band", "Roseli Berry", "Choice Specs"]
   },
   joltik: {
     learnset: [
@@ -29655,8 +29742,8 @@ export const POKEMON_MOVESETS: Record<string, PokemonMoveset> = {
       "Torment",
       "Uproar"
     ],
-    metaMoves: [],
-    metaItems: []
+    metaMoves: ["High Horsepower", "Knock Off", "Rock Slide", "Protect", "Earthquake", "Crunch", "Gunk Shot", "Taunt", "Snarl", "Rock Tomb", "Throat Chop", "Thunder Fang", "Bulldoze"],
+    metaItems: ["Assault Vest", "Choice Scarf", "Choice Band", "Focus Sash", "Sitrus Berry", "Life Orb", "Chople Berry"]
   },
   kyurem: {
     learnset: [
@@ -31157,8 +31244,8 @@ export const POKEMON_MOVESETS: Record<string, PokemonMoveset> = {
       "Wonder Room",
       "Zen Headbutt"
     ],
-    metaMoves: [],
-    metaItems: []
+    metaMoves: ["Protect", "Trick Room", "Psychic", "Shadow Ball", "Expanding Force", "Psychic Terrain", "Focus Blast", "Drain Punch", "Knock Off", "Energy Ball", "Flash Cannon"],
+    metaItems: ["Life Orb", "Colbur Berry", "Focus Sash", "Mental Herb", "Sitrus Berry"]
   },
   rufflet: {
     learnset: [
@@ -31545,8 +31632,8 @@ export const POKEMON_MOVESETS: Record<string, PokemonMoveset> = {
       "Uproar",
       "Zen Headbutt"
     ],
-    metaMoves: [],
-    metaItems: ["Scraftinite"]
+    metaMoves: ["Fake Out", "Knock Off", "Close Combat", "Poison Jab", "Drain Punch", "Protect", "Detect", "Snarl"],
+    metaItems: ["Assault Vest", "Chople Berry", "Roseli Berry", "Sitrus Berry", "Eject Button", "Leftovers"]
   },
   scraggy: {
     learnset: [
@@ -31684,8 +31771,8 @@ export const POKEMON_MOVESETS: Record<string, PokemonMoveset> = {
       "Trailblaze",
       "Wrap"
     ],
-    metaMoves: [],
-    metaItems: []
+    metaMoves: ["Leaf Storm", "Protect", "Dragon Pulse", "Giga Drain", "Glare", "Coil", "Hyper Beam", "Leech Seed", "Reflect"],
+    metaItems: ["Miracle Seed", "Wide Lens", "Choice Specs", "Focus Sash", "Leftovers", "Metronome"]
   },
   servine: {
     learnset: [
@@ -32341,8 +32428,8 @@ export const POKEMON_MOVESETS: Record<string, PokemonMoveset> = {
       "X-Scissor",
       "Zen Headbutt"
     ],
-    metaMoves: [],
-    metaItems: []
+    metaMoves: ["Rock Slide", "Protect", "Sacred Sword", "Close Combat", "High Horsepower", "Poison Jab", "Iron Head", "Earthquake", "Head Smash", "Upper Hand", "Quick Guard", "Quick Attack"],
+    metaItems: ["Life Orb", "Focus Sash", "Choice Band", "Choice Scarf", "Assault Vest", "Chople Berry", "Iron Ball", "Expert Belt", "Passho Berry", "White Herb", "Weakness Policy", "Mirror Herb"]
   },
   thundurus: {
     learnset: [
@@ -32716,8 +32803,8 @@ export const POKEMON_MOVESETS: Record<string, PokemonMoveset> = {
       "Uproar",
       "Weather Ball"
     ],
-    metaMoves: [],
-    metaItems: []
+    metaMoves: ["Blizzard", "Aurora Veil", "Freeze-Dry", "Protect", "Icy Wind", "Weather Ball", "Sheer Cold", "Ally Switch", "Rain Dance"],
+    metaItems: ["Light Clay", "Choice Scarf", "Never-Melt Ice", "Focus Band", "Life Orb"]
   },
   virizion: {
     learnset: [
@@ -32778,8 +32865,8 @@ export const POKEMON_MOVESETS: Record<string, PokemonMoveset> = {
       "X-Scissor",
       "Zen Headbutt"
     ],
-    metaMoves: [],
-    metaItems: []
+    metaMoves: ["Sacred Sword", "Protect", "Stone Edge", "Leaf Blade", "Horn Leech", "Close Combat", "Upper Hand", "Zen Headbutt", "Smart Strike", "X-Scissor", "Swords Dance"],
+    metaItems: ["Life Orb", "Assault Vest", "Miracle Seed", "Choice Band", "Choice Scarf", "Weakness Policy", "Occa Berry"]
   },
   volcarona: {
     learnset: [
@@ -32841,8 +32928,8 @@ export const POKEMON_MOVESETS: Record<string, PokemonMoveset> = {
       "Will-O-Wisp",
       "Zen Headbutt"
     ],
-    metaMoves: ["Giga Drain", "Heat Wave", "Overheat", "Protect", "Quiver Dance", "Rage Powder", "Struggle Bug", "Tailwind"],
-    metaItems: ["Charti Berry", "Focus Sash", "Grassy Seed", "Leftovers", "Rocky Helmet", "Sitrus Berry"]
+    metaMoves: ["Protect", "Struggle Bug", "Quiver Dance", "Heat Wave", "Rage Powder", "Overheat", "Tailwind", "Fiery Dance", "Giga Drain"],
+    metaItems: ["Leftovers", "Grassy Seed", "Sitrus Berry", "Rocky Helmet", "Focus Sash", "Charti Berry"]
   },
   vullaby: {
     learnset: [
@@ -33009,8 +33096,8 @@ export const POKEMON_MOVESETS: Record<string, PokemonMoveset> = {
       "U-turn",
       "Worry Seed"
     ],
-    metaMoves: ["Charm", "Encore", "Moonblast", "Protect", "Tailwind"],
-    metaItems: ["Focus Sash", "King's Rock", "Occa Berry", "Rocky Helmet"]
+    metaMoves: ["Tailwind", "Moonblast", "Protect", "Encore", "Charm", "Beat Up", "Sunny Day"],
+    metaItems: ["Focus Sash", "Occa Berry", "Fairy Feather"]
   },
   zebstrika: {
     learnset: [
@@ -33442,8 +33529,8 @@ export const POKEMON_MOVESETS: Record<string, PokemonMoveset> = {
       "Wide Guard",
       "Zen Headbutt"
     ],
-    metaMoves: [],
-    metaItems: []
+    metaMoves: ["King's Shield", "Wide Guard", "Iron Head", "Poltergeist", "Flash Cannon", "Shadow Sneak", "Shadow Ball", "Sacred Sword", "Close Combat"],
+    metaItems: ["Leftovers", "Weakness Policy", "Colbur Berry", "Focus Sash", "Occa Berry", "Spell Tag", "Life Orb", "Kasib Berry", "Choice Band", "Shuca Berry"]
   },
   aromatisse: {
     learnset: [
@@ -33558,8 +33645,8 @@ export const POKEMON_MOVESETS: Record<string, PokemonMoveset> = {
       "Weather Ball",
       "Zen Headbutt"
     ],
-    metaMoves: [],
-    metaItems: []
+    metaMoves: ["Blizzard", "Protect", "Ancient Power", "Earth Power", "Aurora Veil", "Freeze-Dry"],
+    metaItems: ["Life Orb", "Light Clay", "Chople Berry", "Babiri Berry"]
   },
   avalugg: {
     learnset: [
@@ -33946,7 +34033,7 @@ export const POKEMON_MOVESETS: Record<string, PokemonMoveset> = {
       "Wood Hammer",
       "Zen Headbutt"
     ],
-    metaMoves: [],
+    metaMoves: ["Spiky Shield", "Body Press", "Grassy Glide", "Iron Defense", "Wood Hammer", "Wide Guard", "Drain Punch", "Belly Drum"],
     metaItems: ["Chesnaughtite"]
   },
   chespin: {
@@ -34258,7 +34345,7 @@ export const POKEMON_MOVESETS: Record<string, PokemonMoveset> = {
       "Wonder Room",
       "Zen Headbutt"
     ],
-    metaMoves: [],
+    metaMoves: ["Protect", "Heat Wave", "Nasty Plot", "Psychic", "Psyshock", "Encore", "Scorching Sands", "Expanding Force"],
     metaItems: ["Delphoxite"]
   },
   diancie: {
@@ -34871,8 +34958,8 @@ export const POKEMON_MOVESETS: Record<string, PokemonMoveset> = {
       "Trick",
       "Wish"
     ],
-    metaMoves: [],
-    metaItems: []
+    metaMoves: ["Protect", "Dazzling Gleam", "Calm Mind", "Moonblast", "Draining Kiss"],
+    metaItems: ["Floettite"]
   },
   florges: {
     learnset: [
@@ -35590,8 +35677,28 @@ export const POKEMON_MOVESETS: Record<string, PokemonMoveset> = {
       "Water Shuriken",
       "Weather Ball"
     ],
-    metaMoves: [],
-    metaItems: ["Greninjite"]
+    metaMoves: [
+      "Protect",
+      "Dark Pulse",
+      "Water Shuriken",
+      "Ice Beam",
+      "Hydro Pump",
+      "Icy Wind",
+      "Blizzard",
+      "Grass Knot",
+      "Surf",
+      "Weather Ball",
+      "Sludge Wave",
+      "Gunk Shot",
+      "Rock Slide",
+      "Acrobatics",
+      "Helping Hand",
+      "Ice Punch",
+      "Liquidation",
+      "Low Kick",
+      "Mud Shot"
+    ],
+    metaItems: ["Focus Sash", "Life Orb", "Choice Specs", "Weakness Policy", "Mirror Herb", "Choice Band", "Rindo Berry", "Expert Belt"]
   },
   hawlucha: {
     learnset: [
@@ -35670,7 +35777,7 @@ export const POKEMON_MOVESETS: Record<string, PokemonMoveset> = {
       "X-Scissor",
       "Zen Headbutt"
     ],
-    metaMoves: [],
+    metaMoves: ["Entrainment", "Close Combat", "Protect", "Stone Edge", "Detect", "Brave Bird", "Flying Press", "Rock Slide", "Cross Chop"],
     metaItems: ["Hawluchanite"]
   },
   heliolisk: {
@@ -35995,8 +36102,8 @@ export const POKEMON_MOVESETS: Record<string, PokemonMoveset> = {
       "Torment",
       "Trick Room"
     ],
-    metaMoves: [],
-    metaItems: []
+    metaMoves: ["Light Screen", "Reflect", "Dazzling Gleam", "Rain Dance", "Thunder Wave", "Trick Room", "Sandstorm", "Metal Sound", "Foul Play", "Flash Cannon"],
+    metaItems: ["Light Clay", "Focus Sash", "Sitrus Berry", "Occa Berry"]
   },
   litleo: {
     learnset: [
@@ -36125,7 +36232,7 @@ export const POKEMON_MOVESETS: Record<string, PokemonMoveset> = {
       "Wrap",
       "Zen Headbutt"
     ],
-    metaMoves: [],
+    metaMoves: ["Knock Off", "Superpower", "Protect", "Topsy-Turvy", "Night Slash", "Skill Swap", "Zen Headbutt", "Psycho Cut", "Throat Chop", "Trick Room", "Acupressure", "Baton Pass"],
     metaItems: ["Malamarite"]
   },
   meowstic: {
@@ -36586,7 +36693,7 @@ export const POKEMON_MOVESETS: Record<string, PokemonMoveset> = {
       "Will-O-Wisp",
       "Yawn"
     ],
-    metaMoves: [],
+    metaMoves: ["Protect", "Heat Wave", "Overheat", "Scorching Sands", "Solar Beam", "Hyper Voice", "Flamethrower"],
     metaItems: ["Pyroarite"]
   },
   quilladin: {
@@ -36936,8 +37043,8 @@ export const POKEMON_MOVESETS: Record<string, PokemonMoveset> = {
       "Wish",
       "Yawn"
     ],
-    metaMoves: ["Detect", "Hyper Beam", "Hyper Voice", "Moonblast", "Protect", "Quick Attack", "Yawn"],
-    metaItems: ["Fairy Feather", "Life Orb"]
+    metaMoves: ["Hyper Voice", "Hyper Beam", "Detect", "Quick Attack", "Moonblast", "Yawn", "Protect", "Calm Mind", "Mystical Fire"],
+    metaItems: ["Fairy Feather", "Choice Specs", "Life Orb", "Leftovers"]
   },
   talonflame: {
     learnset: [
@@ -36992,8 +37099,8 @@ export const POKEMON_MOVESETS: Record<string, PokemonMoveset> = {
       "Whirlwind",
       "Will-O-Wisp"
     ],
-    metaMoves: ["Air Slash", "Brave Bird", "Dual Wingbeat", "Flare Blitz", "Overheat", "Protect", "Tailwind"],
-    metaItems: ["Expert Belt", "Life Orb", "Sharp Beak"]
+    metaMoves: ["Tailwind", "Protect", "Flare Blitz", "Dual Wingbeat", "Brave Bird", "Quick Guard", "Taunt", "Overheat", "Acrobatics"],
+    metaItems: ["Sharp Beak", "Focus Sash", "Expert Belt", "Life Orb", "Charcoal", "Black Belt"]
   },
   trevenant: {
     learnset: [
@@ -37190,8 +37297,8 @@ export const POKEMON_MOVESETS: Record<string, PokemonMoveset> = {
       "Weather Ball",
       "Whirlwind"
     ],
-    metaMoves: ["Hurricane", "Protect", "Rage Powder", "Sleep Powder"],
-    metaItems: ["Focus Sash"]
+    metaMoves: ["Sleep Powder", "Protect", "Hurricane", "Rage Powder", "Pollen Puff", "Tailwind", "Struggle Bug"],
+    metaItems: ["Focus Sash", "Choice Scarf", "Adrenaline Orb"]
   },
   volcanion: {
     learnset: [
@@ -37332,8 +37439,8 @@ export const POKEMON_MOVESETS: Record<string, PokemonMoveset> = {
       "Weather Ball",
       "Wood Hammer"
     ],
-    metaMoves: [],
-    metaItems: []
+    metaMoves: ["Blizzard", "Protect", "Earth Power", "Energy Ball", "Giga Drain", "Ice Shard", "Aurora Veil", "Wood Hammer", "Leaf Storm", "Leech Seed"],
+    metaItems: ["Abomasite"]
   },
   absolmega: {
     learnset: [
@@ -37490,8 +37597,8 @@ export const POKEMON_MOVESETS: Record<string, PokemonMoveset> = {
       "X-Scissor",
       "Zen Headbutt"
     ],
-    metaMoves: [],
-    metaItems: []
+    metaMoves: ["Night Slash", "Shadow Claw", "Close Combat", "Detect", "Protect", "Psycho Cut", "Stone Edge", "Sucker Punch", "Shadow Sneak", "X-Scissor", "Taunt", "Rock Slide", "Aerial Ace"],
+    metaItems: ["Absolite Z"]
   },
   aerodactylmega: {
     learnset: [
@@ -37554,7 +37661,7 @@ export const POKEMON_MOVESETS: Record<string, PokemonMoveset> = {
       "Whirlwind",
       "Wide Guard"
     ],
-    metaMoves: ["Dual Wingbeat", "Ice Fang", "Protect", "Rock Slide", "Tailwind", "Wide Guard"],
+    metaMoves: ["Tailwind", "Rock Slide", "Dual Wingbeat", "Protect", "Wide Guard"],
     metaItems: ["Aerodactylite"]
   },
   aggronmega: {
@@ -37643,8 +37750,8 @@ export const POKEMON_MOVESETS: Record<string, PokemonMoveset> = {
       "Uproar",
       "Whirlpool"
     ],
-    metaMoves: [],
-    metaItems: []
+    metaMoves: ["Body Press", "Iron Defense", "Heavy Slam", "Protect", "Rock Slide", "Iron Head", "Fire Punch"],
+    metaItems: ["Aggronite"]
   },
   alakazammega: {
     learnset: [
@@ -37782,8 +37889,8 @@ export const POKEMON_MOVESETS: Record<string, PokemonMoveset> = {
       "Will-O-Wisp",
       "Wonder Room"
     ],
-    metaMoves: [],
-    metaItems: []
+    metaMoves: ["Protect", "Hyper Voice", "Tailwind", "Dragon Pulse", "Draco Meteor", "Haze", "Cotton Guard", "Perish Song", "Earthquake"],
+    metaItems: ["Altarianite"]
   },
   ampharosmega: {
     learnset: [
@@ -38064,8 +38171,8 @@ export const POKEMON_MOVESETS: Record<string, PokemonMoveset> = {
       "Venoshock",
       "X-Scissor"
     ],
-    metaMoves: [],
-    metaItems: []
+    metaMoves: ["Poison Jab", "Protect", "U-turn", "Drill Run", "Knock Off", "Lunge", "String Shot"],
+    metaItems: ["Beedrillite"]
   },
   blastoisemega: {
     learnset: [
@@ -38143,7 +38250,7 @@ export const POKEMON_MOVESETS: Record<string, PokemonMoveset> = {
       "Yawn",
       "Zen Headbutt"
     ],
-    metaMoves: ["Dark Pulse", "Protect", "Shell Smash", "Water Spout"],
+    metaMoves: ["Water Spout", "Protect", "Dark Pulse", "Shell Smash", "Aura Sphere", "Fake Out", "Ice Beam", "Terrain Pulse", "Water Pulse"],
     metaItems: ["Blastoisinite"]
   },
   blazikenmega: {
@@ -38228,7 +38335,7 @@ export const POKEMON_MOVESETS: Record<string, PokemonMoveset> = {
       "Vacuum Wave",
       "Will-O-Wisp"
     ],
-    metaMoves: ["Close Combat", "Detect", "Flare Blitz", "Protect", "Rock Slide"],
+    metaMoves: ["Close Combat", "Flare Blitz", "Rock Slide", "Detect", "Protect", "Thunder Punch"],
     metaItems: ["Blazikenite"]
   },
   cameruptmega: {
@@ -38301,7 +38408,7 @@ export const POKEMON_MOVESETS: Record<string, PokemonMoveset> = {
       "Yawn",
       "Zen Headbutt"
     ],
-    metaMoves: ["Ancient Power", "Earth Power", "Heat Wave", "Protect"],
+    metaMoves: ["Earth Power", "Protect", "Heat Wave", "Ancient Power"],
     metaItems: ["Cameruptite"]
   },
   charizardmegax: {
@@ -38380,8 +38487,8 @@ export const POKEMON_MOVESETS: Record<string, PokemonMoveset> = {
       "Weather Ball",
       "Will-O-Wisp"
     ],
-    metaMoves: [],
-    metaItems: []
+    metaMoves: ["Protect", "Dragon Claw", "Dragon Dance", "Flare Blitz", "Fire Punch", "Flame Charge", "Swords Dance", "Belly Drum", "Breaking Swipe"],
+    metaItems: ["Charizardite X"]
   },
   charizardmegay: {
     learnset: [
@@ -38459,7 +38566,7 @@ export const POKEMON_MOVESETS: Record<string, PokemonMoveset> = {
       "Weather Ball",
       "Will-O-Wisp"
     ],
-    metaMoves: ["Ancient Power", "Heat Wave", "Protect", "Solar Beam", "Weather Ball"],
+    metaMoves: ["Protect", "Heat Wave", "Weather Ball", "Solar Beam", "Scorching Sands"],
     metaItems: ["Charizardite Y"]
   },
   gallademega: {
@@ -38571,8 +38678,8 @@ export const POKEMON_MOVESETS: Record<string, PokemonMoveset> = {
       "X-Scissor",
       "Zen Headbutt"
     ],
-    metaMoves: [],
-    metaItems: []
+    metaMoves: ["Psycho Cut", "Protect", "Sacred Sword", "Close Combat", "Wide Guard", "Trick Room", "Zen Headbutt", "Ice Punch", "Taunt", "Leaf Blade", "Feint", "Upper Hand"],
+    metaItems: ["Galladite"]
   },
   garchompmega: {
     learnset: [
@@ -38636,7 +38743,7 @@ export const POKEMON_MOVESETS: Record<string, PokemonMoveset> = {
       "Thrash",
       "Thunder Fang"
     ],
-    metaMoves: ["Protect", "Rock Slide", "Scale Shot", "Stomping Tantrum"],
+    metaMoves: ["Protect", "Rock Slide", "Stomping Tantrum", "Scale Shot", "Dragon Claw", "Earthquake", "Poison Jab"],
     metaItems: ["Garchompite"]
   },
   garchompmegaz: {
@@ -38701,7 +38808,7 @@ export const POKEMON_MOVESETS: Record<string, PokemonMoveset> = {
       "Thrash",
       "Thunder Fang"
     ],
-    metaMoves: ["Draco Meteor", "Dragon Pulse", "Earth Power", "Power Gem", "Protect"],
+    metaMoves: ["Protect", "Earth Power", "Power Gem", "Draco Meteor", "Dragon Pulse"],
     metaItems: ["Garchompite Z"]
   },
   gardevoirmega: {
@@ -38787,7 +38894,7 @@ export const POKEMON_MOVESETS: Record<string, PokemonMoveset> = {
       "Wonder Room",
       "Zen Headbutt"
     ],
-    metaMoves: ["Calm Mind", "Expanding Force", "Hyper Voice", "Mystical Fire", "Protect", "Thunderbolt", "Trick Room"],
+    metaMoves: ["Hyper Voice", "Protect", "Expanding Force", "Calm Mind", "Thunderbolt", "Trick Room", "Aura Sphere", "Mystical Fire", "Psychic", "Shadow Ball"],
     metaItems: ["Gardevoirite"]
   },
   gengarmega: {
@@ -38869,7 +38976,7 @@ export const POKEMON_MOVESETS: Record<string, PokemonMoveset> = {
       "Will-O-Wisp",
       "Wonder Room"
     ],
-    metaMoves: ["Focus Blast", "Perish Song", "Protect", "Shadow Ball", "Sludge Bomb", "Substitute"],
+    metaMoves: ["Protect", "Shadow Ball", "Sludge Bomb", "Perish Song", "Icy Wind", "Disable", "Substitute"],
     metaItems: ["Gengarite"]
   },
   glaliemega: {
@@ -39002,8 +39109,8 @@ export const POKEMON_MOVESETS: Record<string, PokemonMoveset> = {
       "Water Pulse",
       "Whirlpool"
     ],
-    metaMoves: [],
-    metaItems: []
+    metaMoves: ["Waterfall", "Dragon Dance", "Protect", "Crunch", "Lash Out"],
+    metaItems: ["Gyaradosite"]
   },
   heracrossmega: {
     learnset: [
@@ -39220,7 +39327,7 @@ export const POKEMON_MOVESETS: Record<string, PokemonMoveset> = {
       "Uproar",
       "Whirlpool"
     ],
-    metaMoves: ["Double-Edge", "Fake Out", "Hammer Arm", "Ice Punch"],
+    metaMoves: ["Fake Out", "Sucker Punch", "Double-Edge", "Hammer Arm", "Low Kick", "Drain Punch", "Crunch", "Protect", "Body Slam", "Rock Tomb"],
     metaItems: ["Kangaskhanite"]
   },
   lopunnymega: {
@@ -39302,8 +39409,8 @@ export const POKEMON_MOVESETS: Record<string, PokemonMoveset> = {
       "Uproar",
       "U-turn"
     ],
-    metaMoves: [],
-    metaItems: []
+    metaMoves: ["Fake Out", "Close Combat", "Triple Axel", "Protect", "Encore", "U-turn", "After You", "High Jump Kick", "Drain Punch", "Giga Impact", "Assurance"],
+    metaItems: ["Lopunnite"]
   },
   lucariomega: {
     learnset: [
@@ -39391,8 +39498,8 @@ export const POKEMON_MOVESETS: Record<string, PokemonMoveset> = {
       "Water Pulse",
       "Zen Headbutt"
     ],
-    metaMoves: [],
-    metaItems: []
+    metaMoves: ["Close Combat", "Meteor Mash", "Protect", "Bullet Punch", "Extreme Speed", "Detect", "Aura Sphere", "Flash Cannon", "Shadow Claw", "Swords Dance", "Dark Pulse", "Quick Guard"],
+    metaItems: ["Lucarionite"]
   },
   lucariomegaz: {
     learnset: [
@@ -39480,7 +39587,7 @@ export const POKEMON_MOVESETS: Record<string, PokemonMoveset> = {
       "Water Pulse",
       "Zen Headbutt"
     ],
-    metaMoves: ["Aura Sphere", "Calm Mind", "Dark Pulse", "Detect", "Flash Cannon", "Nasty Plot", "Protect"],
+    metaMoves: ["Aura Sphere", "Flash Cannon", "Detect", "Protect", "Calm Mind", "Nasty Plot", "Dark Pulse", "Psychic", "Terrain Pulse"],
     metaItems: ["Lucarionite Z"]
   },
   manectricmega: {
@@ -39613,7 +39720,7 @@ export const POKEMON_MOVESETS: Record<string, PokemonMoveset> = {
       "Thunder Punch",
       "Tickle"
     ],
-    metaMoves: ["Brick Break", "Iron Head", "Play Rough", "Protect", "Rock Slide", "Sucker Punch"],
+    metaMoves: ["Protect", "Play Rough", "Sucker Punch", "Iron Head", "Rock Slide", "Swords Dance"],
     metaItems: ["Mawilite"]
   },
   medichammega: {
@@ -39770,7 +39877,7 @@ export const POKEMON_MOVESETS: Record<string, PokemonMoveset> = {
       "Trick",
       "Zen Headbutt"
     ],
-    metaMoves: ["Body Press", "Bullet Punch", "Ice Punch", "Iron Head", "Protect", "Psychic Fangs", "Steel Roller", "Stomping Tantrum"],
+    metaMoves: ["Psychic Fangs", "Protect", "Stomping Tantrum", "Iron Head", "Steel Roller", "Bullet Punch"],
     metaItems: ["Metagrossite"]
   },
   pidgeotmega: {
@@ -39807,8 +39914,8 @@ export const POKEMON_MOVESETS: Record<string, PokemonMoveset> = {
       "U-turn",
       "Whirlwind"
     ],
-    metaMoves: [],
-    metaItems: []
+    metaMoves: ["Heat Wave", "Hurricane", "Protect", "Tailwind"],
+    metaItems: ["Pidgeotite"]
   },
   pinsirmega: {
     learnset: [
@@ -40045,8 +40152,8 @@ export const POKEMON_MOVESETS: Record<string, PokemonMoveset> = {
       "Worry Seed",
       "X-Scissor"
     ],
-    metaMoves: [],
-    metaItems: []
+    metaMoves: ["Dragon Pulse", "Earth Power", "Detect", "Energy Ball", "Leaf Storm", "Protect"],
+    metaItems: ["Sceptilite"]
   },
   scizormega: {
     learnset: [
@@ -40116,8 +40223,8 @@ export const POKEMON_MOVESETS: Record<string, PokemonMoveset> = {
       "Vacuum Wave",
       "X-Scissor"
     ],
-    metaMoves: [],
-    metaItems: []
+    metaMoves: ["Bullet Punch", "Bug Bite", "Swords Dance", "Protect", "Iron Head", "Close Combat", "Agility"],
+    metaItems: ["Scizorite"]
   },
   sharpedomega: {
     learnset: [
@@ -40419,7 +40526,7 @@ export const POKEMON_MOVESETS: Record<string, PokemonMoveset> = {
       "Wide Guard",
       "Yawn"
     ],
-    metaMoves: ["Earthquake", "High Horsepower", "Ice Punch", "Protect", "Wave Crash"],
+    metaMoves: ["Protect", "Wave Crash", "Ice Punch", "High Horsepower", "Earthquake", "Flip Turn", "Liquidation"],
     metaItems: ["Swampertite"]
   },
   tyranitarmega: {
@@ -40517,7 +40624,7 @@ export const POKEMON_MOVESETS: Record<string, PokemonMoveset> = {
       "Thunder Wave",
       "Uproar"
     ],
-    metaMoves: ["Dragon Dance", "Knock Off", "Low Kick", "Protect", "Rock Slide"],
+    metaMoves: ["Rock Slide", "Protect", "Knock Off", "Dragon Dance", "Low Kick"],
     metaItems: ["Tyranitarite"]
   },
   venusaurmega: {
@@ -40580,7 +40687,7 @@ export const POKEMON_MOVESETS: Record<string, PokemonMoveset> = {
       "Weather Ball",
       "Worry Seed"
     ],
-    metaMoves: ["Earth Power", "Giga Drain", "Protect", "Sleep Powder", "Sludge Bomb"],
+    metaMoves: ["Sludge Bomb", "Protect", "Earth Power", "Giga Drain", "Sleep Powder", "Leech Seed"],
     metaItems: ["Venusaurite"]
   },
   araquanid: {
@@ -40637,8 +40744,8 @@ export const POKEMON_MOVESETS: Record<string, PokemonMoveset> = {
       "Wonder Room",
       "X-Scissor"
     ],
-    metaMoves: [],
-    metaItems: []
+    metaMoves: ["Liquidation", "Wide Guard", "Protect", "Leech Life", "Icy Wind", "Infestation", "Mirror Coat", "Poison Jab", "Hydro Pump", "Pounce"],
+    metaItems: ["Mystic Water", "Sitrus Berry", "Leftovers", "Assault Vest", "Choice Band", "Life Orb", "Bright Powder", "Adrenaline Orb"]
   },
   bounsweet: {
     learnset: [
@@ -40981,7 +41088,7 @@ export const POKEMON_MOVESETS: Record<string, PokemonMoveset> = {
       "Wide Guard",
       "Zen Headbutt"
     ],
-    metaMoves: [],
+    metaMoves: ["Ice Hammer", "Drain Punch", "Mach Punch", "Protect", "Wide Guard", "Bulk Up", "Close Combat", "Rock Slide", "Focus Punch"],
     metaItems: ["Crabominite"]
   },
   crabrawler: {
@@ -41350,8 +41457,8 @@ export const POKEMON_MOVESETS: Record<string, PokemonMoveset> = {
       "Uproar",
       "Whirlwind"
     ],
-    metaMoves: [],
-    metaItems: ["Drampanite"]
+    metaMoves: ["Protect", "Dragon Pulse", "Earth Power", "Hyper Voice", "Flamethrower", "Thunderbolt", "Heat Wave", "Ice Beam"],
+    metaItems: ["Life Orb", "Choice Specs", "Quick Claw"]
   },
   diglettalola: {
     learnset: [
@@ -42155,8 +42262,8 @@ export const POKEMON_MOVESETS: Record<string, PokemonMoveset> = {
       "Trailblaze",
       "Will-O-Wisp"
     ],
-    metaMoves: ["Darkest Lariat", "Fake Out", "Flare Blitz", "Helping Hand", "Parting Shot", "Protect", "Throat Chop"],
-    metaItems: ["Charcoal", "Chople Berry", "Sitrus Berry", "White Herb"]
+    metaMoves: ["Fake Out", "Flare Blitz", "Parting Shot", "Darkest Lariat", "Throat Chop", "Protect", "Helping Hand"],
+    metaItems: ["Sitrus Berry", "Chople Berry", "Assault Vest", "Charcoal", "Mirror Herb", "White Herb", "Passho Berry", "Rocky Helmet"]
   },
   jangmoo: {
     learnset: [
@@ -42356,8 +42463,8 @@ export const POKEMON_MOVESETS: Record<string, PokemonMoveset> = {
       "Vacuum Wave",
       "X-Scissor"
     ],
-    metaMoves: ["Aura Sphere", "Clanging Scales", "Clangorous Soul", "Flamethrower", "Protect"],
-    metaItems: ["Leftovers", "Life Orb"]
+    metaMoves: ["Protect", "Clanging Scales", "Aura Sphere", "Clangorous Soul", "Flamethrower", "Body Press", "Dragon Pulse"],
+    metaItems: ["Leftovers", "Dragon Fang", "Life Orb", "Sitrus Berry", "Electric Seed"]
   },
   litten: {
     learnset: [
@@ -42668,7 +42775,7 @@ export const POKEMON_MOVESETS: Record<string, PokemonMoveset> = {
       "Zen Headbutt"
     ],
     metaMoves: ["Accelerock", "Close Combat", "Protect", "Rock Slide"],
-    metaItems: ["Focus Sash"]
+    metaItems: ["Focus Sash", "Hard Stone"]
   },
   lycanrocmidnight: {
     learnset: [
@@ -43082,8 +43189,8 @@ export const POKEMON_MOVESETS: Record<string, PokemonMoveset> = {
       "Wood Hammer",
       "X-Scissor"
     ],
-    metaMoves: [],
-    metaItems: []
+    metaMoves: ["Play Rough", "Shadow Sneak", "Swords Dance", "Protect", "Trick Room", "Shadow Claw", "Will-O-Wisp", "Phantom Force", "Drain Punch", "Curse"],
+    metaItems: ["Life Orb", "Babiri Berry", "Mental Herb", "Fairy Feather", "Bright Powder", "Sitrus Berry", "Lum Berry", "Expert Belt"]
   },
   minior: {
     learnset: [
@@ -43234,8 +43341,8 @@ export const POKEMON_MOVESETS: Record<string, PokemonMoveset> = {
       "Sunny Day",
       "Superpower"
     ],
-    metaMoves: [],
-    metaItems: []
+    metaMoves: ["High Horsepower", "Heavy Slam", "Rock Slide", "Protect", "Earthquake", "Body Press", "Close Combat", "Stone Edge", "Rock Tomb"],
+    metaItems: ["Life Orb", "Assault Vest", "Leftovers"]
   },
   mukalola: {
     learnset: [
@@ -43606,8 +43713,8 @@ export const POKEMON_MOVESETS: Record<string, PokemonMoveset> = {
       "Wonder Room",
       "Zen Headbutt"
     ],
-    metaMoves: ["Aurora Veil", "Blizzard", "Encore", "Extrasensory", "Freeze-Dry", "Icy Wind", "Moonblast", "Protect", "Weather Ball"],
-    metaItems: ["Choice Scarf", "Focus Sash", "Never-Melt Ice"]
+    metaMoves: ["Blizzard", "Aurora Veil", "Protect", "Encore", "Freeze-Dry", "Moonblast", "Icy Wind"],
+    metaItems: ["Light Clay", "Focus Sash", "Never-Melt Ice", "Choice Scarf"]
   },
   oranguru: {
     learnset: [
@@ -43676,8 +43783,8 @@ export const POKEMON_MOVESETS: Record<string, PokemonMoveset> = {
       "Yawn",
       "Zen Headbutt"
     ],
-    metaMoves: [],
-    metaItems: []
+    metaMoves: ["Instruct", "Trick Room", "Protect", "Psychic", "Expanding Force", "Brick Break", "Shadow Ball", "Rain Dance", "Foul Play", "Encore"],
+    metaItems: ["Sitrus Berry", "Mental Herb", "Leftovers", "Colbur Berry", "Focus Band", "Chople Berry"]
   },
   oricorio: {
     learnset: [
@@ -44099,8 +44206,8 @@ export const POKEMON_MOVESETS: Record<string, PokemonMoveset> = {
       "Flatter",
       "Parting Shot"
     ],
-    metaMoves: [],
-    metaItems: []
+    metaMoves: ["Fake Out", "Parting Shot", "Snarl", "Icy Wind", "Taunt", "Foul Play", "Beat Up", "Helping Hand", "Thunder Wave"],
+    metaItems: ["Sitrus Berry", "Chople Berry", "Adrenaline Orb", "Assault Vest", "Roseli Berry", "Expert Belt"]
   },
   pikipek: {
     learnset: [
@@ -44268,8 +44375,8 @@ export const POKEMON_MOVESETS: Record<string, PokemonMoveset> = {
       "Whirlpool",
       "Wonder Room"
     ],
-    metaMoves: ["Calm Mind", "Dazzling Gleam", "Hyper Voice", "Moonblast", "Protect"],
-    metaItems: ["Fairy Feather", "Grassy Seed", "Leftovers", "Life Orb", "Sitrus Berry"]
+    metaMoves: ["Hyper Voice", "Moonblast", "Protect", "Calm Mind", "Haze", "Dazzling Gleam", "Hydro Cannon"],
+    metaItems: ["Leftovers", "Life Orb", "Sitrus Berry", "Grassy Seed", "Choice Specs", "Assault Vest", "Mystic Water"]
   },
   raichualola: {
     learnset: [
@@ -45175,8 +45282,8 @@ export const POKEMON_MOVESETS: Record<string, PokemonMoveset> = {
       "Water Pulse",
       "Wide Guard"
     ],
-    metaMoves: ["Baneful Bunker", "Infestation", "Toxic", "Wide Guard"],
-    metaItems: ["Leftovers"]
+    metaMoves: ["Baneful Bunker", "Toxic", "Infestation", "Wide Guard", "Haze"],
+    metaItems: ["Leftovers", "Sitrus Berry"]
   },
   trumbeak: {
     learnset: [
@@ -45287,8 +45394,8 @@ export const POKEMON_MOVESETS: Record<string, PokemonMoveset> = {
       "U-turn",
       "Zen Headbutt"
     ],
-    metaMoves: ["Helping Hand", "Low Kick", "Power Whip", "Protect", "Taunt", "Triple Axel", "Trop Kick", "U-turn"],
-    metaItems: ["Choice Scarf", "Coba Berry", "Expert Belt", "Life Orb", "Occa Berry", "Sitrus Berry", "Wide Lens"]
+    metaMoves: ["Triple Axel", "Power Whip", "Protect", "High Jump Kick", "Low Kick", "Trop Kick", "Zen Headbutt", "U-turn", "Low Sweep", "Taunt", "Knock Off"],
+    metaItems: ["Choice Scarf", "Wide Lens", "Assault Vest", "Scope Lens", "Choice Band", "Sitrus Berry", "Life Orb"]
   },
   vikavolt: {
     learnset: [
@@ -45518,8 +45625,8 @@ export const POKEMON_MOVESETS: Record<string, PokemonMoveset> = {
       "Tri Attack",
       "Wonder Room"
     ],
-    metaMoves: [],
-    metaItems: []
+    metaMoves: ["Dazzling Gleam", "Decorate", "Helping Hand", "Light Screen", "Protect", "Encore", "Mystical Fire", "Recover", "Entrainment", "Charm"],
+    metaItems: ["Rocky Helmet", "Sitrus Berry", "Babiri Berry", "Choice Scarf", "Iron Ball"]
   },
   appletun: {
     learnset: [
@@ -46144,8 +46251,8 @@ export const POKEMON_MOVESETS: Record<string, PokemonMoveset> = {
       "High Jump Kick",
       "Sucker Punch"
     ],
-    metaMoves: [],
-    metaItems: []
+    metaMoves: ["Pyro Ball", "Sucker Punch", "U-turn", "Gunk Shot", "Low Kick", "Protect", "High Jump Kick", "Iron Head", "Assurance", "Zen Headbutt"],
+    metaItems: ["Choice Band", "Life Orb", "Choice Scarf"]
   },
   coalossal: {
     learnset: [
@@ -46334,8 +46441,8 @@ export const POKEMON_MOVESETS: Record<string, PokemonMoveset> = {
       "Thief",
       "U-turn"
     ],
-    metaMoves: ["Body Press", "Brave Bird", "Bulk Up", "Power Trip", "Roost", "Tailwind", "Taunt"],
-    metaItems: ["Leftovers", "Occa Berry", "Psychic Seed", "Sharp Beak"]
+    metaMoves: ["Tailwind", "Brave Bird", "Iron Head", "Roost", "Body Press", "Bulk Up", "Protect", "Iron Defense", "Taunt"],
+    metaItems: ["Leftovers", "Sitrus Berry", "Psychic Seed", "Rocky Helmet", "Assault Vest", "Occa Berry", "Grassy Seed"]
   },
   corvisquire: {
     learnset: [
@@ -46563,8 +46670,26 @@ export const POKEMON_MOVESETS: Record<string, PokemonMoveset> = {
       "U-turn",
       "Will-O-Wisp"
     ],
-    metaMoves: ["Draco Meteor", "Light Screen", "Protect", "Shadow Ball", "Will-O-Wisp"],
-    metaItems: ["Focus Sash", "Life Orb"]
+    metaMoves: [
+      "Shadow Ball",
+      "Draco Meteor",
+      "U-turn",
+      "Will-O-Wisp",
+      "Dragon Darts",
+      "Phantom Force",
+      "Protect",
+      "Psychic Fangs",
+      "Light Screen",
+      "Dragon Pulse",
+      "Flamethrower",
+      "Hydro Pump",
+      "Thunderbolt",
+      "Outrage",
+      "Dragon Claw",
+      "Sucker Punch",
+      "Steel Wing"
+    ],
+    metaItems: ["Choice Specs", "Choice Band", "Life Orb", "Focus Sash"]
   },
   drakloak: {
     learnset: [
@@ -47384,7 +47509,7 @@ export const POKEMON_MOVESETS: Record<string, PokemonMoveset> = {
       "Uproar",
       "Wonder Room"
     ],
-    metaMoves: ["Light Screen", "Parting Shot", "Reflect", "Spirit Break"],
+    metaMoves: ["Light Screen", "Reflect", "Parting Shot", "Spirit Break", "Fake Out"],
     metaItems: ["Light Clay"]
   },
   grookey: {
@@ -47556,8 +47681,8 @@ export const POKEMON_MOVESETS: Record<string, PokemonMoveset> = {
       "Trick Room",
       "Wonder Room"
     ],
-    metaMoves: ["Dazzling Gleam", "Expanding Force", "Protect", "Trick Room"],
-    metaItems: ["Life Orb", "Psychic Seed"]
+    metaMoves: ["Trick Room", "Dazzling Gleam", "Expanding Force", "Protect", "Psychic", "Mystical Fire", "Magic Powder", "Heal Pulse", "Psyshock"],
+    metaItems: ["Life Orb", "Focus Sash", "Sitrus Berry", "Fairy Feather", "Twisted Spoon", "Leftovers"]
   },
   hattrem: {
     learnset: [
@@ -47709,8 +47834,8 @@ export const POKEMON_MOVESETS: Record<string, PokemonMoveset> = {
       "Wonder Room",
       "Zen Headbutt"
     ],
-    metaMoves: ["Expanding Force", "Gravity", "Helping Hand", "Hyper Voice", "Imprison", "Mystical Fire", "Protect", "Shadow Ball", "Trick", "Trick Room"],
-    metaItems: ["Choice Scarf", "Focus Sash"]
+    metaMoves: ["Expanding Force", "Protect", "Trick Room", "Helping Hand", "Trick", "Mystical Fire", "Hyper Voice", "Imprison", "Shadow Ball", "Psychic", "Follow Me", "Energy Ball", "Dazzling Gleam", "After You", "Tri Attack"],
+    metaItems: ["Choice Scarf", "Focus Sash", "Rocky Helmet", "Psychic Seed", "Choice Specs", "Twisted Spoon", "Terrain Extender"]
   },
   indeedeef: {
     learnset: [
@@ -47760,8 +47885,8 @@ export const POKEMON_MOVESETS: Record<string, PokemonMoveset> = {
       "Wish",
       "Zen Headbutt"
     ],
-    metaMoves: ["Follow Me", "Helping Hand", "Protect", "Psychic", "Psyshock", "Trick Room"],
-    metaItems: ["Psychic Seed", "Rocky Helmet", "Sitrus Berry"]
+    metaMoves: ["Follow Me", "Helping Hand", "Psychic", "Trick Room", "Protect", "Psyshock"],
+    metaItems: ["Rocky Helmet", "Sitrus Berry", "Psychic Seed", "Colbur Berry"]
   },
   inteleon: {
     learnset: [
@@ -47828,8 +47953,8 @@ export const POKEMON_MOVESETS: Record<string, PokemonMoveset> = {
       "Aqua Jet",
       "Fell Stinger"
     ],
-    metaMoves: [],
-    metaItems: []
+    metaMoves: ["Snipe Shot", "Ice Beam", "Protect", "Dark Pulse", "Focus Energy", "Air Slash", "Vacuum Wave", "Scald", "Soak", "Flip Turn"],
+    metaItems: ["Scope Lens", "Focus Sash", "Choice Scarf"]
   },
   kubfu: {
     learnset: [
@@ -48251,8 +48376,8 @@ export const POKEMON_MOVESETS: Record<string, PokemonMoveset> = {
       "Wonder Room",
       "Zen Headbutt"
     ],
-    metaMoves: [],
-    metaItems: []
+    metaMoves: ["Fake Out", "Psychic", "Freeze-Dry", "Trick Room", "Frost Breath", "Ally Switch", "Calm Mind", "Protect", "Encore", "Dazzling Gleam", "Drain Punch", "Haze", "Sheer Cold"],
+    metaItems: ["Bright Powder", "Focus Sash", "Sitrus Berry", "Focus Band", "Never-Melt Ice", "Assault Vest", "Leftovers"]
   },
   perrserker: {
     learnset: [
@@ -48385,8 +48510,8 @@ export const POKEMON_MOVESETS: Record<string, PokemonMoveset> = {
       "Wild Charge",
       "Zing Zap"
     ],
-    metaMoves: [],
-    metaItems: []
+    metaMoves: ["Rising Voltage", "Protect", "Scald", "Sucker Punch", "Acupressure", "Thunderbolt", "Electric Terrain", "Self-Destruct", "Toxic Spikes", "Recover"],
+    metaItems: ["Life Orb", "Eject Button", "Electric Seed", "Leftovers", "Sitrus Berry", "Magnet"]
   },
   polteageist: {
     learnset: [
@@ -48536,8 +48661,8 @@ export const POKEMON_MOVESETS: Record<string, PokemonMoveset> = {
       "Thrash",
       "Thunder Fang"
     ],
-    metaMoves: [],
-    metaItems: []
+    metaMoves: ["Dragon Energy", "Earth Power", "Draco Meteor", "Protect", "Dragon Pulse"],
+    metaItems: ["Life Orb", "Dragon Fang", "Choice Scarf", "Choice Specs"]
   },
   regieleki: {
     learnset: [
@@ -48585,8 +48710,8 @@ export const POKEMON_MOVESETS: Record<string, PokemonMoveset> = {
       "Wild Charge",
       "Zap Cannon"
     ],
-    metaMoves: [],
-    metaItems: []
+    metaMoves: ["Electroweb", "Volt Switch", "Protect", "Thunderbolt", "Thunder Cage", "Rising Voltage", "Electro Ball", "Screech", "Thunder"],
+    metaItems: ["Focus Sash", "Life Orb", "Magnet", "Choice Specs"]
   },
   rillaboom: {
     learnset: [
@@ -48658,8 +48783,8 @@ export const POKEMON_MOVESETS: Record<string, PokemonMoveset> = {
       "Hammer Arm",
       "Worry Seed"
     ],
-    metaMoves: ["Fake Out", "Grassy Glide", "High Horsepower", "U-turn", "Wood Hammer"],
-    metaItems: ["Eject Button", "Life Orb", "Miracle Seed", "Occa Berry"]
+    metaMoves: ["Grassy Glide", "Fake Out", "Wood Hammer", "High Horsepower", "U-turn"],
+    metaItems: ["Assault Vest", "Life Orb", "Miracle Seed"]
   },
   rolycoly: {
     learnset: [
@@ -49263,8 +49388,8 @@ export const POKEMON_MOVESETS: Record<string, PokemonMoveset> = {
       "Yawn",
       "Zen Headbutt"
     ],
-    metaMoves: [],
-    metaItems: []
+    metaMoves: ["Trick Room", "Sludge Bomb", "Chilly Reception", "Eerie Spell", "Protect", "Psychic", "Psyshock", "Power Gem", "Acid Spray"],
+    metaItems: ["Leftovers", "Life Orb", "Sitrus Berry", "Grassy Seed", "Mental Herb"]
   },
   slowpokegalar: {
     learnset: [
@@ -50398,8 +50523,8 @@ export const POKEMON_MOVESETS: Record<string, PokemonMoveset> = {
       "Wild Charge",
       "Will-O-Wisp"
     ],
-    metaMoves: ["Extreme Speed", "Flare Blitz", "Head Smash", "Protect"],
-    metaItems: ["Focus Sash"]
+    metaMoves: ["Flare Blitz", "Head Smash", "Extreme Speed", "Protect", "Rock Slide"],
+    metaItems: ["Focus Sash", "Choice Band", "Life Orb"]
   },
   avalugghisui: {
     learnset: [
@@ -50508,8 +50633,8 @@ export const POKEMON_MOVESETS: Record<string, PokemonMoveset> = {
       "Whirlpool",
       "Zen Headbutt"
     ],
-    metaMoves: ["Aqua Jet", "Flip Turn", "Last Respects", "Protect", "Wave Crash"],
-    metaItems: ["Choice Scarf", "Colbur Berry", "Focus Sash", "Life Orb", "Mystic Water"]
+    metaMoves: ["Last Respects", "Aqua Jet", "Wave Crash", "Flip Turn", "Protect"],
+    metaItems: ["Choice Scarf", "Choice Band", "Focus Sash", "Life Orb", "Mystic Water"]
   },
   basculegionf: {
     learnset: [
@@ -50563,8 +50688,8 @@ export const POKEMON_MOVESETS: Record<string, PokemonMoveset> = {
       "Whirlpool",
       "Zen Headbutt"
     ],
-    metaMoves: ["Hydro Pump", "Ice Beam", "Muddy Water", "Protect", "Shadow Ball"],
-    metaItems: ["Focus Sash", "Life Orb"]
+    metaMoves: ["Shadow Ball", "Muddy Water", "Ice Beam", "Protect", "Hydro Pump", "Flip Turn", "Aqua Jet"],
+    metaItems: ["Focus Sash", "Life Orb", "Choice Specs", "Choice Scarf", "Assault Vest"]
   },
   braviaryhisui: {
     learnset: [
@@ -50711,8 +50836,8 @@ export const POKEMON_MOVESETS: Record<string, PokemonMoveset> = {
       "Upper Hand",
       "U-turn"
     ],
-    metaMoves: [],
-    metaItems: []
+    metaMoves: ["Leaf Blade", "Triple Arrows", "Protect", "Brave Bird", "Shadow Claw", "Shadow Sneak", "Haze", "Tailwind", "Sucker Punch"],
+    metaItems: ["Scope Lens", "Assault Vest", "Focus Sash", "Weakness Policy"]
   },
   dialgaorigin: {
     learnset: [
@@ -51024,8 +51149,8 @@ export const POKEMON_MOVESETS: Record<string, PokemonMoveset> = {
       "Water Pulse",
       "Weather Ball"
     ],
-    metaMoves: [],
-    metaItems: []
+    metaMoves: ["Body Press", "Shelter", "Protect", "Life Dew", "Heavy Slam", "Flash Cannon", "Knock Off", "Dragon Pulse", "Dragon Cheer", "Ice Spinner", "Flamethrower"],
+    metaItems: ["Leftovers", "Chople Berry", "Grassy Seed", "Sitrus Berry", "Bright Powder"]
   },
   growlithehisui: {
     learnset: [
@@ -51147,8 +51272,8 @@ export const POKEMON_MOVESETS: Record<string, PokemonMoveset> = {
       "Vacuum Wave",
       "X-Scissor"
     ],
-    metaMoves: ["Close Combat", "Feint", "Protect", "Stone Axe", "X-Scissor"],
-    metaItems: ["Focus Sash"]
+    metaMoves: ["Stone Axe", "X-Scissor", "Night Slash", "Protect", "Feint", "Rock Slide", "Slash", "Close Combat"],
+    metaItems: ["Focus Sash", "White Herb", "Choice Scarf", "Life Orb", "Wide Lens", "Choice Band"]
   },
   lilliganthisui: {
     learnset: [
@@ -51285,8 +51410,8 @@ export const POKEMON_MOVESETS: Record<string, PokemonMoveset> = {
       "Waterfall",
       "Water Pulse"
     ],
-    metaMoves: [],
-    metaItems: []
+    metaMoves: ["Throat Chop", "Protect", "Barb Barrage", "Liquidation", "Poison Jab", "Gunk Shot", "Haze", "Taunt", "Minimize", "Stockpile", "Swords Dance", "Acupressure", "Agility"],
+    metaItems: ["Life Orb", "Leftovers", "Sitrus Berry", "Choice Band", "White Herb", "Focus Sash"]
   },
   palkiaorigin: {
     learnset: [
@@ -51509,8 +51634,8 @@ export const POKEMON_MOVESETS: Record<string, PokemonMoveset> = {
       "Whirlpool",
       "X-Scissor"
     ],
-    metaMoves: ["Aqua Cutter", "Night Slash", "Protect", "Sacred Sword"],
-    metaItems: ["Life Orb"]
+    metaMoves: ["Aqua Cutter", "Sacred Sword", "Ceaseless Edge", "Night Slash", "Sucker Punch", "Razor Shell", "Flip Turn", "Protect"],
+    metaItems: ["Choice Scarf", "Life Orb", "Focus Sash", "Choice Band", "Assault Vest", "Shell Bell"]
   },
   sliggoohisui: {
     learnset: [
@@ -51699,8 +51824,8 @@ export const POKEMON_MOVESETS: Record<string, PokemonMoveset> = {
       "Venoshock",
       "X-Scissor"
     ],
-    metaMoves: ["Close Combat", "Coaching", "Dire Claw", "Fake Out", "Gunk Shot", "Poison Jab", "Protect", "Rock Slide", "Rock Tomb"],
-    metaItems: ["Focus Sash", "Grassy Seed", "Psychic Seed", "White Herb"]
+    metaMoves: ["Close Combat", "Protect", "Dire Claw", "Fake Out", "Gunk Shot", "Rock Tomb", "Acrobatics", "Rock Slide", "Throat Chop"],
+    metaItems: ["White Herb", "Grassy Seed", "Psychic Seed", "Focus Sash", "Electric Seed"]
   },
   typhlosionhisui: {
     learnset: [
@@ -51771,8 +51896,8 @@ export const POKEMON_MOVESETS: Record<string, PokemonMoveset> = {
       "Will-O-Wisp",
       "Zen Headbutt"
     ],
-    metaMoves: [],
-    metaItems: []
+    metaMoves: ["Eruption", "Shadow Ball", "Heat Wave", "Overheat", "Focus Blast", "Fire Blast", "Flamethrower", "Protect", "Extrasensory", "Infernal Parade", "Burn Up"],
+    metaItems: ["Choice Specs", "Choice Scarf", "Charcoal"]
   },
   ursaluna: {
     learnset: [
@@ -52057,8 +52182,8 @@ export const POKEMON_MOVESETS: Record<string, PokemonMoveset> = {
       "U-turn",
       "Will-O-Wisp"
     ],
-    metaMoves: [],
-    metaItems: []
+    metaMoves: ["Bitter Malice", "Icy Wind", "Hyper Voice", "Protect", "Shadow Ball", "Taunt", "Psychic", "Nasty Plot", "Snarl", "Will-O-Wisp", "Flamethrower", "Hyper Beam", "Dark Pulse", "Focus Blast", "Sludge Bomb", "Round"],
+    metaItems: ["Focus Sash", "Choice Scarf", "Life Orb", "Choice Specs", "Bright Powder"]
   },
   zoruahisui: {
     learnset: [
@@ -52201,8 +52326,8 @@ export const POKEMON_MOVESETS: Record<string, PokemonMoveset> = {
       "U-turn",
       "Vacuum Wave"
     ],
-    metaMoves: ["Bulk Up", "Close Combat", "Drain Punch", "Encore", "Ice Punch", "Phantom Force", "Protect", "Rage Fist", "Rock Slide", "Rock Tomb", "Shadow Claw", "Substitute", "U-turn"],
-    metaItems: ["Choice Scarf", "Focus Sash", "Muscle Band", "Psychic Seed", "Sitrus Berry", "Spell Tag"]
+    metaMoves: ["Rage Fist", "Drain Punch", "Protect", "Bulk Up", "Close Combat", "Ice Punch", "Phantom Force", "Gunk Shot", "Rock Tomb", "U-turn", "Shadow Claw"],
+    metaItems: ["Sitrus Berry", "Leftovers", "Choice Scarf", "Assault Vest", "Life Orb", "Focus Sash", "Spell Tag", "Coba Berry"]
   },
   arboliva: {
     learnset: [
@@ -52307,8 +52432,8 @@ export const POKEMON_MOVESETS: Record<string, PokemonMoveset> = {
       "Thunderbolt",
       "Thunder Wave"
     ],
-    metaMoves: ["Draco Meteor", "Dragon Pulse", "Electro Shot", "Flash Cannon", "Protect", "Snarl"],
-    metaItems: ["Leftovers"]
+    metaMoves: ["Electro Shot", "Snarl", "Dragon Pulse", "Flash Cannon", "Protect", "Aura Sphere", "Draco Meteor"],
+    metaItems: ["Assault Vest", "Leftovers"]
   },
   arctibax: {
     learnset: [
@@ -52413,8 +52538,8 @@ export const POKEMON_MOVESETS: Record<string, PokemonMoveset> = {
       "Wide Guard",
       "Will-O-Wisp"
     ],
-    metaMoves: ["Armor Cannon", "Endure", "Expanding Force", "Protect", "Trick Room", "Wide Guard"],
-    metaItems: ["Focus Sash", "Life Orb", "Psychic Seed"]
+    metaMoves: ["Expanding Force", "Protect", "Armor Cannon", "Heat Wave", "Wide Guard", "Aura Sphere", "Stored Power", "Trick Room", "Endure"],
+    metaItems: ["Weakness Policy", "Life Orb", "Focus Sash", "Choice Specs", "Psychic Seed"]
   },
   baxcalibur: {
     learnset: [
@@ -52470,8 +52595,8 @@ export const POKEMON_MOVESETS: Record<string, PokemonMoveset> = {
       "Dragon Rush",
       "Freeze-Dry"
     ],
-    metaMoves: [],
-    metaItems: []
+    metaMoves: ["Ice Shard", "Glaive Rush", "High Horsepower", "Protect", "Icicle Crash", "Swords Dance"],
+    metaItems: ["Life Orb", "Assault Vest", "Choice Band", "Leftovers", "Never-Melt Ice"]
   },
   baxcaliburmega: {
     learnset: [
@@ -52527,7 +52652,7 @@ export const POKEMON_MOVESETS: Record<string, PokemonMoveset> = {
       "Dragon Rush",
       "Freeze-Dry"
     ],
-    metaMoves: ["Dragon Dance", "Glaive Rush", "High Horsepower", "Ice Shard", "Icicle Crash", "Protect", "Swords Dance"],
+    metaMoves: ["Glaive Rush", "Protect", "Ice Shard", "High Horsepower", "Swords Dance", "Icicle Crash"],
     metaItems: ["Baxcalibrite"]
   },
   bellibolt: {
@@ -52572,8 +52697,8 @@ export const POKEMON_MOVESETS: Record<string, PokemonMoveset> = {
       "Wild Charge",
       "Zap Cannon"
     ],
-    metaMoves: [],
-    metaItems: []
+    metaMoves: ["Parabolic Charge", "Discharge", "Thunderbolt", "Muddy Water", "Soak", "Protect", "Acid Spray", "Weather Ball", "Light Screen", "Rain Dance", "Reflect", "Slack Off"],
+    metaItems: ["Assault Vest", "Life Orb", "Light Clay", "Leftovers", "Magnet", "Air Balloon", "Electric Seed"]
   },
   bombirdier: {
     learnset: [
@@ -52905,8 +53030,8 @@ export const POKEMON_MOVESETS: Record<string, PokemonMoveset> = {
       "Will-O-Wisp",
       "X-Scissor"
     ],
-    metaMoves: ["Bitter Blade", "Protect", "Shadow Sneak", "Swords Dance"],
-    metaItems: ["Colbur Berry", "Focus Sash", "Grassy Seed"]
+    metaMoves: ["Bitter Blade", "Protect", "Shadow Sneak", "Swords Dance", "Poltergeist", "Bulk Up", "Close Combat", "Throat Chop"],
+    metaItems: ["Focus Sash", "Life Orb", "Colbur Berry", "Grassy Seed", "Sitrus Berry", "Assault Vest", "Kasib Berry", "Electric Seed", "Weakness Policy"]
   },
   cetitan: {
     learnset: [
@@ -53539,8 +53664,8 @@ export const POKEMON_MOVESETS: Record<string, PokemonMoveset> = {
       "Wave Crash",
       "Zen Headbutt"
     ],
-    metaMoves: ["Body Press", "Earthquake", "Ice Fang", "Order Up", "Protect", "Substitute", "Wave Crash"],
-    metaItems: ["Leftovers"]
+    metaMoves: ["Order Up", "Protect", "Wave Crash", "Earthquake", "Body Press", "Liquidation", "Substitute", "Rock Slide"],
+    metaItems: ["Leftovers", "Life Orb", "Assault Vest", "Sitrus Berry"]
   },
   dudunsparce: {
     learnset: [
@@ -53699,8 +53824,8 @@ export const POKEMON_MOVESETS: Record<string, PokemonMoveset> = {
       "U-turn",
       "Zen Headbutt"
     ],
-    metaMoves: ["Baton Pass", "Calm Mind", "Feather Dance", "Hypnosis", "Lumina Crash", "Protect"],
-    metaItems: ["Electric Seed", "Grassy Seed", "Psychic Seed", "Twisted Spoon"]
+    metaMoves: ["Baton Pass", "Lumina Crash", "Protect", "Calm Mind", "Dazzling Gleam", "Stored Power", "Psych Up", "Psychic"],
+    metaItems: ["Grassy Seed", "Electric Seed", "Sitrus Berry", "Mirror Herb", "Focus Sash", "Psychic Seed", "Choice Scarf"]
   },
   farigiraf: {
     learnset: [
@@ -53775,8 +53900,8 @@ export const POKEMON_MOVESETS: Record<string, PokemonMoveset> = {
       "Wish",
       "Zen Headbutt"
     ],
-    metaMoves: ["Helping Hand", "Hyper Voice", "Nasty Plot", "Protect", "Psychic", "Thunderbolt", "Trick Room", "Twin Beam"],
-    metaItems: ["Sitrus Berry"]
+    metaMoves: ["Trick Room", "Helping Hand", "Psychic", "Protect", "Thunderbolt", "Hyper Voice", "Twin Beam", "Expanding Force", "Psychic Noise", "Imprison"],
+    metaItems: ["Sitrus Berry", "Colbur Berry", "Grassy Seed"]
   },
   fezandipiti: {
     learnset: [
@@ -54003,8 +54128,8 @@ export const POKEMON_MOVESETS: Record<string, PokemonMoveset> = {
       "Water Pulse",
       "Wide Guard"
     ],
-    metaMoves: [],
-    metaItems: []
+    metaMoves: ["Close Combat", "Detect", "Dual Wingbeat", "Wide Guard", "Brave Bird", "Tailwind", "Protect", "Throat Chop", "U-turn", "Feint"],
+    metaItems: ["Focus Sash", "Life Orb", "Choice Scarf", "Sitrus Berry", "White Herb", "Leftovers", "Choice Band"]
   },
   flittle: {
     learnset: [
@@ -54366,8 +54491,8 @@ export const POKEMON_MOVESETS: Record<string, PokemonMoveset> = {
       "Thunder Punch",
       "Trick"
     ],
-    metaMoves: ["Make It Rain", "Nasty Plot", "Protect", "Shadow Ball"],
-    metaItems: ["Life Orb", "Metal Coat"]
+    metaMoves: ["Make It Rain", "Shadow Ball", "Protect", "Nasty Plot", "Power Gem", "Trick"],
+    metaItems: ["Life Orb", "Choice Specs", "Metal Coat", "Choice Scarf"]
   },
   gimmighoul: {
     learnset: ["Astonish"],
@@ -54475,8 +54600,8 @@ export const POKEMON_MOVESETS: Record<string, PokemonMoveset> = {
       "Toxic Spikes",
       "Venoshock"
     ],
-    metaMoves: ["Earth Power", "Power Gem", "Sludge Bomb", "Spiky Shield"],
-    metaItems: ["Focus Sash", "Life Orb"]
+    metaMoves: ["Sludge Bomb", "Power Gem", "Earth Power", "Spiky Shield", "Mortal Spin"],
+    metaItems: ["Focus Sash", "Life Orb", "Assault Vest", "Shuca Berry"]
   },
   gougingfire: {
     learnset: [
@@ -54603,8 +54728,8 @@ export const POKEMON_MOVESETS: Record<string, PokemonMoveset> = {
       "Venoshock",
       "X-Scissor"
     ],
-    metaMoves: [],
-    metaItems: []
+    metaMoves: ["Parting Shot", "Encore", "Doodle", "Protect", "Toxic", "Super Fang", "Knock Off", "Poison Jab", "Gunk Shot", "Rain Dance", "Taunt", "Helping Hand", "Scary Face", "Sunny Day"],
+    metaItems: ["Focus Sash", "Psychic Seed", "Rocky Helmet", "Sitrus Berry", "Colbur Berry", "Shuca Berry", "Grassy Seed"]
   },
   greattusk: {
     learnset: [
@@ -54783,8 +54908,8 @@ export const POKEMON_MOVESETS: Record<string, PokemonMoveset> = {
       "Yawn",
       "Zen Headbutt"
     ],
-    metaMoves: ["Ally Switch", "Howl", "Poltergeist", "Protect", "Will-O-Wisp"],
-    metaItems: ["Spell Tag", "Wide Lens"]
+    metaMoves: ["Last Respects", "Protect", "Poltergeist", "Ally Switch", "Will-O-Wisp", "Shadow Sneak", "Play Rough", "Trick", "Endeavor", "Helping Hand", "Substitute", "Crunch"],
+    metaItems: ["Life Orb", "Choice Band", "Spell Tag", "Focus Sash"]
   },
   hydrapple: {
     learnset: [
@@ -55583,8 +55708,8 @@ export const POKEMON_MOVESETS: Record<string, PokemonMoveset> = {
       "X-Scissor",
       "Zen Headbutt"
     ],
-    metaMoves: ["Iron Head", "Kowtow Cleave", "Low Kick", "Protect", "Sucker Punch", "Swords Dance"],
-    metaItems: ["Black Glasses", "Chople Berry", "Focus Sash", "Life Orb", "Occa Berry"]
+    metaMoves: ["Sucker Punch", "Kowtow Cleave", "Protect", "Iron Head", "Swords Dance", "Low Kick"],
+    metaItems: ["Life Orb", "Assault Vest", "Chople Berry", "Black Glasses", "Focus Sash"]
   },
   klawf: {
     learnset: [
@@ -55982,8 +56107,8 @@ export const POKEMON_MOVESETS: Record<string, PokemonMoveset> = {
       "U-turn",
       "Water Pulse"
     ],
-    metaMoves: ["Encore", "Feint", "Follow Me", "Helping Hand", "Population Bomb", "Protect", "Super Fang", "Taunt", "U-turn"],
-    metaItems: ["Chople Berry", "Focus Sash", "Rocky Helmet", "Wide Lens"]
+    metaMoves: ["Follow Me", "Protect", "Population Bomb", "Super Fang", "Taunt", "Helping Hand", "Beat Up", "Encore", "Bite", "Feint", "Bullet Seed", "U-turn", "After You"],
+    metaItems: ["Wide Lens", "Chople Berry", "Focus Sash", "Sitrus Berry", "Rocky Helmet", "King's Rock", "Leftovers", "Choice Band", "Silk Scarf"]
   },
   meowscarada: {
     learnset: [
@@ -56054,8 +56179,8 @@ export const POKEMON_MOVESETS: Record<string, PokemonMoveset> = {
       "U-turn",
       "Worry Seed"
     ],
-    metaMoves: ["Flower Trick", "Knock Off", "Low Kick", "Protect", "Sucker Punch", "Triple Axel"],
-    metaItems: ["Choice Scarf", "Focus Sash", "Life Orb"]
+    metaMoves: ["Flower Trick", "Knock Off", "U-turn", "Triple Axel", "Play Rough", "Low Kick", "Brick Break", "Protect", "Sucker Punch", "Pollen Puff", "Night Slash"],
+    metaItems: ["Choice Band", "Choice Scarf", "Focus Sash", "Miracle Seed", "Choice Specs", "Life Orb", "Quick Claw"]
   },
   miraidon: {
     learnset: [
@@ -56877,8 +57002,8 @@ export const POKEMON_MOVESETS: Record<string, PokemonMoveset> = {
       "Whirlpool",
       "Zen Headbutt"
     ],
-    metaMoves: [],
-    metaItems: []
+    metaMoves: ["Jet Punch", "Flip Turn", "Wave Crash", "Close Combat", "Protect", "Drain Punch", "Ice Punch", "Haze"],
+    metaItems: ["Mystic Water", "Choice Scarf", "Choice Band", "Life Orb", "Assault Vest"]
   },
   palafinhero: {
     learnset: [
@@ -57130,8 +57255,8 @@ export const POKEMON_MOVESETS: Record<string, PokemonMoveset> = {
       "Fake Out",
       "Wish"
     ],
-    metaMoves: ["Close Combat", "Double Shock", "Fake Out", "Protect", "Revival Blessing"],
-    metaItems: ["Focus Sash"]
+    metaMoves: ["Close Combat", "Double Shock", "Fake Out", "Revival Blessing", "Protect", "Ice Punch", "Upper Hand", "Mach Punch"],
+    metaItems: ["Focus Sash", "Assault Vest"]
   },
   pecharunt: {
     learnset: [
@@ -57808,7 +57933,7 @@ export const POKEMON_MOVESETS: Record<string, PokemonMoveset> = {
       "Worry Seed",
       "Zen Headbutt"
     ],
-    metaMoves: [],
+    metaMoves: ["Rage Powder", "Protect", "Overheat", "Leech Seed", "Giga Drain", "Flamethrower"],
     metaItems: ["Scovillainite"]
   },
   screamtail: {
@@ -57994,8 +58119,8 @@ export const POKEMON_MOVESETS: Record<string, PokemonMoveset> = {
       "Trick Room",
       "Uproar"
     ],
-    metaMoves: ["Matcha Gotcha", "Protect", "Rage Powder", "Strength Sap", "Trick Room"],
-    metaItems: ["Coba Berry", "Colbur Berry", "Kasib Berry", "Occa Berry", "Rocky Helmet"]
+    metaMoves: ["Matcha Gotcha", "Rage Powder", "Protect", "Strength Sap", "Trick Room", "Life Dew"],
+    metaItems: ["Rocky Helmet", "Sitrus Berry", "Kasib Berry", "Colbur Berry", "Occa Berry", "Leftovers", "Coba Berry", "Wide Lens"]
   },
   skeledirge: {
     learnset: [
@@ -58056,8 +58181,8 @@ export const POKEMON_MOVESETS: Record<string, PokemonMoveset> = {
       "Yawn",
       "Zen Headbutt"
     ],
-    metaMoves: [],
-    metaItems: []
+    metaMoves: ["Torch Song", "Shadow Ball", "Earth Power", "Protect", "Will-O-Wisp", "Sunny Day", "Slack Off", "Yawn", "Hyper Voice"],
+    metaItems: ["Leftovers", "Sitrus Berry", "Choice Specs", "Life Orb", "Assault Vest"]
   },
   slitherwing: {
     learnset: [
@@ -58516,8 +58641,8 @@ export const POKEMON_MOVESETS: Record<string, PokemonMoveset> = {
       "Water Pulse",
       "Whirlpool"
     ],
-    metaMoves: ["Draco Meteor", "Helping Hand", "Mirror Coat", "Muddy Water", "Protect"],
-    metaItems: ["Assault Vest", "Choice Scarf", "Focus Sash", "Safety Goggles"]
+    metaMoves: ["Draco Meteor", "Muddy Water", "Icy Wind", "Protect", "Helping Hand", "Dragon Pulse", "Soak", "Endure", "Hydro Pump", "Taunt", "Chilling Water", "Memento", "Hyper Beam"],
+    metaItems: ["Focus Sash", "Choice Scarf", "Toxic Orb", "Haban Berry", "Assault Vest", "Sitrus Berry", "Wide Lens"]
   },
   tatsugirimega: {
     learnset: [
@@ -58554,8 +58679,8 @@ export const POKEMON_MOVESETS: Record<string, PokemonMoveset> = {
       "Water Pulse",
       "Whirlpool"
     ],
-    metaMoves: ["Draco Meteor", "Helping Hand", "Mirror Coat", "Muddy Water", "Protect"],
-    metaItems: ["Assault Vest", "Choice Scarf", "Focus Sash", "Safety Goggles"]
+    metaMoves: ["Protect", "Muddy Water", "Draco Meteor", "Dragon Pulse", "Icy Wind", "Nasty Plot", "Hydro Pump"],
+    metaItems: ["Tatsugirinite"]
   },
   taurospaldeaaqua: {
     learnset: [
@@ -58612,8 +58737,8 @@ export const POKEMON_MOVESETS: Record<string, PokemonMoveset> = {
       "Wild Charge",
       "Zen Headbutt"
     ],
-    metaMoves: [],
-    metaItems: []
+    metaMoves: ["Close Combat", "Protect", "Raging Bull", "Aqua Jet", "Wave Crash", "Rock Slide", "High Horsepower", "Iron Head"],
+    metaItems: ["Assault Vest", "Mirror Herb", "White Herb", "Wacan Berry", "Expert Belt", "Life Orb", "Mystic Water"]
   },
   taurospaldeablaze: {
     learnset: [
@@ -59077,8 +59202,8 @@ export const POKEMON_MOVESETS: Record<string, PokemonMoveset> = {
       "Thunder Wave",
       "Wood Hammer"
     ],
-    metaMoves: [],
-    metaItems: []
+    metaMoves: ["Gigaton Hammer", "Fake Out", "Play Rough", "Protect", "Encore", "Feint", "Knock Off", "Wood Hammer", "Helping Hand", "Ice Hammer", "Rock Slide", "Bulldoze"],
+    metaItems: ["Assault Vest", "Focus Sash", "Metal Coat", "Occa Berry", "Life Orb", "Expert Belt", "Leftovers", "Eject Button"]
   },
   tinkatuff: {
     learnset: [
@@ -59919,8 +60044,8 @@ export const POKEMON_MOVESETS: Record<string, PokemonMoveset> = {
       "Trick Room",
       "Will-O-Wisp"
     ],
-    metaMoves: [],
-    metaItems: []
+    metaMoves: ["Shadow Ball", "Protect", "Heat Wave", "Trick Room", "Energy Ball", "Flamethrower", "Overheat", "Taunt", "Calm Mind"],
+    metaItems: ["Chandelurite"]
   },
   chesnaughtmega: {
     learnset: [
@@ -60012,8 +60137,8 @@ export const POKEMON_MOVESETS: Record<string, PokemonMoveset> = {
       "Wood Hammer",
       "Zen Headbutt"
     ],
-    metaMoves: [],
-    metaItems: []
+    metaMoves: ["Spiky Shield", "Body Press", "Grassy Glide", "Iron Defense", "Wood Hammer", "Wide Guard", "Drain Punch", "Belly Drum"],
+    metaItems: ["Chesnaughtite"]
   },
   chimechomega: {
     learnset: [
@@ -60180,8 +60305,8 @@ export const POKEMON_MOVESETS: Record<string, PokemonMoveset> = {
       "Wonder Room",
       "Zen Headbutt"
     ],
-    metaMoves: [],
-    metaItems: []
+    metaMoves: ["Follow Me", "Protect", "Moonblast", "Helping Hand", "Air Slash", "Thunderbolt", "Draining Kiss", "Psychic", "Stealth Rock", "Flamethrower"],
+    metaItems: ["Clefablite"]
   },
   crabominablemega: {
     learnset: [
@@ -60249,8 +60374,8 @@ export const POKEMON_MOVESETS: Record<string, PokemonMoveset> = {
       "Wide Guard",
       "Zen Headbutt"
     ],
-    metaMoves: [],
-    metaItems: []
+    metaMoves: ["Ice Hammer", "Drain Punch", "Mach Punch", "Protect", "Wide Guard", "Bulk Up", "Close Combat", "Rock Slide", "Focus Punch"],
+    metaItems: ["Crabominite"]
   },
   delphoxmega: {
     learnset: [
@@ -60327,7 +60452,7 @@ export const POKEMON_MOVESETS: Record<string, PokemonMoveset> = {
       "Wonder Room",
       "Zen Headbutt"
     ],
-    metaMoves: ["Encore", "Heat Wave", "Nasty Plot", "Protect", "Psychic", "Psyshock"],
+    metaMoves: ["Protect", "Heat Wave", "Nasty Plot", "Psychic", "Psyshock", "Encore", "Scorching Sands", "Expanding Force"],
     metaItems: ["Delphoxite"]
   },
   dragalgemega: {
@@ -60474,7 +60599,7 @@ export const POKEMON_MOVESETS: Record<string, PokemonMoveset> = {
       "Whirlwind",
       "Wrap"
     ],
-    metaMoves: ["Dragon Pulse", "Heat Wave", "Protect", "Tailwind", "Thunderbolt"],
+    metaMoves: ["Protect", "Dragon Pulse", "Tailwind", "Heat Wave", "Flamethrower", "Hurricane", "Draco Meteor", "Air Slash", "Haze", "Extreme Speed", "Thunderbolt"],
     metaItems: ["Dragoninite"]
   },
   drampamega: {
@@ -60628,8 +60753,8 @@ export const POKEMON_MOVESETS: Record<string, PokemonMoveset> = {
       "Zap Cannon",
       "Zen Headbutt"
     ],
-    metaMoves: [],
-    metaItems: []
+    metaMoves: ["Protect", "Thunderbolt", "Flamethrower", "Muddy Water", "Thunder", "Discharge", "Giga Drain", "Coil", "Volt Switch"],
+    metaItems: ["Eelektrossite"]
   },
   emboarmega: {
     learnset: [
@@ -60714,8 +60839,8 @@ export const POKEMON_MOVESETS: Record<string, PokemonMoveset> = {
       "Yawn",
       "Zen Headbutt"
     ],
-    metaMoves: [],
-    metaItems: []
+    metaMoves: ["Flare Blitz", "Drain Punch", "High Horsepower", "Wild Charge", "Protect", "Bulk Up", "Sucker Punch", "Close Combat", "Hammer Arm", "Slack Off"],
+    metaItems: ["Emboarite"]
   },
   excadrillmega: {
     learnset: [
@@ -60774,8 +60899,8 @@ export const POKEMON_MOVESETS: Record<string, PokemonMoveset> = {
       "Throat Chop",
       "X-Scissor"
     ],
-    metaMoves: [],
-    metaItems: []
+    metaMoves: ["Protect", "Rock Slide", "Iron Head", "High Horsepower", "Earthquake", "Drill Run", "Poison Jab"],
+    metaItems: ["Excadrite"]
   },
   falinksmega: {
     learnset: [
@@ -60967,7 +61092,7 @@ export const POKEMON_MOVESETS: Record<string, PokemonMoveset> = {
       "Trick",
       "Wish"
     ],
-    metaMoves: ["Calm Mind", "Dazzling Gleam", "Draining Kiss", "Light of Ruin", "Moonblast", "Protect"],
+    metaMoves: ["Protect", "Dazzling Gleam", "Calm Mind", "Moonblast", "Draining Kiss"],
     metaItems: ["Floettite"]
   },
   froslassmega: {
@@ -61041,7 +61166,7 @@ export const POKEMON_MOVESETS: Record<string, PokemonMoveset> = {
       "Weather Ball",
       "Will-O-Wisp"
     ],
-    metaMoves: ["Aurora Veil", "Blizzard", "Protect", "Shadow Ball"],
+    metaMoves: ["Blizzard", "Shadow Ball", "Protect", "Aurora Veil"],
     metaItems: ["Froslassite"]
   },
   glimmoramega: {
@@ -61177,8 +61302,8 @@ export const POKEMON_MOVESETS: Record<string, PokemonMoveset> = {
       "Trick",
       "Zen Headbutt"
     ],
-    metaMoves: [],
-    metaItems: []
+    metaMoves: ["Headlong Rush", "Protect", "Poltergeist", "Ice Punch", "Drain Punch", "Rock Slide", "Earthquake", "Stone Edge", "Phantom Force"],
+    metaItems: ["Golurkite"]
   },
   greninjamega: {
     learnset: [
@@ -61247,8 +61372,8 @@ export const POKEMON_MOVESETS: Record<string, PokemonMoveset> = {
       "Water Shuriken",
       "Weather Ball"
     ],
-    metaMoves: [],
-    metaItems: []
+    metaMoves: ["Dark Pulse", "Protect", "Ice Beam", "Hydro Pump", "Water Shuriken", "Extrasensory", "Blizzard", "Weather Ball", "Surf", "Gunk Shot", "Liquidation", "Night Slash", "Grass Knot", "Low Kick"],
+    metaItems: ["Greninjite"]
   },
   hawluchamega: {
     learnset: [
@@ -61327,8 +61452,8 @@ export const POKEMON_MOVESETS: Record<string, PokemonMoveset> = {
       "X-Scissor",
       "Zen Headbutt"
     ],
-    metaMoves: [],
-    metaItems: []
+    metaMoves: ["Entrainment", "Close Combat", "Protect", "Stone Edge", "Detect", "Brave Bird", "Flying Press", "Rock Slide", "Cross Chop"],
+    metaItems: ["Hawluchanite"]
   },
   malamarmega: {
     learnset: [
@@ -61402,8 +61527,8 @@ export const POKEMON_MOVESETS: Record<string, PokemonMoveset> = {
       "Wrap",
       "Zen Headbutt"
     ],
-    metaMoves: [],
-    metaItems: []
+    metaMoves: ["Knock Off", "Superpower", "Protect", "Topsy-Turvy", "Night Slash", "Skill Swap", "Zen Headbutt", "Psycho Cut", "Throat Chop", "Trick Room", "Acupressure", "Baton Pass"],
+    metaItems: ["Malamarite"]
   },
   meganiummega: {
     learnset: [
@@ -61469,8 +61594,8 @@ export const POKEMON_MOVESETS: Record<string, PokemonMoveset> = {
       "Weather Ball",
       "Zen Headbutt"
     ],
-    metaMoves: [],
-    metaItems: []
+    metaMoves: ["Solar Beam", "Weather Ball", "Protect", "Dazzling Gleam", "Earth Power"],
+    metaItems: ["Meganiumite"]
   },
   meowsticfmega: {
     learnset: [
@@ -61651,7 +61776,7 @@ export const POKEMON_MOVESETS: Record<string, PokemonMoveset> = {
       "Will-O-Wisp",
       "Yawn"
     ],
-    metaMoves: ["Heat Wave", "Overheat", "Protect", "Scorching Sands", "Snarl"],
+    metaMoves: ["Protect", "Heat Wave", "Overheat", "Scorching Sands", "Solar Beam", "Hyper Voice", "Flamethrower"],
     metaItems: ["Pyroarite"]
   },
   raichumegax: {
@@ -61723,7 +61848,7 @@ export const POKEMON_MOVESETS: Record<string, PokemonMoveset> = {
       "Wish",
       "Zap Cannon"
     ],
-    metaMoves: ["Charm", "Fake Out", "Feint", "Protect", "Volt Switch", "Volt Tackle"],
+    metaMoves: ["Fake Out", "Volt Tackle", "Volt Switch", "Feint", "Protect", "Rising Voltage", "Helping Hand", "Rain Dance", "Encore", "Light Screen", "Knock Off", "Drain Punch"],
     metaItems: ["Raichunite X"]
   },
   raichumegay: {
@@ -61795,7 +61920,7 @@ export const POKEMON_MOVESETS: Record<string, PokemonMoveset> = {
       "Wish",
       "Zap Cannon"
     ],
-    metaMoves: ["Fake Out", "Focus Blast", "Protect", "Zap Cannon"],
+    metaMoves: ["Zap Cannon", "Focus Blast", "Protect", "Fake Out"],
     metaItems: ["Raichunite Y"]
   },
   scolipedemega: {
@@ -61908,7 +62033,7 @@ export const POKEMON_MOVESETS: Record<string, PokemonMoveset> = {
       "Worry Seed",
       "Zen Headbutt"
     ],
-    metaMoves: ["Giga Drain", "Leech Seed", "Overheat", "Protect", "Rage Powder"],
+    metaMoves: ["Rage Powder", "Protect", "Overheat", "Leech Seed", "Giga Drain", "Flamethrower"],
     metaItems: ["Scovillainite"]
   },
   scraftymega: {
@@ -61996,7 +62121,7 @@ export const POKEMON_MOVESETS: Record<string, PokemonMoveset> = {
       "Uproar",
       "Zen Headbutt"
     ],
-    metaMoves: ["Close Combat", "Drain Punch", "Fake Out", "Ice Punch", "Knock Off", "Protect", "Rock Slide", "Swords Dance", "Throat Chop"],
+    metaMoves: ["Fake Out", "Knock Off", "Close Combat", "Detect", "Drain Punch", "Protect", "Rock Slide", "Assurance", "High Jump Kick", "Bulk Up"],
     metaItems: ["Scraftinite"]
   },
   skarmorymega: {
@@ -62054,8 +62179,8 @@ export const POKEMON_MOVESETS: Record<string, PokemonMoveset> = {
       "Whirlwind",
       "X-Scissor"
     ],
-    metaMoves: [],
-    metaItems: []
+    metaMoves: ["Iron Head", "Protect", "Brave Bird", "Drill Run", "Tailwind", "Body Press", "Iron Defense", "Roost"],
+    metaItems: ["Skarmorite"]
   },
   staraptormega: {
     learnset: [
@@ -62103,7 +62228,7 @@ export const POKEMON_MOVESETS: Record<string, PokemonMoveset> = {
       "U-turn",
       "Whirlwind"
     ],
-    metaMoves: ["Brave Bird", "Close Combat", "Protect", "Roost", "Tailwind"],
+    metaMoves: ["Close Combat", "Protect", "Brave Bird", "Tailwind", "Roost"],
     metaItems: ["Staraptite"]
   },
   starmiemega: {
@@ -62172,8 +62297,8 @@ export const POKEMON_MOVESETS: Record<string, PokemonMoveset> = {
       "Wonder Room",
       "Zen Headbutt"
     ],
-    metaMoves: [],
-    metaItems: []
+    metaMoves: ["Protect", "Liquidation", "Ice Spinner", "Psycho Cut", "Skill Swap", "Expanding Force", "Aqua Jet", "Bulk Up", "Flip Turn", "Ice Beam", "Psychic", "Zen Headbutt"],
+    metaItems: ["Starminite"]
   },
   victreebelmega: {
     learnset: [
@@ -70722,8 +70847,8 @@ export const POKEMON_MOVESETS: Record<string, PokemonMoveset> = {
       "Wide Guard",
       "X-Scissor"
     ],
-    metaMoves: [],
-    metaItems: []
+    metaMoves: ["Leech Life", "Protect", "Iron Head", "Sucker Punch", "Drill Run", "Swords Dance"],
+    metaItems: ["Golisopite"]
   },
   golisopodmega: {
     learnset: [
@@ -70795,7 +70920,7 @@ export const POKEMON_MOVESETS: Record<string, PokemonMoveset> = {
       "Wide Guard",
       "X-Scissor"
     ],
-    metaMoves: ["Drill Run", "Iron Head", "Leech Life", "Protect", "Sucker Punch", "Swords Dance"],
+    metaMoves: ["Leech Life", "Protect", "Iron Head", "Sucker Punch", "Drill Run", "Swords Dance"],
     metaItems: ["Golisopite"]
   },
   gorebyss: {
@@ -70942,8 +71067,8 @@ export const POKEMON_MOVESETS: Record<string, PokemonMoveset> = {
       "Waterfall",
       "Whirlpool"
     ],
-    metaMoves: [],
-    metaItems: []
+    metaMoves: ["Storm Throw", "Mach Punch", "Detect", "Payback", "Ice Punch", "Feint", "Sucker Punch", "Liquidation", "Circle Throw", "Brutal Swing", "Protect", "Coaching"],
+    metaItems: ["Black Belt", "Life Orb", "Choice Band"]
   },
   greninjabond: {
     learnset: [
@@ -74197,8 +74322,8 @@ export const POKEMON_MOVESETS: Record<string, PokemonMoveset> = {
       "Wonder Room",
       "Zen Headbutt"
     ],
-    metaMoves: [],
-    metaItems: []
+    metaMoves: ["Dazzling Gleam", "Wide Guard", "Fake Out", "Ally Switch", "Protect", "Psychic", "Skill Swap", "Trick Room", "Quick Guard"],
+    metaItems: ["Focus Sash", "Sitrus Berry", "Rocky Helmet", "Bright Powder", "Kasib Berry", "Leftovers"]
   },
   mrmimegalar: {
     learnset: [

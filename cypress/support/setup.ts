@@ -8,6 +8,7 @@ import { TeamTabsMobile } from "@page-object/team-tabs-mobile"
 import { TeamsWidget } from "@page-object/teams-widget"
 
 import { poke } from "./e2e"
+import { fakeMetaBackend } from "@cy-support/meta-backend"
 
 export const NATIONAL_DEX_MODE = {
   teraType: true,
@@ -29,6 +30,7 @@ export const MOBILE_SUITE = { viewportWidth: MOBILE_VIEWPORT.width, viewportHeig
 export const MOBILE_SHARED_SUITE = { ...MOBILE_SUITE, testIsolation: false as const }
 
 export function visitWithLocalStorage(entries: Record<string, string | null>) {
+  fakeMetaBackend()
   cy.visit("/", {
     onBeforeLoad(win) {
       win.localStorage.setItem("announcementBypass", "true")
@@ -43,6 +45,7 @@ export function visitWithLocalStorage(entries: Record<string, string | null>) {
       })
     }
   })
+  cy.wait("@meta")
 }
 
 export function visitWithUserData(userData: object | string | null) {
@@ -110,7 +113,7 @@ export function openSpeedCalcWithMetaScale(): void {
   const speedCalc = new SpeedCalc()
 
   new Header().openSpeedCalc()
-  speedCalc.filter("Reg M-C")
+  speedCalc.filter("Reg M-D")
   speedCalc.topUsage("60")
   speedCalc.mode("Stats and Meta")
 }

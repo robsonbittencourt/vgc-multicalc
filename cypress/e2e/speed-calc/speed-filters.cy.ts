@@ -14,7 +14,7 @@ const speedCalc = new SpeedCalc()
 describe("Top Usage filter", () => {
   beforeEach(() => {
     header.openSpeedCalc()
-    speedCalc.filter("Reg M-C")
+    speedCalc.filter("Reg M-D")
     speedCalc.topUsage("60")
     speedCalc.mode("Stats and Meta")
   })
