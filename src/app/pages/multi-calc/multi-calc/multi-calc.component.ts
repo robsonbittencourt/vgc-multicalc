@@ -252,7 +252,7 @@ export class MultiCalcComponent implements OnInit {
     this.updatePokemonOnEditId(id)
   }
 
-  onTargetAddedByCustomSet(set: CustomSet) {
+  onTargetAddedFromBox(set: CustomSet) {
     const id = this.store.addPokemonToTargets(set.basePokemonName)
 
     this.store.selectCustomSet(id, set.id)

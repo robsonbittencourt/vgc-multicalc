@@ -17,6 +17,7 @@
             <app-pokemon-tab
               cdkDrag
               [cdkDragStartDelay]="{ touch: 300, mouse: 0 }"
+              (cdkDragStarted)="memberDragStarted.emit(teamMember.pokemon.id)"
               [pokemonId]="teamMember.pokemon.id"
               [selection]="tabSelection(teamMember)"
               (tabActivated)="activatePokemon($event)"
@@ -32,8 +33,15 @@
   </right-header>
 
   <div class="pokemon-actions">
-    @if (!isAddMode()) {
-      <app-save-set-button [pokemonId]="pokemonId() ?? ''" [showMatchingSet]="true" (openPokemonTable)="openBuildPokemonTable()" />
+    @if (boxSetOnEdit()) {
+      <app-save-set-button [pokemonId]="pokemonId()!" displayMode="name" [showMatchingSet]="true" />
+    } @else if (pokemonId() && !isAddMode() && !isInBoxes()) {
+      <app-copy-to-box-button [pokemonId]="pokemonId()!" />
+    } @else if (pokemonId() && !isAddMode()) {
+      <div class="box-action" (click)="copyRequested.emit(pokemonId()!)" data-cy="copy-to-box">
+        <mat-icon class="icon">bookmark_add</mat-icon>
+        <label>{{ "Copy to {destination}" | t: { destination: copyDestination()! } }}</label>
+      </div>
     }
 
     @if (boxSetOnEdit()) {
@@ -61,6 +69,10 @@
       </div>
     }
 
+    @if (canPickFromBox()) {
+      <app-from-box-button (picked)="addFromBox($event)" />
+    }
+
     <app-import-pokemon-button [show]="canImportPokemon()" [hidden]="addTargetMode() || (!teamMemberOnEdit() && !addingPokemon())" (pokemonImportedEvent)="pokemonImported($event)" />
     <app-export-pokemon-button [show]="canExportPokemon()" [hidden]="isAddMode() || (!teamMemberOnEdit() && !targetOnEdit())" [pokemonId]="pokemonId() ?? ''" data-cy="export-pokemon-from-team" />
 
@@ -76,9 +88,9 @@
     }
 
     @if (boxSetOnEdit()) {
-      <div class="box-action" (click)="boxSetDeleted.emit(pokemonId()!)" data-cy="delete-box-set">
-        <mat-icon class="icon">delete</mat-icon>
-        <label>{{ "Delete" | t }}</label>
+      <div class="box-action" (click)="boxSetReleased.emit(pokemonId()!)" data-cy="release-box-set">
+        <mat-icon class="icon">logout</mat-icon>
+        <label>{{ "Release" | t }}</label>
       </div>
     }
 
@@ -95,7 +107,6 @@
     [attr.inert]="isBuildLocked() ? '' : null"
     [pokemonId]="buildPokemonId()"
     (pokemonAdded)="pokemonAdded($event)"
-    (customSetAdded)="customSetAdded($event)"
     [optimizedEvs]="optimizedEvs()"
     [optimizedNature]="optimizedNature()"
     [optimizationStatus]="optimizationStatus()"

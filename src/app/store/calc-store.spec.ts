@@ -2349,6 +2349,8 @@ describe("Calc Store", () => {
           manyVsTeamRollLevel: "low",
           useSpsMode: false,
           customSetsState: [],
+          boxesState: [],
+          activeBox: 0,
           activeSetId: null,
           activeSetPokemonId: null,
           activeSetDirty: false,

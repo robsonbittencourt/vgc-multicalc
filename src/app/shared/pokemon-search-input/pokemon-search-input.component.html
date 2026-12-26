@@ -3,6 +3,7 @@
   class="pokemon-input"
   [class.with-search-icon]="searching()"
   [value]="displayedValue()"
+  [placeholder]="placeholder()"
   (mousedown)="pressed.emit($event)"
   (click)="cleared.emit()"
   (input)="onInput($event)"

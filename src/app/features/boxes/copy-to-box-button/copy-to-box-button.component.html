@@ -1,0 +1,18 @@
+@if (savedSet(); as set) {
+  <span data-cy="saved-in-box">{{ set.box }}: {{ set.name }}</span>
+} @else {
+  <div class="action" (click)="boxes.copyToBox(pokemonId())" data-cy="copy-to-box">
+    <mat-icon class="icon">bookmark_add</mat-icon>
+    <label>{{ "Copy to {destination}" | t: { destination: boxes.destinationBox().name } }}</label>
+  </div>
+  <button type="button" class="choose-box" [matMenuTriggerFor]="boxMenu" [attr.aria-label]="'Choose Box' | t" data-cy="choose-box">
+    <mat-icon class="icon">expand_more</mat-icon>
+  </button>
+}
+
+<mat-menu #boxMenu="matMenu">
+  @for (box of boxes.boxes(); track box.index) {
+    <button mat-menu-item [disabled]="box.filled.length === boxSize" (click)="boxes.copyToBox(pokemonId(), box.index)" data-cy="choose-box-option">{{ box.name }} {{ box.filled.length }}/{{ boxSize }}</button>
+  }
+  <button mat-menu-item (click)="boxes.copyToBox(pokemonId(), boxes.boxes().length)" data-cy="choose-new-box">{{ "Create Box" | t }}</button>
+</mat-menu>

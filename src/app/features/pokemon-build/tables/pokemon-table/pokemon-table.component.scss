@@ -121,18 +121,6 @@
     }
   }
 
-  .custom-set-actions {
-    display: none;
-    gap: var(--space-lg);
-    flex-shrink: 0;
-  }
-
-  @media (hover: hover) and (pointer: fine) {
-    &:hover .custom-set-actions {
-      display: flex;
-    }
-  }
-
   @media (max-width: 768px) {
     padding-left: 0;
     width: max-content;
@@ -169,46 +157,11 @@
       flex: 0 0 auto;
       white-space: nowrap;
     }
-
-    .custom-set-actions {
-      display: flex;
-    }
   }
 
   @media (min-width: 769px) {
     .custom-set-body {
       margin-left: -0.8em;
-    }
-
-    .custom-set-actions {
-      padding-right: var(--space-sm);
-    }
-  }
-
-  .action-btn {
-    background: none;
-    border: 1px solid var(--border-subtle);
-    border-radius: var(--radius-sm);
-    cursor: pointer;
-    padding: var(--space-xs) var(--space-sm);
-    font-size: var(--font-size-md);
-    line-height: 1.4;
-
-    &:hover {
-      background-color: var(--primary);
-      color: var(--primary-contrast);
-      border-color: var(--primary);
-    }
-
-    &.delete-btn:hover {
-      background-color: var(--error);
-      border-color: var(--error);
-    }
-
-    @media (min-width: 769px) {
-      padding: var(--space-sm) var(--space-md);
-      font-size: var(--font-size-2xl);
-      line-height: 1;
     }
   }
 }

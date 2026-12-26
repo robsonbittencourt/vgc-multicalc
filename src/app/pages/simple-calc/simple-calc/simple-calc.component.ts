@@ -1,4 +1,4 @@
-import { Component, computed, effect, inject, signal, viewChild } from "@angular/core"
+import { Component, computed, effect, inject, signal } from "@angular/core"
 import { spsToEvs } from "@multicalc/utils"
 import { WidgetComponent } from "@shared/widget/widget.component"
 import { CalcStore } from "@store/calc-store"
@@ -6,7 +6,6 @@ import { FieldStore } from "@store/field-store"
 import { FIELD_CONTEXT } from "@store/tokens/field-context.token"
 import { ExportPokemonButtonComponent } from "@features/buttons/export-pokemon-button/export-pokemon-button.component"
 import { ImportPokemonButtonComponent } from "@features/buttons/import-pokemon-button/import-pokemon-button.component"
-import { SaveSetButtonComponent } from "@features/buttons/save-set-button/save-set-button.component"
 import { FieldComponent } from "@features/field/field.component"
 import { PokemonBuildComponent } from "@features/pokemon-build/pokemon-build/pokemon-build.component"
 import { acceptsRisk, GUARANTEED_SUCCESS, parseSuccessChance } from "@features/pokemon-build/utils/success-chance"
@@ -22,7 +21,7 @@ import { SimpleCalcService } from "@pages/simple-calc/simple-calc.service"
   selector: "app-simple-calc",
   templateUrl: "./simple-calc.component.html",
   styleUrls: ["./simple-calc.component.scss"],
-  imports: [WidgetComponent, DamageResultComponent, ImportPokemonButtonComponent, ExportPokemonButtonComponent, SaveSetButtonComponent, PokemonBuildComponent, FieldComponent],
+  imports: [WidgetComponent, DamageResultComponent, ImportPokemonButtonComponent, ExportPokemonButtonComponent, PokemonBuildComponent, FieldComponent],
   providers: [FieldStore, AutomaticFieldService, { provide: FIELD_CONTEXT, useValue: "simple" }]
 })
 export class SimpleCalcComponent {
@@ -47,9 +46,6 @@ export class SimpleCalcComponent {
   rightOptimizerSuccessChance = signal(GUARANTEED_SUCCESS)
 
   rollLocked = computed(() => acceptsRisk(this.leftOptimizerSuccessChance()) || acceptsRisk(this.rightOptimizerSuccessChance()))
-
-  leftPokemonBuild = viewChild<PokemonBuildComponent>("leftPokemonBuild")
-  rightPokemonBuild = viewChild<PokemonBuildComponent>("rightPokemonBuild")
 
   activeSide = signal<"left" | "right">("left")
 
@@ -159,16 +155,6 @@ export class SimpleCalcComponent {
 
   rightPokemonImported(pokemon: Pokemon | Pokemon[]) {
     this.store.changeRightPokemon(pokemon as Pokemon)
-  }
-
-  openLeftPokemonTable() {
-    this.activeSide.set("left")
-    setTimeout(() => this.leftPokemonBuild()?.openPokemonTable())
-  }
-
-  openRightPokemonTable() {
-    this.activeSide.set("right")
-    setTimeout(() => this.rightPokemonBuild()?.openPokemonTable())
   }
 
   private findResultByIndex(damageResults: DamageResult[], index: number): DamageResult {

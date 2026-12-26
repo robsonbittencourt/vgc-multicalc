@@ -327,6 +327,10 @@ app-pokemon-build-mobile .item-mobile-trigger {
   z-index: 1000 !important;
 }
 
+body:has(.box-frame.over) .cdk-drag-preview {
+  transition: none;
+}
+
 .team-tab.cdk-drag-preview {
   display: flex;
   flex-direction: column;
@@ -372,7 +376,8 @@ html:lang(zh-Hant) body {
   font-family: Roboto, "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", "Noto Sans CJK TC", sans-serif;
 }
 
-body:has(app-multi-calc.side-by-side) {
+body:has(app-multi-calc.side-by-side),
+body:has(app-boxes) {
   overflow-x: clip;
 }
 

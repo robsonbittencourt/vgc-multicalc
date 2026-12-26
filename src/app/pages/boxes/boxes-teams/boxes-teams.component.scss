@@ -37,15 +37,14 @@
   box-sizing: border-box;
   width: 86.5%;
   margin: 0 auto var(--space-sm);
-  padding: var(--space-xs);
   border: 3px solid transparent;
   border-radius: var(--radius-sm);
   background-color: var(--highlight);
+  outline: 0;
   cursor: pointer;
 }
 
-.team.active,
-.team.drop-target {
+.team.active {
   border-color: var(--primary);
 }
 
@@ -72,36 +71,35 @@
 }
 
 .team-name {
+  box-sizing: border-box;
+  width: 100%;
+  padding: var(--space-2xs) var(--space-xs) var(--space-xs);
+  text-align: center;
   font-weight: 500;
   cursor: pointer;
+}
+
+.team.active .team-name {
+  background-color: var(--primary);
+  color: var(--primary-contrast);
 }
 
 .slots {
   display: grid;
   grid-template-columns: repeat(6, 1fr);
+  box-sizing: border-box;
   width: 100%;
+  padding: var(--space-xs);
 }
 
 .slot {
-  position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
   height: calc(var(--sprite-sm) + var(--space-xl));
-  box-sizing: border-box;
-  border: 2px solid transparent;
-  border-radius: var(--radius-sm);
-}
-
-.slot.selected {
-  background-color: var(--primary);
 }
 
 .slot.dimmed app-box-sprite {
   filter: grayscale(1);
   opacity: 0.2;
-}
-
-.dragging .slot.empty {
-  border: 2px dashed var(--highlight-border);
 }

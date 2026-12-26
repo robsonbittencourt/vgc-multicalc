@@ -1,4 +1,4 @@
-import type { CustomSet } from "@store/custom-set"
+import type { BoxState, CustomSet } from "@store/custom-set"
 
 export function readUserData() {
   if (typeof localStorage === "undefined") return null
@@ -37,6 +37,24 @@ export function writeTopLevel(patch: object) {
 export function readCustomSets(): CustomSet[] {
   const gameData = readGameData()
   return gameData?.customSets ?? []
+}
+
+export function readBoxes(): BoxState[] {
+  const gameData = readGameData()
+  return gameData?.boxes ?? defaultBoxes()
+}
+
+export function defaultBoxes(): BoxState[] {
+  return [1, 2, 3].map(number => ({ number, name: "" }))
+}
+
+export function readActiveBox(): number {
+  const gameData = readGameData()
+  return gameData?.activeBox ?? 0
+}
+
+export function writeBoxes(boxes: BoxState[], activeBox: number) {
+  writeGameData({ boxes, activeBox })
 }
 
 export function writeCustomSets(customSets: CustomSet[]) {

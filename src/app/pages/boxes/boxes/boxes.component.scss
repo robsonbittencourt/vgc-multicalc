@@ -18,3 +18,66 @@ app-boxes-teams {
   gap: var(--space-lg);
   min-width: 0;
 }
+
+.droppable {
+  position: relative;
+}
+
+.drop-area {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-md);
+  box-sizing: border-box;
+  font-size: var(--font-size-3xl);
+  font-weight: 500;
+}
+
+.drop-area > * {
+  pointer-events: none;
+}
+
+.box-frame {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  box-sizing: border-box;
+  border: 3px dashed var(--primary);
+  pointer-events: none;
+}
+
+.box-frame.over {
+  border-style: solid;
+}
+
+.box-frame span {
+  display: block;
+  padding: var(--space-xs);
+  background-color: var(--primary);
+  color: var(--primary-contrast);
+  font-size: var(--font-size-2xl);
+  font-weight: 500;
+  text-align: center;
+}
+
+.drop-area.available {
+  border: 3px dashed var(--primary);
+}
+
+.drop-area.over {
+  background-color: color-mix(in srgb, var(--widget-background) 85%, transparent);
+}
+
+.drop-area.available.over {
+  border-style: solid;
+  background-color: color-mix(in srgb, var(--primary) 88%, transparent);
+  color: var(--primary-contrast);
+}
+
+.drop-area app-box-sprite {
+  --sprite-size: var(--sprite-lg);
+}

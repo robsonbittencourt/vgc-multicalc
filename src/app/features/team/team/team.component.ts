@@ -6,6 +6,8 @@ import { CalcStore, CombinedAttacker } from "@store/calc-store"
 import { CustomSet } from "@store/custom-set"
 import { ExportPokemonButtonComponent } from "@features/buttons/export-pokemon-button/export-pokemon-button.component"
 import { ImportPokemonButtonComponent } from "@features/buttons/import-pokemon-button/import-pokemon-button.component"
+import { CopyToBoxButtonComponent } from "@features/boxes/copy-to-box-button/copy-to-box-button.component"
+import { FromBoxButtonComponent } from "@features/boxes/from-box-button/from-box-button.component"
 import { SaveSetButtonComponent } from "@features/buttons/save-set-button/save-set-button.component"
 import { PokemonBuildComponent } from "@features/pokemon-build/pokemon-build/pokemon-build.component"
 import { GUARANTEED_SUCCESS } from "@features/pokemon-build/utils/success-chance"
@@ -23,7 +25,20 @@ import { TranslatePipe } from "@shared/localize/translate.pipe"
   templateUrl: "./team.component.html",
   styleUrls: ["./team.component.scss"],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
-  imports: [MatIcon, CdkDropList, CdkDrag, WidgetComponent, PokemonTabComponent, ImportPokemonButtonComponent, ExportPokemonButtonComponent, SaveSetButtonComponent, PokemonBuildComponent, TranslatePipe]
+  imports: [
+    MatIcon,
+    CdkDropList,
+    CdkDrag,
+    WidgetComponent,
+    PokemonTabComponent,
+    ImportPokemonButtonComponent,
+    ExportPokemonButtonComponent,
+    SaveSetButtonComponent,
+    CopyToBoxButtonComponent,
+    FromBoxButtonComponent,
+    PokemonBuildComponent,
+    TranslatePipe
+  ]
 })
 export class TeamComponent {
   store = inject(CalcStore)
@@ -43,11 +58,18 @@ export class TeamComponent {
   combinedAttackers = input<CombinedAttacker[]>([])
   offerAccuracyStage = input<boolean>(false)
 
+  copyDestination = input<string>()
+
+  isOverCopyDestination = input(false)
+
+  copyRequested = output<string>()
+  memberDragStarted = output<string>()
+  memberDragEnded = output<void>()
   boxSetDuplicated = output<string>()
-  boxSetDeleted = output<string>()
+  boxSetReleased = output<string>()
   teamMemberSelected = output<string>()
   targetAddedByName = output<string>()
-  targetAddedByCustomSet = output<CustomSet>()
+  targetAddedFromBox = output<CustomSet>()
   optimizeRequested = output<{ updateNature: boolean; keepOffensiveSps: boolean; survivalThreshold: SurvivalThreshold }>()
   offensiveOptimizeRequested = output<{ koThreshold: KoThreshold; keepOtherSps: boolean; updateNature: boolean; partnerKeepOtherSps: boolean; partnerUpdateNature: boolean }>()
   optimizationApplied = output<void>()
@@ -59,11 +81,13 @@ export class TeamComponent {
   combineDamageActive = computed(() => this.combineArmed() || this.store.secondAttackerId() != "")
 
   dropTab(event: CdkDragDrop<unknown>) {
-    this.store.reorderTeamMembers(event.previousIndex, event.currentIndex)
-  }
+    if (this.isOverCopyDestination()) {
+      this.copyRequested.emit(this.store.team().teamMembers[event.previousIndex].pokemon.id)
+    } else {
+      this.store.reorderTeamMembers(event.previousIndex, event.currentIndex)
+    }
 
-  openBuildPokemonTable() {
-    this.pokemonBuild()?.openPokemonTable()
+    this.memberDragEnded.emit()
   }
 
   pokemonBuild = viewChild<PokemonBuildComponent>("pokemonBuild")
@@ -96,6 +120,7 @@ export class TeamComponent {
     const onEdit = this.pokemonOnEdit()
 
     if (onEdit == undefined) return true
+    if (this.boxSetOnEdit()) return false
     if (this.store.belongsToCombinedPair(onEdit.id)) return true
 
     const active = this.store.team().activePokemon()
@@ -113,6 +138,10 @@ export class TeamComponent {
   })
 
   boxSetOnEdit = computed(() => this.store.isBoxSet(this.pokemonId() ?? ""))
+
+  isInBoxes = computed(() => this.copyDestination() !== undefined)
+
+  canPickFromBox = computed(() => !this.isInBoxes() && (this.isAddMode() || !this.hasRealPokemonOnEdit()))
 
   isBuildLocked = computed(() => this.boxSetOnEdit() && !this.isEditingCustomSet())
 
@@ -151,10 +180,10 @@ export class TeamComponent {
     this.teamMemberSelected.emit(id)
   }
 
-  customSetAdded(set: CustomSet) {
+  addFromBox(set: CustomSet) {
     if (this.addTargetMode()) {
       this.addingPokemon.set(false)
-      this.targetAddedByCustomSet.emit(set)
+      this.targetAddedFromBox.emit(set)
 
       return
     }

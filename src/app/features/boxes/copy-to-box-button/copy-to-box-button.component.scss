@@ -1,0 +1,32 @@
+:host {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+.action {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+.action:hover > * {
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.choose-box {
+  padding: 0;
+  border-radius: var(--radius-sm);
+  background-color: transparent;
+
+  &:hover {
+    background-color: var(--highlight);
+  }
+}
+
+.icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}

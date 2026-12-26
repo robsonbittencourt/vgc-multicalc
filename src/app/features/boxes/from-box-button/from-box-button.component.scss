@@ -1,0 +1,16 @@
+.action {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+.action:hover > * {
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
