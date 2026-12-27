@@ -26,6 +26,8 @@ export async function discoverEvents({ state, downloads, regulations, today, rep
   for (const event of [...calendar, ...circuit]) {
     if (state.events[event.slug]) {
       if (circuit.includes(event)) state.events[event.slug].circuit = true
+      if (calendar.includes(event)) state.events[event.slug].calendar = true
+
       continue
     }
 
@@ -33,7 +35,7 @@ export async function discoverEvents({ state, downloads, regulations, today, rep
 
     if (age < 1 || age > MAX_EVENT_DAYS || !active.includes(event.regulation) || WITHOUT_LISTS.test(event.name)) continue
 
-    state.events[event.slug] = { ...event, circuit: circuit.includes(event), openedAt: today, lastNews: today, seen: {} }
+    state.events[event.slug] = { ...event, circuit: circuit.includes(event), calendar: calendar.includes(event), openedAt: today, lastNews: today, seen: {} }
     report.note(`evento aberto: ${event.name}`)
   }
 }
@@ -58,7 +60,8 @@ export async function collectEvents({ state, library, downloads, names, today, r
 }
 
 async function eventPage(event, downloads, today) {
-  const html = await downloads.text(eventUrl(event.slug))
+  const onlyInCircuit = event.circuit && !event.calendar
+  const html = onlyInCircuit ? null : await downloads.text(eventUrl(event.slug))
   const title = html ? pageTitle(html) : event.name
   const entries = html ? eventEntries(html) : []
 

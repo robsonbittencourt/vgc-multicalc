@@ -119,7 +119,7 @@ The `collect-teams` Lambda runs every day at 08:30 UTC and adds the new teams to
 
 - the VGCPastes sheet of the current regulation, and of the previous one for 30 days;
 - the Victory Road pages of the events that ended, found through its season calendar;
-- the Victory Road Circuit, until the page of the event is published;
+- the Victory Road Circuit, until the event enters the season calendar and its page is published;
 - MetaVGC, only when Victory Road has no lists a week after the event;
 - the Victory Road replica codes;
 - the Limitless tournaments with more than 50 players.

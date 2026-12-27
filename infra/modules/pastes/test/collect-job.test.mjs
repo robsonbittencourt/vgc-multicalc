@@ -339,9 +339,13 @@ describe("events", () => {
       [VR_PASTE("aaa")]: vrPaste()
     })
 
-    assert.deepEqual(counts((await run("2026-12-26")).sources.Circuit), { ...nothing, added: 1 })
+    const first = await run("2026-12-26")
+
+    assert.deepEqual(counts(first.sources.Circuit), { ...nothing, added: 1 })
+    assert.ok(!first.requests.includes("https://victoryroad.pro/vr-dec26-2/"))
     const [{ pasteId }] = records()
 
+    web[CALENDAR] = calendar({ ...event, date: "19 Dec 2026" })
     web["https://victoryroad.pro/vr-dec26-2/"] = eventPage(event.name, { "Top cut": [{ ...bia, player: "Beatriz Lee", code: "ABCDEFGHJK" }] })
     const { sources, requests } = await run("2026-12-27")
 
