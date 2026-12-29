@@ -565,7 +565,7 @@ export function computeMultiHitKOChance(
   maxHP: number,
   berryRecovery: number | number[],
   berryThreshold: number | number[],
-  rowsPerTurn?: number,
+  rowsPerTurn = damageMatrix.length,
   toxicCounter = 0,
   damageAfterBerryByRow: (number[] | undefined)[] = [],
   damageAtFullHpByRow: number[][] = [],
@@ -611,7 +611,7 @@ export function computeMultiHitKOChance(
 
     ;({ state, stateBerry } = states)
 
-    if (rowsPerTurn && (i + 1) % rowsPerTurn === 0) {
+    if ((i + 1) % rowsPerTurn === 0) {
       const ticks = alternatingProtect && i + 1 < damageMatrix.length ? 2 : 1
 
       for (let tick = 0; tick < ticks; tick++) {
@@ -625,41 +625,6 @@ export function computeMultiHitKOChance(
         if (eot !== 0 || toxicDamage !== 0) {
           ;({ nextState: state, nextStateBerry: stateBerry } = applyEndOfTurn(state, stateBerry, eot, toxicDamage, maxHP, acc))
         }
-      }
-    }
-  }
-
-  if (!rowsPerTurn && eot !== 0) {
-    const finalState = new Map<number, number>()
-    const finalStateBerry = new Map<number, number>()
-
-    for (const [currentHP, currentProb] of state) {
-      const nextHP = currentHP + eot
-      const berry = consumeBerryIfTriggered(nextHP, maxHP, recoveryByRow[0], thresholdByRow[0])
-
-      if (nextHP <= 0) {
-        acc.koChance += currentProb
-      } else if (berry.consumed) {
-        acc.anyBerryConsumed = true
-
-        if (acc.firstBerryTurn === undefined) {
-          acc.firstBerryTurn = 1
-        }
-
-        addToState(finalStateBerry, berry.hp, currentProb)
-      } else {
-        addToState(finalState, Math.min(nextHP, maxHP), currentProb)
-      }
-    }
-
-    for (const [currentHP, currentProb] of stateBerry) {
-      const nextHP = currentHP + eot
-
-      if (nextHP <= 0) {
-        acc.koChance += currentProb
-        acc.berryConsumedInKO = true
-      } else {
-        addToState(finalStateBerry, Math.min(maxHP, nextHP), currentProb)
       }
     }
   }
