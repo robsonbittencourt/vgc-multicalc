@@ -400,7 +400,7 @@ export function getKOChanceWithin(attacker: Pokemon, defender: Pokemon, move: Mo
 
     if (damageMatrix.length > 1) {
       const res = computeMultiHitKOChance(damageMatrix, hp, 0, maxHP, berryRecovery, berryThreshold)
-      const resWithEot = computeMultiHitKOChance(damageMatrix, hp, eot.damage, maxHP, berryRecovery, berryThreshold)
+      const resWithEot = computeMultiHitKOChance(damageMatrix, hp, eot.damage, maxHP, berryRecovery, berryThreshold, damageMatrix.length, toxicCounter)
 
       chance = Math.max(res.chance, resWithEot.chance)
 

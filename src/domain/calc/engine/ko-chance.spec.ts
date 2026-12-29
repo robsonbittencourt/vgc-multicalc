@@ -90,6 +90,14 @@ describe("computeMultiHitKOChance", () => {
       expect(result.anyBerryConsumed).toBe(true)
     })
 
+    it("consumes the berry when the end-of-turn damage drops the defender below the threshold", () => {
+      const result = computeMultiHitKOChance([[50]], 100, -20, 100, 25, 40)
+
+      expect(result.chance).toBe(0)
+      expect(result.anyBerryConsumed).toBe(true)
+      expect(result.firstBerryTurn).toBe(1)
+    })
+
     it("accepts per-row recovery and threshold arrays", () => {
       const result = computeMultiHitKOChance([[60], [60]], 100, 0, 100, [30, 30], [60, 60])
 
@@ -618,6 +626,17 @@ describe("getKOChanceWithin — through Result.koChanceWithin", () => {
     const result = calculate(cloyster(), new Pokemon("Flutter Mane", { sps: { hp: 0 } }), new Move("Icicle Spear"), new Field())
 
     expect(result.koChanceWithin(1)).toBe(0.75146484375)
+  })
+
+  it("counts the toxic damage of the first turn after a multi hit volley", () => {
+    const attacker = new Pokemon("Cloyster", { sps: { atk: 32 }, nature: "Adamant" })
+    const defender = new Pokemon("Rillaboom", { sps: { hp: 0 }, status: "tox", toxicCounter: 3 })
+
+    const result = calculate(attacker, defender, new Move("Icicle Spear"), new Field())
+
+    expect(result.koChanceWithin(1)).toBe(0.4365234375)
+    expect(result.koChanceWithin(1)).toBe(result.koChance().chance)
+    expect(result.survivesHits(1)).toBe(false)
   })
 
   it("reports a certain KO for a single hit whose weakest roll exceeds the maximum HP", () => {
