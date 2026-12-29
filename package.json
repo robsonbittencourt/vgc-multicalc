@@ -1,6 +1,6 @@
 {
   "name": "vgc-multicalc",
-  "version": "2.11.3",
+  "version": "2.11.4",
   "scripts": {
     "ng": "ng",
     "start": "ng serve",
