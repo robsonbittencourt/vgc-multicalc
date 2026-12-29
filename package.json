@@ -70,11 +70,11 @@
     "sharp": "0.35.6",
     "tsx": "4.23.16",
     "typescript": "6.0.3",
-    "typescript-eslint": "8.77.0",
+    "typescript-eslint": "8.79.0",
     "vitest": "5.1.2"
   },
   "optionalDependencies": {
-    "@robsonbittencourt/champions-ocr": "1.0.1"
+    "@robsonbittencourt/champions-ocr": "1.0.2"
   },
   "overrides": {
     "@ngrx/signals": {
