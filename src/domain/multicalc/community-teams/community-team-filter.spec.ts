@@ -137,6 +137,26 @@ describe("filterCommunityTeams", () => {
     expect(ids({ pokemon: ["Charizard-Mega-Y"] })).toEqual(["MC558"])
   })
 
+  it("should find a Mega Evolution by the Mega Stone held by the base form", () => {
+    const teams = [
+      team("StoneY", { members: [{ name: "Raichu", item: "Raichunite Y" }] }),
+      team("StoneX", { members: [{ name: "Raichu", item: "Raichunite X" }] }),
+      team("NamedY", { members: [{ name: "Raichu-Mega-Y", item: "Raichunite Y" }] }),
+      team("Berry", { members: [{ name: "Raichu", item: "Sitrus Berry" }] }),
+      team("NoItem", { members: [{ name: "Raichu" }] }),
+      team("Floette", { members: [{ name: "Floette-Eternal", item: "Floettite" }] }),
+      team("OtherStone", { members: [{ name: "Latias", item: "Latiosite" }] })
+    ]
+    const idsWith = (pokemon: string) => filterCommunityTeams(teams, { ...NO_FILTER, pokemon: [pokemon] }).map(t => t.id)
+
+    expect(idsWith("Raichu-Mega-Y")).toEqual(["StoneY", "NamedY"])
+    expect(idsWith("Raichu-Mega-X")).toEqual(["StoneX"])
+    expect(idsWith("Raichu")).toEqual(["StoneY", "StoneX", "NamedY", "Berry", "NoItem"])
+    expect(idsWith("Floette-Mega")).toEqual(["Floette"])
+    expect(idsWith("Latias-Mega")).toEqual([])
+    expect(idsWith("Latios-Mega")).toEqual([])
+  })
+
   it("should combine every filter", () => {
     expect(ids({ event: "Baltimore Regional 2027", placement: "top8", pokemon: ["Incineroar"], creator: "hector" })).toEqual(["MC557"])
   })
