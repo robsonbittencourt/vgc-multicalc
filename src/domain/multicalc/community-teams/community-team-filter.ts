@@ -1,6 +1,6 @@
 import { CommunityTeamSpecies, CommunityTeamSummary } from "@data/community-teams/community-team-data"
 import { eventKey, placementRank, searchable } from "@multicalc/community-teams/community-team-list"
-import { getBaseName, getMegaFormName, isMega, isMegaStoneCompatible } from "@multicalc/model"
+import { getBaseName, getMegaFormName, isMega, isMegaStoneCompatible } from "@multicalc/model/mega-stone"
 
 export type CommunityTeamPlacement = "all" | "top8" | "winners"
 
@@ -54,11 +54,13 @@ function matchesOrigin(team: CommunityTeamSummary, origin: CommunityTeamOrigin):
 }
 
 function isPokemon(member: CommunityTeamSpecies, name: string): boolean {
-  return member.name === name || getBaseName(member.name) === name || (isMega(name) && holdsMegaStoneOf(member, name))
+  return member.name === name || getBaseName(member.name) === name || (isMega(name) && heldMega(member) === name)
 }
 
-function holdsMegaStoneOf({ name, item }: CommunityTeamSpecies, megaName: string): boolean {
-  return !!item && isMegaStoneCompatible(name, item) && getMegaFormName(name, item) === megaName
+export function heldMega({ name, item }: CommunityTeamSpecies): string | undefined {
+  if (!item || isMega(name) || !isMegaStoneCompatible(name, item)) return undefined
+
+  return getMegaFormName(name, item)
 }
 
 function startsAnyWord(text: string, query: string): boolean {

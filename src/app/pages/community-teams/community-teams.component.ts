@@ -33,6 +33,7 @@ import {
   communityTeamListParams,
   communityTeamListState,
   filterCommunityTeams,
+  heldMega,
   matchesSearch,
   mostUsedTeams,
   pageCount,
@@ -212,15 +213,15 @@ export class CommunityTeamsComponent {
   }
 
   private loadedFacets = computed<TeamFacets | undefined>(() => {
-    if (this.listChanged() && this.allTeams.hasValue()) return teamFacets(this.teams())
-    if (this.openingTeams.status() === "error") return teamFacets([])
+    if (this.listChanged() && this.allTeams.hasValue()) return teamFacets(this.teams(), heldMega)
+    if (this.openingTeams.status() === "error") return teamFacets([], heldMega)
 
     return this.openingTeams.hasValue() ? this.openingTeams.value() : undefined
   })
 
   private facets = linkedSignal<TeamFacets | undefined, TeamFacets>({
     source: this.loadedFacets,
-    computation: (facets, previous) => facets ?? previous?.value ?? teamFacets([])
+    computation: (facets, previous) => facets ?? previous?.value ?? teamFacets([], heldMega)
   })
 
   eventOptions = computed(() => eventFilterOptions(this.facets().events, this.languageStore.language()))

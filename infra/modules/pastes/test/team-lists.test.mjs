@@ -2,6 +2,7 @@ import assert from "node:assert/strict"
 import { describe, it } from "node:test"
 import { unpackOpeningTeams, unpackTeams } from "../lambda/team-list.mjs"
 import { buildTeamLists } from "../lambda/team-lists-job.mjs"
+import { gameData } from "./fixtures/meta-game-data.mjs"
 
 const KEY = "api/teams/index/m-d.json"
 const NOW = Date.UTC(2026, 11, 26)
@@ -60,7 +61,7 @@ describe("buildTeamLists", () => {
     const store = memoryStore(index, index)
     store.readIndex = async () => ({ index, version: "same" })
 
-    const result = await buildTeamLists({ store, key: KEY })
+    const result = await buildTeamLists({ store, gameData, key: KEY })
 
     const newestFirst = [...index].reverse()
     const opening = unpackOpeningTeams(store.lists.get("api/teams/index/first/m-d.json"))
@@ -70,10 +71,20 @@ describe("buildTeamLists", () => {
     assert.equal(opening.total, 130)
   })
 
+  it("offers the Mega Evolution of the Mega Stone a team holds", async () => {
+    const index = [team(1, { members: [{ name: "Charizard", item: "Charizardite Y" }] }), team(2, { members: [{ name: "Charizard", item: "Life Orb" }] }), team(3, { members: [{ name: "Clefable" }] })]
+    const store = memoryStore(index)
+    store.readIndex = async () => ({ index, version: "same" })
+
+    await buildTeamLists({ store, gameData, key: KEY, now: NOW })
+
+    assert.deepEqual(store.lists.get("api/teams/index/first/m-d.json").pokemon, ["Charizard", "Charizard-Mega-Y", "Clefable"])
+  })
+
   it("writes again when the list changes while it is being read", async () => {
     const store = memoryStore([team(1)], [team(1), team(2)])
 
-    await buildTeamLists({ store, key: KEY })
+    await buildTeamLists({ store, gameData, key: KEY })
 
     assert.deepEqual(unpackTeams(store.lists.get("api/teams/index/all/m-d.json")), [team(2), team(1)])
   })
@@ -82,7 +93,7 @@ describe("buildTeamLists", () => {
     let version = 0
     const store = { ...memoryStore([]), readIndex: async () => ({ index: [], version: String(version++) }) }
 
-    await assert.rejects(buildTeamLists({ store, key: KEY }), /The M-D list kept changing/)
+    await assert.rejects(buildTeamLists({ store, gameData, key: KEY }), /The M-D list kept changing/)
   })
 
   it("writes each week once and rewrites only the week that changed", async () => {
@@ -90,7 +101,7 @@ describe("buildTeamLists", () => {
     const build = async index => {
       store.readIndex = async () => ({ index, version: "same" })
       store.written.length = 0
-      await buildTeamLists({ store, key: KEY, now: NOW })
+      await buildTeamLists({ store, gameData, key: KEY, now: NOW })
 
       return store.lists.get("api/teams/index/first/m-d.json").parts
     }
@@ -115,7 +126,7 @@ describe("buildTeamLists", () => {
     store.parts.set("api/teams/index/parts/m-d/old.json", { modified: NOW - 8 * DAY })
     store.parts.set("api/teams/index/parts/m-d/recent.json", { modified: NOW - 6 * DAY })
 
-    await buildTeamLists({ store, key: KEY, now: NOW })
+    await buildTeamLists({ store, gameData, key: KEY, now: NOW })
 
     const [part] = store.lists.get("api/teams/index/first/m-d.json").parts
     assert.deepEqual([...store.parts.keys()], ["api/teams/index/parts/m-d/recent.json", `api/teams/index/parts/m-d/${part}.json`])
@@ -124,7 +135,7 @@ describe("buildTeamLists", () => {
   it("ignores the lists it writes", async () => {
     const store = memoryStore([])
 
-    assert.equal(await buildTeamLists({ store, key: "api/teams/index/all/m-d.json" }), null)
+    assert.equal(await buildTeamLists({ store, gameData, key: "api/teams/index/all/m-d.json" }), null)
     assert.equal(store.lists.size, 0)
   })
 })

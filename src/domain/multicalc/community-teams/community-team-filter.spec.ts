@@ -1,5 +1,5 @@
 import { CommunityTeamSummary } from "@data/community-teams/community-team-data"
-import { CommunityTeamFilter, communityTeamEvents, communityTeamPokemon, filterCommunityTeams, isSubmittedTeam, matchesSearch, mostUsedTeams, placementRank, recentCommunityTeamEvents, sortCommunityTeams } from "@multicalc/community-teams"
+import { CommunityTeamFilter, communityTeamEvents, communityTeamPokemon, filterCommunityTeams, heldMega, isSubmittedTeam, matchesSearch, mostUsedTeams, placementRank, recentCommunityTeamEvents, sortCommunityTeams } from "@multicalc/community-teams"
 
 function submitted(id: string, overrides: Partial<CommunityTeamSummary> = {}): CommunityTeamSummary {
   return {
@@ -303,13 +303,37 @@ describe("isSubmittedTeam", () => {
 
 describe("communityTeamPokemon", () => {
   it("should list the Pokémon of the teams from the most used to the least used", () => {
-    expect(communityTeamPokemon(TEAMS)).toEqual(["Garchomp", "Incineroar", "Sneasler", "Charizard-Mega-Y", "Pelipper"])
+    expect(communityTeamPokemon(TEAMS, heldMega)).toEqual(["Garchomp", "Incineroar", "Sneasler", "Charizard-Mega-Y", "Pelipper"])
   })
 
   it("should count a Pokémon once per team", () => {
     const teams = [team("A", { members: [{ name: "Sneasler" }, { name: "Sneasler" }] }), team("B", { members: [{ name: "Incineroar" }] }), team("C", { members: [{ name: "Incineroar" }] })]
 
-    expect(communityTeamPokemon(teams)).toEqual(["Incineroar", "Sneasler"])
+    expect(communityTeamPokemon(teams, heldMega)).toEqual(["Incineroar", "Sneasler"])
+  })
+
+  it("should list the Mega Evolution of the Mega Stone held by the base form", () => {
+    const teams = [
+      team("A", { members: [{ name: "Blastoise", item: "Blastoisinite" }] }),
+      team("B", { members: [{ name: "Garchomp", item: "Garchompite Z" }] }),
+      team("C", { members: [{ name: "Garchomp", item: "Garchompite Z" }] }),
+      team("D", { members: [{ name: "Garchomp", item: "Garchompite" }] }),
+      team("E", { members: [{ name: "Latias", item: "Latiosite" }] })
+    ]
+
+    expect(communityTeamPokemon(teams, heldMega)).toEqual(["Garchomp", "Garchomp-Mega-Z", "Blastoise", "Blastoise-Mega", "Garchomp-Mega", "Latias"])
+  })
+
+  it("should count together the teams that name the Mega Evolution and the ones that hold its Mega Stone", () => {
+    const teams = [
+      team("A", { members: [{ name: "Raichu-Mega-Y", item: "Raichunite Y" }] }),
+      team("B", { members: [{ name: "Raichu", item: "Raichunite Y" }] }),
+      team("C", { members: [{ name: "Raichu", item: "Sitrus Berry" }] }),
+      team("D", { members: [{ name: "Raichu", item: "Raichunite Y" }] }),
+      team("E", { members: [{ name: "Raichu-Mega-Y", item: "Raichunite Y" }] })
+    ]
+
+    expect(communityTeamPokemon(teams, heldMega)).toEqual(["Raichu-Mega-Y", "Raichu"])
   })
 })
 

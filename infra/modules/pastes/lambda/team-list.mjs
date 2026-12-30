@@ -100,15 +100,15 @@ function divisionWeight(team) {
   const division = searchable([team.event, team.placement].join(" ")).match(DIVISION)?.[1]
   return division ? DIVISION_ORDER[division] : 0
 }
-export function communityTeamPokemon(teams) {
+export function communityTeamPokemon(teams, megaOf) {
   const uses = new Map()
-  teams.forEach(team => new Set(team.members.map(member => member.name)).forEach(name => uses.set(name, (uses.get(name) ?? 0) + 1)))
+  teams.forEach(team => new Set(team.members.flatMap(member => [member.name, megaOf(member) ?? member.name])).forEach(name => uses.set(name, (uses.get(name) ?? 0) + 1)))
   return [...uses.entries()].sort(([nameA, usesA], [nameB, usesB]) => usesB - usesA || nameA.localeCompare(nameB)).map(([name]) => name)
 }
-export function teamFacets(teams) {
+export function teamFacets(teams, megaOf) {
   return {
     events: communityTeamEvents(teams),
-    pokemon: communityTeamPokemon(teams),
+    pokemon: communityTeamPokemon(teams, megaOf),
     recentEvents: recentCommunityTeamEvents(teams, RECENT_EVENTS),
     recentTeams: teams
       .filter(isSubmittedTeam)
@@ -126,8 +126,8 @@ export function teamsByWeek(teams) {
   })
   return [...weeks.entries()].sort(([first], [second]) => second - first).map(([, weekTeams]) => weekTeams.sort((first, second) => compareText(first.pasteId, second.pasteId)))
 }
-export function packOpeningTeams(regulation, teams, parts) {
-  const facets = teamFacets(teams)
+export function packOpeningTeams(regulation, teams, megaOf, parts) {
+  const facets = teamFacets(teams, megaOf)
   return { ...facets, ...(parts ? { parts } : {}), version: TEAM_LIST_VERSION, total: teams.length, teams: packTeams(regulation, teams.slice(0, OPENING_TEAMS)), recentTeams: packTeams(regulation, facets.recentTeams) }
 }
 export function unpackOpeningTeams({ version: _version, parts: _parts, ...opening }) {

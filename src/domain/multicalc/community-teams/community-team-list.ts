@@ -1,4 +1,4 @@
-import type { CommunityTeamSummary } from "@data/community-teams/community-team-data"
+import type { CommunityTeamSpecies, CommunityTeamSummary } from "@data/community-teams/community-team-data"
 
 export type PackedTeam = [pasteId: string, description: number | string, player: string, event: number, placement: number, date: number, origin: number, hasSps: 0 | 1, members: number[], handle?: string, replicaCode?: string]
 
@@ -13,6 +13,8 @@ export type PackedTeams = {
   members: [name: string, item?: string][]
   teams: PackedTeam[]
 }
+
+export type MegaOf = (member: CommunityTeamSpecies) => string | undefined
 
 export type TeamFacets = {
   events: string[]
@@ -167,18 +169,18 @@ function divisionWeight(team: CommunityTeamSummary): number {
   return division ? DIVISION_ORDER[division] : 0
 }
 
-export function communityTeamPokemon(teams: CommunityTeamSummary[]): string[] {
+export function communityTeamPokemon(teams: CommunityTeamSummary[], megaOf: MegaOf): string[] {
   const uses = new Map<string, number>()
 
-  teams.forEach(team => new Set(team.members.map(member => member.name)).forEach(name => uses.set(name, (uses.get(name) ?? 0) + 1)))
+  teams.forEach(team => new Set(team.members.flatMap(member => [member.name, megaOf(member) ?? member.name])).forEach(name => uses.set(name, (uses.get(name) ?? 0) + 1)))
 
   return [...uses.entries()].sort(([nameA, usesA], [nameB, usesB]) => usesB - usesA || nameA.localeCompare(nameB)).map(([name]) => name)
 }
 
-export function teamFacets(teams: CommunityTeamSummary[]): TeamFacets {
+export function teamFacets(teams: CommunityTeamSummary[], megaOf: MegaOf): TeamFacets {
   return {
     events: communityTeamEvents(teams),
-    pokemon: communityTeamPokemon(teams),
+    pokemon: communityTeamPokemon(teams, megaOf),
     recentEvents: recentCommunityTeamEvents(teams, RECENT_EVENTS),
     recentTeams: teams
       .filter(isSubmittedTeam)
@@ -202,8 +204,8 @@ export function teamsByWeek(teams: CommunityTeamSummary[]): CommunityTeamSummary
   return [...weeks.entries()].sort(([first], [second]) => second - first).map(([, weekTeams]) => weekTeams.sort((first, second) => compareText(first.pasteId, second.pasteId)))
 }
 
-export function packOpeningTeams(regulation: string, teams: CommunityTeamSummary[], parts?: string[]): PackedOpeningTeams {
-  const facets = teamFacets(teams)
+export function packOpeningTeams(regulation: string, teams: CommunityTeamSummary[], megaOf: MegaOf, parts?: string[]): PackedOpeningTeams {
+  const facets = teamFacets(teams, megaOf)
 
   return { ...facets, ...(parts ? { parts } : {}), version: TEAM_LIST_VERSION, total: teams.length, teams: packTeams(regulation, teams.slice(0, OPENING_TEAMS)), recentTeams: packTeams(regulation, facets.recentTeams) }
 }

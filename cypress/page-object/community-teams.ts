@@ -74,6 +74,27 @@ export class CommunityTeams {
     return this
   }
 
+  typePokemonFilter(text: string): CommunityTeams {
+    cy.get('[data-cy="teams-pokemon-filter-0"] input').click().type(text)
+    return this
+  }
+
+  pokemonOptionsAre(names: string[]): CommunityTeams {
+    cy.get("mat-option").should(options => expect([...options].map(option => option.innerText.trim())).to.deep.equal(names))
+    return this
+  }
+
+  selectPokemonOption(name: string): CommunityTeams {
+    cy.contains("mat-option", new RegExp(`^\\s*${name}\\s*$`)).click()
+    cy.get("mat-option").should("not.exist")
+    return this
+  }
+
+  creatorsAre(creators: string[]): CommunityTeams {
+    cy.get('[data-cy="community-team-compact"] .author-name').should(names => expect([...names].map(name => name.innerText.trim())).to.have.members(creators))
+    return this
+  }
+
   everyOriginIs(origin: string): CommunityTeams {
     cy.get('[data-cy="community-team-compact"] [data-cy="community-team-origin"]').each(cell => expect(cell.text().trim()).to.eq(origin))
     return this

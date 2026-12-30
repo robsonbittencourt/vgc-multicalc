@@ -68,6 +68,25 @@ describe("Community teams list", () => {
   })
 })
 
+describe("Filter by a Mega Evolution", () => {
+  beforeEach(() => {
+    fakeCommunityTeamsBackend()
+    header.openTeams()
+  })
+
+  it("Should find the teams that name the Mega Evolution and the ones whose base form holds its Mega Stone", () => {
+    teams.typePokemonFilter("Garchomp").selectPokemonOption("Garchomp-Mega-Z")
+
+    teams.creatorsAre(["pika_unite333", "Alex Soto"]).linkHasFilter("pokemon", "Garchomp-Mega-Z")
+  })
+
+  it("Should offer a Mega Evolution that the teams only have by its Mega Stone", () => {
+    teams.typePokemonFilter("Swampert").pokemonOptionsAre(["Swampert", "Swampert-Mega"]).selectPokemonOption("Swampert-Mega")
+
+    teams.creatorsAre(["Aki Shibuya"])
+  })
+})
+
 describe("Loading of the teams", () => {
   it("Should open with the first teams and load every team only when the list is filtered", () => {
     fakeCommunityTeamsBackend()

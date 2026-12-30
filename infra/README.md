@@ -111,7 +111,7 @@ npm run meta-embed -- [file|URL]  # rewrites the data embedded in the repository
 The site reads `/api/meta/<regulation>.json` when a calc opens. Until it arrives, or if it fails, the site uses the embedded data. Each deploy embeds the data published at that moment. The Cypress tests run on another build, with the data of the repository, so new usage data never breaks the pipeline.
 
 - A new regulation needs its start date and exclusive Pokémon in `modules/pastes/lambda/meta/regulations.mjs`.
-- The Pokémon, items, moves and default sets come from the site: each deploy writes them to `meta/game-data.json` in the pastes bucket, and `generate-meta` and `collect-teams` read them from there. Both fail until the first deploy writes the file.
+- The Pokémon, items, moves and default sets come from the site: each deploy writes them to `meta/game-data.json` in the pastes bucket, and `generate-meta`, `collect-teams` and `team-lists` read them from there. They fail until the first deploy writes the file.
 
 ## Team collection
 
@@ -141,7 +141,7 @@ A new regulation needs its start date and sheet in `collect/regulations.mjs`; th
 
 `api/teams/index/<regulation>.json` holds every public team and is the only list anything writes to. Each change to it runs the `team-lists` Lambda, which writes the files the page reads:
 
-- `api/teams/index/first/<regulation>.json`: the newest 100 teams plus the filter options and the total, read when the page opens.
+- `api/teams/index/first/<regulation>.json`: the newest 100 teams plus the filter options and the total, read when the page opens. The Pokémon options include the Mega Evolution of each Mega Stone the teams hold, found in `meta/game-data.json`.
 - `api/teams/index/parts/<regulation>/<hash>.json`: the teams of one week in a compact format. The first file lists the parts, and the page reads them only when the visitor searches, filters or goes past the first 100. The name is a hash of the content, so browsers keep each part for a year and download again only the weeks that changed. Parts no longer used are deleted after 7 days.
 - `api/teams/index/all/<regulation>.json`: every team in one file, read by older versions of the site and when a part fails.
 

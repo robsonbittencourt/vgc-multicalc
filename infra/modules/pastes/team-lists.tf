@@ -3,7 +3,7 @@ data "archive_file" "team_lists" {
   output_path = "${path.module}/.build/team-lists.zip"
 
   dynamic "source" {
-    for_each = ["team-list.mjs", "team-lists.mjs", "team-lists-job.mjs", "team-lists-store.mjs"]
+    for_each = ["meta/game-data.mjs", "meta/names.mjs", "meta/s3-store.mjs", "team-list.mjs", "team-lists.mjs", "team-lists-job.mjs", "team-lists-store.mjs"]
 
     content {
       content  = file("${path.module}/lambda/${source.value}")
@@ -30,7 +30,7 @@ data "aws_iam_policy_document" "team_lists" {
 
   statement {
     actions   = ["s3:GetObject"]
-    resources = ["${aws_s3_bucket.pastes.arn}/api/teams/index/*"]
+    resources = ["${aws_s3_bucket.pastes.arn}/api/teams/index/*", "${aws_s3_bucket.pastes.arn}/meta/game-data.json"]
   }
 
   statement {

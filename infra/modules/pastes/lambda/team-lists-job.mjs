@@ -1,4 +1,5 @@
 import { createHash } from "node:crypto"
+import { toId } from "./meta/names.mjs"
 import { packOpeningTeams, packTeams, sortCommunityTeams, teamsByWeek } from "./team-list.mjs"
 
 const INDEX_KEY = /^api\/teams\/index\/([a-z]-[a-z])\.json$/
@@ -22,12 +23,13 @@ export function partKey(regulation, part) {
   return `${partsPrefix(regulation)}${part}.json`
 }
 
-export async function buildTeamLists({ store, key, now }) {
+export async function buildTeamLists({ store, gameData, key, now }) {
   const slug = INDEX_KEY.exec(key)?.[1]
 
   if (!slug) return null
 
   const regulation = slug.toUpperCase()
+  const megaOf = ({ name, item }) => gameData.megaForms[`${toId(name)}|${toId(item)}`]
   let current = await store.readIndex(key)
 
   for (let round = 0; round < MAX_ROUNDS; round++) {
@@ -35,7 +37,7 @@ export async function buildTeamLists({ store, key, now }) {
 
     const parts = await writeParts(store, regulation, teams)
 
-    await Promise.all([store.putList(fullListKey(regulation), packTeams(regulation, teams)), store.putList(openingListKey(regulation), packOpeningTeams(regulation, teams, parts))])
+    await Promise.all([store.putList(fullListKey(regulation), packTeams(regulation, teams)), store.putList(openingListKey(regulation), packOpeningTeams(regulation, teams, megaOf, parts))])
 
     const latest = await store.readIndex(key)
 

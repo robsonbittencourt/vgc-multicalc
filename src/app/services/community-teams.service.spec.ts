@@ -2,7 +2,7 @@ import { PLATFORM_ID, provideZonelessChangeDetection } from "@angular/core"
 import { TestBed } from "@angular/core/testing"
 import { CommunityTeamSummary } from "@data/community-teams/community-team-data"
 import { CommunityTeamsService, TeamSubmission, TeamSubmissionRejectedError } from "@app/services/community-teams.service"
-import { packOpeningTeams, packTeams } from "@multicalc/community-teams"
+import { heldMega, packOpeningTeams, packTeams } from "@multicalc/community-teams"
 import { API_ORIGIN } from "@app/services/api-origin"
 import { TooManyPastesError } from "@app/services/paste.service"
 
@@ -38,7 +38,7 @@ describe("CommunityTeamsService", () => {
 
   describe("openingTeams", () => {
     it("should read the first teams of the regulation, its total and its options", async () => {
-      const fetchSpy = vi.spyOn(globalThis, "fetch").mockResolvedValue({ ok: true, status: 200, json: async () => packOpeningTeams("M-C", [TEAM]) } as Response)
+      const fetchSpy = vi.spyOn(globalThis, "fetch").mockResolvedValue({ ok: true, status: 200, json: async () => packOpeningTeams("M-C", [TEAM], heldMega) } as Response)
 
       const opening = await createService().openingTeams("M-C")
 
@@ -47,7 +47,7 @@ describe("CommunityTeamsService", () => {
     })
 
     it("should read from the given origin when the page is built", async () => {
-      const fetchSpy = vi.spyOn(globalThis, "fetch").mockResolvedValue({ ok: true, status: 200, json: async () => packOpeningTeams("M-D", []) } as Response)
+      const fetchSpy = vi.spyOn(globalThis, "fetch").mockResolvedValue({ ok: true, status: 200, json: async () => packOpeningTeams("M-D", [], heldMega) } as Response)
       TestBed.configureTestingModule({ providers: [{ provide: API_ORIGIN, useValue: "https://vgcmulticalc.com" }] })
 
       await createService("server").openingTeams("M-D")
@@ -73,7 +73,7 @@ describe("CommunityTeamsService", () => {
     it("should read the weeks named by the opening list and put them together", async () => {
       const older = { ...TEAM, id: "older00001", pasteId: "older00001", date: "2026-10-01T00:00:00.000Z" }
       const answers: Record<string, unknown> = {
-        "/api/teams/index/first/m-c.json": packOpeningTeams("M-C", [TEAM], ["week1", "week2"]),
+        "/api/teams/index/first/m-c.json": packOpeningTeams("M-C", [TEAM], heldMega, ["week1", "week2"]),
         "/api/teams/index/parts/m-c/week1.json": packTeams("M-C", [older]),
         "/api/teams/index/parts/m-c/week2.json": packTeams("M-C", [TEAM])
       }
@@ -90,7 +90,7 @@ describe("CommunityTeamsService", () => {
       vi.spyOn(globalThis, "fetch").mockImplementation(async url => {
         if (`${url}`.includes("/parts/")) return { ok: false, status } as Response
 
-        return { ok: true, status: 200, json: async () => (`${url}`.includes("/first/") ? packOpeningTeams("M-C", [], ["week1"]) : packTeams("M-C", [TEAM])) } as Response
+        return { ok: true, status: 200, json: async () => (`${url}`.includes("/first/") ? packOpeningTeams("M-C", [], heldMega, ["week1"]) : packTeams("M-C", [TEAM])) } as Response
       })
       const service = createService()
 

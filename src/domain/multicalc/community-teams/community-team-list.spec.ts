@@ -1,5 +1,5 @@
 import { CommunityTeamSummary } from "@data/community-teams/community-team-data"
-import { OPENING_TEAMS, packOpeningTeams, packTeams, sortCommunityTeams, teamsByWeek, unpackOpeningTeams, unpackTeams } from "@multicalc/community-teams"
+import { heldMega, OPENING_TEAMS, packOpeningTeams, packTeams, sortCommunityTeams, teamsByWeek, unpackOpeningTeams, unpackTeams } from "@multicalc/community-teams"
 
 function team(pasteId: string, overrides: Partial<CommunityTeamSummary> = {}): CommunityTeamSummary {
   return { id: pasteId, pasteId, description: "Rain", player: "Eric Rios", regulation: "M-D", date: "2026-12-12T12:00:00.000Z", hasSps: false, members: [{ name: "Pelipper", item: "Damp Rock" }, { name: "Archaludon" }], ...overrides }
@@ -71,7 +71,7 @@ describe("packOpeningTeams", () => {
     const teams = Array.from({ length: OPENING_TEAMS + 20 }, (_, index) => team(`paste${String(index).padStart(5, "0")}`))
     teams[OPENING_TEAMS + 5] = team("lastEvent1", { event: "Local Cup", members: [{ name: "Ditto" }], date: "2026-12-20T12:00:00.000Z" })
 
-    const opening = unpackOpeningTeams(throughTheNetwork(packOpeningTeams("M-D", teams)))
+    const opening = unpackOpeningTeams(throughTheNetwork(packOpeningTeams("M-D", teams, heldMega)))
 
     expect(opening.total).toBe(OPENING_TEAMS + 20)
     expect(opening.teams).toEqual(teams.slice(0, OPENING_TEAMS))
@@ -82,7 +82,7 @@ describe("packOpeningTeams", () => {
   })
 
   it("should list as recent only the teams submitted by the community", () => {
-    const opening = unpackOpeningTeams(packOpeningTeams("M-D", [team("vgcpastes1", { origin: "vgcpastes" }), team("community1")]))
+    const opening = unpackOpeningTeams(packOpeningTeams("M-D", [team("vgcpastes1", { origin: "vgcpastes" }), team("community1")], heldMega))
 
     expect(opening.recentTeams.map(({ id }) => id)).toEqual(["community1"])
   })
