@@ -30,6 +30,11 @@ export class CreatePaste {
     return this
   }
 
+  textDoesNotContain(line: string): CreatePaste {
+    cy.get('[data-cy="create-paste-text"]').should("not.contain.value", line)
+    return this
+  }
+
   typeText(text: string): CreatePaste {
     cy.get('[data-cy="create-paste-text"]').clear().invoke("val", text).trigger("input")
     return this
@@ -38,6 +43,18 @@ export class CreatePaste {
   useEvs(): CreatePaste {
     cy.get('[data-cy="create-paste-points-mode-ev"]').click({ force: true })
     cy.get('[data-cy="create-paste-points-mode-ev"]').should("have.attr", "aria-pressed", "true")
+    return this
+  }
+
+  useSps(): CreatePaste {
+    cy.get('[data-cy="create-paste-points-mode-sp"]').click({ force: true })
+    cy.get('[data-cy="create-paste-points-mode-sp"]').should("have.attr", "aria-pressed", "true")
+    return this
+  }
+
+  showSpreads(): CreatePaste {
+    cy.get('[data-cy="create-paste-show-points"] button').click({ force: true })
+    cy.get('[data-cy="create-paste-show-points"] button').should("have.attr", "aria-checked", "true")
     return this
   }
 

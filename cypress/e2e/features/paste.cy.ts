@@ -63,6 +63,24 @@ describe("Create a paste from Showdown text", () => {
     pastePage.pokemonAre(["Incineroar"]).cardsContain("Careful").cardsDoNotContain("32 HP")
   })
 
+  it("Should hide the spreads of the text and bring them back", () => {
+    createPaste.typeText(INCINEROAR).hideSpreads().textDoesNotContain("EVs:").textContains("Careful Nature")
+
+    createPaste.showSpreads().textContains("EVs: 32 HP / 2 Def / 32 SpD")
+  })
+
+  it("Should convert the spreads of the text when the unit changes", () => {
+    createPaste.typeText(INCINEROAR).useEvs().textContains("EVs: 252 HP / 12 Def / 252 SpD")
+
+    createPaste.useSps().textContains("EVs: 32 HP / 2 Def / 32 SpD")
+  })
+
+  it("Should convert the spreads while they are hidden", () => {
+    createPaste.typeText(INCINEROAR).hideSpreads().useEvs().textDoesNotContain("EVs:")
+
+    createPaste.showSpreads().textContains("EVs: 252 HP / 12 Def / 252 SpD")
+  })
+
   it("Should read EVs when the EV unit is selected", () => {
     createPaste.useEvs().typeText(INCINEROAR.replace("32 HP / 2 Def / 32 SpD", "252 HP / 12 Def / 252 SpD")).create()
 

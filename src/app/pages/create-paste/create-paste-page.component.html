@@ -34,7 +34,7 @@
           <span class="option-label">{{ "Stat points" | t }}</span>
           <span>{{ "Unit of the spreads in the Showdown text and in the paste." | t }}</span>
         </div>
-        <app-segmented-control [ariaLabel]="'Stat point unit' | t" data-cy="create-paste-sps-evs-toggle" [options]="pointsModeOptions" [(value)]="useSpsMode" />
+        <app-segmented-control [ariaLabel]="'Stat point unit' | t" data-cy="create-paste-sps-evs-toggle" [options]="pointsModeOptions" [value]="useSpsMode()" (valueChange)="changePointsMode($event)" />
       </div>
       <div class="option">
         <div class="option-text">
@@ -45,7 +45,7 @@
             <span>{{ "Open team sheet, without the {points}." | t: { points: pointsLabel() | t } }}</span>
           }
         </div>
-        <mat-slide-toggle [checked]="showPoints()" (change)="showPoints.set($event.checked)" [aria-label]="'Show {points}' | t: { points: pointsLabel() | t }" data-cy="create-paste-show-points" />
+        <mat-slide-toggle [checked]="showPoints()" (change)="changeShowPoints($event.checked)" [aria-label]="'Show {points}' | t: { points: pointsLabel() | t }" data-cy="create-paste-show-points" />
       </div>
       <div class="option">
         <div class="option-text">
@@ -97,6 +97,7 @@
         [value]="text()"
         [readOnly]="!!pasteLink()"
         (input)="updateText($event)"
+        (change)="updateText($event)"
         spellcheck="false"
         data-cy="create-paste-text"></textarea>
       @if (text()) {

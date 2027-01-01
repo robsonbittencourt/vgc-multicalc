@@ -14,6 +14,7 @@ import { CalcStore } from "@store/calc-store"
 import { encryptTeam, MIN_PASSWORD_LENGTH } from "@store/paste/paste-crypto"
 import { isPasteDraft, PasteDraft } from "@store/paste/paste-draft"
 import { buildSharedTeamFromText, InvalidPasteTextError } from "@store/paste/paste-from-text"
+import { convertPoints, HiddenPoints, hidePoints, restorePoints } from "@store/paste/paste-text-points"
 import { MAX_NAME_LENGTH } from "@store/paste/shared-team"
 import { isReplicaCode, normalizeReplicaCode } from "@multicalc/community-teams"
 import { TranslatePipe } from "@shared/localize/translate.pipe"
@@ -60,6 +61,8 @@ export class CreatePastePageComponent {
   error = signal("")
   copyText = signal("Copy")
 
+  private hiddenPoints: HiddenPoints = {}
+
   pointsLabel = computed(() => (this.useSpsMode() ? "SPs" : "EVs"))
   placeholder = computed(() => (this.useSpsMode() ? SP_EXAMPLE : EV_EXAMPLE))
   passwordTooShort = computed(() => this.usePassword() && this.password().length < MIN_PASSWORD_LENGTH)
@@ -89,7 +92,41 @@ export class CreatePastePageComponent {
   }
 
   updateText(event: Event) {
-    this.text.set((event.target as HTMLTextAreaElement).value)
+    const textarea = event.target as HTMLTextAreaElement
+    const isTyping = event.type === "input" && !(event as InputEvent).inputType?.startsWith("insertFrom")
+
+    this.text.set(textarea.value)
+
+    if (this.showPoints() || (isTyping && textarea.value)) return
+
+    this.hideTextPoints()
+
+    if (textarea.value !== this.text()) textarea.value = this.text()
+  }
+
+  private hideTextPoints() {
+    const { text, hidden } = hidePoints(this.text(), this.hiddenPoints)
+
+    this.text.set(text)
+    this.hiddenPoints = hidden
+  }
+
+  changeShowPoints(showPoints: boolean) {
+    this.showPoints.set(showPoints)
+
+    if (showPoints) {
+      this.text.set(restorePoints(this.text(), this.hiddenPoints))
+      this.hiddenPoints = {}
+    } else {
+      this.hideTextPoints()
+    }
+  }
+
+  changePointsMode(useSpsMode: boolean) {
+    this.useSpsMode.set(useSpsMode)
+    this.text.set(convertPoints(restorePoints(this.text(), this.hiddenPoints), useSpsMode))
+
+    if (!this.showPoints()) this.hideTextPoints()
   }
 
   async create() {
