@@ -35,12 +35,12 @@
   "private": true,
   "dependencies": {
     "@angular/animations": "22.3.4",
-    "@angular/cdk": "22.3.5",
+    "@angular/cdk": "22.3.6",
     "@angular/common": "22.3.4",
     "@angular/compiler": "22.3.4",
     "@angular/core": "22.3.4",
     "@angular/forms": "22.3.4",
-    "@angular/material": "22.3.5",
+    "@angular/material": "22.3.6",
     "@angular/platform-browser": "22.3.4",
     "@angular/platform-server": "22.3.4",
     "@angular/router": "22.3.4",
@@ -68,7 +68,7 @@
     "mocha-junit-reporter": "2.2.1",
     "prettier": "3.10.3",
     "sharp": "0.35.6",
-    "tsx": "4.23.16",
+    "tsx": "4.23.18",
     "typescript": "6.0.3",
     "typescript-eslint": "8.79.0",
     "vitest": "5.1.2"
